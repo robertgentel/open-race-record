@@ -1,0 +1,22 @@
+{
+  "name": "@open-race-record/viewer",
+  "version": "0.4.0",
+  "description": "Draws an Open Race Record (ORR) file as a race page: finish and speed orders, qualifying ranking, finals, brackets, mains and every heat. Static HTML; JavaScript optional.",
+  "main": "orr-view.js",
+  "files": [
+    "orr-view.js",
+    "orr-view.css",
+    "viewer.html",
+    "README.md"
+  ],
+  "private": true,
+  "scripts": {
+    "test": "node test/render.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/robertgentel/open-race-record",
+    "directory": "viewer"
+  },
+  "license": "Apache-2.0"
+}

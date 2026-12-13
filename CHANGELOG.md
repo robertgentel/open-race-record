@@ -1,0 +1,24 @@
+# Changelog
+
+Open Race Record versions, newest first.
+
+## 0.4 (draft)
+
+The first public draft.
+
+- Kinds of file: `race`, `season`, `racers`, `interpretation` and `collection`.
+- JSON Schema for race and season files, including `url`, `transponder` and `passes`.
+- Teams as entries (`type: "team"` with `members`), and relay legs and driver or tyre stints in one list, `stints`.
+- Pit stops, and race control: safety car, virtual safety car, full-course yellow, red flag, false start, restart, rerun,
+  shortened and abandoned races.
+- Knockout qualifying (`format.cut`), qualifying and starting-grid orders, and grid penalties.
+- Stages added up, head to head with reaction times and dial-ins, elimination and points races, and handicaps with
+  corrected time.
+- Sim racing: `sim` on the event, course and session; `virtual` courses.
+- Entering and registration: entry fees, requirements and contact on the event or class, and each racer's
+  registration, check-in, payment and checks.
+- Ratings: what a named rating system said about the racers, with as many dimensions as it has, before or after a
+  race, over a season, or as a racer's history. ORR records ratings; it never computes them.
+- Sessions can be grouped (`group`), for example Q1 to Q3 as Qualifying.
+- The viewer draws all of these, and a demo page shows five example races.
+- Not done yet: JSON Schema and validator support for `racers`, `interpretation` and `collection` files.

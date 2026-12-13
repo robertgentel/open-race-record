@@ -1,0 +1,2055 @@
+{
+  "orr": "0.4",
+  "kind": "race",
+  "extensions": {
+    "x-example-timer": {
+      "about": "Timer node and frequency per racer, as the timing software exported them (an example of a declared extension)",
+      "by": "example",
+      "version": "1",
+      "on": [
+        "participant"
+      ],
+      "schema": {
+        "type": "object",
+        "required": [
+          "node"
+        ],
+        "properties": {
+          "node": {
+            "type": "integer"
+          },
+          "frequency": {
+            "type": "integer"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "event": {
+    "id": "example-valley-open-2026",
+    "name": "Example Valley Open 2026",
+    "date": "2026-05-09",
+    "date_end": "2026-05-10",
+    "sport": "fpv-drone",
+    "organizer": "Example Valley FPV Club (fictional)",
+    "venue": "Example Valley sports hall",
+    "country": "ES",
+    "sources": [
+      {
+        "url": "https://example.org/results/valley-open-2026",
+        "retrieved": "2026-05-11",
+        "note": "fictional event, written to show ORR"
+      }
+    ],
+    "timing": {
+      "system": "Acme Timer",
+      "version": "4.1.0"
+    },
+    "officials": [
+      {
+        "role": "race director",
+        "name": "Marta Gil"
+      },
+      {
+        "role": "timekeeper",
+        "name": "Iker Sanz"
+      }
+    ],
+    "conditions": {
+      "weather": "indoor",
+      "light": "floodlit hall"
+    },
+    "videos": [
+      {
+        "url": "https://video.example.org/valley-open-2026/day-2",
+        "title": "Livestream, day 2"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "ref": "example:ana-ruiz",
+      "name": "Ana Ruiz",
+      "callsign": "Ruizy",
+      "country": "ESP",
+      "licence": "100201",
+      "national_licence": "ESP-DR-0412",
+      "gender": "f",
+      "hometown": "Sevilla",
+      "club": "Club FPV Sevilla",
+      "sponsors": [
+        "Example Props"
+      ],
+      "equipment": {
+        "frame": "Example X5",
+        "motors": "2207 1900KV",
+        "battery": "6S 1100 mAh",
+        "vtx": "analog, 25 mW",
+        "radio": "2.4 GHz"
+      },
+      "x-example-timer": {
+        "node": 1,
+        "frequency": 5658
+      }
+    },
+    {
+      "id": "p2",
+      "ref": "example:jonas-berg",
+      "name": "Jonas Berg",
+      "callsign": "Bergfox",
+      "country": "SWE",
+      "licence": "100202",
+      "aliases": [
+        {
+          "name": "Berg Jonas",
+          "where": "lap sheet"
+        }
+      ],
+      "gender": "m",
+      "as_published": {
+        "Sex": "Male"
+      },
+      "x-example-timer": {
+        "node": 2,
+        "frequency": 5695
+      }
+    },
+    {
+      "id": "p3",
+      "ref": "example:min-park",
+      "name": "PARK Min",
+      "callsign": "MinP",
+      "country": "KOR",
+      "licence": "100203",
+      "divisions": [
+        "Junior"
+      ],
+      "birth_date": "2010",
+      "age": 16,
+      "age_date": "2026-05-09",
+      "note": "the entry list prints year of birth and age"
+    },
+    {
+      "id": "p4",
+      "ref": "example:luca-moretti",
+      "name": "Luca Moretti",
+      "callsign": "Moretto",
+      "country": "ITA",
+      "ids": {
+        "valley_league": "48211",
+        "acme_timing": "moretto"
+      }
+    },
+    {
+      "id": "p5",
+      "ref": "example:sara-novak",
+      "name": "Sara Novak",
+      "callsign": "Nova",
+      "country": "CZE",
+      "divisions": [
+        "Women"
+      ],
+      "gender": "f",
+      "as_published": {
+        "Sex": "W"
+      }
+    },
+    {
+      "id": "p6",
+      "ref": "example:tom-hale",
+      "name": "Tom Hale",
+      "callsign": "Haleo",
+      "country": "GBR",
+      "aliases": [
+        {
+          "callsign": "HALE0",
+          "where": "heat card, round 2"
+        }
+      ]
+    },
+    {
+      "id": "p7",
+      "ref": "example:yuki-mori",
+      "name": "Yuki Mori",
+      "callsign": "Morifly",
+      "country": "JPN"
+    },
+    {
+      "id": "p8",
+      "callsign": "ZIPPY_FPV",
+      "country": "US",
+      "as_published": {
+        "flag": "us.png"
+      },
+      "note": "the timing page prints callsigns only; country read from the flag image"
+    }
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open 5-inch",
+      "divisions": [
+        "Junior",
+        "Women"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "c1",
+      "name": "Hall layout",
+      "length_m": 310,
+      "environment": "indoor",
+      "surface": "sports floor",
+      "gates": 9,
+      "layout_url": "https://example.org/results/valley-open-2026/layout.png"
+    }
+  ],
+  "rules": {
+    "classification": "final order, then losers final 3rd-4th, then losers round 1 3rd-4th",
+    "speed": "best 3 consecutive laps in one run, any session",
+    "timing": "Acme Timer, minimum lap 8 s"
+  },
+  "brackets": [
+    {
+      "id": "main",
+      "name": "Double elimination",
+      "class": "open",
+      "type": "bracket-double",
+      "places": [
+        1,
+        8
+      ],
+      "sessions": [
+        "wb1",
+        "lb1",
+        "wb2",
+        "lb2",
+        "f"
+      ],
+      "seeding": {
+        "from": "q",
+        "method": "qualifying order"
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "q",
+      "name": "Qualifying",
+      "kind": "qualifying",
+      "class": "open",
+      "course": "c1",
+      "date": "2026-05-09",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        },
+        "note": "two rounds; best 3 consecutive laps of either round"
+      },
+      "heats": [
+        {
+          "id": "q-r1h1",
+          "name": "Round 1 Heat 1",
+          "entries": [
+            {
+              "participant": "p1",
+              "start": 1,
+              "channel": "R1",
+              "laps": [
+                16.04,
+                15.404,
+                15.006,
+                15.894,
+                15.058,
+                15.62
+              ],
+              "lap_count": 6,
+              "holeshot": 2.328,
+              "marks": {
+                "best_lap": 15.006,
+                "best_3_consecutive": 45.958
+              },
+              "frequency_mhz": 5658
+            },
+            {
+              "participant": "p3",
+              "start": 2,
+              "channel": "R3",
+              "laps": [
+                15.393,
+                15.849,
+                15.43,
+                15.454,
+                15.838,
+                16.301
+              ],
+              "lap_count": 6,
+              "holeshot": 1.699,
+              "marks": {
+                "best_lap": 15.393,
+                "best_3_consecutive": 46.672
+              },
+              "frequency_mhz": 5732
+            },
+            {
+              "participant": "p5",
+              "start": 3,
+              "channel": "R6",
+              "laps": [
+                16.575,
+                16.52,
+                15.921,
+                16.523,
+                15.907,
+                16.104
+              ],
+              "lap_count": 6,
+              "holeshot": 2.045,
+              "marks": {
+                "best_lap": 15.907,
+                "best_3_consecutive": 48.351
+              },
+              "frequency_mhz": 5843
+            },
+            {
+              "participant": "p7",
+              "start": 4,
+              "channel": "R8",
+              "laps": [
+                16.883,
+                16.716,
+                16.685,
+                16.905,
+                17.489,
+                16.758
+              ],
+              "lap_count": 6,
+              "holeshot": 2.065,
+              "marks": {
+                "best_lap": 16.685,
+                "best_3_consecutive": 50.284
+              },
+              "frequency_mhz": 5917
+            }
+          ]
+        },
+        {
+          "id": "q-r1h2",
+          "name": "Round 1 Heat 2",
+          "entries": [
+            {
+              "participant": "p2",
+              "start": 1,
+              "channel": "R1",
+              "laps": [
+                15.678,
+                15.88,
+                15.322,
+                15.319,
+                15.487,
+                16.032
+              ],
+              "lap_count": 6,
+              "holeshot": 1.942,
+              "marks": {
+                "best_lap": 15.319,
+                "best_3_consecutive": 46.128
+              },
+              "frequency_mhz": 5658
+            },
+            {
+              "participant": "p4",
+              "start": 2,
+              "channel": "R3",
+              "laps": [
+                16.185,
+                16.712,
+                16.066,
+                15.936,
+                15.857,
+                16.547
+              ],
+              "lap_count": 6,
+              "holeshot": 1.665,
+              "marks": {
+                "best_lap": 15.857,
+                "best_3_consecutive": 47.859
+              },
+              "frequency_mhz": 5732
+            },
+            {
+              "participant": "p6",
+              "start": 3,
+              "channel": "R6",
+              "laps": [
+                {
+                  "lap": 1,
+                  "time": 16.754
+                },
+                {
+                  "lap": 2,
+                  "time": 17.156
+                },
+                {
+                  "lap": 3,
+                  "time": 12.889,
+                  "valid": false,
+                  "note": "missed gate 4; lap not counted"
+                },
+                {
+                  "lap": 4,
+                  "time": 16.481
+                },
+                {
+                  "lap": 5,
+                  "time": 17.277
+                },
+                {
+                  "lap": 6,
+                  "time": 16.286
+                }
+              ],
+              "lap_count": 6,
+              "holeshot": 1.934,
+              "marks": {
+                "best_lap": 16.286,
+                "best_3_consecutive": 50.044
+              },
+              "frequency_mhz": 5843
+            },
+            {
+              "participant": "p8",
+              "start": 4,
+              "channel": "R8",
+              "laps": [
+                17.225,
+                17.612,
+                17.095,
+                17.818,
+                17.929,
+                17.709
+              ],
+              "lap_count": 6,
+              "holeshot": 2.3,
+              "marks": {
+                "best_lap": 17.095,
+                "best_3_consecutive": 51.932
+              },
+              "frequency_mhz": 5917
+            }
+          ]
+        },
+        {
+          "id": "q-r2h1",
+          "name": "Round 2 Heat 1",
+          "entries": [
+            {
+              "participant": "p2",
+              "start": 1,
+              "channel": "R1",
+              "laps": [
+                15.641,
+                15.653,
+                15.821,
+                16.166,
+                15.329,
+                15.358
+              ],
+              "lap_count": 6,
+              "holeshot": 1.816,
+              "marks": {
+                "best_lap": 15.329,
+                "best_3_consecutive": 46.853
+              },
+              "frequency_mhz": 5658
+            },
+            {
+              "participant": "p3",
+              "start": 2,
+              "channel": "R3",
+              "laps": [
+                15.42,
+                16.157,
+                16.094,
+                16.492,
+                16.295
+              ],
+              "lap_count": 5,
+              "holeshot": 1.828,
+              "marks": {
+                "best_lap": 15.42,
+                "best_3_consecutive": 47.671
+              },
+              "frequency_mhz": 5732
+            },
+            {
+              "participant": "p6",
+              "start": 3,
+              "channel": "R6",
+              "laps": [
+                17.17,
+                16.549,
+                17.232,
+                16.559,
+                16.853,
+                16.718,
+                16.401
+              ],
+              "lap_count": 7,
+              "holeshot": 1.83,
+              "marks": {
+                "best_lap": 16.401,
+                "best_3_consecutive": 49.972
+              },
+              "frequency_mhz": 5843
+            },
+            {
+              "participant": "p7",
+              "start": 4,
+              "channel": "R8",
+              "status": "dnf",
+              "laps": [
+                17.008,
+                17.604
+              ],
+              "lap_count": 2,
+              "marks": {
+                "best_lap": 17.008
+              },
+              "note": "crashed on lap 3",
+              "frequency_mhz": 5917
+            }
+          ]
+        },
+        {
+          "id": "q-r2h2",
+          "name": "Round 2 Heat 2",
+          "entries": [
+            {
+              "participant": "p1",
+              "start": 1,
+              "channel": "R1",
+              "laps": [
+                15.892,
+                15.944,
+                15.27,
+                15.428,
+                15.363,
+                15.967
+              ],
+              "lap_count": 6,
+              "holeshot": 2.366,
+              "marks": {
+                "best_lap": 15.27,
+                "best_3_consecutive": 46.061
+              },
+              "frequency_mhz": 5658
+            },
+            {
+              "participant": "p4",
+              "start": 2,
+              "channel": "R3",
+              "laps": [
+                15.745,
+                15.824,
+                16.407,
+                15.664,
+                16.606,
+                15.86
+              ],
+              "lap_count": 6,
+              "holeshot": 1.826,
+              "marks": {
+                "best_lap": 15.664,
+                "best_3_consecutive": 47.895
+              },
+              "frequency_mhz": 5732
+            },
+            {
+              "participant": "p5",
+              "start": 3,
+              "channel": "R6",
+              "laps": [
+                16.332,
+                16.275,
+                16.501,
+                16.946,
+                16.644,
+                16.443
+              ],
+              "lap_count": 6,
+              "holeshot": 2.094,
+              "marks": {
+                "best_lap": 16.275,
+                "best_3_consecutive": 49.108
+              },
+              "frequency_mhz": 5843
+            },
+            {
+              "participant": "p8",
+              "start": 4,
+              "channel": "R8",
+              "laps": [
+                17.575,
+                18.052,
+                18.145,
+                17.833,
+                17.693
+              ],
+              "lap_count": 5,
+              "holeshot": 1.918,
+              "marks": {
+                "best_lap": 17.575,
+                "best_3_consecutive": 53.671
+              },
+              "frequency_mhz": 5917
+            }
+          ]
+        }
+      ],
+      "standings": [
+        {
+          "participant": "p1",
+          "position": 1,
+          "marks": {
+            "best_3_consecutive": 45.958
+          },
+          "as_published": {
+            "Best 3 consecutive": "45.958"
+          }
+        },
+        {
+          "participant": "p2",
+          "position": 2,
+          "marks": {
+            "best_3_consecutive": 46.128
+          },
+          "as_published": {
+            "Best 3 consecutive": "46.128"
+          }
+        },
+        {
+          "participant": "p3",
+          "position": 3,
+          "marks": {
+            "best_3_consecutive": 46.672
+          },
+          "as_published": {
+            "Best 3 consecutive": "46.672"
+          }
+        },
+        {
+          "participant": "p4",
+          "position": 4,
+          "marks": {
+            "best_3_consecutive": 47.859
+          },
+          "as_published": {
+            "Best 3 consecutive": "47.859"
+          }
+        },
+        {
+          "participant": "p5",
+          "position": 5,
+          "marks": {
+            "best_3_consecutive": 48.351
+          },
+          "as_published": {
+            "Best 3 consecutive": "48.351"
+          }
+        },
+        {
+          "participant": "p6",
+          "position": 6,
+          "marks": {
+            "best_3_consecutive": 49.972
+          },
+          "as_published": {
+            "Best 3 consecutive": "49.972"
+          }
+        },
+        {
+          "participant": "p7",
+          "position": 7,
+          "marks": {
+            "best_3_consecutive": 50.284
+          },
+          "as_published": {
+            "Best 3 consecutive": "50.284"
+          }
+        },
+        {
+          "participant": "p8",
+          "position": 8,
+          "marks": {
+            "best_3_consecutive": 51.932
+          },
+          "as_published": {
+            "Best 3 consecutive": "51.932"
+          }
+        }
+      ],
+      "start_time": "2026-05-09T10:00:00+02:00"
+    },
+    {
+      "id": "wb1",
+      "name": "Winners round 1",
+      "kind": "bracket-round",
+      "class": "open",
+      "course": "c1",
+      "date": "2026-05-10",
+      "bracket": "main",
+      "status": "run",
+      "format": {
+        "type": "bracket-double",
+        "measure": "first_to_laps",
+        "laps": 3
+      },
+      "rules": {
+        "heat_size": 4,
+        "heats": 2,
+        "seeding": {
+          "from": "q",
+          "method": "1-4-5-8 and 2-3-6-7"
+        },
+        "win": {
+          "type": "first_to_laps",
+          "laps": 3,
+          "time_limit_s": 120
+        },
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "wb2",
+            "reason": "advance"
+          },
+          {
+            "positions": [
+              3,
+              4
+            ],
+            "to": "lb1",
+            "reason": "drop-to-losers"
+          }
+        ]
+      },
+      "heats": [
+        {
+          "id": "wb1h1",
+          "name": "Race 1",
+          "entries": [
+            {
+              "participant": "p1",
+              "position": 1,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.714,
+              "laps": [
+                15.403,
+                15.504,
+                15.411
+              ],
+              "total_time": 48.032,
+              "marks": {
+                "best_lap": 15.403,
+                "best_3_consecutive": 46.318
+              }
+            },
+            {
+              "participant": "p5",
+              "position": 2,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.96,
+              "laps": [
+                16.982,
+                16.357,
+                15.976
+              ],
+              "total_time": 51.275,
+              "marks": {
+                "best_lap": 15.976,
+                "best_3_consecutive": 49.315
+              }
+            },
+            {
+              "participant": "p4",
+              "position": 3,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 3.338,
+              "laps": [
+                15.768,
+                16.302,
+                16.267
+              ],
+              "total_time": 51.675,
+              "marks": {
+                "best_lap": 15.768,
+                "best_3_consecutive": 48.337
+              }
+            },
+            {
+              "participant": "p8",
+              "position": 4,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.826,
+              "laps": [
+                17.756,
+                17.131,
+                17.289
+              ],
+              "total_time": 54.002,
+              "marks": {
+                "best_lap": 17.131,
+                "best_3_consecutive": 52.176
+              }
+            }
+          ],
+          "side": "winners"
+        },
+        {
+          "id": "wb1h2",
+          "name": "Race 2",
+          "entries": [
+            {
+              "participant": "p2",
+              "position": 1,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.884,
+              "laps": [
+                15.98,
+                16.349,
+                15.943
+              ],
+              "total_time": 50.156,
+              "marks": {
+                "best_lap": 15.943,
+                "best_3_consecutive": 48.272
+              }
+            },
+            {
+              "participant": "p3",
+              "position": 2,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.688,
+              "laps": [
+                15.483,
+                15.911,
+                16.474
+              ],
+              "total_time": 50.556,
+              "marks": {
+                "best_lap": 15.483,
+                "best_3_consecutive": 47.868
+              }
+            },
+            {
+              "participant": "p7",
+              "position": 3,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.044,
+              "laps": [
+                16.909,
+                16.716,
+                17.412
+              ],
+              "total_time": 53.081,
+              "marks": {
+                "best_lap": 16.716,
+                "best_3_consecutive": 51.037
+              }
+            },
+            {
+              "participant": "p6",
+              "position": 4,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 3.091,
+              "laps": [
+                16.7,
+                16.946,
+                16.744
+              ],
+              "total_time": 53.481,
+              "marks": {
+                "best_lap": 16.7,
+                "best_3_consecutive": 50.39
+              }
+            }
+          ],
+          "side": "winners"
+        }
+      ]
+    },
+    {
+      "id": "lb1",
+      "name": "Losers round 1",
+      "kind": "bracket-round",
+      "class": "open",
+      "course": "c1",
+      "date": "2026-05-10",
+      "bracket": "main",
+      "status": "run",
+      "format": {
+        "type": "bracket-double",
+        "measure": "first_to_laps",
+        "laps": 3
+      },
+      "rules": {
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "lb2",
+            "reason": "advance"
+          }
+        ]
+      },
+      "heats": [
+        {
+          "id": "lb1h1",
+          "name": "Race 3",
+          "entries": [
+            {
+              "participant": "p7",
+              "position": 1,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.148,
+              "laps": [
+                17.645,
+                16.966,
+                17.344
+              ],
+              "total_time": 54.103,
+              "marks": {
+                "best_lap": 16.966,
+                "best_3_consecutive": 51.955
+              }
+            },
+            {
+              "participant": "p4",
+              "position": 2,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 5.599,
+              "laps": [
+                16.522,
+                15.993,
+                16.389
+              ],
+              "total_time": 54.503,
+              "marks": {
+                "best_lap": 15.993,
+                "best_3_consecutive": 48.904
+              }
+            },
+            {
+              "participant": "p6",
+              "position": 3,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 3.841,
+              "laps": [
+                17.122,
+                16.746,
+                17.194
+              ],
+              "total_time": 54.903,
+              "marks": {
+                "best_lap": 16.746,
+                "best_3_consecutive": 51.062
+              },
+              "penalties": [
+                {
+                  "what": "missed gate 5",
+                  "effect": "warning",
+                  "rule": "event rules 4.2",
+                  "by": "race director"
+                }
+              ]
+            },
+            {
+              "participant": "p8",
+              "position": 4,
+              "start": 3,
+              "status": "dnf",
+              "lap_count": 1,
+              "laps": [
+                17.306
+              ],
+              "note": "crashed on lap 2"
+            }
+          ],
+          "side": "losers"
+        }
+      ]
+    },
+    {
+      "id": "wb2",
+      "name": "Winners final",
+      "kind": "bracket-round",
+      "class": "open",
+      "course": "c1",
+      "date": "2026-05-10",
+      "bracket": "main",
+      "status": "run",
+      "format": {
+        "type": "bracket-double",
+        "measure": "first_to_laps",
+        "laps": 3
+      },
+      "rules": {
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "f",
+            "reason": "advance"
+          },
+          {
+            "positions": [
+              3,
+              4
+            ],
+            "to": "lb2",
+            "reason": "drop-to-losers"
+          }
+        ]
+      },
+      "heats": [
+        {
+          "id": "wb2h1",
+          "name": "Race 4",
+          "entries": [
+            {
+              "participant": "p1",
+              "position": 1,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.055,
+              "laps": [
+                15.682,
+                15.655,
+                15.857
+              ],
+              "total_time": 49.249,
+              "marks": {
+                "best_lap": 15.655,
+                "best_3_consecutive": 47.194
+              }
+            },
+            {
+              "participant": "p3",
+              "position": 2,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.639,
+              "laps": [
+                15.574,
+                15.625,
+                15.811
+              ],
+              "total_time": 49.649,
+              "marks": {
+                "best_lap": 15.574,
+                "best_3_consecutive": 47.01
+              }
+            },
+            {
+              "participant": "p2",
+              "position": 3,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.661,
+              "laps": [
+                15.48,
+                15.817,
+                16.091
+              ],
+              "total_time": 50.049,
+              "marks": {
+                "best_lap": 15.48,
+                "best_3_consecutive": 47.388
+              }
+            },
+            {
+              "participant": "p5",
+              "position": 4,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.759,
+                16.393,
+                16.073
+              ],
+              "marks": {
+                "best_lap": 16.073,
+                "best_3_consecutive": 49.225
+              },
+              "withheld": [
+                "total_time"
+              ],
+              "as_published": {
+                "Time": "0:46.912"
+              },
+              "note": "printed time is faster than the 3rd-place racer's; place kept, time left out"
+            }
+          ],
+          "side": "winners"
+        }
+      ]
+    },
+    {
+      "id": "lb2",
+      "name": "Losers final",
+      "kind": "bracket-round",
+      "class": "open",
+      "course": "c1",
+      "date": "2026-05-10",
+      "bracket": "main",
+      "status": "run",
+      "format": {
+        "type": "bracket-double",
+        "measure": "first_to_laps",
+        "laps": 3
+      },
+      "rules": {
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "f",
+            "reason": "advance"
+          }
+        ]
+      },
+      "heats": [
+        {
+          "id": "lb2h1",
+          "name": "Race 5",
+          "entries": [
+            {
+              "participant": "p2",
+              "position": 1,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.81,
+              "laps": [
+                15.646,
+                16.18,
+                16.082
+              ],
+              "total_time": 49.718,
+              "marks": {
+                "best_lap": 15.646,
+                "best_3_consecutive": 47.908
+              }
+            },
+            {
+              "participant": "p7",
+              "position": 2,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.882,
+              "laps": [
+                17.671,
+                16.643,
+                16.667
+              ],
+              "total_time": 52.863,
+              "marks": {
+                "best_lap": 16.643,
+                "best_3_consecutive": 50.981
+              }
+            },
+            {
+              "participant": "p5",
+              "position": 3,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 3.637,
+              "laps": [
+                16.238,
+                16.405,
+                16.983
+              ],
+              "total_time": 53.263,
+              "marks": {
+                "best_lap": 16.238,
+                "best_3_consecutive": 49.626
+              }
+            },
+            {
+              "participant": "p4",
+              "position": 4,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 5.269,
+              "laps": [
+                15.652,
+                16.696,
+                16.046
+              ],
+              "total_time": 53.663,
+              "marks": {
+                "best_lap": 15.652,
+                "best_3_consecutive": 48.394
+              }
+            }
+          ],
+          "side": "losers"
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "name": "Final (Chase the Ace)",
+      "kind": "final",
+      "class": "open",
+      "course": "c1",
+      "date": "2026-05-10",
+      "bracket": "main",
+      "status": "run",
+      "format": {
+        "type": "chase-the-ace",
+        "measure": "first_to_laps",
+        "laps": 3
+      },
+      "rules": {
+        "heat_size": 4,
+        "win": {
+          "type": "first_to_laps",
+          "laps": 3
+        },
+        "repeat": {
+          "until": {
+            "wins": 2
+          },
+          "max_heats": 5,
+          "same_racers": true
+        },
+        "rank": [
+          "the racer who reached 2 wins first",
+          "position in the last heat"
+        ]
+      },
+      "heats": [
+        {
+          "id": "f1",
+          "name": "Final, run 1",
+          "entries": [
+            {
+              "participant": "p3",
+              "position": 1,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.027,
+              "laps": [
+                16.31,
+                15.488,
+                15.797
+              ],
+              "total_time": 49.622,
+              "marks": {
+                "best_lap": 15.488,
+                "best_3_consecutive": 47.595
+              }
+            },
+            {
+              "participant": "p1",
+              "position": 2,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 3.422,
+              "laps": [
+                15.179,
+                15.972,
+                15.449
+              ],
+              "total_time": 50.022,
+              "marks": {
+                "best_lap": 15.179,
+                "best_3_consecutive": 46.6
+              }
+            },
+            {
+              "participant": "p2",
+              "position": 3,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.654,
+              "laps": [
+                15.35,
+                16.338,
+                16.08
+              ],
+              "total_time": 50.422,
+              "marks": {
+                "best_lap": 15.35,
+                "best_3_consecutive": 47.768
+              }
+            },
+            {
+              "participant": "p7",
+              "position": 4,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.196,
+              "laps": [
+                17.405,
+                16.648,
+                16.733
+              ],
+              "total_time": 52.982,
+              "marks": {
+                "best_lap": 16.648,
+                "best_3_consecutive": 50.786
+              }
+            }
+          ],
+          "side": "final",
+          "run": 1,
+          "videos": [
+            {
+              "url": "https://video.example.org/valley-open-2026/final-run-1"
+            }
+          ]
+        },
+        {
+          "id": "f2",
+          "name": "Final, run 2",
+          "entries": [
+            {
+              "participant": "p1",
+              "position": 1,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.994,
+              "laps": [
+                14.982,
+                15.629,
+                15.485
+              ],
+              "total_time": 48.09,
+              "marks": {
+                "best_lap": 14.982,
+                "best_3_consecutive": 46.096
+              }
+            },
+            {
+              "participant": "p2",
+              "position": 2,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.162,
+              "laps": [
+                15.953,
+                15.935,
+                15.796
+              ],
+              "total_time": 49.846,
+              "marks": {
+                "best_lap": 15.796,
+                "best_3_consecutive": 47.684
+              }
+            },
+            {
+              "participant": "p3",
+              "position": 3,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 3.361,
+              "laps": [
+                15.529,
+                15.981,
+                15.375
+              ],
+              "total_time": 50.246,
+              "marks": {
+                "best_lap": 15.375,
+                "best_3_consecutive": 46.885
+              }
+            },
+            {
+              "participant": "p7",
+              "position": 4,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.684,
+              "laps": [
+                17.385,
+                16.668,
+                17.412
+              ],
+              "total_time": 53.149,
+              "marks": {
+                "best_lap": 16.668,
+                "best_3_consecutive": 51.465
+              }
+            }
+          ],
+          "side": "final",
+          "run": 2,
+          "videos": [
+            {
+              "url": "https://video.example.org/valley-open-2026/final-run-2"
+            }
+          ]
+        },
+        {
+          "id": "f3",
+          "name": "Final, run 3",
+          "entries": [
+            {
+              "participant": "p1",
+              "position": 1,
+              "start": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.617,
+              "laps": [
+                16.085,
+                15.174,
+                15.955
+              ],
+              "total_time": 48.831,
+              "marks": {
+                "best_lap": 15.174,
+                "best_3_consecutive": 47.214
+              }
+            },
+            {
+              "participant": "p3",
+              "position": 2,
+              "start": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 1.796,
+              "laps": [
+                15.595,
+                15.926,
+                16.228
+              ],
+              "total_time": 49.545,
+              "marks": {
+                "best_lap": 15.595,
+                "best_3_consecutive": 47.749
+              }
+            },
+            {
+              "participant": "p7",
+              "position": 3,
+              "start": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 2.044,
+              "laps": [
+                17.176,
+                17.509,
+                16.62
+              ],
+              "total_time": 53.349,
+              "marks": {
+                "best_lap": 16.62,
+                "best_3_consecutive": 51.305
+              }
+            },
+            {
+              "participant": "p2",
+              "position": 4,
+              "start": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "holeshot": 5.268,
+              "laps": [
+                16.282,
+                16.012,
+                16.187
+              ],
+              "total_time": 53.749,
+              "marks": {
+                "best_lap": 16.012,
+                "best_3_consecutive": 48.481
+              }
+            }
+          ],
+          "side": "final",
+          "run": 3,
+          "videos": [
+            {
+              "url": "https://video.example.org/valley-open-2026/final-run-3"
+            }
+          ]
+        }
+      ],
+      "standings": [
+        {
+          "participant": "p1",
+          "position": 1,
+          "note": "2 wins"
+        },
+        {
+          "participant": "p3",
+          "position": 2,
+          "note": "1 win"
+        },
+        {
+          "participant": "p7",
+          "position": 3
+        },
+        {
+          "participant": "p2",
+          "position": 4
+        }
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "participant": "p1",
+      "from": {
+        "session": "q",
+        "position": 1
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "seed": 1
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p2",
+      "from": {
+        "session": "q",
+        "position": 2
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "seed": 2
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p3",
+      "from": {
+        "session": "q",
+        "position": 3
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "seed": 3
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p4",
+      "from": {
+        "session": "q",
+        "position": 4
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "seed": 4
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p5",
+      "from": {
+        "session": "q",
+        "position": 5
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "seed": 5
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p6",
+      "from": {
+        "session": "q",
+        "position": 6
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "seed": 6
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p7",
+      "from": {
+        "session": "q",
+        "position": 7
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "seed": 7
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p8",
+      "from": {
+        "session": "q",
+        "position": 8
+      },
+      "to": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "seed": 8
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "p1",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "position": 1
+      },
+      "to": {
+        "session": "wb2",
+        "heat": "wb2h1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p5",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "position": 2
+      },
+      "to": {
+        "session": "wb2",
+        "heat": "wb2h1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p4",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "position": 3
+      },
+      "to": {
+        "session": "lb1",
+        "heat": "lb1h1"
+      },
+      "reason": "drop-to-losers"
+    },
+    {
+      "participant": "p8",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h1",
+        "position": 4
+      },
+      "to": {
+        "session": "lb1",
+        "heat": "lb1h1"
+      },
+      "reason": "drop-to-losers"
+    },
+    {
+      "participant": "p2",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "position": 1
+      },
+      "to": {
+        "session": "wb2",
+        "heat": "wb2h1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p3",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "position": 2
+      },
+      "to": {
+        "session": "wb2",
+        "heat": "wb2h1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p7",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "position": 3
+      },
+      "to": {
+        "session": "lb1",
+        "heat": "lb1h1"
+      },
+      "reason": "drop-to-losers"
+    },
+    {
+      "participant": "p6",
+      "from": {
+        "session": "wb1",
+        "heat": "wb1h2",
+        "position": 4
+      },
+      "to": {
+        "session": "lb1",
+        "heat": "lb1h1"
+      },
+      "reason": "drop-to-losers"
+    },
+    {
+      "participant": "p7",
+      "from": {
+        "session": "lb1",
+        "heat": "lb1h1",
+        "position": 1
+      },
+      "to": {
+        "session": "lb2",
+        "heat": "lb2h1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p4",
+      "from": {
+        "session": "lb1",
+        "heat": "lb1h1",
+        "position": 2
+      },
+      "to": {
+        "session": "lb2",
+        "heat": "lb2h1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p6",
+      "from": {
+        "session": "lb1",
+        "heat": "lb1h1",
+        "position": 3
+      },
+      "reason": "eliminated"
+    },
+    {
+      "participant": "p8",
+      "from": {
+        "session": "lb1",
+        "heat": "lb1h1",
+        "position": 4
+      },
+      "reason": "eliminated"
+    },
+    {
+      "participant": "p1",
+      "from": {
+        "session": "wb2",
+        "heat": "wb2h1",
+        "position": 1
+      },
+      "to": {
+        "session": "f",
+        "heat": "f1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p3",
+      "from": {
+        "session": "wb2",
+        "heat": "wb2h1",
+        "position": 2
+      },
+      "to": {
+        "session": "f",
+        "heat": "f1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p2",
+      "from": {
+        "session": "wb2",
+        "heat": "wb2h1",
+        "position": 3
+      },
+      "to": {
+        "session": "lb2",
+        "heat": "lb2h1"
+      },
+      "reason": "drop-to-losers"
+    },
+    {
+      "participant": "p5",
+      "from": {
+        "session": "wb2",
+        "heat": "wb2h1",
+        "position": 4
+      },
+      "to": {
+        "session": "lb2",
+        "heat": "lb2h1"
+      },
+      "reason": "drop-to-losers"
+    },
+    {
+      "participant": "p2",
+      "from": {
+        "session": "lb2",
+        "heat": "lb2h1",
+        "position": 1
+      },
+      "to": {
+        "session": "f",
+        "heat": "f1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p7",
+      "from": {
+        "session": "lb2",
+        "heat": "lb2h1",
+        "position": 2
+      },
+      "to": {
+        "session": "f",
+        "heat": "f1"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "p5",
+      "from": {
+        "session": "lb2",
+        "heat": "lb2h1",
+        "position": 3
+      },
+      "reason": "eliminated"
+    },
+    {
+      "participant": "p4",
+      "from": {
+        "session": "lb2",
+        "heat": "lb2h1",
+        "position": 4
+      },
+      "reason": "eliminated"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "official",
+      "class": "open",
+      "kind": "official",
+      "published": true,
+      "method": "organizer's overall results",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p3",
+          "position": 2
+        },
+        {
+          "participant": "p7",
+          "position": 3
+        },
+        {
+          "participant": "p2",
+          "position": 4
+        },
+        {
+          "participant": "p5",
+          "position": 5
+        },
+        {
+          "participant": "p4",
+          "position": 6
+        },
+        {
+          "participant": "p6",
+          "position": 7
+        },
+        {
+          "participant": "p8",
+          "position": 8
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "class": "open",
+      "kind": "finish",
+      "published": false,
+      "method": "final, then by round reached, then place in the elimination heat",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p3",
+          "position": 2
+        },
+        {
+          "participant": "p7",
+          "position": 3
+        },
+        {
+          "participant": "p2",
+          "position": 4
+        },
+        {
+          "participant": "p5",
+          "position": 5
+        },
+        {
+          "participant": "p4",
+          "position": 6
+        },
+        {
+          "participant": "p6",
+          "position": 7
+        },
+        {
+          "participant": "p8",
+          "position": 8
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "class": "open",
+      "kind": "speed",
+      "published": false,
+      "measure": "best_3_consecutive",
+      "course": "c1",
+      "method": "best 3 consecutive laps in one run, any session",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1,
+          "mark": 45.958
+        },
+        {
+          "participant": "p2",
+          "position": 2,
+          "mark": 46.128
+        },
+        {
+          "participant": "p3",
+          "position": 3,
+          "mark": 46.672
+        },
+        {
+          "participant": "p4",
+          "position": 4,
+          "mark": 47.859
+        },
+        {
+          "participant": "p5",
+          "position": 5,
+          "mark": 48.351
+        },
+        {
+          "participant": "p6",
+          "position": 6,
+          "mark": 49.972
+        },
+        {
+          "participant": "p7",
+          "position": 7,
+          "mark": 50.284
+        },
+        {
+          "participant": "p8",
+          "position": 8,
+          "mark": 51.932
+        }
+      ]
+    }
+  ],
+  "protests": [
+    {
+      "id": "pr1",
+      "by": "p2",
+      "against": "p3",
+      "session": "wb2",
+      "heat": "wb2h1",
+      "about": "cut gate 3 on lap 2",
+      "outcome": "rejected",
+      "decision": "the gate camera shows the gate passed; result stands",
+      "decided_by": "race director",
+      "date": "2026-05-10"
+    }
+  ]
+}

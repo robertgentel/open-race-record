@@ -1,0 +1,1277 @@
+{
+ "orr": "0.4",
+ "kind": "race",
+ "event": {
+  "id": "example-sim-endurance-2026",
+  "name": "Example Sim Endurance 2 Hours 2026",
+  "date": "2026-09-12",
+  "sport": "sim-racing",
+  "series": "Example Sim League",
+  "sim": {
+   "title": "Example Sim",
+   "version": "1.14.2",
+   "track": "Example Ring, GP layout",
+   "track_version": "2026.1",
+   "settings": {
+    "damage": "realistic",
+    "tyre_wear": "2x",
+    "fuel_use": "2x",
+    "weather": "dynamic, dry"
+   },
+   "server": "Example Sim League server 3"
+  },
+  "url": "https://results.example.org/sim-endurance-2026",
+  "note": "fictional event, written to show ORR: a simulator race with shared cars, driver changes, pit stops and a full-course yellow"
+ },
+ "participants": [
+  {
+   "id": "car7",
+   "type": "team",
+   "name": "#7 Kestrel Sim Racing",
+   "number": "7",
+   "members": [
+    "d1",
+    "d2",
+    "d3"
+   ],
+   "equipment": {
+    "car": {
+     "model": "GT3 Example",
+     "spec": "balance of performance 2026-2"
+    }
+   }
+  },
+  {
+   "id": "car22",
+   "type": "team",
+   "name": "#22 Valley eSports",
+   "number": "22",
+   "members": [
+    "d4",
+    "d5"
+   ],
+   "equipment": {
+    "car": {
+     "model": "GT3 Example",
+     "spec": "balance of performance 2026-2"
+    }
+   }
+  },
+  {
+   "id": "car3",
+   "type": "team",
+   "name": "#3 Northstar Sim",
+   "number": "3",
+   "members": [
+    "d6",
+    "d7",
+    "d8"
+   ],
+   "equipment": {
+    "car": {
+     "model": "GT3 Example",
+     "spec": "balance of performance 2026-2"
+    }
+   }
+  },
+  {
+   "id": "car18",
+   "type": "team",
+   "name": "#18 Harbour Virtual",
+   "number": "18",
+   "members": [
+    "d9",
+    "d10"
+   ],
+   "equipment": {
+    "car": {
+     "model": "GT3 Example",
+     "spec": "balance of performance 2026-2"
+    }
+   }
+  },
+  {
+   "id": "car41",
+   "type": "team",
+   "name": "#41 Summit Sim Team",
+   "number": "41",
+   "members": [
+    "d11",
+    "d12",
+    "d13"
+   ],
+   "equipment": {
+    "car": {
+     "model": "GT3 Example",
+     "spec": "balance of performance 2026-2"
+    }
+   }
+  },
+  {
+   "id": "d1",
+   "name": "Mira Kovac",
+   "callsign": "MKovac",
+   "ids": {
+    "example_sim": "user-1000"
+   }
+  },
+  {
+   "id": "d2",
+   "name": "Jonah Reyes",
+   "callsign": "JReyes",
+   "ids": {
+    "example_sim": "user-1001"
+   }
+  },
+  {
+   "id": "d3",
+   "name": "Lena Brandt",
+   "callsign": "Brandt",
+   "ids": {
+    "example_sim": "user-1002"
+   }
+  },
+  {
+   "id": "d4",
+   "name": "Kai Nakamura",
+   "callsign": "KaiN",
+   "ids": {
+    "example_sim": "user-1003"
+   }
+  },
+  {
+   "id": "d5",
+   "name": "Priya Nair",
+   "callsign": "PNair",
+   "ids": {
+    "example_sim": "user-1004"
+   }
+  },
+  {
+   "id": "d6",
+   "name": "Oscar Hale",
+   "callsign": "OHale",
+   "ids": {
+    "example_sim": "user-1005"
+   }
+  },
+  {
+   "id": "d7",
+   "name": "Nora Eriksen",
+   "callsign": "NoraE",
+   "ids": {
+    "example_sim": "user-1006"
+   }
+  },
+  {
+   "id": "d8",
+   "name": "Felipe Duarte",
+   "callsign": "FDuarte",
+   "ids": {
+    "example_sim": "user-1007"
+   }
+  },
+  {
+   "id": "d9",
+   "name": "Sam Whitfield",
+   "callsign": "SWhit",
+   "ids": {
+    "example_sim": "user-1008"
+   }
+  },
+  {
+   "id": "d10",
+   "name": "Yara Haddad",
+   "callsign": "YaraH",
+   "ids": {
+    "example_sim": "user-1009"
+   }
+  },
+  {
+   "id": "d11",
+   "name": "Ben Clarke",
+   "callsign": "BClarke",
+   "ids": {
+    "example_sim": "user-1010"
+   }
+  },
+  {
+   "id": "d12",
+   "name": "Ines Moreno",
+   "callsign": "IMoreno",
+   "ids": {
+    "example_sim": "user-1011"
+   }
+  },
+  {
+   "id": "d13",
+   "name": "Theo Laurent",
+   "callsign": "TLaurent",
+   "ids": {
+    "example_sim": "user-1012"
+   }
+  }
+ ],
+ "courses": [
+  {
+   "id": "c1",
+   "name": "Example Ring, GP layout",
+   "length_m": 5148,
+   "environment": "virtual",
+   "sim": {
+    "title": "Example Sim",
+    "version": "1.14.2",
+    "track": "Example Ring, GP layout",
+    "track_version": "2026.1",
+    "settings": {
+     "damage": "realistic",
+     "tyre_wear": "2x",
+     "fuel_use": "2x",
+     "weather": "dynamic, dry"
+    },
+    "server": "Example Sim League server 3"
+   }
+  }
+ ],
+ "sessions": [
+  {
+   "id": "q",
+   "name": "Qualifying",
+   "kind": "qualifying",
+   "course": "c1",
+   "format": {
+    "type": "timed",
+    "measure": "best_lap",
+    "time_limit_s": 900
+   },
+   "heats": [
+    {
+     "id": "qh",
+     "entries": [
+      {
+       "participant": "car7",
+       "lap_count": 4,
+       "stints": [
+        {
+         "member": "d1",
+         "lap_from": 1,
+         "lap_to": 4
+        }
+       ],
+       "marks": {
+        "best_lap": 100.538
+       },
+       "position": 1
+      },
+      {
+       "participant": "car22",
+       "lap_count": 4,
+       "stints": [
+        {
+         "member": "d4",
+         "lap_from": 1,
+         "lap_to": 4
+        }
+       ],
+       "marks": {
+        "best_lap": 100.722
+       },
+       "position": 2
+      },
+      {
+       "participant": "car3",
+       "lap_count": 4,
+       "stints": [
+        {
+         "member": "d6",
+         "lap_from": 1,
+         "lap_to": 4
+        }
+       ],
+       "marks": {
+        "best_lap": 100.802
+       },
+       "position": 3
+      },
+      {
+       "participant": "car18",
+       "lap_count": 4,
+       "stints": [
+        {
+         "member": "d9",
+         "lap_from": 1,
+         "lap_to": 4
+        }
+       ],
+       "marks": {
+        "best_lap": 101.261
+       },
+       "position": 4
+      },
+      {
+       "participant": "car41",
+       "lap_count": 4,
+       "stints": [
+        {
+         "member": "d11",
+         "lap_from": 1,
+         "lap_to": 4
+        }
+       ],
+       "marks": {
+        "best_lap": 103.19
+       },
+       "position": 5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "name": "Race, 2 hours",
+   "kind": "race",
+   "course": "c1",
+   "format": {
+    "type": "heats",
+    "measure": "laps_then_time",
+    "time_limit_s": 7200.0
+   },
+   "heats": [
+    {
+     "id": "race-h",
+     "name": "Race",
+     "entries": [
+      {
+       "participant": "car7",
+       "position": 1,
+       "start": 1,
+       "status": "finished",
+       "lap_count": 70,
+       "laps": [
+        104.514,
+        101.517,
+        101.226,
+        101.157,
+        101.546,
+        101.248,
+        101.369,
+        101.436,
+        101.317,
+        101.651,
+        101.665,
+        101.976,
+        101.78,
+        135.894,
+        101.574,
+        101.46,
+        101.365,
+        101.898,
+        101.927,
+        101.848,
+        101.785,
+        101.541,
+        101.511,
+        101.582,
+        101.459,
+        101.976,
+        101.75,
+        136.092,
+        101.963,
+        101.915,
+        120.652,
+        120.964,
+        102.098,
+        101.72,
+        101.523,
+        101.943,
+        102.077,
+        101.751,
+        101.653,
+        101.855,
+        102.327,
+        136.213,
+        101.229,
+        101.157,
+        101.158,
+        101.704,
+        101.301,
+        101.598,
+        101.549,
+        101.4,
+        101.809,
+        101.418,
+        101.807,
+        101.468,
+        101.711,
+        135.595,
+        101.79,
+        101.702,
+        101.383,
+        101.819,
+        101.377,
+        101.536,
+        101.888,
+        101.769,
+        101.42,
+        102.072,
+        101.559,
+        101.621,
+        102.011,
+        101.73
+       ],
+       "total_time": 7293.299,
+       "marks": {
+        "best_lap": 101.157,
+        "laps_then_time": {
+         "laps": 70,
+         "time": 7293.299
+        }
+       },
+       "stints": [
+        {
+         "member": "d1",
+         "name": "Stint 1",
+         "lap_from": 1,
+         "lap_to": 14,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1458.296
+        },
+        {
+         "member": "d2",
+         "name": "Stint 2",
+         "lap_from": 15,
+         "lap_to": 28,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1457.768
+        },
+        {
+         "member": "d3",
+         "name": "Stint 3",
+         "lap_from": 29,
+         "lap_to": 42,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1498.654
+        },
+        {
+         "member": "d1",
+         "name": "Stint 4",
+         "lap_from": 43,
+         "lap_to": 56,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1454.904
+        },
+        {
+         "member": "d2",
+         "name": "Stint 5",
+         "lap_from": 57,
+         "lap_to": 70,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1423.677
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 14,
+         "time_s": 29.5,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 28,
+         "time_s": 29.2,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 42,
+         "time_s": 28.4,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 56,
+         "time_s": 28.8,
+         "what": "fuel, tyres, driver change"
+        }
+       ]
+      },
+      {
+       "participant": "car22",
+       "position": 2,
+       "start": 2,
+       "status": "finished",
+       "lap_count": 70,
+       "laps": [
+        104.833,
+        101.714,
+        101.583,
+        101.67,
+        102.054,
+        101.751,
+        101.845,
+        102.079,
+        101.631,
+        101.641,
+        102.199,
+        102.165,
+        101.797,
+        135.786,
+        101.942,
+        101.452,
+        102.009,
+        101.991,
+        101.826,
+        101.729,
+        101.537,
+        101.521,
+        102.198,
+        101.721,
+        102.077,
+        101.794,
+        102.221,
+        136.091,
+        101.386,
+        101.797,
+        120.674,
+        121.423,
+        101.813,
+        101.609,
+        102.085,
+        101.616,
+        101.514,
+        101.721,
+        101.875,
+        101.635,
+        101.746,
+        135.911,
+        101.376,
+        101.567,
+        101.968,
+        102.06,
+        101.864,
+        101.918,
+        101.873,
+        101.592,
+        101.548,
+        101.566,
+        102.221,
+        102.105,
+        102.318,
+        135.689,
+        101.6,
+        101.804,
+        101.546,
+        102.052,
+        101.436,
+        101.795,
+        101.959,
+        102.103,
+        102.019,
+        102.025,
+        102.118,
+        102.233,
+        101.869,
+        102.132
+       ],
+       "total_time": 7306.018,
+       "marks": {
+        "best_lap": 101.376,
+        "laps_then_time": {
+         "laps": 70,
+         "time": 7306.018
+        }
+       },
+       "stints": [
+        {
+         "member": "d4",
+         "name": "Stint 1",
+         "lap_from": 1,
+         "lap_to": 14,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1462.748
+        },
+        {
+         "member": "d5",
+         "name": "Stint 2",
+         "lap_from": 15,
+         "lap_to": 28,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1460.109
+        },
+        {
+         "member": "d4",
+         "name": "Stint 3",
+         "lap_from": 29,
+         "lap_to": 42,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1496.805
+        },
+        {
+         "member": "d5",
+         "name": "Stint 4",
+         "lap_from": 43,
+         "lap_to": 56,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1459.665
+        },
+        {
+         "member": "d4",
+         "name": "Stint 5",
+         "lap_from": 57,
+         "lap_to": 70,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1426.691
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 14,
+         "time_s": 30.2,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 28,
+         "time_s": 28.9,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 42,
+         "time_s": 29.7,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 56,
+         "time_s": 29.9,
+         "what": "fuel, tyres, driver change"
+        }
+       ]
+      },
+      {
+       "participant": "car3",
+       "position": 3,
+       "start": 3,
+       "status": "finished",
+       "lap_count": 70,
+       "laps": [
+        105.827,
+        102.108,
+        101.935,
+        102.001,
+        101.861,
+        102.032,
+        102.08,
+        101.74,
+        102.161,
+        102.439,
+        102.39,
+        102.313,
+        102.106,
+        136.378,
+        101.581,
+        101.889,
+        101.391,
+        101.887,
+        101.413,
+        101.843,
+        101.789,
+        101.643,
+        102.001,
+        101.89,
+        102.002,
+        102.247,
+        101.811,
+        135.67,
+        101.911,
+        101.608,
+        121.487,
+        120.93,
+        102.18,
+        101.815,
+        102.082,
+        101.785,
+        101.978,
+        102.27,
+        102.376,
+        102.382,
+        102.065,
+        136.234,
+        101.569,
+        101.851,
+        102.12,
+        102.158,
+        102.092,
+        102.289,
+        101.847,
+        101.802,
+        102.029,
+        101.936,
+        101.924,
+        102.093,
+        102.272,
+        136.209,
+        101.86,
+        101.99,
+        101.649,
+        101.415,
+        101.414,
+        102.033,
+        101.481,
+        101.978,
+        101.912,
+        101.759,
+        102.126,
+        101.616,
+        101.727,
+        101.981
+       ],
+       "total_time": 7314.663,
+       "marks": {
+        "best_lap": 101.391,
+        "laps_then_time": {
+         "laps": 70,
+         "time": 7314.663
+        }
+       },
+       "stints": [
+        {
+         "member": "d6",
+         "name": "Stint 1",
+         "lap_from": 1,
+         "lap_to": 14,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1467.371
+        },
+        {
+         "member": "d7",
+         "name": "Stint 2",
+         "lap_from": 15,
+         "lap_to": 28,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1459.057
+        },
+        {
+         "member": "d8",
+         "name": "Stint 3",
+         "lap_from": 29,
+         "lap_to": 42,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1501.103
+        },
+        {
+         "member": "d6",
+         "name": "Stint 4",
+         "lap_from": 43,
+         "lap_to": 56,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1462.191
+        },
+        {
+         "member": "d7",
+         "name": "Stint 5",
+         "lap_from": 57,
+         "lap_to": 70,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1424.941
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 14,
+         "time_s": 29.7,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 28,
+         "time_s": 28.9,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 42,
+         "time_s": 28.9,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 56,
+         "time_s": 28.9,
+         "what": "fuel, tyres, driver change"
+        }
+       ]
+      },
+      {
+       "participant": "car18",
+       "position": 4,
+       "start": 4,
+       "status": "finished",
+       "lap_count": 70,
+       "laps": [
+        106.044,
+        101.808,
+        102.245,
+        102.147,
+        102.306,
+        102.353,
+        102.49,
+        102.626,
+        102.464,
+        102.154,
+        102.378,
+        102.2,
+        102.112,
+        136.465,
+        101.952,
+        102.047,
+        102.129,
+        102.405,
+        102.311,
+        102.407,
+        102.536,
+        102.312,
+        102.621,
+        102.731,
+        102.188,
+        102.809,
+        102.692,
+        136.307,
+        102.183,
+        102.412,
+        121.083,
+        121.356,
+        102.526,
+        102.22,
+        102.381,
+        102.098,
+        102.49,
+        102.588,
+        102.494,
+        102.577,
+        102.254,
+        136.765,
+        102.511,
+        102.232,
+        102.44,
+        102.141,
+        102.583,
+        102.576,
+        102.25,
+        102.094,
+        102.375,
+        102.482,
+        102.664,
+        102.498,
+        102.206,
+        136.783,
+        102.305,
+        101.896,
+        102.039,
+        102.386,
+        101.963,
+        101.999,
+        102.287,
+        102.461,
+        102.573,
+        102.498,
+        102.707,
+        102.42,
+        102.769,
+        102.195
+       ],
+       "total_time": 7342.999,
+       "marks": {
+        "best_lap": 101.808,
+        "laps_then_time": {
+         "laps": 70,
+         "time": 7342.999
+        }
+       },
+       "stints": [
+        {
+         "member": "d9",
+         "name": "Stint 1",
+         "lap_from": 1,
+         "lap_to": 14,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1469.792
+        },
+        {
+         "member": "d10",
+         "name": "Stint 2",
+         "lap_from": 15,
+         "lap_to": 28,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1467.447
+        },
+        {
+         "member": "d9",
+         "name": "Stint 3",
+         "lap_from": 29,
+         "lap_to": 42,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1505.427
+        },
+        {
+         "member": "d10",
+         "name": "Stint 4",
+         "lap_from": 43,
+         "lap_to": 56,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1467.835
+        },
+        {
+         "member": "d9",
+         "name": "Stint 5",
+         "lap_from": 57,
+         "lap_to": 70,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1432.498
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 14,
+         "time_s": 30.1,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 28,
+         "time_s": 29.4,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 42,
+         "time_s": 30.9,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 56,
+         "time_s": 28.2,
+         "what": "fuel, tyres, driver change"
+        }
+       ]
+      },
+      {
+       "participant": "car41",
+       "position": 5,
+       "start": 5,
+       "status": "finished",
+       "lap_count": 69,
+       "laps": [
+        108.787,
+        104.154,
+        104.103,
+        104.358,
+        104.189,
+        104.045,
+        104.124,
+        104.479,
+        104.547,
+        104.093,
+        104.573,
+        104.685,
+        104.404,
+        138.468,
+        104.157,
+        104.164,
+        104.265,
+        103.891,
+        104.58,
+        104.293,
+        104.242,
+        104.552,
+        104.416,
+        104.395,
+        104.565,
+        104.158,
+        104.519,
+        138.461,
+        104.322,
+        103.894,
+        120.552,
+        121.379,
+        104.426,
+        104.159,
+        104.077,
+        104.019,
+        104.348,
+        104.593,
+        104.066,
+        104.551,
+        104.051,
+        138.201,
+        104.158,
+        103.933,
+        103.986,
+        104.201,
+        103.87,
+        104.339,
+        103.943,
+        104.244,
+        104.092,
+        104.085,
+        104.348,
+        104.313,
+        104.3,
+        138.356,
+        103.894,
+        103.955,
+        104.284,
+        104.319,
+        104.272,
+        104.528,
+        104.39,
+        104.591,
+        104.185,
+        104.57,
+        104.649,
+        104.744,
+        104.363
+       ],
+       "total_time": 7369.217,
+       "marks": {
+        "best_lap": 103.87,
+        "laps_then_time": {
+         "laps": 69,
+         "time": 7369.217
+        }
+       },
+       "stints": [
+        {
+         "member": "d11",
+         "name": "Stint 1",
+         "lap_from": 1,
+         "lap_to": 14,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1499.009
+        },
+        {
+         "member": "d12",
+         "name": "Stint 2",
+         "lap_from": 15,
+         "lap_to": 28,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1494.658
+        },
+        {
+         "member": "d13",
+         "name": "Stint 3",
+         "lap_from": 29,
+         "lap_to": 42,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1526.638
+        },
+        {
+         "member": "d11",
+         "name": "Stint 4",
+         "lap_from": 43,
+         "lap_to": 56,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1492.168
+        },
+        {
+         "member": "d12",
+         "name": "Stint 5",
+         "lap_from": 57,
+         "lap_to": 69,
+         "equipment": {
+          "tyres": "dry, new"
+         },
+         "time": 1356.744
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 14,
+         "time_s": 28.6,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 28,
+         "time_s": 30.9,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 42,
+         "time_s": 28.7,
+         "what": "fuel, tyres, driver change"
+        },
+        {
+         "lap": 56,
+         "time_s": 29.6,
+         "what": "fuel, tyres, driver change"
+        }
+       ]
+      }
+     ],
+     "race_control": [
+      {
+       "kind": "full-course-yellow",
+       "lap_from": 31,
+       "lap_to": 32,
+       "what": "debris on the main straight"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "classifications": [
+  {
+   "id": "official",
+   "kind": "official",
+   "published": true,
+   "measure": "laps_then_time",
+   "method": "most laps in 2 hours, then time",
+   "entries": [
+    {
+     "participant": "car7",
+     "position": 1,
+     "lap_count": 70,
+     "total_time": 7293.299
+    },
+    {
+     "participant": "car22",
+     "position": 2,
+     "lap_count": 70,
+     "total_time": 7306.018
+    },
+    {
+     "participant": "car3",
+     "position": 3,
+     "lap_count": 70,
+     "total_time": 7314.663
+    },
+    {
+     "participant": "car18",
+     "position": 4,
+     "lap_count": 70,
+     "total_time": 7342.999
+    },
+    {
+     "participant": "car41",
+     "position": 5,
+     "lap_count": 69,
+     "total_time": 7369.217
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "kind": "speed",
+   "published": false,
+   "measure": "best_lap",
+   "method": "each driver's fastest lap in the race, from the stints",
+   "entries": [
+    {
+     "participant": "d1",
+     "position": 1,
+     "mark": 101.157
+    },
+    {
+     "participant": "d2",
+     "position": 2,
+     "mark": 101.365
+    },
+    {
+     "participant": "d5",
+     "position": 3,
+     "mark": 101.376
+    },
+    {
+     "participant": "d4",
+     "position": 4,
+     "mark": 101.386
+    },
+    {
+     "participant": "d7",
+     "position": 5,
+     "mark": 101.391
+    },
+    {
+     "participant": "d3",
+     "position": 6,
+     "mark": 101.523
+    },
+    {
+     "participant": "d6",
+     "position": 7,
+     "mark": 101.569
+    },
+    {
+     "participant": "d8",
+     "position": 8,
+     "mark": 101.608
+    },
+    {
+     "participant": "d9",
+     "position": 9,
+     "mark": 101.808
+    },
+    {
+     "participant": "d10",
+     "position": 10,
+     "mark": 101.952
+    },
+    {
+     "participant": "d11",
+     "position": 11,
+     "mark": 103.87
+    },
+    {
+     "participant": "d12",
+     "position": 12,
+     "mark": 103.891
+    },
+    {
+     "participant": "d13",
+     "position": 13,
+     "mark": 103.894
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,279 @@
+{
+  "orr": "0.4",
+  "kind": "season",
+  "series": {
+    "id": "example-league",
+    "name": "Example League (fictional)",
+    "organizer": "Example Valley FPV Club",
+    "country": "ES"
+  },
+  "season": {
+    "id": "2026",
+    "name": "2026 season",
+    "start": "2026-03-14",
+    "end": "2026-09-19"
+  },
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open 5-inch"
+    }
+  ],
+  "participants": [
+    {
+      "id": "ana",
+      "ref": "example:ana-ruiz",
+      "name": "Ana Ruiz"
+    },
+    {
+      "id": "jonas",
+      "ref": "example:jonas-berg",
+      "name": "Jonas Berg"
+    },
+    {
+      "id": "min",
+      "ref": "example:min-park",
+      "name": "PARK Min"
+    },
+    {
+      "id": "luca",
+      "ref": "example:luca-moretti",
+      "name": "Luca Moretti"
+    },
+    {
+      "id": "sara",
+      "ref": "example:sara-novak",
+      "name": "Sara Novak"
+    },
+    {
+      "id": "tom",
+      "ref": "example:tom-hale",
+      "name": "Tom Hale"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "date": "2026-03-14",
+      "event": "example-league-2026-r1",
+      "classes": [
+        "open"
+      ],
+      "status": "run",
+      "weight": 1,
+      "must_count": false
+    },
+    {
+      "id": "r2",
+      "date": "2026-05-09",
+      "event": "example-league-2026-r2",
+      "classes": [
+        "open"
+      ],
+      "status": "run",
+      "weight": 1,
+      "must_count": false
+    },
+    {
+      "id": "r3",
+      "date": "2026-07-11",
+      "event": "example-league-2026-r3",
+      "classes": [
+        "open"
+      ],
+      "status": "run",
+      "weight": 1,
+      "must_count": false
+    },
+    {
+      "id": "final",
+      "date": "2026-09-19",
+      "event": "example-league-2026-final",
+      "classes": [
+        "open"
+      ],
+      "status": "run",
+      "weight": 2,
+      "must_count": true
+    }
+  ],
+  "scoring": {
+    "points": {
+      "by_position": [
+        25,
+        20,
+        16,
+        13,
+        11
+      ],
+      "beyond": 1,
+      "dns": 0,
+      "from": "finish"
+    },
+    "counting": {
+      "best": 3,
+      "of": "rounds run",
+      "drops_after": 4,
+      "note": "best 3 of 4 count; the final counts double and can't be dropped"
+    },
+    "tie_break": [
+      "most round wins",
+      "best result in the final"
+    ],
+    "published_rule": "https://example.org/league/rules-2026"
+  },
+  "standings": [
+    {
+      "class": "open",
+      "after_round": "r2",
+      "published": true,
+      "entries": [
+        {
+          "participant": "ana",
+          "position": 1,
+          "points": 45,
+          "by_round": {
+            "r1": 20,
+            "r2": 25
+          }
+        },
+        {
+          "participant": "jonas",
+          "position": 2,
+          "points": 41,
+          "by_round": {
+            "r1": 25,
+            "r2": 16
+          }
+        },
+        {
+          "participant": "min",
+          "position": 3,
+          "points": 36,
+          "by_round": {
+            "r1": 16,
+            "r2": 20
+          }
+        },
+        {
+          "participant": "luca",
+          "position": 4,
+          "points": 24,
+          "by_round": {
+            "r1": 13,
+            "r2": 11
+          }
+        },
+        {
+          "participant": "tom",
+          "position": 5,
+          "points": 13,
+          "by_round": {
+            "r2": 13
+          }
+        },
+        {
+          "participant": "sara",
+          "position": 6,
+          "points": 12,
+          "by_round": {
+            "r1": 11,
+            "r2": 1
+          }
+        }
+      ]
+    },
+    {
+      "class": "open",
+      "after_round": "final",
+      "published": true,
+      "entries": [
+        {
+          "participant": "jonas",
+          "position": 1,
+          "points": 95,
+          "by_round": {
+            "r1": 25,
+            "r2": 16,
+            "r3": 20,
+            "final": 50
+          },
+          "dropped": [
+            "r2"
+          ]
+        },
+        {
+          "participant": "ana",
+          "position": 2,
+          "points": 90,
+          "by_round": {
+            "r1": 20,
+            "r2": 25,
+            "r3": 25,
+            "final": 40
+          },
+          "dropped": [
+            "r1"
+          ]
+        },
+        {
+          "participant": "min",
+          "position": 3,
+          "points": 68,
+          "by_round": {
+            "r1": 16,
+            "r2": 20,
+            "r3": 13,
+            "final": 32
+          },
+          "dropped": [
+            "r3"
+          ]
+        },
+        {
+          "participant": "luca",
+          "position": 4,
+          "points": 51,
+          "by_round": {
+            "r1": 13,
+            "r2": 11,
+            "r3": 16,
+            "final": 22
+          },
+          "dropped": [
+            "r2"
+          ]
+        },
+        {
+          "participant": "sara",
+          "position": 5,
+          "points": 48,
+          "by_round": {
+            "r1": 11,
+            "r2": 1,
+            "r3": 11,
+            "final": 26
+          },
+          "dropped": [
+            "r2"
+          ]
+        },
+        {
+          "participant": "tom",
+          "position": 6,
+          "points": 13,
+          "by_round": {
+            "r2": 13
+          }
+        }
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "class": "open",
+      "participant": "jonas",
+      "source": "league results page"
+    }
+  ]
+}

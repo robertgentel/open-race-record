@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ORR viewer</title>
+<link rel="stylesheet" href="orr-view.css">
+<style>body{margin:0 auto;max-width:1100px;padding:1em}#pick{border:2px dashed #ccc;border-radius:8px;padding:1.5em;text-align:center;color:#666;font-family:system-ui,sans-serif}</style>
+</head>
+<body>
+<div id="pick">Drop an <b>.orr.json</b> file here, or <label><u>choose one</u><input type="file" accept=".json,application/json" hidden></label>.
+  A page can also be opened as <code>viewer.html?src=race.orr.json</code>.</div>
+<div id="out"></div>
+<script src="orr-view.js"></script>
+<script>
+  const out = document.getElementById("out"), pick = document.getElementById("pick");
+  const show = doc => { out.innerHTML = ORRView.renderHTML(doc); ORRView.enhance(out); document.title = (doc.event?.name || "Race") + " · ORR viewer"; pick.hidden = true; };
+  const fail = e => { out.innerHTML = `<p>Could not read that file: ${String(e.message || e).replace(/[<&]/g, "")}</p>`; };
+  const read = f => f.text().then(t => show(JSON.parse(t))).catch(fail);
+  pick.querySelector("input").addEventListener("change", e => e.target.files[0] && read(e.target.files[0]));
+  addEventListener("dragover", e => e.preventDefault());
+  addEventListener("drop", e => { e.preventDefault(); e.dataTransfer.files[0] && read(e.dataTransfer.files[0]); });
+  const src = new URLSearchParams(location.search).get("src");
+  if (src) fetch(src).then(r => r.json()).then(show).catch(fail);
+</script>
+</body>
+</html>

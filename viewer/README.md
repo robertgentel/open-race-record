@@ -1,0 +1,27 @@
+# ORR viewer
+
+Draws an Open Race Record file (see `../spec/orr.md`) as a race page. Package name `@open-race-record/viewer`;
+not on npm yet.
+
+What it draws, per class (tabs when a file has several):
+
+1. **Final result** and **Fastest** side by side; a **Time board** across the whole width when the race has no finish
+   order (a time trial).
+2. **How the result was decided**, final first: finals, mains and bracket rounds (latest round first), the organizer's
+   own **qualifying ranking** (kept apart from the speed order, which is a different list), then qualifying rounds and
+   practice in the order they were run. Every heat shows places, laps, total time, best lap and every lap, and legs
+   or stints, pit stops and race control when the file has them.
+3. **Ratings**, when the file has them: one plain table per rating system and date.
+
+Use:
+
+```js
+const ORRView = require("./orr-view.js");          // Node, at build time: static HTML
+const html = ORRView.renderHTML(doc, {omit: ["ratings"], name: p => ..., href: p => ...});
+// omit any of "header", "results", "ratings" to draw that part your own way
+ORRView.enhance(element);                          // in a browser, optional: one class tab at a time
+```
+
+`viewer.html` opens any ORR file (drop it, choose it, or `viewer.html?src=race.orr.json`). `orr-view.css` is the
+default look; a site restyles it with the `--orr-*` variables. `npm test` renders sample files and checks every heat
+is drawn.

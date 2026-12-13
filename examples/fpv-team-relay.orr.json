@@ -1,0 +1,959 @@
+{
+ "orr": "0.4",
+ "kind": "race",
+ "event": {
+  "id": "example-team-relay-2026",
+  "name": "Example Valley Team Relay 2026",
+  "date": "2026-05-23",
+  "sport": "fpv-drone",
+  "organizer": "Valley FPV Club",
+  "venue": "Example Valley sports hall",
+  "country": "ES",
+  "url": "https://results.example.org/valley-team-relay-2026",
+  "entry": {
+   "opens": "2026-03-01",
+   "closes": "2026-05-15",
+   "max_entries": 8,
+   "fees": [
+    {
+     "amount": 30,
+     "currency": "EUR",
+     "note": "per team"
+    }
+   ],
+   "requirements": [
+    {
+     "what": "pilot registration number",
+     "required": true,
+     "note": "the national drone operator registration"
+    },
+    {
+     "what": "minimum age",
+     "value": 14
+    },
+    {
+     "what": "team size",
+     "value": "3 pilots, 1 reserve allowed"
+    }
+   ],
+   "contact": "races@valley-fpv.example.org"
+  },
+  "note": "fictional event, written to show ORR: teams, relay legs, entry fees and registration"
+ },
+ "participants": [
+  {
+   "id": "t1",
+   "type": "team",
+   "name": "Kestrel Squad",
+   "members": [
+    "p1",
+    "p2",
+    "p3"
+   ],
+   "registration": {
+    "status": "confirmed",
+    "paid": true,
+    "registered_at": "2026-04-02"
+   }
+  },
+  {
+   "id": "t2",
+   "type": "team",
+   "name": "Valley Flyers",
+   "members": [
+    "p4",
+    "p5",
+    "p6",
+    "p13"
+   ],
+   "registration": {
+    "status": "confirmed",
+    "paid": true,
+    "registered_at": "2026-04-02"
+   }
+  },
+  {
+   "id": "t3",
+   "type": "team",
+   "name": "Harbour Rotors",
+   "members": [
+    "p7",
+    "p8",
+    "p9"
+   ],
+   "registration": {
+    "status": "confirmed",
+    "paid": true,
+    "registered_at": "2026-04-02"
+   }
+  },
+  {
+   "id": "t4",
+   "type": "team",
+   "name": "Summit FPV",
+   "members": [
+    "p10",
+    "p11",
+    "p12"
+   ],
+   "registration": {
+    "status": "confirmed",
+    "paid": true,
+    "registered_at": "2026-04-02"
+   }
+  },
+  {
+   "id": "p1",
+   "name": "Ana Ruiz",
+   "callsign": "Ruizy",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Min Park",
+   "callsign": "MinP",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Sara Novak",
+   "callsign": "Nova",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Luca Moretti",
+   "callsign": "Moretto",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Yuki Mori",
+   "callsign": "Morifly",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Tom Hale",
+   "callsign": "Haleo",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p7",
+   "name": "Jonas Berg",
+   "callsign": "Bergfox",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p8",
+   "name": "Ines Silva",
+   "callsign": "Ines",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p9",
+   "name": "Omar Haddad",
+   "callsign": "OmarH",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p10",
+   "name": "Chloe Martin",
+   "callsign": "Chloe",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p11",
+   "name": "Ben Carter",
+   "callsign": "Carter",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p12",
+   "name": "Ada Okafor",
+   "callsign": "Adaflux",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     },
+     {
+      "what": "pilot registration number",
+      "passed": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "p13",
+   "name": "Kenji Sato",
+   "callsign": "Kenji",
+   "registration": {
+    "status": "confirmed",
+    "checked_in": true,
+    "note": "team reserve; did not fly",
+    "checks": [
+     {
+      "what": "tech inspection",
+      "passed": true,
+      "by": "race director"
+     }
+    ]
+   }
+  }
+ ],
+ "sessions": [
+  {
+   "id": "q",
+   "name": "Qualifying runs",
+   "kind": "qualifying",
+   "format": {
+    "type": "timed",
+    "measure": "time_6_laps",
+    "legs": 3,
+    "laps_per_leg": 2,
+    "note": "each team flies alone; each pilot flies 2 laps, then the next takes off"
+   },
+   "heats": [
+    {
+     "id": "q1",
+     "name": "Run 1",
+     "entries": [
+      {
+       "participant": "t1",
+       "lap_count": 6,
+       "holeshot": 1.567,
+       "laps": [
+        21.883,
+        20.521,
+        22.228,
+        20.18,
+        21.98,
+        20.43
+       ],
+       "total_time": 128.789,
+       "stints": [
+        {
+         "member": "p1",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 42.404
+        },
+        {
+         "member": "p2",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 42.408
+        },
+        {
+         "member": "p3",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 42.41
+        }
+       ],
+       "marks": {
+        "time_6_laps": 128.789
+       }
+      }
+     ]
+    },
+    {
+     "id": "q2",
+     "name": "Run 2",
+     "entries": [
+      {
+       "participant": "t2",
+       "lap_count": 6,
+       "holeshot": 1.201,
+       "laps": [
+        22.722,
+        20.637,
+        22.606,
+        20.479,
+        22.59,
+        20.597
+       ],
+       "total_time": 130.832,
+       "stints": [
+        {
+         "member": "p4",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 43.359
+        },
+        {
+         "member": "p5",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 43.085
+        },
+        {
+         "member": "p6",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 43.187
+        }
+       ],
+       "marks": {
+        "time_6_laps": 130.832
+       }
+      }
+     ]
+    },
+    {
+     "id": "q3",
+     "name": "Run 3",
+     "entries": [
+      {
+       "participant": "t3",
+       "lap_count": 6,
+       "holeshot": 1.585,
+       "laps": [
+        22.467,
+        20.338,
+        22.248,
+        21.262,
+        23.108,
+        21.042
+       ],
+       "total_time": 132.05,
+       "stints": [
+        {
+         "member": "p7",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 42.805
+        },
+        {
+         "member": "p8",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 43.51
+        },
+        {
+         "member": "p9",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 44.15
+        }
+       ],
+       "marks": {
+        "time_6_laps": 132.05
+       }
+      }
+     ]
+    },
+    {
+     "id": "q4",
+     "name": "Run 4",
+     "entries": [
+      {
+       "participant": "t4",
+       "lap_count": 6,
+       "holeshot": 1.557,
+       "laps": [
+        22.936,
+        21.447,
+        22.844,
+        21.833,
+        22.682,
+        21.302
+       ],
+       "total_time": 134.601,
+       "stints": [
+        {
+         "member": "p10",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 44.383
+        },
+        {
+         "member": "p11",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 44.677
+        },
+        {
+         "member": "p12",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 43.984
+        }
+       ],
+       "marks": {
+        "time_6_laps": 134.601
+       }
+      }
+     ]
+    }
+   ],
+   "standings": [
+    {
+     "participant": "t1",
+     "position": 1,
+     "marks": {
+      "time_6_laps": 128.789
+     }
+    },
+    {
+     "participant": "t2",
+     "position": 2,
+     "marks": {
+      "time_6_laps": 130.832
+     }
+    },
+    {
+     "participant": "t3",
+     "position": 3,
+     "marks": {
+      "time_6_laps": 132.05
+     }
+    },
+    {
+     "participant": "t4",
+     "position": 4,
+     "marks": {
+      "time_6_laps": 134.601
+     }
+    }
+   ]
+  },
+  {
+   "id": "small-final",
+   "name": "Small final",
+   "kind": "final",
+   "format": {
+    "type": "heats",
+    "measure": "first_to_laps",
+    "laps": 6,
+    "legs": 3,
+    "laps_per_leg": 2
+   },
+   "heats": [
+    {
+     "id": "sf1",
+     "name": "Small final",
+     "entries": [
+      {
+       "participant": "t3",
+       "lap_count": 6,
+       "holeshot": 1.538,
+       "laps": [
+        22.795,
+        21.374,
+        22.122,
+        21.256,
+        21.789,
+        20.77
+       ],
+       "total_time": 131.644,
+       "stints": [
+        {
+         "member": "p9",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 44.169
+        },
+        {
+         "member": "p8",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 43.378
+        },
+        {
+         "member": "p7",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 42.559
+        }
+       ],
+       "position": 1
+      },
+      {
+       "participant": "t4",
+       "lap_count": 6,
+       "holeshot": 1.272,
+       "laps": [
+        22.519,
+        21.534,
+        22.974,
+        21.543,
+        22.137,
+        20.567
+       ],
+       "total_time": 132.546,
+       "stints": [
+        {
+         "member": "p10",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 44.053
+        },
+        {
+         "member": "p11",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 44.517
+        },
+        {
+         "member": "p12",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 42.704
+        }
+       ],
+       "position": 2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "final",
+   "name": "Final",
+   "kind": "final",
+   "format": {
+    "type": "heats",
+    "measure": "first_to_laps",
+    "laps": 6,
+    "legs": 3,
+    "laps_per_leg": 2
+   },
+   "heats": [
+    {
+     "id": "f1",
+     "name": "Final",
+     "entries": [
+      {
+       "participant": "t1",
+       "lap_count": 6,
+       "holeshot": 1.441,
+       "laps": [
+        22.046,
+        20.496,
+        21.902,
+        20.286,
+        21.738,
+        20.327
+       ],
+       "total_time": 128.236,
+       "stints": [
+        {
+         "member": "p3",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 42.542
+        },
+        {
+         "member": "p2",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 42.188
+        },
+        {
+         "member": "p1",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 42.065
+        }
+       ],
+       "position": 1
+      },
+      {
+       "participant": "t2",
+       "lap_count": 6,
+       "holeshot": 1.326,
+       "laps": [
+        22.112,
+        21.052,
+        22.238,
+        20.616,
+        22.75,
+        20.88
+       ],
+       "total_time": 130.974,
+       "stints": [
+        {
+         "member": "p4",
+         "name": "Leg 1",
+         "lap_from": 1,
+         "lap_to": 2,
+         "time": 43.164
+        },
+        {
+         "member": "p5",
+         "name": "Leg 2",
+         "lap_from": 3,
+         "lap_to": 4,
+         "time": 42.854
+        },
+        {
+         "member": "p6",
+         "name": "Leg 3",
+         "lap_from": 5,
+         "lap_to": 6,
+         "time": 43.63
+        }
+       ],
+       "position": 2
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "progressions": [
+  {
+   "participant": "t1",
+   "from": {
+    "session": "q",
+    "position": 1
+   },
+   "to": {
+    "session": "final"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "t2",
+   "from": {
+    "session": "q",
+    "position": 2
+   },
+   "to": {
+    "session": "final"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "t3",
+   "from": {
+    "session": "q",
+    "position": 3
+   },
+   "to": {
+    "session": "small-final"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "t4",
+   "from": {
+    "session": "q",
+    "position": 4
+   },
+   "to": {
+    "session": "small-final"
+   },
+   "reason": "advance"
+  }
+ ],
+ "classifications": [
+  {
+   "id": "official",
+   "kind": "official",
+   "published": true,
+   "method": "final for 1st and 2nd, small final for 3rd and 4th",
+   "entries": [
+    {
+     "participant": "t1",
+     "position": 1,
+     "total_time": 128.236
+    },
+    {
+     "participant": "t2",
+     "position": 2,
+     "total_time": 130.974
+    },
+    {
+     "participant": "t3",
+     "position": 3,
+     "total_time": 131.644
+    },
+    {
+     "participant": "t4",
+     "position": 4,
+     "total_time": 132.546
+    }
+   ]
+  },
+  {
+   "id": "qualifying",
+   "kind": "qualifying",
+   "published": true,
+   "measure": "time_6_laps",
+   "method": "each team's time for its 6-lap run",
+   "entries": [
+    {
+     "participant": "t1",
+     "position": 1,
+     "mark": 128.789
+    },
+    {
+     "participant": "t2",
+     "position": 2,
+     "mark": 130.832
+    },
+    {
+     "participant": "t3",
+     "position": 3,
+     "mark": 132.05
+    },
+    {
+     "participant": "t4",
+     "position": 4,
+     "mark": 134.601
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "kind": "speed",
+   "published": false,
+   "measure": "best_lap",
+   "method": "each pilot's fastest lap in any leg",
+   "entries": [
+    {
+     "participant": "p2",
+     "position": 1,
+     "mark": 20.18
+    },
+    {
+     "participant": "p1",
+     "position": 2,
+     "mark": 20.327
+    },
+    {
+     "participant": "p7",
+     "position": 3,
+     "mark": 20.338
+    },
+    {
+     "participant": "p3",
+     "position": 4,
+     "mark": 20.43
+    },
+    {
+     "participant": "p5",
+     "position": 5,
+     "mark": 20.479
+    },
+    {
+     "participant": "p12",
+     "position": 6,
+     "mark": 20.567
+    },
+    {
+     "participant": "p6",
+     "position": 7,
+     "mark": 20.597
+    },
+    {
+     "participant": "p4",
+     "position": 8,
+     "mark": 20.637
+    },
+    {
+     "participant": "p9",
+     "position": 9,
+     "mark": 21.042
+    },
+    {
+     "participant": "p8",
+     "position": 10,
+     "mark": 21.256
+    },
+    {
+     "participant": "p10",
+     "position": 11,
+     "mark": 21.447
+    },
+    {
+     "participant": "p11",
+     "position": 12,
+     "mark": 21.543
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,1542 @@
+{
+ "orr": "0.4",
+ "kind": "race",
+ "event": {
+  "id": "example-grand-prix-2026",
+  "name": "Example Grand Prix 2026",
+  "date": "2026-07-17",
+  "date_end": "2026-07-19",
+  "sport": "single-seater",
+  "series": "Example Formula Championship",
+  "venue": "Example Park Circuit",
+  "country": "PT",
+  "url": "https://results.example.org/example-grand-prix-2026",
+  "note": "fictional event, written to show ORR: knockout qualifying, a grid penalty, tyre stints, pit stops, a safety car and both championships' points"
+ },
+ "organizations": [
+  {
+   "id": "o1",
+   "name": "Kestrel Racing",
+   "kind": "team"
+  },
+  {
+   "id": "o2",
+   "name": "Valley Motorsport",
+   "kind": "team"
+  },
+  {
+   "id": "o3",
+   "name": "Northstar GP",
+   "kind": "team"
+  },
+  {
+   "id": "o4",
+   "name": "Harbour Racing",
+   "kind": "team"
+  },
+  {
+   "id": "o5",
+   "name": "Summit Works",
+   "kind": "team"
+  },
+  {
+   "id": "o6",
+   "name": "Torva Power",
+   "kind": "manufacturer"
+  },
+  {
+   "id": "o7",
+   "name": "AMC",
+   "kind": "manufacturer",
+   "aliases": [
+    "Acme Motor Company"
+   ]
+  }
+ ],
+ "participants": [
+  {
+   "id": "p1",
+   "name": "Leo Varga",
+   "number": "4",
+   "country": "HUN",
+   "team": "Kestrel Racing",
+   "orgs": {
+    "team": "o1",
+    "constructor": "o1",
+    "engine": "o6"
+   }
+  },
+  {
+   "id": "p2",
+   "name": "Sofia Marchetti",
+   "number": "16",
+   "country": "ITA",
+   "team": "Kestrel Racing",
+   "orgs": {
+    "team": "o1",
+    "constructor": "o1",
+    "engine": "o6"
+   }
+  },
+  {
+   "id": "p3",
+   "name": "Daniel Okafor",
+   "number": "23",
+   "country": "GBR",
+   "team": "Valley Motorsport",
+   "orgs": {
+    "team": "o2",
+    "constructor": "o2",
+    "engine": "o6"
+   }
+  },
+  {
+   "id": "p4",
+   "name": "Hana Sato",
+   "number": "8",
+   "country": "JPN",
+   "team": "Valley Motorsport",
+   "orgs": {
+    "team": "o2",
+    "constructor": "o2",
+    "engine": "o6"
+   }
+  },
+  {
+   "id": "p5",
+   "name": "Mateo Ruiz",
+   "number": "11",
+   "country": "ESP",
+   "team": "Northstar GP",
+   "orgs": {
+    "team": "o3",
+    "constructor": "o3",
+    "engine": "o7"
+   }
+  },
+  {
+   "id": "p6",
+   "name": "Emma Lindqvist",
+   "number": "31",
+   "country": "SWE",
+   "team": "Northstar GP",
+   "orgs": {
+    "team": "o3",
+    "constructor": "o3",
+    "engine": "o7"
+   }
+  },
+  {
+   "id": "p7",
+   "name": "Tom Becker",
+   "number": "5",
+   "country": "GER",
+   "team": "Harbour Racing",
+   "orgs": {
+    "team": "o4",
+    "constructor": "o4",
+    "engine": "o7"
+   }
+  },
+  {
+   "id": "p8",
+   "name": "Lucas Moreau",
+   "number": "10",
+   "country": "FRA",
+   "team": "Harbour Racing",
+   "orgs": {
+    "team": "o4",
+    "constructor": "o4",
+    "engine": "o7"
+   }
+  },
+  {
+   "id": "p9",
+   "name": "Ivan Petrov",
+   "number": "27",
+   "country": "BUL",
+   "team": "Summit Works",
+   "orgs": {
+    "team": "o5",
+    "constructor": "o5",
+    "engine": "o6"
+   }
+  },
+  {
+   "id": "p10",
+   "name": "Ana Costa",
+   "number": "9",
+   "country": "BRA",
+   "team": "Summit Works",
+   "orgs": {
+    "team": "o5",
+    "constructor": "o5",
+    "engine": "o6"
+   }
+  }
+ ],
+ "courses": [
+  {
+   "id": "c1",
+   "name": "Example Park Circuit",
+   "length_m": 4650,
+   "environment": "outdoor"
+  }
+ ],
+ "sessions": [
+  {
+   "id": "fp1",
+   "name": "Practice 1",
+   "kind": "practice",
+   "course": "c1",
+   "date": "2026-07-17",
+   "format": {
+    "type": "timed",
+    "measure": "best_lap"
+   },
+   "heats": [
+    {
+     "id": "fp1h",
+     "entries": [
+      {
+       "participant": "p1",
+       "lap_count": 23,
+       "marks": {
+        "best_lap": 81.157
+       },
+       "position": 1
+      },
+      {
+       "participant": "p3",
+       "lap_count": 19,
+       "marks": {
+        "best_lap": 81.227
+       },
+       "position": 2
+      },
+      {
+       "participant": "p2",
+       "lap_count": 24,
+       "marks": {
+        "best_lap": 81.286
+       },
+       "position": 3
+      },
+      {
+       "participant": "p4",
+       "lap_count": 19,
+       "marks": {
+        "best_lap": 81.518
+       },
+       "position": 4
+      },
+      {
+       "participant": "p5",
+       "lap_count": 18,
+       "marks": {
+        "best_lap": 81.598
+       },
+       "position": 5
+      },
+      {
+       "participant": "p6",
+       "lap_count": 21,
+       "marks": {
+        "best_lap": 81.639
+       },
+       "position": 6
+      },
+      {
+       "participant": "p7",
+       "lap_count": 24,
+       "marks": {
+        "best_lap": 81.83
+       },
+       "position": 7
+      },
+      {
+       "participant": "p8",
+       "lap_count": 21,
+       "marks": {
+        "best_lap": 81.952
+       },
+       "position": 8
+      },
+      {
+       "participant": "p9",
+       "lap_count": 24,
+       "marks": {
+        "best_lap": 82.094
+       },
+       "position": 9
+      },
+      {
+       "participant": "p10",
+       "lap_count": 19,
+       "marks": {
+        "best_lap": 82.407
+       },
+       "position": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q1",
+   "name": "Q1",
+   "group": "Qualifying",
+   "kind": "qualifying",
+   "course": "c1",
+   "date": "2026-07-18",
+   "format": {
+    "type": "knockout",
+    "measure": "best_lap",
+    "time_limit_s": 1080,
+    "cut": {
+     "advance": 7,
+     "to": "q2"
+    }
+   },
+   "heats": [
+    {
+     "id": "q1h",
+     "entries": [
+      {
+       "participant": "p3",
+       "marks": {
+        "best_lap": 80.495
+       },
+       "position": 1,
+       "lap_count": 7
+      },
+      {
+       "participant": "p1",
+       "marks": {
+        "best_lap": 80.531
+       },
+       "position": 2,
+       "lap_count": 6
+      },
+      {
+       "participant": "p2",
+       "marks": {
+        "best_lap": 80.72
+       },
+       "position": 3,
+       "lap_count": 5
+      },
+      {
+       "participant": "p5",
+       "marks": {
+        "best_lap": 80.842
+       },
+       "position": 4,
+       "lap_count": 6
+      },
+      {
+       "participant": "p4",
+       "marks": {
+        "best_lap": 81.021
+       },
+       "position": 5,
+       "lap_count": 7
+      },
+      {
+       "participant": "p6",
+       "marks": {
+        "best_lap": 81.133
+       },
+       "position": 6,
+       "lap_count": 5
+      },
+      {
+       "participant": "p7",
+       "marks": {
+        "best_lap": 81.314
+       },
+       "position": 7,
+       "lap_count": 5
+      },
+      {
+       "participant": "p8",
+       "marks": {
+        "best_lap": 81.412
+       },
+       "position": 8,
+       "lap_count": 5
+      },
+      {
+       "participant": "p9",
+       "marks": {
+        "best_lap": 81.631
+       },
+       "position": 9,
+       "lap_count": 6
+      },
+      {
+       "participant": "p10",
+       "marks": {
+        "best_lap": 81.76
+       },
+       "position": 10,
+       "lap_count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q2",
+   "name": "Q2",
+   "group": "Qualifying",
+   "kind": "qualifying",
+   "course": "c1",
+   "date": "2026-07-18",
+   "format": {
+    "type": "knockout",
+    "measure": "best_lap",
+    "time_limit_s": 900,
+    "cut": {
+     "advance": 4,
+     "to": "q3"
+    }
+   },
+   "heats": [
+    {
+     "id": "q2h",
+     "entries": [
+      {
+       "participant": "p1",
+       "marks": {
+        "best_lap": 80.283
+       },
+       "position": 1,
+       "lap_count": 6
+      },
+      {
+       "participant": "p3",
+       "marks": {
+        "best_lap": 80.443
+       },
+       "position": 2,
+       "lap_count": 5
+      },
+      {
+       "participant": "p2",
+       "marks": {
+        "best_lap": 80.455
+       },
+       "position": 3,
+       "lap_count": 7
+      },
+      {
+       "participant": "p5",
+       "marks": {
+        "best_lap": 80.771
+       },
+       "position": 4,
+       "lap_count": 8
+      },
+      {
+       "participant": "p4",
+       "marks": {
+        "best_lap": 80.789
+       },
+       "position": 5,
+       "lap_count": 7
+      },
+      {
+       "participant": "p6",
+       "marks": {
+        "best_lap": 80.952
+       },
+       "position": 6,
+       "lap_count": 8
+      },
+      {
+       "participant": "p7",
+       "marks": {
+        "best_lap": 81.171
+       },
+       "position": 7,
+       "lap_count": 7
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "q3",
+   "name": "Q3",
+   "group": "Qualifying",
+   "kind": "qualifying",
+   "course": "c1",
+   "date": "2026-07-18",
+   "format": {
+    "type": "knockout",
+    "measure": "best_lap",
+    "time_limit_s": 720
+   },
+   "heats": [
+    {
+     "id": "q3h",
+     "entries": [
+      {
+       "participant": "p3",
+       "marks": {
+        "best_lap": 80.148
+       },
+       "position": 1,
+       "lap_count": 7
+      },
+      {
+       "participant": "p1",
+       "marks": {
+        "best_lap": 80.176
+       },
+       "position": 2,
+       "lap_count": 6
+      },
+      {
+       "participant": "p2",
+       "marks": {
+        "best_lap": 80.353
+       },
+       "position": 3,
+       "lap_count": 8
+      },
+      {
+       "participant": "p5",
+       "marks": {
+        "best_lap": 80.52
+       },
+       "position": 4,
+       "lap_count": 8
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "race",
+   "name": "Race",
+   "kind": "race",
+   "course": "c1",
+   "date": "2026-07-19",
+   "format": {
+    "type": "heats",
+    "measure": "first_to_laps",
+    "laps": 18
+   },
+   "heats": [
+    {
+     "id": "race-h",
+     "name": "Race",
+     "entries": [
+      {
+       "participant": "p1",
+       "position": 1,
+       "start": 2,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        84.484,
+        82.162,
+        82.044,
+        82.166,
+        82.192,
+        81.979,
+        103.042,
+        97.191,
+        97.437,
+        81.663,
+        82.042,
+        82.092,
+        81.604,
+        81.762,
+        81.896,
+        81.955,
+        81.614,
+        81.814
+       ],
+       "total_time": 1529.139,
+       "marks": {
+        "best_lap": 81.604
+       },
+       "points": 25,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 7,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 598.069
+        },
+        {
+         "lap_from": 8,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 931.07
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 7,
+         "time_s": 2.8,
+         "what": "tyres",
+         "note": "under the safety car"
+        }
+       ]
+      },
+      {
+       "participant": "p6",
+       "position": 2,
+       "start": 5,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        86.128,
+        82.42,
+        82.494,
+        82.705,
+        82.538,
+        82.947,
+        99.637,
+        97.991,
+        97.437,
+        82.734,
+        82.394,
+        82.709,
+        82.636,
+        82.378,
+        82.6,
+        82.746,
+        82.653,
+        82.725
+       ],
+       "total_time": 1537.872,
+       "marks": {
+        "best_lap": 82.378
+       },
+       "points": 18,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 7,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 598.869
+        },
+        {
+         "lap_from": 8,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 939.003
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 7,
+         "time_s": 2.3,
+         "what": "tyres",
+         "note": "under the safety car"
+        }
+       ]
+      },
+      {
+       "participant": "p3",
+       "position": 3,
+       "start": 1,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        83.99,
+        82.21,
+        82.003,
+        82.025,
+        82.029,
+        81.872,
+        98.34,
+        97.991,
+        98.237,
+        82.192,
+        105.434,
+        81.946,
+        81.544,
+        81.998,
+        81.75,
+        81.589,
+        81.575,
+        81.655
+       ],
+       "total_time": 1548.38,
+       "marks": {
+        "best_lap": 81.544
+       },
+       "points": 15,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 11,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 976.323
+        },
+        {
+         "lap_from": 12,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 572.057
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 11,
+         "time_s": 2.9,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p2",
+       "position": 4,
+       "start": 6,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        85.627,
+        82.241,
+        81.969,
+        82.372,
+        82.066,
+        82.315,
+        96.679,
+        97.991,
+        98.237,
+        104.631,
+        82.076,
+        82.05,
+        82.148,
+        81.762,
+        82.105,
+        81.838,
+        81.703,
+        81.945
+       ],
+       "total_time": 1549.755,
+       "marks": {
+        "best_lap": 81.703
+       },
+       "points": 12,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 10,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 894.128
+        },
+        {
+         "lap_from": 11,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 655.627
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 10,
+         "time_s": 2.2,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p5",
+       "position": 5,
+       "start": 3,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        85.262,
+        82.377,
+        82.171,
+        82.22,
+        82.679,
+        82.405,
+        96.955,
+        97.991,
+        98.237,
+        82.351,
+        105.368,
+        82.316,
+        82.02,
+        81.98,
+        82.26,
+        82.016,
+        81.916,
+        81.895
+       ],
+       "total_time": 1552.419,
+       "marks": {
+        "best_lap": 81.895
+       },
+       "points": 10,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 11,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 978.016
+        },
+        {
+         "lap_from": 12,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 574.403
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 11,
+         "time_s": 2.4,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p4",
+       "position": 6,
+       "start": 4,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        85.497,
+        82.522,
+        82.441,
+        82.455,
+        82.325,
+        82.553,
+        97.076,
+        97.991,
+        98.237,
+        105.221,
+        82.173,
+        82.383,
+        82.1,
+        82.073,
+        81.992,
+        82.34,
+        82.382,
+        81.927
+       ],
+       "total_time": 1553.688,
+       "marks": {
+        "best_lap": 81.927
+       },
+       "points": 8,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 10,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 896.318
+        },
+        {
+         "lap_from": 11,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 657.37
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 10,
+         "time_s": 2.4,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p7",
+       "position": 7,
+       "start": 7,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        87.018,
+        83.104,
+        82.799,
+        83.17,
+        82.867,
+        82.998,
+        93.713,
+        97.991,
+        98.237,
+        83.175,
+        105.956,
+        82.033,
+        82.164,
+        82.272,
+        82.371,
+        82.201,
+        82.433,
+        82.303
+       ],
+       "total_time": 1556.805,
+       "marks": {
+        "best_lap": 82.033
+       },
+       "points": 6,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 11,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 981.028
+        },
+        {
+         "lap_from": 12,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 575.777
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 11,
+         "time_s": 2.7,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p8",
+       "position": 8,
+       "start": 8,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        87.447,
+        83.477,
+        83.354,
+        83.392,
+        83.192,
+        83.249,
+        92.358,
+        97.991,
+        99.037,
+        105.764,
+        82.335,
+        82.449,
+        82.679,
+        82.68,
+        82.625,
+        82.743,
+        82.78,
+        82.777
+       ],
+       "total_time": 1560.329,
+       "marks": {
+        "best_lap": 82.335
+       },
+       "points": 4,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 10,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 899.261
+        },
+        {
+         "lap_from": 11,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 661.068
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 10,
+         "time_s": 2.3,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p10",
+       "position": 9,
+       "start": 10,
+       "status": "finished",
+       "lap_count": 18,
+       "laps": [
+        88.188,
+        83.372,
+        83.344,
+        83.418,
+        83.331,
+        83.217,
+        92.399,
+        98.791,
+        99.037,
+        105.922,
+        82.532,
+        82.618,
+        82.954,
+        82.9,
+        82.739,
+        82.882,
+        82.869,
+        82.777
+       ],
+       "total_time": 1563.29,
+       "marks": {
+        "best_lap": 82.532
+       },
+       "points": 2,
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 10,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 901.019
+        },
+        {
+         "lap_from": 11,
+         "lap_to": 18,
+         "equipment": {
+          "tyres": "medium"
+         },
+         "time": 662.271
+        }
+       ],
+       "pit_stops": [
+        {
+         "lap": 10,
+         "time_s": 2.2,
+         "what": "tyres"
+        }
+       ]
+      },
+      {
+       "participant": "p9",
+       "position": 10,
+       "start": 9,
+       "status": "dnf",
+       "lap_count": 6,
+       "laps": [
+        87.87,
+        83.541,
+        83.185,
+        83.249,
+        83.395,
+        83.428
+       ],
+       "total_time": 504.668,
+       "marks": {
+        "best_lap": 83.185
+       },
+       "stints": [
+        {
+         "lap_from": 1,
+         "lap_to": 6,
+         "equipment": {
+          "tyres": "hard"
+         },
+         "time": 504.668
+        }
+       ],
+       "note": "gearbox"
+      }
+     ],
+     "race_control": [
+      {
+       "kind": "safety-car",
+       "lap_from": 7,
+       "lap_to": 9,
+       "participants": [
+        "p9"
+       ],
+       "what": "car stopped at turn 4"
+      },
+      {
+       "kind": "restart",
+       "lap_from": 10
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "progressions": [
+  {
+   "participant": "p3",
+   "from": {
+    "session": "q1",
+    "position": 1
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p1",
+   "from": {
+    "session": "q1",
+    "position": 2
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p2",
+   "from": {
+    "session": "q1",
+    "position": 3
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p5",
+   "from": {
+    "session": "q1",
+    "position": 4
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p4",
+   "from": {
+    "session": "q1",
+    "position": 5
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p6",
+   "from": {
+    "session": "q1",
+    "position": 6
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p7",
+   "from": {
+    "session": "q1",
+    "position": 7
+   },
+   "to": {
+    "session": "q2"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p1",
+   "from": {
+    "session": "q2",
+    "position": 1
+   },
+   "to": {
+    "session": "q3"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p3",
+   "from": {
+    "session": "q2",
+    "position": 2
+   },
+   "to": {
+    "session": "q3"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p2",
+   "from": {
+    "session": "q2",
+    "position": 3
+   },
+   "to": {
+    "session": "q3"
+   },
+   "reason": "advance"
+  },
+  {
+   "participant": "p5",
+   "from": {
+    "session": "q2",
+    "position": 4
+   },
+   "to": {
+    "session": "q3"
+   },
+   "reason": "advance"
+  }
+ ],
+ "classifications": [
+  {
+   "id": "official",
+   "kind": "official",
+   "published": true,
+   "measure": "first_to_laps",
+   "method": "order at the flag; points 25-18-15-12-10-8-6-4-2-1",
+   "entries": [
+    {
+     "participant": "p1",
+     "position": 1,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1529.139,
+     "points": 25
+    },
+    {
+     "participant": "p6",
+     "position": 2,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1537.872,
+     "points": 18
+    },
+    {
+     "participant": "p3",
+     "position": 3,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1548.38,
+     "points": 15
+    },
+    {
+     "participant": "p2",
+     "position": 4,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1549.755,
+     "points": 12
+    },
+    {
+     "participant": "p5",
+     "position": 5,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1552.419,
+     "points": 10
+    },
+    {
+     "participant": "p4",
+     "position": 6,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1553.688,
+     "points": 8
+    },
+    {
+     "participant": "p7",
+     "position": 7,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1556.805,
+     "points": 6
+    },
+    {
+     "participant": "p8",
+     "position": 8,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1560.329,
+     "points": 4
+    },
+    {
+     "participant": "p10",
+     "position": 9,
+     "status": "finished",
+     "lap_count": 18,
+     "total_time": 1563.29,
+     "points": 2
+    },
+    {
+     "participant": "p9",
+     "position": 10,
+     "status": "dnf",
+     "lap_count": 6,
+     "total_time": 504.668
+    }
+   ]
+  },
+  {
+   "id": "speed",
+   "kind": "speed",
+   "published": true,
+   "measure": "best_lap",
+   "method": "fastest lap in the race",
+   "entries": [
+    {
+     "participant": "p3",
+     "position": 1,
+     "mark": 81.544
+    },
+    {
+     "participant": "p1",
+     "position": 2,
+     "mark": 81.604
+    },
+    {
+     "participant": "p2",
+     "position": 3,
+     "mark": 81.703
+    },
+    {
+     "participant": "p5",
+     "position": 4,
+     "mark": 81.895
+    },
+    {
+     "participant": "p4",
+     "position": 5,
+     "mark": 81.927
+    },
+    {
+     "participant": "p7",
+     "position": 6,
+     "mark": 82.033
+    },
+    {
+     "participant": "p8",
+     "position": 7,
+     "mark": 82.335
+    },
+    {
+     "participant": "p6",
+     "position": 8,
+     "mark": 82.378
+    },
+    {
+     "participant": "p10",
+     "position": 9,
+     "mark": 82.532
+    },
+    {
+     "participant": "p9",
+     "position": 10,
+     "mark": 83.185
+    }
+   ]
+  },
+  {
+   "id": "qualifying",
+   "kind": "qualifying",
+   "published": true,
+   "measure": "best_lap",
+   "method": "Q3 order, then those out in Q2, then those out in Q1, each by their time in that part",
+   "entries": [
+    {
+     "participant": "p3",
+     "position": 1,
+     "mark": 80.148
+    },
+    {
+     "participant": "p1",
+     "position": 2,
+     "mark": 80.176
+    },
+    {
+     "participant": "p2",
+     "position": 3,
+     "mark": 80.353
+    },
+    {
+     "participant": "p5",
+     "position": 4,
+     "mark": 80.52
+    },
+    {
+     "participant": "p4",
+     "position": 5,
+     "mark": 80.789
+    },
+    {
+     "participant": "p6",
+     "position": 6,
+     "mark": 80.952
+    },
+    {
+     "participant": "p7",
+     "position": 7,
+     "mark": 81.171
+    },
+    {
+     "participant": "p8",
+     "position": 8,
+     "mark": 81.412
+    },
+    {
+     "participant": "p9",
+     "position": 9,
+     "mark": 81.631
+    },
+    {
+     "participant": "p10",
+     "position": 10,
+     "mark": 81.76
+    }
+   ]
+  },
+  {
+   "id": "grid",
+   "kind": "grid",
+   "session": "race",
+   "published": true,
+   "method": "qualifying order, with grid penalties applied",
+   "entries": [
+    {
+     "participant": "p3",
+     "position": 1
+    },
+    {
+     "participant": "p1",
+     "position": 2
+    },
+    {
+     "participant": "p5",
+     "position": 3
+    },
+    {
+     "participant": "p4",
+     "position": 4
+    },
+    {
+     "participant": "p6",
+     "position": 5
+    },
+    {
+     "participant": "p2",
+     "position": 6,
+     "penalties": [
+      {
+       "what": "impeding in Q3",
+       "effect": "3 grid places",
+       "by": "stewards"
+      }
+     ]
+    },
+    {
+     "participant": "p7",
+     "position": 7
+    },
+    {
+     "participant": "p8",
+     "position": 8
+    },
+    {
+     "participant": "p9",
+     "position": 9
+    },
+    {
+     "participant": "p10",
+     "position": 10
+    }
+   ]
+  },
+  {
+   "id": "constructors",
+   "kind": "points",
+   "scope": "team",
+   "published": true,
+   "method": "both cars' points",
+   "entries": [
+    {
+     "org": "o1",
+     "position": 1,
+     "points": 37,
+     "members": [
+      "p1",
+      "p2"
+     ]
+    },
+    {
+     "org": "o3",
+     "position": 2,
+     "points": 28,
+     "members": [
+      "p6",
+      "p5"
+     ]
+    },
+    {
+     "org": "o2",
+     "position": 3,
+     "points": 23,
+     "members": [
+      "p3",
+      "p4"
+     ]
+    },
+    {
+     "org": "o4",
+     "position": 4,
+     "points": 10,
+     "members": [
+      "p7",
+      "p8"
+     ]
+    },
+    {
+     "org": "o5",
+     "position": 5,
+     "points": 2,
+     "members": [
+      "p10"
+     ]
+    }
+   ]
+  }
+ ]
+}
