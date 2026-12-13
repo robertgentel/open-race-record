@@ -1,0 +1,298 @@
+{
+ "orr": "0.4",
+ "kind": "entries",
+ "event": "example-team-relay-2026",
+ "updated": "2026-06-20T09:00:00+02:00",
+ "note": "fictional; the organizer's own copy, kept apart from the published race file",
+ "entries": [
+  {
+   "participant": "t1",
+   "status": "confirmed",
+   "paid": true,
+   "paid_at": "2026-04-02",
+   "registered_at": "2026-04-02",
+   "note": "team entry; fee paid per team"
+  },
+  {
+   "participant": "t2",
+   "status": "confirmed",
+   "paid": true,
+   "paid_at": "2026-04-02",
+   "registered_at": "2026-04-02",
+   "note": "team entry; fee paid per team"
+  },
+  {
+   "participant": "t3",
+   "status": "confirmed",
+   "paid": true,
+   "paid_at": "2026-04-02",
+   "registered_at": "2026-04-02",
+   "note": "team entry; fee paid per team"
+  },
+  {
+   "participant": "t4",
+   "status": "confirmed",
+   "paid": true,
+   "paid_at": "2026-04-02",
+   "registered_at": "2026-04-02",
+   "note": "team entry; fee paid per team"
+  },
+  {
+   "participant": "p1",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "ruizy@example.org"
+   }
+  },
+  {
+   "participant": "p2",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "minp@example.org"
+   }
+  },
+  {
+   "participant": "p3",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "nova@example.org"
+   }
+  },
+  {
+   "participant": "p4",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "moretto@example.org"
+   }
+  },
+  {
+   "participant": "p5",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "morifly@example.org"
+   }
+  },
+  {
+   "participant": "p6",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "haleo@example.org"
+   }
+  },
+  {
+   "participant": "p7",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "bergfox@example.org"
+   }
+  },
+  {
+   "participant": "p8",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "ines@example.org"
+   }
+  },
+  {
+   "participant": "p9",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "omarh@example.org"
+   }
+  },
+  {
+   "participant": "p10",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "chloe@example.org"
+   }
+  },
+  {
+   "participant": "p11",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "carter@example.org"
+   }
+  },
+  {
+   "participant": "p12",
+   "status": "confirmed",
+   "checked_in": true,
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    },
+    {
+     "what": "drone operator registration number",
+     "passed": true
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "adaflux@example.org"
+   }
+  },
+  {
+   "participant": "p13",
+   "status": "confirmed",
+   "checked_in": true,
+   "note": "team reserve; did not fly",
+   "checks": [
+    {
+     "what": "tech inspection",
+     "passed": true,
+     "by": "race director"
+    }
+   ],
+   "checked_in_at": "2026-06-20T08:30:00+02:00",
+   "contact": {
+    "email": "kenji@example.org"
+   }
+  }
+ ]
+}

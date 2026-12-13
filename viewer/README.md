@@ -1,7 +1,7 @@
 # ORR viewer
 
-Draws an Open Race Record file (see `../spec/orr.md`) as a race page. Package name `@open-race-record/viewer`;
-not on npm yet.
+Draws an Open Race Record file (see `../spec/orr.md`) as a race page. Part of the `open-race-record` package (with
+the schemas and the measure list); not on npm yet.
 
 What it draws, per class (tabs when a file has several):
 
@@ -23,5 +23,5 @@ ORRView.enhance(element);                          // in a browser, optional: on
 ```
 
 `viewer.html` opens any ORR file (drop it, choose it, or `viewer.html?src=race.orr.json`). `orr-view.css` is the
-default look; a site restyles it with the `--orr-*` variables. `npm test` renders sample files and checks every heat
-is drawn.
+default look; a site restyles it with the `--orr-*` variables. `npm test` (from the repository root) renders the
+example files, checks every heat is drawn, and checks the measure labels against `schema/measures.json`.

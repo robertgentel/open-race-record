@@ -1,0 +1,182 @@
+{
+  "$comment": "ORR measure vocabulary: the one list of measure names, shared by every tool. {n} stands for a whole number written in the name.",
+  "orr": "0.4",
+  "measures": [
+    {
+      "name": "best_lap",
+      "value": "seconds",
+      "time": true,
+      "label": "fastest lap",
+      "means": "fastest single valid lap"
+    },
+    {
+      "name": "best_{n}_consecutive",
+      "value": "seconds",
+      "time": true,
+      "label": "best {n} consecutive laps",
+      "means": "fastest N consecutive valid laps within one run, summed"
+    },
+    {
+      "name": "best_{n}_consecutive_avg",
+      "value": "seconds",
+      "time": true,
+      "label": "best {n} consecutive laps, average",
+      "means": "fastest N consecutive valid laps within one run, divided by N"
+    },
+    {
+      "name": "best_{n}_laps",
+      "value": "seconds",
+      "time": true,
+      "label": "best {n} laps",
+      "means": "the N fastest laps, not necessarily consecutive, summed"
+    },
+    {
+      "name": "best_{n}_laps_avg",
+      "value": "seconds",
+      "time": true,
+      "label": "average of the best {n} laps",
+      "means": "the N fastest laps, not necessarily consecutive, divided by N"
+    },
+    {
+      "name": "time_{n}_laps",
+      "value": "seconds",
+      "time": true,
+      "label": "time for {n} laps",
+      "means": "start signal to the end of lap N in one run, holeshot included"
+    },
+    {
+      "name": "total_time",
+      "value": "seconds",
+      "time": true,
+      "label": "total time",
+      "means": "the run's total time as published, laps not stated"
+    },
+    {
+      "name": "avg_lap",
+      "value": "seconds",
+      "time": true,
+      "label": "average lap",
+      "means": "average of all laps in the run"
+    },
+    {
+      "name": "laps",
+      "value": "count",
+      "time": false,
+      "label": "laps",
+      "means": "laps completed"
+    },
+    {
+      "name": "laps_then_time",
+      "value": "laps+time",
+      "time": false,
+      "label": "laps, then time",
+      "means": "most laps, then the time taken to do them"
+    },
+    {
+      "name": "first_to_laps",
+      "value": "position",
+      "time": false,
+      "label": "first to the line",
+      "means": "order across the line in a race to N laps"
+    },
+    {
+      "name": "points",
+      "value": "number",
+      "time": false,
+      "label": "points",
+      "means": "points"
+    },
+    {
+      "name": "published_time",
+      "value": "seconds",
+      "time": true,
+      "label": "time",
+      "means": "a time the source prints without saying what it measures"
+    },
+    {
+      "name": "corrected_time",
+      "value": "seconds",
+      "time": true,
+      "label": "corrected time",
+      "means": "the time after a handicap (rating, seconds added)"
+    },
+    {
+      "name": "elimination",
+      "value": "position",
+      "time": false,
+      "label": "order of elimination",
+      "means": "order of elimination in an elimination race: last out first"
+    }
+  ],
+  "aliases": {
+    "best-lap": "best_lap",
+    "fastest_lap": "best_lap",
+    "best_single_lap": "best_lap",
+    "best-3-consecutive": "best_3_consecutive",
+    "best-2-consecutive": "best_2_consecutive",
+    "fastest_3_consecutive": "best_3_consecutive",
+    "fastest_2_consecutive": "best_2_consecutive",
+    "best_3_consecutive_laps": "best_3_consecutive",
+    "best_2_consecutive_laps": "best_2_consecutive",
+    "avg-3-best-laps": "best_3_laps_avg",
+    "avg_3_best_laps": "best_3_laps_avg",
+    "average_best_3_laps": "best_3_laps_avg",
+    "average_of_best_3_laps": "best_3_laps_avg",
+    "average_of_3_best_laps": "best_3_laps_avg",
+    "sum_best_3_laps": "best_3_laps",
+    "3-lap run time": "time_3_laps",
+    "best_3_lap_run": "time_3_laps",
+    "best_3_laps_run": "time_3_laps",
+    "best_3_lap_race_time": "time_3_laps",
+    "race_time": "total_time",
+    "run_time": "total_time",
+    "laps-then-time": "laps_then_time",
+    "first-to-laps": "first_to_laps",
+    "avg-lap": "avg_lap",
+    "average_lap": "avg_lap",
+    "average-lap": "avg_lap",
+    "lap_count": "laps",
+    "published-time": "published_time"
+  },
+  "alias_patterns": [
+    {
+      "match": "(?:best|fastest)_(\\d+)_consecutive(?:_laps)?",
+      "to": "best_{1}_consecutive"
+    },
+    {
+      "match": "(?:avg|average)_(?:of_)?(?:best_)?(\\d+)_(?:best_)?laps",
+      "to": "best_{1}_laps_avg"
+    },
+    {
+      "match": "(?:best_)?(\\d+)_lap_(?:race_|run_)?time",
+      "to": "time_{1}_laps"
+    }
+  ],
+  "generic": [
+    "minimum_time",
+    "qualification_result",
+    "qualification_stage_result",
+    "qualifying_result",
+    "result",
+    "result_time",
+    "time"
+  ],
+  "examples": [
+    "best_lap",
+    "best_3_consecutive",
+    "best_2_consecutive",
+    "best_3_consecutive_avg",
+    "best_3_laps",
+    "best_3_laps_avg",
+    "time_3_laps",
+    "total_time",
+    "avg_lap",
+    "laps",
+    "laps_then_time",
+    "first_to_laps",
+    "points",
+    "published_time",
+    "corrected_time",
+    "elimination"
+  ]
+}

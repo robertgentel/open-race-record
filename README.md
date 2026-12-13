@@ -17,7 +17,7 @@ Drawing a race well is the hard part of results software, and here it's done.
 an FPV drone bracket, an FPV team relay, an RC mains ladder and a kart race with ratings, each one ORR file. Download
 one, change it, and drop it back in.
 
-**Status: 0.4, draft.** ORR already holds nearly a thousand real drone races, with over 30,000 heats. It will
+**Status: 0.4.1, draft.** ORR already holds nearly a thousand real drone races, with over 30,000 heats. It will
 change before 1.0 as more sports, timing systems and organizers use it.
 
 ## Why ORR
@@ -25,8 +25,9 @@ change before 1.0 as more sports, timing systems and organizers use it.
 - **Any sport, any format.** Drones, cars, karts, RC, sim racing, running, swimming, cycling, and matches of
   every kind. Timed qualifying, heats, brackets, mains with bump-ups, knockout qualifying, endurance, relays,
   stages, seasons.
-- **From registration to results.** One file can carry an event from its announcement, through entry fees,
-  registration, payment and check-in, to heats, results and season standings.
+- **From registration to results.** ORR carries an event from its announcement, through entry fees,
+  registration, payment and check-in, to heats, results and season standings. Who paid and checked in stays in a
+  private entries file, apart from the race file you publish.
 - **The whole story, not just the podium.** Laps, heats and progressions are kept, so a result can always be checked
   against what happened.
 - **Display included.** The viewer draws the final result, the fastest laps, and how the result was decided, down to
@@ -69,7 +70,7 @@ and the viewer draws every heat. **In the spec**: the format holds it; no exampl
 |---|---|---|
 | Timed qualifying, then a double-elimination bracket | FPV drones | Example file: [drone-qualifying-double-elim](examples/drone-qualifying-double-elim.orr.json) |
 | Team relay, with legs | FPV drones | Example file: [fpv-team-relay](examples/fpv-team-relay.orr.json) |
-| Entry fees, requirements, registration, payment and check-in | any | Example file: [fpv-team-relay](examples/fpv-team-relay.orr.json) |
+| Entry fees, requirements, registration, payment and check-in | any | Example files: [fpv-team-relay](examples/fpv-team-relay.orr.json) and its private [entries file](examples/fpv-team-relay.entries.orr.json) |
 | Mains ladder with bump-ups, manufacturers' points | RC cars | Example file: [rc-mains-bump-ups](examples/rc-mains-bump-ups.orr.json) |
 | Knockout qualifying, grid penalties, tyre stints, pit stops, safety car, teams' points | Formula racing | Example file: [f1-grand-prix](examples/f1-grand-prix.orr.json) |
 | Endurance with shared cars and driver changes, in a simulator | Sim racing | Example file: [sim-endurance](examples/sim-endurance.orr.json) |
@@ -148,6 +149,7 @@ A short race file:
 | `racers` | People across many race files: names, callsigns and countries over time, ids, merges and splits. |
 | `interpretation` | Someone's own reading of a race or season (a finish order rebuilt by hand, a remembered podium), with its sources. |
 | `collection` | A manifest that bundles many files into one folder or zip. |
+| `entries` | Private: who entered a race, and whether each entry is confirmed, paid (yes or no) and checked in. Kept by the organizer, never published. |
 
 ## Where to read next
 
@@ -158,6 +160,7 @@ A short race file:
 | record bump-ups, brackets and who moved on | [progressions](spec/orr.md#progressions), [brackets](spec/orr.md#brackets) |
 | record teams, relay legs, stints and pit stops | [Teams, legs and stints](spec/orr.md#teams-legs-and-stints) |
 | take entries and registrations | [Entering and registration](spec/orr.md#entering-and-registration) |
+| check files the way the validator does | [Checks beyond the schema](spec/orr.md#checks-beyond-the-schema) |
 | store ratings | [Ratings](spec/orr.md#ratings) |
 | record a sim race | [Sim racing](spec/orr.md#sim-racing) |
 | store transponders and raw timer readings | [Transponders and timing readings](spec/orr.md#transponders-and-timing-readings) |
@@ -170,9 +173,12 @@ The full specification is [`spec/orr.md`](spec/orr.md).
 ## In this repository
 
 - `spec/orr.md`: the specification.
-- `schema/`: JSON Schema (draft 2020-12) for race and season files.
-- `tools/validate.py`: checks files against the schema and against the rules a schema can't express.
-- `tools/measures.py`: the measure names (`best_lap`, `best_3_consecutive`, ...) and the aliases seen in the wild.
+- `schema/`: JSON Schema (draft 2020-12) for race, season and entries files, and `measures.json`: the measure names
+  (`best_lap`, `best_3_consecutive`, ...), what each means, the words a page shows, and the aliases seen in the wild.
+- `tools/validate.py`: checks files against the schema and against the rules a schema can't express, each with its
+  code (`ORR-001` ...).
+- `tools/measures.py`: reads `schema/measures.json` for Python tools.
+- `tools/sync.py`: keeps the viewer's copy of the measure labels and the spec's table of checks exact.
 - `tools/orr_lib.py`: `write()` validates and saves a file, and refuses a file with errors.
 - `viewer/`: the viewer: a JavaScript library and a standalone page.
 - `examples/`: complete, valid example files. All made up.

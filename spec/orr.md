@@ -1,4 +1,4 @@
-# Open Race Record (ORR) · version 0.4 (draft)
+# Open Race Record (ORR) · version 0.4.1 (draft)
 
 Made for racing, so it fits any competition. Racing is the hardest case: many entrants at once, rounds, heats,
 laps and times. Anything simpler is a setting of the same pieces: a one-on-one match is a heat with two entrants, a
@@ -19,11 +19,10 @@ progressions, classifications, brackets), not a new piece.
 Status: draft. It has been used to archive nearly a thousand real drone races, and it changes as real races show what
 is missing. Until 1.0, a minor version may still change things.
 
-Tools in this repository: JSON Schema in `schema/`, a validator (`python3 tools/validate.py FILE...`), the measure
-vocabulary (`tools/measures.py`), a
-writer (`tools/orr_lib.py`: `write()` validates and saves, and refuses a file with errors), a web viewer in
-`viewer/`, and complete examples in `examples/`. Programs that write ORR should take measure names from
-`tools/measures.py` so the same measure is always spelled the same way.
+Tools in this repository: JSON Schema in `schema/`, the measure list (`schema/measures.json`), a validator
+(`python3 tools/validate.py FILE...`), a writer (`tools/orr_lib.py`: `write()` validates and saves, and refuses a
+file with errors), a web viewer in `viewer/`, and complete examples in `examples/`. Programs in any language take
+measure names from `schema/measures.json`, so the same measure is always spelled the same way.
 
 ## Rules of the format
 
@@ -59,9 +58,10 @@ Every file starts with its version and kind:
 {"orr": "0.4", "kind": "racers", ...}
 {"orr": "0.4", "kind": "interpretation", ...}
 {"orr": "0.4", "kind": "collection", ...}
+{"orr": "0.4", "kind": "entries", ...}
 ```
 
-`orr` is `MAJOR.MINOR`. A minor version only adds keys or values, or renames with a deprecation: readers keep
+`orr` is `MAJOR.MINOR`: a patch release of the spec (0.4.1) does not change what files say. A minor version only adds keys or values, or renames with a deprecation: readers keep
 accepting the old spelling for one minor version. `kind` defaults to `race`.
 
 **Required** in a race file (everything else is optional):
@@ -225,7 +225,8 @@ Who took part, once each.
 - **Teams as entries:** when several people are classified as one entry (a relay team, an endurance crew, a shared
   car), the entry is a participant with `type: "team"` and `members` (the participant IDs of its people, each listed
   once as a racer). See "Teams, legs and stints".
-- `registration`: the racer's entry, for files kept before and during the event. See "Entering and registration".
+- A racer's registration, payment and check-in are not in the race file: they go in a separate entries file. See
+  "Entering and registration".
 
 ### classes and courses
 
@@ -580,8 +581,7 @@ racer's sim account is in `ids` (`{"example_sim": "user-1042"}`), the virtual ca
 
 ## Entering and registration
 
-The same file can carry a race from its announcement through registration to results. On the event (and on a class,
-for class-specific terms):
+Entry terms are public and go in the race file, on the event (and on a class, for class-specific terms):
 
 ```json
 "entry": {"opens": "2026-03-01", "closes": "2026-05-15", "max_entries": 64,
@@ -592,18 +592,25 @@ for class-specific terms):
           "contact": "races@example.org", "url": "https://example.org/enter"}
 ```
 
-On each participant:
+Each racer's own entry is private and goes in a separate **entries file**, `EVENT.entries.orr.json`, kept by the
+organizer and never published with the race file. A race file never holds registration, payment or contact
+details, so publishing it can never leak them.
 
 ```json
-"registration": {"status": "confirmed", "registered_at": "2026-04-02", "paid": true, "checked_in": true,
-                 "checks": [{"what": "tech inspection", "passed": true, "by": "race director"},
-                            {"what": "licence", "passed": true}]}
+{"orr": "0.4", "kind": "entries", "event": "example-valley-open-2026", "updated": "2026-05-14T18:00:00Z",
+ "entries": [{"participant": "p1", "status": "confirmed", "registered_at": "2026-04-02",
+              "paid": true, "paid_at": "2026-04-02", "checked_in": true, "checked_in_at": "2026-06-13T08:30:00Z",
+              "checks": [{"what": "tech inspection", "passed": true, "by": "race director"},
+                         {"what": "licence", "passed": true}],
+              "contact": {"email": "racer@example.org"}}]}
 ```
 
-`status`: `registered`, `waitlist`, `confirmed`, `withdrawn`, `cancelled`. `paid` is yes or no only: never amounts,
-payment details or card data. Payment, check-in and checks are personal: a tool publishing a file leaves
-`registration` out unless the organizer chooses to publish it. A racer who registered and did not start is
-`status: "dns"` in the heats they were listed in (see "Listed but did not start").
+- `event`: the race file's event `id`. `participant`: the participant `id` in that race file.
+- `status`: `registered`, `waitlist`, `confirmed`, `withdrawn`, `cancelled`. `paid` is yes or no only (with
+  `paid_at`): never amounts, payment details or card data. `checks`: what was checked, whether it `passed`, `by`
+  whom, `at` what time.
+- A club site keeps both files: it publishes the race file and keeps the entries file to itself. A racer who
+  entered and did not start is `status: "dns"` in the heats they were listed in (see "Listed but did not start").
 
 ## Ratings
 
@@ -673,11 +680,12 @@ classification's `measure` and in `rules.win.type`. `N` is a whole number writte
 | `corrected_time` | seconds | the time after a handicap (see Handicaps) |
 | `elimination` | position | order of elimination in an elimination race, last out first |
 
-The vocabulary lives in `tools/measures.py` (names, value types, meanings, and every alias seen in the
-wild). Writers get names from `orr_lib.measure()`, which maps aliases ("avg 3 best laps" → `best_3_laps_avg`) and
+The vocabulary lives in `schema/measures.json`: names, value types, meanings, the words a page shows, and every
+alias seen in the wild. Every tool reads that one file (Python through `tools/measures.py`; the viewer carries a copy
+that `tools/sync.py` keeps exact). Writers get names from `orr_lib.measure()`, which maps aliases ("avg 3 best laps" → `best_3_laps_avg`) and
 refuses an unknown name with a suggestion; the validator names the fix too. Where the source names a measure ORR
 doesn't have, use `published_time` (or the nearest honest one), put the organizer's label in `measure_label`, and
-add the measure to `measures.py` and this table, once, in its general form (with N). Don't stretch a measure: a
+add the measure to `schema/measures.json` and this table, once, in its general form (with N). Don't stretch a measure: a
 3-lap race time from the start is `time_3_laps`, not `best_3_consecutive`.
 
 Which runs count (one run, best of the session, any session of the event) is said by `format.combine` for a
@@ -998,6 +1006,60 @@ Complete, valid examples are in `examples/`.
  "classifications": [{"id": "finish", "class": "open", "kind": "finish", "published": false,
                       "method": "final, then by round reached", "entries": [{"participant": "p1", "position": 1}]}]}
 ```
+
+## Checks beyond the schema
+
+The JSON Schemas in `schema/` check each file's shape. Some rules a schema cannot express, mostly that a name points
+at something that exists. `tools/validate.py` checks these, and gives each its code so another validator can match
+them one by one. An error means the file is wrong; a warning means it is probably wrong, or worth a look.
+
+<!-- checks:begin (made by tools/sync.py from tools/validate.py) -->
+| Code | Kind | Check |
+|---|---|---|
+| ORR-001 | error | ids are unique: participants, classes, courses, sessions, classifications, ratings; heat ids within a session |
+| ORR-002 | warning | ids have no spaces |
+| ORR-003 | error | every racer named anywhere is in participants (or, in a season, is a participant or a ref) |
+| ORR-004 | error | every class named is in classes |
+| ORR-005 | error | when a file has several classes, every session says which |
+| ORR-006 | error | every session named (in a progression, bracket, seeding, cut or advance) is in the file |
+| ORR-007 | error | every heat named is in its session |
+| ORR-008 | error | every course named is in courses |
+| ORR-009 | error | every bracket named is in brackets |
+| ORR-010 | error | every organization named is in organizations |
+| ORR-011 | error | a classification supersedes one that is in the file |
+| ORR-012 | error | a protest that names a heat also names its session |
+| ORR-020 | warning | a team entry lists its members |
+| ORR-021 | error | each stint's racer is a member of the team |
+| ORR-022 | error | a stint does not end before it starts |
+| ORR-023 | error | stints do not overlap and are in lap order |
+| ORR-024 | warning | stints leave no laps uncovered |
+| ORR-025 | error | no stint runs past the entry's last lap |
+| ORR-026 | warning | a stint's time matches its laps |
+| ORR-027 | error | no pit stop comes after the entry's last lap |
+| ORR-030 | warning | lap_count matches the laps listed |
+| ORR-031 | warning | a best_N_consecutive mark matches the laps listed |
+| ORR-032 | warning | points add up from by_heat, less dropped heats |
+| ORR-033 | warning | a racer appears once in a heat |
+| ORR-034 | warning | a racer appears once in a standings table |
+| ORR-035 | warning | a racer appears once in a classification |
+| ORR-036 | warning | positions in an order never go backwards |
+| ORR-037 | warning | positions are whole numbers |
+| ORR-040 | error | a season rating's after_round is a round of the season |
+| ORR-041 | error | a rating's class is in classes |
+| ORR-042 | error | a dimension's parent is another dimension of the same rating |
+| ORR-043 | error | a rating's primary is one of its dimensions |
+| ORR-044 | error | strength-of-field figures name a dimension of the rating |
+| ORR-045 | error | each value is for a dimension the rating declares |
+| ORR-046 | error | a rank is not larger than the pool it is out of |
+| ORR-047 | warning | a racer appears once in a rating table |
+| ORR-050 | error | every round named in standings is a round of the season |
+| ORR-051 | warning | season points add up from by_round, less dropped rounds |
+| ORR-060 | error | a racer has one entry in an entries file |
+| ORR-061 | error | with its race file: each entry is one of the race's participants |
+| ORR-062 | warning | paid_at only on a paid entry |
+| ORR-070 | warning | an x- key a file declares extensions for is declared |
+| ORR-071 | error | an x- value matches the schema its declaration gives |
+<!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them
 

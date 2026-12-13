@@ -38,7 +38,7 @@
    ],
    "contact": "races@valley-fpv.example.org"
   },
-  "note": "fictional event, written to show ORR: teams, relay legs, entry fees and registration"
+  "note": "fictional event, written to show ORR: teams, relay legs and entry fees (registration is in fpv-team-relay.entries.orr.json)"
  },
  "participants": [
   {
@@ -49,12 +49,7 @@
     "p1",
     "p2",
     "p3"
-   ],
-   "registration": {
-    "status": "confirmed",
-    "paid": true,
-    "registered_at": "2026-04-02"
-   }
+   ]
   },
   {
    "id": "t2",
@@ -65,12 +60,7 @@
     "p5",
     "p6",
     "p13"
-   ],
-   "registration": {
-    "status": "confirmed",
-    "paid": true,
-    "registered_at": "2026-04-02"
-   }
+   ]
   },
   {
    "id": "t3",
@@ -80,12 +70,7 @@
     "p7",
     "p8",
     "p9"
-   ],
-   "registration": {
-    "status": "confirmed",
-    "paid": true,
-    "registered_at": "2026-04-02"
-   }
+   ]
   },
   {
    "id": "t4",
@@ -95,269 +80,72 @@
     "p10",
     "p11",
     "p12"
-   ],
-   "registration": {
-    "status": "confirmed",
-    "paid": true,
-    "registered_at": "2026-04-02"
-   }
+   ]
   },
   {
    "id": "p1",
    "name": "Ana Ruiz",
-   "callsign": "Ruizy",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Ruizy"
   },
   {
    "id": "p2",
    "name": "Min Park",
-   "callsign": "MinP",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "MinP"
   },
   {
    "id": "p3",
    "name": "Sara Novak",
-   "callsign": "Nova",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Nova"
   },
   {
    "id": "p4",
    "name": "Luca Moretti",
-   "callsign": "Moretto",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Moretto"
   },
   {
    "id": "p5",
    "name": "Yuki Mori",
-   "callsign": "Morifly",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Morifly"
   },
   {
    "id": "p6",
    "name": "Tom Hale",
-   "callsign": "Haleo",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Haleo"
   },
   {
    "id": "p7",
    "name": "Jonas Berg",
-   "callsign": "Bergfox",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Bergfox"
   },
   {
    "id": "p8",
    "name": "Ines Silva",
-   "callsign": "Ines",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Ines"
   },
   {
    "id": "p9",
    "name": "Omar Haddad",
-   "callsign": "OmarH",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "OmarH"
   },
   {
    "id": "p10",
    "name": "Chloe Martin",
-   "callsign": "Chloe",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Chloe"
   },
   {
    "id": "p11",
    "name": "Ben Carter",
-   "callsign": "Carter",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Carter"
   },
   {
    "id": "p12",
    "name": "Ada Okafor",
-   "callsign": "Adaflux",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     },
-     {
-      "what": "pilot registration number",
-      "passed": true
-     }
-    ]
-   }
+   "callsign": "Adaflux"
   },
   {
    "id": "p13",
    "name": "Kenji Sato",
-   "callsign": "Kenji",
-   "registration": {
-    "status": "confirmed",
-    "checked_in": true,
-    "note": "team reserve; did not fly",
-    "checks": [
-     {
-      "what": "tech inspection",
-      "passed": true,
-      "by": "race director"
-     }
-    ]
-   }
+   "callsign": "Kenji"
   }
  ],
  "sessions": [

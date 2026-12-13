@@ -21,7 +21,7 @@
  */
 (function (root) {
   "use strict";
-  var VERSION = "0.4.0";
+  var VERSION = "0.4.1";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -30,8 +30,32 @@
     "yellow": "Yellow flag", "red-flag": "Red flag", "restart": "Restart", "rerun": "Run again", "shortened": "Shortened",
     "abandoned": "Abandoned", "other": ""};
   var STATUS = {dns: "DNS", dnf: "DNF", dq: "DQ", nc: "NC"};
-  var MEASURE = {best_lap: "fastest lap", best_3_consecutive: "best 3 consecutive laps", best_2_consecutive: "best 2 consecutive laps",
-    total_time: "total time", laps_and_time: "laps, then time"};
+  /* measures:begin (made by tools/sync.py from schema/measures.json) */
+  var MEASURES = [
+    ["best_lap", "fastest lap"],
+    ["best_{n}_consecutive", "best {n} consecutive laps"],
+    ["best_{n}_consecutive_avg", "best {n} consecutive laps, average"],
+    ["best_{n}_laps", "best {n} laps"],
+    ["best_{n}_laps_avg", "average of the best {n} laps"],
+    ["time_{n}_laps", "time for {n} laps"],
+    ["total_time", "total time"],
+    ["avg_lap", "average lap"],
+    ["laps", "laps"],
+    ["laps_then_time", "laps, then time"],
+    ["first_to_laps", "first to the line"],
+    ["points", "points"],
+    ["published_time", "time"],
+    ["corrected_time", "corrected time"],
+    ["elimination", "order of elimination"]];
+  /* measures:end */
+  function measureText(name) {  // "best_3_consecutive" -> "best 3 consecutive laps"
+    for (var i = 0; i < MEASURES.length; i++) {
+      var rx = new RegExp("^" + MEASURES[i][0].replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace("{n}", "([0-9]+)") + "$");
+      var m = rx.exec(name || "");
+      if (m) return MEASURES[i][1].replace("{n}", m[1] || "");
+    }
+    return "";
+  }
 
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; });
@@ -117,7 +141,7 @@
   }
 
   function measureLabel(c) {
-    return c.measure_label || (c.measure && MEASURE[c.measure]) || "";
+    return c.measure_label || (c.measure && measureText(c.measure)) || "";
   }
 
   function classTable(c, who, timeLabel) {
@@ -342,7 +366,7 @@
     });
   }
 
-  var api = {renderHTML: renderHTML, enhance: enhance, version: VERSION, _secs: secs};
+  var api = {renderHTML: renderHTML, enhance: enhance, measureText: measureText, version: VERSION, _secs: secs};
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.ORRView = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

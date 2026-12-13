@@ -2,6 +2,20 @@
 
 Open Race Record versions, newest first.
 
+## 0.4.1 (draft)
+
+Fixes before anyone builds on 0.4. Files still say `"orr": "0.4"`.
+
+- Registration moves out of the race file into a new private `entries` file: status, paid (yes or no), check-in,
+  checks and contact. A race file never holds them, so publishing it cannot leak them. Entry terms (fees,
+  requirements) stay public, on the event.
+- The measure list is now one data file, `schema/measures.json`, read by every tool: names, meanings, the words a
+  page shows and the aliases. The viewer had drifted (`laps_and_time` for `laps_then_time`); a test now keeps it
+  exact.
+- Every check the validator makes beyond the schema has a code (`ORR-001` ...), listed in the spec, so other
+  validators can match it.
+- One package, `open-race-record`: the schemas, the measure list and the viewer.
+
 ## 0.4 (draft)
 
 The first public draft.

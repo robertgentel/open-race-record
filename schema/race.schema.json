@@ -624,9 +624,6 @@
           ],
           "description": "racer (default) or team: several people classified as one entry (a relay team, an endurance crew, a shared car); its people are in members"
         },
-        "registration": {
-          "$ref": "#/$defs/registration"
-        },
         "handicap": {
           "type": "object",
           "properties": {
@@ -2647,81 +2644,6 @@
       },
       "additionalProperties": false,
       "description": "how to enter: dates, fees, limits and requirements"
-    },
-    "registration": {
-      "type": "object",
-      "properties": {
-        "status": {
-          "enum": [
-            "registered",
-            "waitlist",
-            "confirmed",
-            "withdrawn",
-            "cancelled"
-          ]
-        },
-        "registered_at": {
-          "type": "string"
-        },
-        "checked_in": {
-          "type": "boolean"
-        },
-        "checked_in_at": {
-          "type": "string"
-        },
-        "paid": {
-          "type": "boolean"
-        },
-        "checks": {
-          "type": "array",
-          "items": {
-            "type": "object",
-            "properties": {
-              "what": {
-                "$ref": "#/$defs/text"
-              },
-              "passed": {
-                "type": "boolean"
-              },
-              "at": {
-                "type": "string"
-              },
-              "by": {
-                "$ref": "#/$defs/text"
-              },
-              "note": {
-                "$ref": "#/$defs/note"
-              },
-              "url": {
-                "type": "string",
-                "description": "where this thing's own official copy is published"
-              }
-            },
-            "patternProperties": {
-              "^x-": true
-            },
-            "additionalProperties": false,
-            "required": [
-              "what"
-            ]
-          }
-        },
-        "class": {
-          "$ref": "#/$defs/id"
-        },
-        "note": {
-          "$ref": "#/$defs/note"
-        },
-        "url": {
-          "type": "string",
-          "description": "where this thing's own official copy is published"
-        }
-      },
-      "patternProperties": {
-        "^x-": true
-      },
-      "additionalProperties": false,
-      "description": "the racer's entry: status, check-in, payment (yes or no only) and checks passed"
     },
     "rating_dimension": {
       "type": "object",

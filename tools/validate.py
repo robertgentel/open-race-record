@@ -28,6 +28,72 @@ MAX_SHOWN = 12
 
 # ---------------------------------------------------------------------------------------------- schema layer
 
+# Checks beyond the schema, each with a stable code (spec/orr.md, "Checks beyond the schema"). Another validator
+# can match these one by one. (code, error or warning, the labels it covers, what it checks)
+CHECKS = [
+    ("ORR-001", "error", r"duplicate .*id.*", "ids are unique: participants, classes, courses, sessions, classifications, ratings; heat ids within a session"),
+    ("ORR-002", "warning", r"id with a space", "ids have no spaces"),
+    ("ORR-003", "error", r"unknown participant.*", "every racer named anywhere is in participants (or, in a season, is a participant or a ref)"),
+    ("ORR-004", "error", r"unknown class", "every class named is in classes"),
+    ("ORR-005", "error", r"class missing .*", "when a file has several classes, every session says which"),
+    ("ORR-006", "error", r"unknown session|bracket names an unknown session|seeding from an unknown session|cut to an unknown session|advance to an unknown session",
+     "every session named (in a progression, bracket, seeding, cut or advance) is in the file"),
+    ("ORR-007", "error", r"unknown heat|by_heat names an unknown heat|dropped names a heat not in by_heat", "every heat named is in its session"),
+    ("ORR-008", "error", r"unknown course", "every course named is in courses"),
+    ("ORR-009", "error", r"unknown bracket", "every bracket named is in brackets"),
+    ("ORR-010", "error", r"unknown organization", "every organization named is in organizations"),
+    ("ORR-011", "error", r"supersedes an unknown classification", "a classification supersedes one that is in the file"),
+    ("ORR-012", "error", r"protest names a heat without its session", "a protest that names a heat also names its session"),
+    ("ORR-020", "warning", r"team without members", "a team entry lists its members"),
+    ("ORR-021", "error", r"stint member is not in the team", "each stint's racer is a member of the team"),
+    ("ORR-022", "error", r"stint ends before it starts", "a stint does not end before it starts"),
+    ("ORR-023", "error", r"stints overlap or are out of order", "stints do not overlap and are in lap order"),
+    ("ORR-024", "warning", r"gap between stints", "stints leave no laps uncovered"),
+    ("ORR-025", "error", r"stint past the last lap", "no stint runs past the entry's last lap"),
+    ("ORR-026", "warning", r"stint time does not match its laps", "a stint's time matches its laps"),
+    ("ORR-027", "error", r"pit stop after the last lap", "no pit stop comes after the entry's last lap"),
+    ("ORR-030", "warning", r"lap_count differs from number of laps", "lap_count matches the laps listed"),
+    ("ORR-031", "warning", r".* does not match the laps", "a best_N_consecutive mark matches the laps listed"),
+    ("ORR-032", "warning", r"points differ from by_heat", "points add up from by_heat, less dropped heats"),
+    ("ORR-033", "warning", r"racer twice in one heat", "a racer appears once in a heat"),
+    ("ORR-034", "warning", r"racer twice in one standings table", "a racer appears once in a standings table"),
+    ("ORR-035", "warning", r"racer twice in one classification", "a racer appears once in a classification"),
+    ("ORR-036", "warning", r"positions go backwards.*", "positions in an order never go backwards"),
+    ("ORR-037", "warning", r"position written as a decimal", "positions are whole numbers"),
+    ("ORR-040", "error", r"rating names an unknown round", "a season rating's after_round is a round of the season"),
+    ("ORR-041", "error", r"rating names an unknown class", "a rating's class is in classes"),
+    ("ORR-042", "error", r"rating dimension's parent is not a dimension", "a dimension's parent is another dimension of the same rating"),
+    ("ORR-043", "error", r"rating primary is not a dimension", "a rating's primary is one of its dimensions"),
+    ("ORR-044", "error", r"rating field names an unknown dimension", "strength-of-field figures name a dimension of the rating"),
+    ("ORR-045", "error", r"rating value for an unknown dimension", "each value is for a dimension the rating declares"),
+    ("ORR-046", "error", r"rating rank is larger than its pool", "a rank is not larger than the pool it is out of"),
+    ("ORR-047", "warning", r"racer twice in one rating", "a racer appears once in a rating table"),
+    ("ORR-050", "error", r"after_round names an unknown round|by_round/dropped names an unknown round",
+     "every round named in standings is a round of the season"),
+    ("ORR-051", "warning", r"points differ from by_round minus dropped", "season points add up from by_round, less dropped rounds"),
+    ("ORR-060", "error", r"racer entered twice", "a racer has one entry in an entries file"),
+    ("ORR-061", "error", r"entry names a racer who is not in the race file", "with its race file: each entry is one of the race's participants"),
+    ("ORR-062", "warning", r"paid_at on an entry that is not paid", "paid_at only on a paid entry"),
+    ("ORR-070", "warning", r"extension .* used but not declared in extensions", "an x- key a file declares extensions for is declared"),
+    ("ORR-071", "error", r"extension .* does not match its schema", "an x- value matches the schema its declaration gives"),
+]
+_CHECK_RX = [(code, re.compile(rx)) for code, _, rx, _ in CHECKS]
+
+
+def check_code(label):
+    """The ORR-NNN code of a check's label, or "" for a schema error."""
+    for code, rx in _CHECK_RX:
+        if rx.fullmatch(label):
+            return code
+    return ""
+
+
+def checks_markdown():
+    rows = ["| Code | Kind | Check |", "|---|---|---|"]
+    rows += [f"| {code} | {sev} | {text} |" for code, sev, _, text in CHECKS]
+    return "\n".join(rows)
+
+
 def load_validators():
     """Return {kind: validator} or a message saying why schema validation is off."""
     try:
@@ -37,7 +103,7 @@ def load_validators():
         return None, ("jsonschema is not installed: schema checks skipped, built-in checks only. "
                       "Install it with: pip install jsonschema")
     schemas = {}
-    for kind in ("race", "season"):
+    for kind in ("race", "season", "entries"):
         with open(os.path.join(SCHEMA_DIR, f"{kind}.schema.json"), encoding="utf-8") as f:
             schemas[kind] = json.load(f)
     try:
@@ -84,6 +150,8 @@ def schema_errors(validator, doc):
         if e.validator in ("additionalProperties", "unevaluatedProperties"):
             m = [k for k in re.findall(r"'([^']+)'", e.message) if k != "^x-"]
             label = f"unknown key {', '.join(m[:3])} at {general_path(e.absolute_path)}"
+            if "registration" in m:
+                msg = "registration goes in a separate entries file, never in the race file (see Entering and registration)"
         elif list(e.absolute_path)[:1] == ["extensions"] and "propertyNames" in e.absolute_schema_path:
             label = "extension name must start with x- at extensions"
         elif "propertyNames" in err.absolute_schema_path or "propertyNames" in e.absolute_schema_path:
@@ -485,9 +553,30 @@ def season_checks(doc):
 
 # ---------------------------------------------------------------------------------------------- driver
 
+def entries_checks(doc, race=None):
+    """An entries file on its own; with its race file, every entry must name one of the race's participants."""
+    errors, warnings = [], []
+    seen = set()
+    people = {p.get("id") for p in (race or {}).get("participants", []) or [] if isinstance(p, dict)}
+    for i, e in enumerate(doc.get("entries", []) or []):
+        if not isinstance(e, dict):
+            continue
+        pid = e.get("participant")
+        if pid in seen:
+            errors.append(("racer entered twice", f"entry {i}: {pid!r}"))
+        seen.add(pid)
+        if race is not None and pid not in people:
+            errors.append(("entry names a racer who is not in the race file", f"entry {i}: {pid!r}"))
+        if e.get("paid") is False and e.get("paid_at"):
+            warnings.append(("paid_at on an entry that is not paid", f"entry {i}: {pid!r}"))
+    return errors, warnings
+
+
 def file_kind(path, doc):
     if doc.get("kind") == "season" or path.endswith(".season.orr.json"):
         return "season"
+    if doc.get("kind") == "entries" or path.endswith(".entries.orr.json"):
+        return "entries"
     return "race"
 
 
@@ -533,19 +622,25 @@ def validate_doc(doc, kind, validators):
         return [("not a JSON object", "")], []
     if validators:
         errors += schema_errors(validators[kind], doc)
-    e2, w2 = (season_checks if kind == "season" else race_checks)(doc)
+    e2, w2 = {"season": season_checks, "entries": entries_checks}.get(kind, race_checks)(doc)
     e3, w3 = extension_checks(doc)
     return errors + e2 + e3, warnings + w2 + w3
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("files", nargs="+")
+    ap.add_argument("files", nargs="*")
+    ap.add_argument("--list-checks", action="store_true", help="print the checks beyond the schema, with their codes")
     ap.add_argument("--summary", action="store_true", help="also print the most common problems across files")
     ap.add_argument("--warnings", action="store_true", help="list each warning, not just the count")
     ap.add_argument("--quiet", action="store_true", help="one line per file")
     ap.add_argument("--max", type=int, default=MAX_SHOWN, help=f"errors shown per file (default {MAX_SHOWN})")
     args = ap.parse_args(argv)
+    if args.list_checks:
+        print(checks_markdown())
+        return 0
+    if not args.files:
+        ap.error("give one or more files")
 
     validators, why = load_validators()
     if why:
@@ -554,6 +649,7 @@ def main(argv=None):
     err_files, warn_files = Counter(), Counter()
     err_total = Counter()
     passed = 0
+    loaded, ok_paths = [], set()
     for path in args.files:
         try:
             with open(path, encoding="utf-8") as f:
@@ -562,6 +658,7 @@ def main(argv=None):
             print(f"FAIL {path}: cannot read: {ex}")
             err_files["unreadable"] += 1
             continue
+        loaded.append((path, doc))
         kind = file_kind(path, doc)
         errors, warnings = validate_doc(doc, kind, validators)
         for label in {lbl for lbl, _ in errors}:
@@ -572,20 +669,37 @@ def main(argv=None):
             warn_files[label] += 1
         status = "PASS" if not errors else "FAIL"
         passed += not errors
+        if not errors:
+            ok_paths.add(path)
         extra = f", {len(warnings)} warnings" if warnings else ""
         print(f"{status} {path} ({kind}): {len(errors)} errors{extra}")
         if args.quiet:
             continue
         for label, detail in errors[:args.max]:
-            print(f"    error: {detail if label in detail else label + ': ' + detail}")
+            code = check_code(label)
+            print(f"    error{' ' + code if code else ''}: {detail if label in detail else label + ': ' + detail}")
         if len(errors) > args.max:
             print(f"    ... {len(errors) - args.max} more errors")
         if args.warnings:
             for label, detail in warnings[:args.max]:
-                print(f"    warning: {detail if label in detail else label + ': ' + detail}")
+                code = check_code(label)
+                print(f"    warning{' ' + code if code else ''}: {detail if label in detail else label + ': ' + detail}")
             if len(warnings) > args.max:
                 print(f"    ... {len(warnings) - args.max} more warnings")
 
+    # an entries file checked together with its race file: every entry must be one of the race's racers
+    for epath, edoc in [(p, d) for p, d in loaded if file_kind(p, d) == "entries"]:
+        races = [d for p, d in loaded if file_kind(p, d) == "race" and (d.get("event") or {}).get("id") == edoc.get("event")]
+        if races:
+            errs, _ = entries_checks(edoc, races[0])
+            errs = [x for x in errs if x[0].startswith("entry names")]
+            if errs:
+                print(f"FAIL {epath} (entries, with its race file): {len(errs)} errors")
+                for label, detail in errs[:args.max]:
+                    print(f"    error {check_code(label)}: {label}: {detail}")
+                if epath in ok_paths:
+                    ok_paths.discard(epath)
+                    passed -= 1
     n = len(args.files)
     print(f"\n{passed} of {n} files pass")
     if args.summary and (err_files or warn_files):
