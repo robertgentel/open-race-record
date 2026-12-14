@@ -20,6 +20,10 @@ test("a split stores one old lap, current record remains standalone, both versio
   const bytes=await orr.writeHistory(edited);
   const files=unzipSync(bytes);
   assert.deepEqual(Object.keys(files).sort(),["collection.orr.json","history.orr.json","race.orr.json"]);
+  for (const bytes of Object.values(files)) {
+    const text = new TextDecoder().decode(bytes);
+    assert.equal(text, JSON.stringify(JSON.parse(text), null, 2) + "\n");
+  }
   assert.deepEqual(orr.read(files["race.orr.json"]),split);
   const restored=await orr.readHistory(bytes,{expectedHead:edited.head});
   assert.deepEqual(restored,edited);
@@ -88,6 +92,10 @@ test("season bundles attach history only to edited races and reuse the current r
   const zip=await orr.writeSeason({season,races,histories});
   const files=unzipSync(zip);
   assert.deepEqual(Object.keys(files).sort(),["collection.orr.json","races/1.history.orr.json","races/1.orr.json","races/2.orr.json","season.orr.json"]);
+  for (const bytes of Object.values(files)) {
+    const text = new TextDecoder().decode(bytes);
+    assert.equal(text, JSON.stringify(JSON.parse(text), null, 2) + "\n");
+  }
   const loaded=await orr.readSeason(zip);
   assert.deepEqual(loaded.histories,histories);
   assert.deepEqual(await orr.atRevision({...loaded.histories[0],record:loaded.races[0]},base.head),race);
@@ -113,4 +121,61 @@ test("a calculation selects exact revisions and omits the private change log",as
   assert.notEqual((await orr.selectRevisions(source)).content,prior.content);
   await assert.rejects(orr.selectRevisions(source,[...pins,...pins]),/Repeated/);
   await assert.rejects(orr.selectRevisions(source,[{...pins[0],revision:"bad"}]),/Unknown/);
+});
+
+test("an undo without lap metadata still checks the owner at the original array index", async () => {
+  const base = await orr.startHistory(race);
+  const corrected = await orr.appendRevision(base, split, meta(base));
+  const reassigned = structuredClone(split);
+  const [a, b] = reassigned.sessions[0].heats[0].entries;
+  [a.participant, b.participant] = [b.participant, a.participant];
+  const current = await orr.appendRevision(corrected, reassigned, {
+    ...meta(corrected), action: "correct", reason: "Transponders assigned to the wrong racers"
+  });
+  await assert.rejects(orr.undoRevision(current, corrected.head, meta(current)), /owner changed/);
+  assert.deepEqual(current.record, reassigned);
+});
+
+test("history checks the original format and the individual parts of a season identity", async () => {
+  const doc = {orr:"0.5", kind:"season", calendar:{id:"a/b",name:"Club"}, season:{id:"c"}, rounds:[]};
+  const base = await orr.startHistory(doc);
+  const other = {...doc, calendar:{...doc.calendar,id:"a"}, season:{id:"b/c"}};
+  await assert.rejects(orr.appendRevision(base, other, meta(base)), /identity/);
+  base.history.orr = "0.4";
+  await assert.rejects(orr.writeHistory(base), /original record/);
+});
+
+test("a season archive has one current race file per event ID", async () => {
+  const season = require("../examples/example-league-2026.season.orr.json");
+  await assert.rejects(orr.writeSeason({season, races:[race, split]}), /Repeated race ID/);
+  const files = unzipSync(await orr.writeSeason({season, races:[race]}));
+  const file = "collection.orr.json";
+  const manifest = JSON.parse(new TextDecoder().decode(files[file]));
+  const item = manifest.files.find(row => row.kind === "race");
+  const path = "races/another.orr.json";
+  files[path] = files[item.path];
+  manifest.files.push({...item, path});
+  files[file] = new TextEncoder().encode(JSON.stringify(manifest));
+  await assert.rejects(orr.readSeason(zipSync(files)), /Repeated race ID/);
+});
+
+test("classification replacements follow IDs in any order and cannot form a cycle", () => {
+  const row = {kind:"official", published:true, entries:[{participant:"a", position:1}]};
+  const doc = {...race, classifications:[
+    {...row, id:"new", supersedes:"old"}, {...row, id:"old"}
+  ]};
+  assert.equal(orr.validate(doc).valid, true);
+  const old = doc.classifications[1];
+  old.supersedes = "missing";
+  assert.throws(() => orr.write(doc), /Missing superseded classification/);
+  for (const id of ["old", "new"]) {
+    old.supersedes = id;
+    assert.throws(() => orr.write(doc), /Cyclic classification/);
+  }
+  const html = orr.renderHTML(doc);
+  assert.match(html, /No current result/);
+  assert.equal(html.match(/Superseded result/g).length, 2);
+  delete old.supersedes;
+  old.id = "new";
+  assert.throws(() => orr.write(doc), /Duplicate classification/);
 });

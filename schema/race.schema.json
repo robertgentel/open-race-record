@@ -1,13 +1,22 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/race.schema.json",
-  "title": "Open Race Record (ORR) 0.4: race file",
+  "title": "Open Race Record (ORR) 0.5: race file",
   "description": "One event: plan and results. See spec/orr.md. Keys starting with x- are extensions and allowed on every object.",
   "type": "object",
   "properties": {
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/ruling"
+      }
+    },
+    "stages": {
+      "$ref": "rules.schema.json#/$defs/stages"
+    },
     "orr": {
-      "type": "string",
-      "pattern": "^0\\.[0-9]+$"
+      "const": "0.5"
     },
     "kind": {
       "const": "race"
@@ -83,7 +92,7 @@
     },
     "extensions": {
       "type": "object",
-      "description": "Declares the x- extensions this file uses (ORR 0.4).",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
       "propertyNames": {
         "pattern": "^x-"
       },
@@ -140,6 +149,87 @@
   },
   "additionalProperties": false,
   "$defs": {
+    "ruling": {
+      "type": "object",
+      "required": [
+        "id",
+        "scope",
+        "by",
+        "decision",
+        "reason"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "rules.schema.json#/$defs/id"
+        },
+        "by": {
+          "$ref": "rules.schema.json#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
+        },
+        "decision": {
+          "$ref": "rules.schema.json#/$defs/text"
+        },
+        "reason": {
+          "$ref": "rules.schema.json#/$defs/text"
+        },
+        "source": {
+          "$ref": "rules.schema.json#/$defs/text"
+        },
+        "supersedes": {
+          "$ref": "rules.schema.json#/$defs/id"
+        },
+        "scope": {
+          "type": "object",
+          "minProperties": 1,
+          "properties": {
+            "whole": {
+              "const": true
+            },
+            "participant": {
+              "$ref": "#/$defs/id"
+            },
+            "class": {
+              "$ref": "#/$defs/id"
+            },
+            "session": {
+              "$ref": "#/$defs/id"
+            },
+            "heat": {
+              "$ref": "#/$defs/id"
+            },
+            "classification": {
+              "$ref": "#/$defs/id"
+            },
+            "series": {
+              "$ref": "#/$defs/id"
+            },
+            "round": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "dependentRequired": {
+            "heat": [
+              "session"
+            ]
+          },
+          "if": {
+            "required": [
+              "whole"
+            ]
+          },
+          "then": {
+            "maxProperties": 1
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
     "id": {
       "type": "string",
       "minLength": 1
@@ -164,7 +254,8 @@
     },
     "date": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
     },
     "seconds": {
       "type": "number",
@@ -1126,6 +1217,9 @@
     "session": {
       "type": "object",
       "properties": {
+        "rule_ref": {
+          "$ref": "rules.schema.json#/$defs/reference"
+        },
         "id": {
           "$ref": "#/$defs/id"
         },
@@ -1733,6 +1827,11 @@
     },
     "heat_entry": {
       "type": "object",
+      "properties": {
+        "attempt": {
+          "$ref": "rules.schema.json#/$defs/decision"
+        }
+      },
       "$ref": "#/$defs/entry_fields",
       "required": [],
       "patternProperties": {
@@ -2622,7 +2721,7 @@
     },
     "rating_dimension": {
       "type": "object",
-      "description": "One thing a rating system measures (ORR 0.4).",
+      "description": "One thing a rating system measures (ORR 0.5).",
       "required": [
         "key"
       ],
@@ -2729,7 +2828,7 @@
     },
     "rating": {
       "type": "object",
-      "description": "What a named rating system said about the racers, at a date (ORR 0.4). ORR never computes ratings.",
+      "description": "What a named rating system said about the racers, at a date (ORR 0.5). ORR never computes ratings.",
       "required": [
         "system",
         "entries"

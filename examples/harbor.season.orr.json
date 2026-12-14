@@ -1,0 +1,194 @@
+{
+  "orr": "0.5",
+  "kind": "season",
+  "calendar": {
+    "id": "harbor-nights",
+    "name": "Harbor Nights"
+  },
+  "season": {
+    "id": "winter-26",
+    "name": "Winter 2026–27",
+    "start": "2026-12-01",
+    "end": "2027-02-28"
+  },
+  "organizations": [
+    {
+      "id": "east",
+      "kind": "club",
+      "name": "East Pier Club"
+    },
+    {
+      "id": "west",
+      "kind": "club",
+      "name": "West Pier Club"
+    }
+  ],
+  "league": {
+    "id": "harbor",
+    "name": "Harbor League",
+    "operators": [
+      {
+        "org": "east",
+        "until": "2026-12-31"
+      },
+      {
+        "org": "west",
+        "from": "2027-01-01"
+      }
+    ]
+  },
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    }
+  ],
+  "participants": [
+    {
+      "id": "a",
+      "callsign": "Finch"
+    },
+    {
+      "id": "b",
+      "callsign": "Kite"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "name": "Opener",
+      "date": "2026-12-12",
+      "event": "harbor-dec",
+      "status": "run"
+    },
+    {
+      "id": "r2",
+      "name": "Dock Sprint",
+      "date": "2027-01-09",
+      "event": "harbor-jan",
+      "status": "run"
+    },
+    {
+      "id": "r3",
+      "name": "Invitational",
+      "date": "2027-02-06",
+      "event": "harbor-feb",
+      "status": "run"
+    }
+  ],
+  "scoring": {
+    "points": {
+      "from": "finish",
+      "by_position": [
+        3,
+        1
+      ]
+    }
+  },
+  "standings": [
+    {
+      "class": "open",
+      "after_round": "r3",
+      "published": true,
+      "entries": [
+        {
+          "participant": "a",
+          "position": 1,
+          "points": 7,
+          "by_round": {
+            "r1": 3,
+            "r2": 1,
+            "r3": 3
+          }
+        },
+        {
+          "participant": "b",
+          "position": 2,
+          "points": 5,
+          "by_round": {
+            "r1": 1,
+            "r2": 3,
+            "r3": 1
+          }
+        }
+      ]
+    }
+  ],
+  "series": [
+    {
+      "id": "cup",
+      "name": "Pier Cup",
+      "classes": [
+        "open"
+      ],
+      "rounds": [
+        {
+          "round": "r1"
+        },
+        {
+          "round": "r2",
+          "weight": 2
+        }
+      ],
+      "scoring": {
+        "points": {
+          "from": "finish",
+          "by_position": [
+            10,
+            6
+          ]
+        }
+      },
+      "standings": [
+        {
+          "class": "open",
+          "after_round": "r2",
+          "published": true,
+          "entries": [
+            {
+              "participant": "b",
+              "position": 1,
+              "points": 26,
+              "by_round": {
+                "r1": 6,
+                "r2": 20
+              }
+            },
+            {
+              "participant": "a",
+              "position": 2,
+              "points": 22,
+              "by_round": {
+                "r1": 10,
+                "r2": 12
+              }
+            }
+          ]
+        }
+      ],
+      "champions": [
+        {
+          "class": "open",
+          "participant": "b",
+          "source": "Pier Cup awards sheet"
+        }
+      ]
+    },
+    {
+      "id": "new-year",
+      "name": "New Year Series",
+      "rounds": [
+        {
+          "round": "r2"
+        },
+        {
+          "round": "r3"
+        }
+      ],
+      "uses": [
+        "cup"
+      ],
+      "note": "The Dock Sprint is open to everyone. The top two in the Pier Cup qualify for the Invitational. No points are awarded for the series."
+    }
+  ]
+}

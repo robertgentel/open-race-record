@@ -1,0 +1,152 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-draw",
+  "name": "Semifinals and a separate consolation final",
+  "version": "1",
+  "profile": "draw-v1",
+  "parameters": {
+    "heats": [
+      {
+        "id": "A",
+        "slots": [
+          {
+            "seed": 1
+          },
+          {
+            "seed": 4
+          },
+          {
+            "seed": 5
+          },
+          {
+            "seed": 8
+          }
+        ]
+      },
+      {
+        "id": "B",
+        "slots": [
+          {
+            "seed": 2
+          },
+          {
+            "seed": 3
+          },
+          {
+            "seed": 6
+          },
+          {
+            "seed": 7
+          }
+        ]
+      },
+      {
+        "id": "small",
+        "slots": [
+          {
+            "heat": "A",
+            "position": 3
+          },
+          {
+            "heat": "A",
+            "position": 4
+          },
+          {
+            "heat": "B",
+            "position": 3
+          },
+          {
+            "heat": "B",
+            "position": 4
+          }
+        ]
+      },
+      {
+        "id": "final",
+        "slots": [
+          {
+            "heat": "A",
+            "position": 1
+          },
+          {
+            "heat": "A",
+            "position": 2
+          },
+          {
+            "heat": "B",
+            "position": 1
+          },
+          {
+            "heat": "B",
+            "position": 2
+          }
+        ]
+      }
+    ]
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Advance only from confirmed places",
+      "input": {
+        "seeds": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g",
+          "h"
+        ],
+        "results": [
+          {
+            "id": "B",
+            "order": [
+              "g",
+              "c",
+              "b",
+              "f"
+            ]
+          },
+          {
+            "id": "A",
+            "order": [
+              "h",
+              "e",
+              "a",
+              "d"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "complete": false,
+        "ready": [
+          {
+            "id": "small",
+            "field": [
+              "a",
+              "d",
+              "b",
+              "f"
+            ]
+          },
+          {
+            "id": "final",
+            "field": [
+              "h",
+              "e",
+              "g",
+              "c"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

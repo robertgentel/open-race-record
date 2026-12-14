@@ -2,7 +2,24 @@
 
 Open Race Record versions, newest first.
 
-## 0.4.2 (draft)
+## 0.5.0 (unreleased)
+
+- Write new files with `"orr": "0.5"`. Read and preserve 0.4 files. The optional JavaScript
+  `upgrade` helper creates a separate 0.5 record. See [migration](spec/migration.md).
+- Identify a recurring calendar with `calendar`. Record a league and its operators separately.
+  Overlapping series share rounds and can keep independent rules, standings, ratings and titles.
+- Record attributed rulings with explicit scope. Keep original observations and published
+  results alongside alternative interpretations and reversible revision histories.
+- Reference rule editions by ID, version and fingerprint. Include the exact editions in season ZIPs.
+  The 31 documented profiles include worked tests. Scoring runs in the consuming application.
+- Switch between a rendered preview and formatted JSON in the demo and standalone viewer.
+  Use two-space indentation in examples, documentation and the JSON files inside new archives.
+- Use JavaScript for the validator, file writer, measure lookup and repository checks.
+  The `orr-validate` command ships with the package. `inspect` reports warnings.
+  Invalid dates and broken local references now fail validation.
+- Add guides, checks for cross-references and a clean package installation test.
+
+## 0.4.2
 
 - Prepare the first npm package with the viewer, schemas, JSON helpers, extension declarations
   and checked season ZIPs. Files still use `"orr": "0.4"`.

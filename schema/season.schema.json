@@ -1,18 +1,170 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/season.schema.json",
-  "title": "Open Race Record (ORR) 0.4: season file",
+  "title": "Open Race Record (ORR) 0.5: season file",
   "description": "A series season: calendar, scoring rule, standings and champions. See spec/orr.md, Seasons.",
   "type": "object",
   "properties": {
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/ruling"
+      }
+    },
+    "league": {
+      "description": "The ongoing competition. Operators refer to organizations in this file.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "url": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "#/$defs/note"
+        },
+        "operators": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "org"
+            ],
+            "properties": {
+              "org": {
+                "$ref": "#/$defs/id"
+              },
+              "from": {
+                "$ref": "#/$defs/date"
+              },
+              "until": {
+                "$ref": "#/$defs/date"
+              },
+              "note": {
+                "$ref": "#/$defs/note"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "series": {
+      "description": "Named series within this season. Each selects rounds from the shared calendar.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "rounds"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "note": {
+            "$ref": "#/$defs/note"
+          },
+          "url": {
+            "$ref": "#/$defs/text"
+          },
+          "classes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "uses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "round"
+              ],
+              "properties": {
+                "round": {
+                  "$ref": "#/$defs/id"
+                },
+                "weight": {
+                  "$ref": "#/properties/rounds/items/properties/weight"
+                },
+                "must_count": {
+                  "$ref": "#/properties/rounds/items/properties/must_count"
+                }
+              },
+              "patternProperties": {
+                "^x-": true
+              },
+              "additionalProperties": false
+            }
+          },
+          "rule_ref": {
+            "$ref": "rules.schema.json#/$defs/reference"
+          },
+          "scoring": {
+            "$ref": "#/properties/scoring"
+          },
+          "standings": {
+            "$ref": "#/properties/standings"
+          },
+          "ratings": {
+            "$ref": "#/properties/ratings"
+          },
+          "champions": {
+            "$ref": "#/properties/champions"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "stages": {
+      "$ref": "rules.schema.json#/$defs/stages"
+    },
+    "rule_ref": {
+      "$ref": "rules.schema.json#/$defs/reference"
+    },
     "orr": {
-      "type": "string",
-      "pattern": "^0\\.[0-9]+$"
+      "const": "0.5"
     },
     "kind": {
       "const": "season"
     },
-    "series": {
+    "calendar": {
       "type": "object",
       "properties": {
         "id": {
@@ -128,19 +280,40 @@
             "type": "number",
             "minimum": 0
           },
-          "x-ore-results": {
+          "results": {
             "type": "array",
             "minItems": 1,
             "items": {
               "type": "object",
-              "required": ["class"],
+              "required": [
+                "class"
+              ],
               "properties": {
-                "class": {"$ref": "#/$defs/id"},
-                "source_class": {"$ref": "#/$defs/id"},
-                "session": {"$ref": "#/$defs/id"},
-                "classification": {"$ref": "#/$defs/id"}
+                "class": {
+                  "$ref": "#/$defs/id"
+                },
+                "source_class": {
+                  "$ref": "#/$defs/id"
+                },
+                "session": {
+                  "$ref": "#/$defs/id"
+                },
+                "classification": {
+                  "$ref": "#/$defs/id"
+                }
               },
-              "oneOf": [{"required": ["session"]}, {"required": ["classification"]}],
+              "oneOf": [
+                {
+                  "required": [
+                    "session"
+                  ]
+                },
+                {
+                  "required": [
+                    "classification"
+                  ]
+                }
+              ],
               "additionalProperties": false
             }
           },
@@ -170,20 +343,39 @@
         "points": {
           "type": "object",
           "properties": {
-            "x-ore-field-points": {
+            "field_points": {
               "type": "object",
-              "required": ["participation", "per_beaten", "podium"],
+              "required": [
+                "participation",
+                "per_beaten",
+                "podium"
+              ],
               "properties": {
-                "participation": {"type": "number"},
-                "per_beaten": {"type": "number"},
-                "podium": {"type": "array", "items": {"type": "number"}}
+                "participation": {
+                  "type": "number"
+                },
+                "per_beaten": {
+                  "type": "number"
+                },
+                "podium": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  }
+                }
               },
               "additionalProperties": false
             },
-            "x-ore-use-position": {
+            "use_position": {
               "type": "array",
               "uniqueItems": true,
-              "items": {"enum": ["dns", "dnf", "dq"]}
+              "items": {
+                "enum": [
+                  "dns",
+                  "dnf",
+                  "dq"
+                ]
+              }
             },
             "by_position": {
               "type": "array",
@@ -217,11 +409,57 @@
           },
           "not": {
             "anyOf": [
-              {"required": ["x-ore-field-points", "by_position"]},
-              {"required": ["x-ore-field-points", "beyond"]},
-              {"required": ["x-ore-use-position", "dns"], "properties": {"x-ore-use-position": {"contains": {"const": "dns"}}}},
-              {"required": ["x-ore-use-position", "dnf"], "properties": {"x-ore-use-position": {"contains": {"const": "dnf"}}}},
-              {"required": ["x-ore-use-position", "dq"], "properties": {"x-ore-use-position": {"contains": {"const": "dq"}}}}
+              {
+                "required": [
+                  "field_points",
+                  "by_position"
+                ]
+              },
+              {
+                "required": [
+                  "field_points",
+                  "beyond"
+                ]
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dns"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dns"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dnf"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dnf"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dq"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dq"
+                    }
+                  }
+                }
+              }
             ]
           },
           "patternProperties": {
@@ -265,13 +503,29 @@
             "of": {
               "$ref": "#/$defs/text"
             },
-            "x-ore-drop-fraction": {
+            "drop_fraction": {
               "type": "object",
-              "required": ["numerator", "denominator", "rounding"],
+              "required": [
+                "numerator",
+                "denominator",
+                "rounding"
+              ],
               "properties": {
-                "numerator": {"type": "integer", "minimum": 0},
-                "denominator": {"type": "integer", "minimum": 1},
-                "rounding": {"enum": ["floor", "round", "ceil"]}
+                "numerator": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "denominator": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rounding": {
+                  "enum": [
+                    "floor",
+                    "round",
+                    "ceil"
+                  ]
+                }
               },
               "additionalProperties": false
             },
@@ -293,8 +547,18 @@
           },
           "not": {
             "anyOf": [
-              {"required": ["x-ore-drop-fraction", "best"]},
-              {"required": ["x-ore-drop-fraction", "drop_worst"]}
+              {
+                "required": [
+                  "drop_fraction",
+                  "best"
+                ]
+              },
+              {
+                "required": [
+                  "drop_fraction",
+                  "drop_worst"
+                ]
+              }
             ]
           },
           "patternProperties": {
@@ -544,7 +808,7 @@
     },
     "extensions": {
       "type": "object",
-      "description": "Declares the x- extensions this file uses (ORR 0.4).",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
       "propertyNames": {
         "pattern": "^x-"
       },
@@ -594,7 +858,7 @@
   "required": [
     "orr",
     "kind",
-    "series",
+    "calendar",
     "season",
     "rounds"
   ],
@@ -632,11 +896,12 @@
     },
     "date": {
       "type": "string",
-      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
     },
     "rating": {
       "type": "object",
-      "description": "What a named rating system said about the racers, at a date (ORR 0.4). ORR never computes ratings.",
+      "description": "What a named rating system said about the racers, at a date (ORR 0.5). ORR never computes ratings.",
       "required": [
         "system",
         "entries"
@@ -772,7 +1037,7 @@
     },
     "rating_dimension": {
       "type": "object",
-      "description": "One thing a rating system measures (ORR 0.4).",
+      "description": "One thing a rating system measures (ORR 0.5).",
       "required": [
         "key"
       ],

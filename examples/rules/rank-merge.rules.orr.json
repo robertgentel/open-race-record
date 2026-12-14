@@ -1,0 +1,111 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-rank-merge",
+  "version": "1",
+  "name": "Two layouts by published place",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "rank-merge-v1",
+  "parameters": {
+    "priority": [
+      "red",
+      "blue"
+    ]
+  },
+  "tests": [
+    {
+      "name": "Duplicate at first must not pull another racer forward",
+      "input": {
+        "boards": [
+          {
+            "id": "blue",
+            "entries": [
+              {
+                "ref": "club:a",
+                "position": 1
+              },
+              {
+                "ref": "club:c",
+                "position": 2
+              },
+              {
+                "ref": "club:d",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "id": "red",
+            "entries": [
+              {
+                "ref": "club:a",
+                "position": 1
+              },
+              {
+                "ref": "club:b",
+                "position": 2
+              },
+              {
+                "ref": "club:e",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "order": [
+          "club:a",
+          "club:b",
+          "club:c",
+          "club:e",
+          "club:d"
+        ]
+      }
+    },
+    {
+      "name": "Keep source gaps",
+      "input": {
+        "boards": [
+          {
+            "id": "red",
+            "entries": [
+              {
+                "ref": "club:a",
+                "position": 1
+              },
+              {
+                "ref": "club:b",
+                "position": 4
+              }
+            ]
+          },
+          {
+            "id": "blue",
+            "entries": [
+              {
+                "ref": "club:c",
+                "position": 2
+              },
+              {
+                "ref": "club:d",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "order": [
+          "club:a",
+          "club:c",
+          "club:d",
+          "club:b"
+        ]
+      }
+    }
+  ]
+}

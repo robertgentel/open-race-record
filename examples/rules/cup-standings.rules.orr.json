@@ -1,0 +1,114 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-cup-standings",
+  "name": "One result per region",
+  "version": "1",
+  "profile": "cup-standings-v1",
+  "parameters": {
+    "best": 3,
+    "tie_places": 3
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "An unused region separates equal totals",
+      "input": {
+        "events": [
+          {
+            "id": "r1",
+            "group": "north",
+            "size": 20,
+            "awards": [
+              {
+                "ref": "club:a",
+                "points": 12
+              },
+              {
+                "ref": "club:b",
+                "points": 9
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "group": "north",
+            "size": 20,
+            "awards": [
+              {
+                "ref": "club:a",
+                "points": 11
+              },
+              {
+                "ref": "club:b",
+                "points": 12
+              }
+            ]
+          },
+          {
+            "id": "r3",
+            "group": "west",
+            "size": 20,
+            "awards": [
+              {
+                "ref": "club:a",
+                "points": 8
+              },
+              {
+                "ref": "club:b",
+                "points": 8
+              }
+            ]
+          },
+          {
+            "id": "r4",
+            "group": "east",
+            "size": 20,
+            "awards": [
+              {
+                "ref": "club:a",
+                "points": 10
+              },
+              {
+                "ref": "club:b",
+                "points": 10
+              }
+            ]
+          },
+          {
+            "id": "r5",
+            "group": "south",
+            "size": 20,
+            "awards": [
+              {
+                "ref": "club:a",
+                "points": 4
+              },
+              {
+                "ref": "club:b",
+                "points": 5
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "ref": "club:b",
+            "position": 1,
+            "points": 30
+          },
+          {
+            "ref": "club:a",
+            "position": 2,
+            "points": 30
+          }
+        ]
+      }
+    }
+  ]
+}

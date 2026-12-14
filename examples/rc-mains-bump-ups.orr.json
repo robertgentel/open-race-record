@@ -1,1637 +1,1637 @@
 {
- "orr": "0.4",
- "kind": "race",
- "event": {
-  "id": "example-rc-buggy-cup-2026",
-  "name": "Example RC Buggy Cup 2026",
-  "date": "2026-07-04",
-  "sport": "rc-car",
-  "organizer": "Example RC Club (fictional)",
-  "country": "PT",
-  "sources": [
-   {
-    "url": "https://example.org/rc/buggy-cup-2026",
-    "note": "fictional event, written to show ORR"
-   }
+  "orr": "0.5",
+  "kind": "race",
+  "event": {
+    "id": "example-rc-buggy-cup-2026",
+    "name": "Example RC Buggy Cup 2026",
+    "date": "2026-07-04",
+    "sport": "rc-car",
+    "organizer": "Example RC Club (fictional)",
+    "country": "PT",
+    "sources": [
+      {
+        "url": "https://example.org/rc/buggy-cup-2026",
+        "note": "fictional event, written to show ORR"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "d1",
+      "name": "Mara Lind",
+      "number": "11",
+      "country": "SE",
+      "vehicle": "1:10 electric buggy",
+      "orgs": {
+        "constructor": "o1",
+        "team": "o3"
+      },
+      "equipment": {
+        "chassis": {
+          "brand": "Example Electrics",
+          "model": "E7",
+          "org": "o1"
+        },
+        "tyres": {
+          "brand": "Grip Co",
+          "spec": "clay compound"
+        }
+      }
+    },
+    {
+      "id": "d2",
+      "name": "Pedro Alves",
+      "number": "12",
+      "country": "PT",
+      "vehicle": "1:10 electric buggy",
+      "orgs": {
+        "constructor": "o2"
+      },
+      "equipment": {
+        "chassis": {
+          "brand": "Kestrel",
+          "model": "K2",
+          "org": "o2"
+        },
+        "tyres": {
+          "brand": "Grip Co",
+          "spec": "clay compound"
+        }
+      }
+    },
+    {
+      "id": "d3",
+      "name": "Kenji Sato",
+      "number": "13",
+      "country": "JP",
+      "vehicle": "1:10 electric buggy",
+      "orgs": {
+        "constructor": "o1"
+      },
+      "equipment": {
+        "chassis": {
+          "brand": "Example Electrics",
+          "model": "E7",
+          "org": "o1"
+        },
+        "tyres": {
+          "brand": "Grip Co",
+          "spec": "clay compound"
+        }
+      }
+    },
+    {
+      "id": "d4",
+      "name": "Olga Petrova",
+      "number": "14",
+      "country": "BG",
+      "vehicle": "1:10 electric buggy",
+      "aliases": [
+        {
+          "name": "Olga Petrowa",
+          "where": "A-main results sheet"
+        }
+      ],
+      "orgs": {
+        "constructor": "o2"
+      },
+      "equipment": {
+        "chassis": {
+          "brand": "Kestrel",
+          "model": "K2",
+          "org": "o2"
+        },
+        "tyres": {
+          "brand": "Grip Co",
+          "spec": "clay compound"
+        }
+      }
+    },
+    {
+      "id": "d5",
+      "name": "Ben Carter",
+      "number": "15",
+      "country": "US",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d6",
+      "name": "Ines Duarte",
+      "number": "16",
+      "country": "PT",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d7",
+      "name": "Rafael Gomez",
+      "number": "17",
+      "country": "ES",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d8",
+      "name": "Chloe Martin",
+      "number": "18",
+      "country": "FR",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d9",
+      "name": "Hugo Weber",
+      "number": "19",
+      "country": "DE",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d10",
+      "name": "Lena Fischer",
+      "number": "20",
+      "country": "DE",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d11",
+      "name": "Omar Haddad",
+      "number": "21",
+      "country": "JO",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d12",
+      "name": "Nina Kowalski",
+      "number": "22",
+      "country": "PL",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d13",
+      "name": "Felix Braun",
+      "number": "23",
+      "country": "AT",
+      "vehicle": "1:10 electric buggy"
+    },
+    {
+      "id": "d14",
+      "name": "Ada Okafor",
+      "number": "24",
+      "country": "NG",
+      "vehicle": "1:10 electric buggy"
+    }
+  ],
+  "classes": [
+    {
+      "id": "buggy",
+      "name": "1:10 2WD Buggy"
+    }
+  ],
+  "courses": [
+    {
+      "id": "track",
+      "name": "Club track",
+      "length_m": 285
+    }
+  ],
+  "rules": {
+    "classification": "A-main points order, then B-main places 3-6, then C-main places 3-4; a bumped driver is placed by their result in the higher main"
+  },
+  "brackets": [
+    {
+      "id": "mains",
+      "name": "Mains ladder",
+      "class": "buggy",
+      "type": "mains",
+      "sessions": [
+        "c-main",
+        "b-main",
+        "a-main"
+      ],
+      "rules": {
+        "run_order": "lowest first",
+        "seed_from": "q",
+        "fill": "seeds 1-6 in the A-main, 7-10 in the B-main, 11-14 in the C-main; two bump-ups into each higher main"
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "q",
+      "name": "Qualifying",
+      "kind": "qualifying",
+      "class": "buggy",
+      "course": "track",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "laps_then_time",
+        "time_limit_s": 300,
+        "combine": {
+          "how": "best"
+        },
+        "note": "4 rounds of 5 minutes; the best round counts; round heats not published"
+      },
+      "standings": [
+        {
+          "participant": "d1",
+          "position": 1,
+          "marks": {
+            "laps_then_time": {
+              "laps": 18,
+              "time": 281.0
+            }
+          },
+          "as_published": {
+            "Result": "18L-04:41.00"
+          }
+        },
+        {
+          "participant": "d2",
+          "position": 2,
+          "marks": {
+            "laps_then_time": {
+              "laps": 18,
+              "time": 284.47
+            }
+          },
+          "as_published": {
+            "Result": "18L-04:44.47"
+          }
+        },
+        {
+          "participant": "d3",
+          "position": 3,
+          "marks": {
+            "laps_then_time": {
+              "laps": 18,
+              "time": 287.94
+            }
+          },
+          "as_published": {
+            "Result": "18L-04:47.94"
+          }
+        },
+        {
+          "participant": "d4",
+          "position": 4,
+          "marks": {
+            "laps_then_time": {
+              "laps": 18,
+              "time": 291.41
+            }
+          },
+          "as_published": {
+            "Result": "18L-04:51.41"
+          }
+        },
+        {
+          "participant": "d5",
+          "position": 5,
+          "marks": {
+            "laps_then_time": {
+              "laps": 17,
+              "time": 283.0
+            }
+          },
+          "as_published": {
+            "Result": "17L-04:43.00"
+          }
+        },
+        {
+          "participant": "d6",
+          "position": 6,
+          "marks": {
+            "laps_then_time": {
+              "laps": 17,
+              "time": 286.3
+            }
+          },
+          "as_published": {
+            "Result": "17L-04:46.30"
+          }
+        },
+        {
+          "participant": "d7",
+          "position": 7,
+          "marks": {
+            "laps_then_time": {
+              "laps": 17,
+              "time": 289.6
+            }
+          },
+          "as_published": {
+            "Result": "17L-04:49.60"
+          }
+        },
+        {
+          "participant": "d8",
+          "position": 8,
+          "marks": {
+            "laps_then_time": {
+              "laps": 17,
+              "time": 292.9
+            }
+          },
+          "as_published": {
+            "Result": "17L-04:52.90"
+          }
+        },
+        {
+          "participant": "d9",
+          "position": 9,
+          "marks": {
+            "laps_then_time": {
+              "laps": 16,
+              "time": 283.0
+            }
+          },
+          "as_published": {
+            "Result": "16L-04:43.00"
+          }
+        },
+        {
+          "participant": "d10",
+          "position": 10,
+          "marks": {
+            "laps_then_time": {
+              "laps": 16,
+              "time": 286.3
+            }
+          },
+          "as_published": {
+            "Result": "16L-04:46.30"
+          }
+        },
+        {
+          "participant": "d11",
+          "position": 11,
+          "marks": {
+            "laps_then_time": {
+              "laps": 16,
+              "time": 289.6
+            }
+          },
+          "as_published": {
+            "Result": "16L-04:49.60"
+          }
+        },
+        {
+          "participant": "d12",
+          "position": 12,
+          "marks": {
+            "laps_then_time": {
+              "laps": 16,
+              "time": 292.9
+            }
+          },
+          "as_published": {
+            "Result": "16L-04:52.90"
+          }
+        },
+        {
+          "participant": "d13",
+          "position": 13,
+          "marks": {
+            "laps_then_time": {
+              "laps": 15,
+              "time": 283.0
+            }
+          },
+          "as_published": {
+            "Result": "15L-04:43.00"
+          }
+        },
+        {
+          "participant": "d14",
+          "position": 14,
+          "marks": {
+            "laps_then_time": {
+              "laps": 15,
+              "time": 286.3
+            }
+          },
+          "as_published": {
+            "Result": "15L-04:46.30"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c-main",
+      "name": "C-Main",
+      "kind": "main",
+      "class": "buggy",
+      "course": "track",
+      "bracket": "mains",
+      "status": "run",
+      "format": {
+        "type": "mains",
+        "measure": "laps_then_time",
+        "time_limit_s": 300
+      },
+      "rules": {
+        "seeds": {
+          "from": "q",
+          "positions": [
+            11,
+            14
+          ]
+        },
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "b-main",
+            "reason": "bump-up",
+            "start": "back of the grid"
+          }
+        ]
+      },
+      "heats": [
+        {
+          "id": "c1",
+          "name": "C-Main",
+          "entries": [
+            {
+              "participant": "d12",
+              "position": 1,
+              "status": "finished",
+              "start": 2,
+              "lap_count": 18,
+              "total_time": 298.01,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 298.01
+                },
+                "best_lap": 15.932
+              }
+            },
+            {
+              "participant": "d11",
+              "position": 2,
+              "status": "finished",
+              "start": 1,
+              "lap_count": 18,
+              "total_time": 300.968,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 300.968
+                },
+                "best_lap": 15.708
+              }
+            },
+            {
+              "participant": "d14",
+              "position": 3,
+              "status": "finished",
+              "start": 4,
+              "lap_count": 18,
+              "total_time": 301.831,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 301.831
+                },
+                "best_lap": 15.973
+              }
+            },
+            {
+              "participant": "d13",
+              "position": 4,
+              "status": "finished",
+              "start": 3,
+              "lap_count": 18,
+              "total_time": 305.046,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 305.046
+                },
+                "best_lap": 16.063
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "b-main",
+      "name": "B-Main",
+      "kind": "main",
+      "class": "buggy",
+      "course": "track",
+      "bracket": "mains",
+      "status": "run",
+      "format": {
+        "type": "mains",
+        "measure": "laps_then_time",
+        "time_limit_s": 300
+      },
+      "rules": {
+        "seeds": {
+          "from": "q",
+          "positions": [
+            7,
+            10
+          ]
+        },
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "a-main",
+            "reason": "bump-up",
+            "start": "back of the grid"
+          }
+        ]
+      },
+      "heats": [
+        {
+          "id": "b1",
+          "name": "B-Main",
+          "entries": [
+            {
+              "participant": "d7",
+              "position": 1,
+              "status": "finished",
+              "start": 1,
+              "lap_count": 18,
+              "total_time": 298.077,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 298.077
+                },
+                "best_lap": 15.699
+              }
+            },
+            {
+              "participant": "d12",
+              "position": 2,
+              "status": "finished",
+              "start": 5,
+              "lap_count": 18,
+              "total_time": 299.952,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 299.952
+                },
+                "best_lap": 15.944
+              }
+            },
+            {
+              "participant": "d9",
+              "position": 3,
+              "status": "finished",
+              "start": 3,
+              "lap_count": 18,
+              "total_time": 302.896,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 302.896
+                },
+                "best_lap": 15.831
+              }
+            },
+            {
+              "participant": "d8",
+              "position": 4,
+              "status": "finished",
+              "start": 2,
+              "lap_count": 18,
+              "total_time": 304.439,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 304.439
+                },
+                "best_lap": 15.859
+              }
+            },
+            {
+              "participant": "d11",
+              "position": 5,
+              "status": "finished",
+              "start": 6,
+              "lap_count": 17,
+              "total_time": 305.786,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 305.786
+                },
+                "best_lap": 16.293
+              }
+            },
+            {
+              "participant": "d10",
+              "position": 6,
+              "status": "finished",
+              "start": 4,
+              "lap_count": 17,
+              "total_time": 307.596,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 307.596
+                },
+                "best_lap": 16.097
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a-main",
+      "name": "A-Main (triple)",
+      "kind": "final",
+      "class": "buggy",
+      "course": "track",
+      "bracket": "mains",
+      "status": "run",
+      "format": {
+        "type": "mains",
+        "measure": "points",
+        "time_limit_s": 300,
+        "combine": {
+          "how": "sum",
+          "count": 2
+        }
+      },
+      "rules": {
+        "seeds": {
+          "from": "q",
+          "positions": [
+            1,
+            6
+          ]
+        },
+        "repeat": {
+          "count": 3,
+          "score": {
+            "points": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "best_of": 2
+          }
+        },
+        "rank": [
+          "points",
+          "best single result",
+          "qualifying position"
+        ]
+      },
+      "heats": [
+        {
+          "id": "a1",
+          "name": "A-Main, leg 1",
+          "entries": [
+            {
+              "participant": "d1",
+              "position": 1,
+              "status": "finished",
+              "start": 1,
+              "lap_count": 18,
+              "total_time": 298.94,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 298.94
+                },
+                "best_lap": 15.617
+              }
+            },
+            {
+              "participant": "d2",
+              "position": 2,
+              "status": "finished",
+              "start": 2,
+              "lap_count": 18,
+              "total_time": 301.273,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 301.273
+                },
+                "best_lap": 16.066
+              }
+            },
+            {
+              "participant": "d4",
+              "position": 3,
+              "status": "finished",
+              "start": 4,
+              "lap_count": 18,
+              "total_time": 302.681,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 302.681
+                },
+                "best_lap": 16.086
+              }
+            },
+            {
+              "participant": "d3",
+              "position": 4,
+              "status": "finished",
+              "start": 3,
+              "lap_count": 18,
+              "total_time": 303.836,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 303.836
+                },
+                "best_lap": 15.766
+              }
+            },
+            {
+              "participant": "d12",
+              "position": 5,
+              "status": "finished",
+              "start": 8,
+              "lap_count": 17,
+              "total_time": 306.293,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 306.293
+                },
+                "best_lap": 16.184
+              }
+            },
+            {
+              "participant": "d5",
+              "position": 6,
+              "status": "finished",
+              "start": 5,
+              "lap_count": 17,
+              "total_time": 307.685,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 307.685
+                },
+                "best_lap": 16.017
+              }
+            },
+            {
+              "participant": "d7",
+              "position": 7,
+              "status": "finished",
+              "start": 7,
+              "lap_count": 17,
+              "total_time": 309.345,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 309.345
+                },
+                "best_lap": 16.266
+              }
+            },
+            {
+              "participant": "d6",
+              "position": 8,
+              "status": "dns",
+              "start": 6,
+              "note": "listed on the grid, did not start"
+            }
+          ],
+          "run": 1
+        },
+        {
+          "id": "a2",
+          "name": "A-Main, leg 2",
+          "entries": [
+            {
+              "participant": "d2",
+              "position": 1,
+              "status": "finished",
+              "start": 2,
+              "lap_count": 18,
+              "total_time": 298.561,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 298.561
+                },
+                "best_lap": 16.017
+              }
+            },
+            {
+              "participant": "d1",
+              "position": 2,
+              "status": "finished",
+              "start": 1,
+              "lap_count": 18,
+              "total_time": 300.579,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 300.579
+                },
+                "best_lap": 15.856
+              }
+            },
+            {
+              "participant": "d3",
+              "position": 3,
+              "status": "finished",
+              "start": 3,
+              "lap_count": 18,
+              "total_time": 302.45,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 302.45
+                },
+                "best_lap": 16.025
+              }
+            },
+            {
+              "participant": "d4",
+              "position": 4,
+              "status": "finished",
+              "start": 4,
+              "lap_count": 18,
+              "total_time": 304.286,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 304.286
+                },
+                "best_lap": 15.951
+              }
+            },
+            {
+              "participant": "d5",
+              "position": 5,
+              "status": "finished",
+              "start": 5,
+              "lap_count": 17,
+              "total_time": 306.996,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 306.996
+                },
+                "best_lap": 16.318
+              }
+            },
+            {
+              "participant": "d12",
+              "position": 6,
+              "status": "finished",
+              "start": 8,
+              "lap_count": 17,
+              "total_time": 308.66,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 308.66
+                },
+                "best_lap": 16.443
+              }
+            },
+            {
+              "participant": "d7",
+              "position": 7,
+              "status": "finished",
+              "start": 7,
+              "lap_count": 17,
+              "total_time": 309.773,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 309.773
+                },
+                "best_lap": 16.172
+              }
+            },
+            {
+              "participant": "d6",
+              "position": 8,
+              "status": "dns",
+              "start": 6,
+              "note": "listed on the grid, did not start"
+            }
+          ],
+          "run": 2
+        },
+        {
+          "id": "a3",
+          "name": "A-Main, leg 3",
+          "entries": [
+            {
+              "participant": "d1",
+              "position": 1,
+              "status": "finished",
+              "start": 1,
+              "lap_count": 18,
+              "total_time": 298.334,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 298.334
+                },
+                "best_lap": 15.628
+              }
+            },
+            {
+              "participant": "d3",
+              "position": 2,
+              "status": "finished",
+              "start": 3,
+              "lap_count": 18,
+              "total_time": 300.949,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 300.949
+                },
+                "best_lap": 15.92
+              }
+            },
+            {
+              "participant": "d2",
+              "position": 3,
+              "status": "finished",
+              "start": 2,
+              "lap_count": 18,
+              "total_time": 302.97,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 302.97
+                },
+                "best_lap": 15.835
+              }
+            },
+            {
+              "participant": "d5",
+              "position": 4,
+              "status": "finished",
+              "start": 5,
+              "lap_count": 18,
+              "total_time": 305.037,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 18,
+                  "time": 305.037
+                },
+                "best_lap": 16.259
+              }
+            },
+            {
+              "participant": "d4",
+              "position": 5,
+              "status": "finished",
+              "start": 4,
+              "lap_count": 17,
+              "total_time": 305.501,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 305.501
+                },
+                "best_lap": 15.924
+              }
+            },
+            {
+              "participant": "d7",
+              "position": 6,
+              "status": "finished",
+              "start": 7,
+              "lap_count": 17,
+              "total_time": 308.765,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 308.765
+                },
+                "best_lap": 16.268
+              }
+            },
+            {
+              "participant": "d12",
+              "position": 7,
+              "status": "finished",
+              "start": 8,
+              "lap_count": 17,
+              "total_time": 310.771,
+              "marks": {
+                "laps_then_time": {
+                  "laps": 17,
+                  "time": 310.771
+                },
+                "best_lap": 16.319
+              }
+            },
+            {
+              "participant": "d6",
+              "position": 8,
+              "status": "dns",
+              "start": 6,
+              "note": "listed on the grid, did not start"
+            }
+          ],
+          "run": 3
+        }
+      ],
+      "standings": [
+        {
+          "participant": "d1",
+          "position": 1,
+          "points": 20,
+          "by_heat": {
+            "a1": 10,
+            "a2": 8,
+            "a3": 10
+          },
+          "dropped": [
+            "a2"
+          ]
+        },
+        {
+          "participant": "d2",
+          "position": 2,
+          "points": 18,
+          "by_heat": {
+            "a1": 8,
+            "a2": 10,
+            "a3": 6
+          },
+          "dropped": [
+            "a3"
+          ]
+        },
+        {
+          "participant": "d3",
+          "position": 3,
+          "points": 14,
+          "by_heat": {
+            "a1": 5,
+            "a2": 6,
+            "a3": 8
+          },
+          "dropped": [
+            "a1"
+          ]
+        },
+        {
+          "participant": "d4",
+          "position": 4,
+          "points": 11,
+          "by_heat": {
+            "a1": 6,
+            "a2": 5,
+            "a3": 4
+          },
+          "dropped": [
+            "a3"
+          ]
+        },
+        {
+          "participant": "d5",
+          "position": 5,
+          "points": 9,
+          "by_heat": {
+            "a1": 3,
+            "a2": 4,
+            "a3": 5
+          },
+          "dropped": [
+            "a1"
+          ]
+        },
+        {
+          "participant": "d12",
+          "position": 6,
+          "points": 7,
+          "by_heat": {
+            "a1": 4,
+            "a2": 3,
+            "a3": 2
+          },
+          "dropped": [
+            "a3"
+          ]
+        },
+        {
+          "participant": "d7",
+          "position": 7,
+          "points": 5,
+          "by_heat": {
+            "a1": 2,
+            "a2": 2,
+            "a3": 3
+          },
+          "dropped": [
+            "a1"
+          ]
+        },
+        {
+          "participant": "d6",
+          "position": 8,
+          "points": 0,
+          "by_heat": {
+            "a1": 0,
+            "a2": 0,
+            "a3": 0
+          },
+          "dropped": [
+            "a1"
+          ],
+          "status": "dns",
+          "note": "on the A-main grid from qualifying, did not start any leg (left the event)"
+        }
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "participant": "d1",
+      "from": {
+        "session": "q",
+        "position": 1
+      },
+      "to": {
+        "session": "a-main"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d2",
+      "from": {
+        "session": "q",
+        "position": 2
+      },
+      "to": {
+        "session": "a-main"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d3",
+      "from": {
+        "session": "q",
+        "position": 3
+      },
+      "to": {
+        "session": "a-main"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d4",
+      "from": {
+        "session": "q",
+        "position": 4
+      },
+      "to": {
+        "session": "a-main"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d5",
+      "from": {
+        "session": "q",
+        "position": 5
+      },
+      "to": {
+        "session": "a-main"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d6",
+      "from": {
+        "session": "q",
+        "position": 6
+      },
+      "to": {
+        "session": "a-main"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d7",
+      "from": {
+        "session": "q",
+        "position": 7
+      },
+      "to": {
+        "session": "b-main",
+        "heat": "b1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d8",
+      "from": {
+        "session": "q",
+        "position": 8
+      },
+      "to": {
+        "session": "b-main",
+        "heat": "b1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d9",
+      "from": {
+        "session": "q",
+        "position": 9
+      },
+      "to": {
+        "session": "b-main",
+        "heat": "b1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d10",
+      "from": {
+        "session": "q",
+        "position": 10
+      },
+      "to": {
+        "session": "b-main",
+        "heat": "b1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d11",
+      "from": {
+        "session": "q",
+        "position": 11
+      },
+      "to": {
+        "session": "c-main",
+        "heat": "c1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d12",
+      "from": {
+        "session": "q",
+        "position": 12
+      },
+      "to": {
+        "session": "c-main",
+        "heat": "c1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d13",
+      "from": {
+        "session": "q",
+        "position": 13
+      },
+      "to": {
+        "session": "c-main",
+        "heat": "c1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d14",
+      "from": {
+        "session": "q",
+        "position": 14
+      },
+      "to": {
+        "session": "c-main",
+        "heat": "c1"
+      },
+      "reason": "seed"
+    },
+    {
+      "participant": "d12",
+      "from": {
+        "session": "c-main",
+        "heat": "c1",
+        "position": 1
+      },
+      "to": {
+        "session": "b-main",
+        "heat": "b1",
+        "start": 5
+      },
+      "reason": "bump-up"
+    },
+    {
+      "participant": "d11",
+      "from": {
+        "session": "c-main",
+        "heat": "c1",
+        "position": 2
+      },
+      "to": {
+        "session": "b-main",
+        "heat": "b1",
+        "start": 6
+      },
+      "reason": "bump-up"
+    },
+    {
+      "participant": "d7",
+      "from": {
+        "session": "b-main",
+        "heat": "b1",
+        "position": 1
+      },
+      "to": {
+        "session": "a-main",
+        "start": 7
+      },
+      "reason": "bump-up"
+    },
+    {
+      "participant": "d12",
+      "from": {
+        "session": "b-main",
+        "heat": "b1",
+        "position": 2
+      },
+      "to": {
+        "session": "a-main",
+        "start": 8
+      },
+      "reason": "bump-up"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "official",
+      "class": "buggy",
+      "kind": "official",
+      "published": true,
+      "method": "organizer's final results",
+      "entries": [
+        {
+          "participant": "d1",
+          "position": 1
+        },
+        {
+          "participant": "d2",
+          "position": 2
+        },
+        {
+          "participant": "d3",
+          "position": 3
+        },
+        {
+          "participant": "d4",
+          "position": 4
+        },
+        {
+          "participant": "d5",
+          "position": 5
+        },
+        {
+          "participant": "d12",
+          "position": 6
+        },
+        {
+          "participant": "d7",
+          "position": 7
+        },
+        {
+          "participant": "d6",
+          "position": 8,
+          "status": "dns"
+        },
+        {
+          "participant": "d9",
+          "position": 9
+        },
+        {
+          "participant": "d8",
+          "position": 10
+        },
+        {
+          "participant": "d11",
+          "position": 11
+        },
+        {
+          "participant": "d10",
+          "position": 12
+        },
+        {
+          "participant": "d14",
+          "position": 13
+        },
+        {
+          "participant": "d13",
+          "position": 14
+        }
+      ]
+    },
+    {
+      "id": "finish",
+      "class": "buggy",
+      "kind": "finish",
+      "published": false,
+      "method": "the official order, leaving out the A-main driver who did not start (an example of a consumer's own rule)",
+      "entries": [
+        {
+          "participant": "d1",
+          "position": 1
+        },
+        {
+          "participant": "d2",
+          "position": 2
+        },
+        {
+          "participant": "d3",
+          "position": 3
+        },
+        {
+          "participant": "d4",
+          "position": 4
+        },
+        {
+          "participant": "d5",
+          "position": 5
+        },
+        {
+          "participant": "d12",
+          "position": 6
+        },
+        {
+          "participant": "d7",
+          "position": 7
+        },
+        {
+          "participant": "d9",
+          "position": 8
+        },
+        {
+          "participant": "d8",
+          "position": 9
+        },
+        {
+          "participant": "d11",
+          "position": 10
+        },
+        {
+          "participant": "d10",
+          "position": 11
+        },
+        {
+          "participant": "d14",
+          "position": 12
+        },
+        {
+          "participant": "d13",
+          "position": 13
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "class": "buggy",
+      "kind": "speed",
+      "published": false,
+      "measure": "best_lap",
+      "course": "track",
+      "method": "best single lap in the mains (qualifying laps not published)",
+      "entries": [
+        {
+          "participant": "d1",
+          "position": 1,
+          "mark": 15.617
+        },
+        {
+          "participant": "d7",
+          "position": 2,
+          "mark": 15.699
+        },
+        {
+          "participant": "d11",
+          "position": 3,
+          "mark": 15.708
+        },
+        {
+          "participant": "d3",
+          "position": 4,
+          "mark": 15.766
+        },
+        {
+          "participant": "d9",
+          "position": 5,
+          "mark": 15.831
+        },
+        {
+          "participant": "d2",
+          "position": 6,
+          "mark": 15.835
+        },
+        {
+          "participant": "d8",
+          "position": 7,
+          "mark": 15.859
+        },
+        {
+          "participant": "d4",
+          "position": 8,
+          "mark": 15.924
+        },
+        {
+          "participant": "d12",
+          "position": 9,
+          "mark": 15.932
+        },
+        {
+          "participant": "d14",
+          "position": 10,
+          "mark": 15.973
+        },
+        {
+          "participant": "d5",
+          "position": 11,
+          "mark": 16.017
+        },
+        {
+          "participant": "d13",
+          "position": 12,
+          "mark": 16.063
+        },
+        {
+          "participant": "d10",
+          "position": 13,
+          "mark": 16.097
+        }
+      ]
+    },
+    {
+      "id": "makers",
+      "class": "buggy",
+      "kind": "points",
+      "scope": "manufacturer",
+      "published": false,
+      "method": "best two cars per maker in the official order, 10-8-6-5-4-3-2-1",
+      "entries": [
+        {
+          "org": "o1",
+          "position": 1,
+          "points": 16,
+          "members": [
+            "d1",
+            "d3"
+          ]
+        },
+        {
+          "org": "o2",
+          "position": 2,
+          "points": 13,
+          "members": [
+            "d2",
+            "d4"
+          ]
+        }
+      ]
+    }
+  ],
+  "organizations": [
+    {
+      "id": "o1",
+      "name": "Example Electrics",
+      "kind": "manufacturer",
+      "country": "US"
+    },
+    {
+      "id": "o2",
+      "name": "Kestrel",
+      "kind": "manufacturer",
+      "country": "SK"
+    },
+    {
+      "id": "o3",
+      "name": "Team Example Racing",
+      "kind": "team"
+    }
   ]
- },
- "participants": [
-  {
-   "id": "d1",
-   "name": "Mara Lind",
-   "number": "11",
-   "country": "SE",
-   "vehicle": "1:10 electric buggy",
-   "orgs": {
-    "constructor": "o1",
-    "team": "o3"
-   },
-   "equipment": {
-    "chassis": {
-     "brand": "Example Electrics",
-     "model": "E7",
-     "org": "o1"
-    },
-    "tyres": {
-     "brand": "Grip Co",
-     "spec": "clay compound"
-    }
-   }
-  },
-  {
-   "id": "d2",
-   "name": "Pedro Alves",
-   "number": "12",
-   "country": "PT",
-   "vehicle": "1:10 electric buggy",
-   "orgs": {
-    "constructor": "o2"
-   },
-   "equipment": {
-    "chassis": {
-     "brand": "Kestrel",
-     "model": "K2",
-     "org": "o2"
-    },
-    "tyres": {
-     "brand": "Grip Co",
-     "spec": "clay compound"
-    }
-   }
-  },
-  {
-   "id": "d3",
-   "name": "Kenji Sato",
-   "number": "13",
-   "country": "JP",
-   "vehicle": "1:10 electric buggy",
-   "orgs": {
-    "constructor": "o1"
-   },
-   "equipment": {
-    "chassis": {
-     "brand": "Example Electrics",
-     "model": "E7",
-     "org": "o1"
-    },
-    "tyres": {
-     "brand": "Grip Co",
-     "spec": "clay compound"
-    }
-   }
-  },
-  {
-   "id": "d4",
-   "name": "Olga Petrova",
-   "number": "14",
-   "country": "BG",
-   "vehicle": "1:10 electric buggy",
-   "aliases": [
-    {
-     "name": "Olga Petrowa",
-     "where": "A-main results sheet"
-    }
-   ],
-   "orgs": {
-    "constructor": "o2"
-   },
-   "equipment": {
-    "chassis": {
-     "brand": "Kestrel",
-     "model": "K2",
-     "org": "o2"
-    },
-    "tyres": {
-     "brand": "Grip Co",
-     "spec": "clay compound"
-    }
-   }
-  },
-  {
-   "id": "d5",
-   "name": "Ben Carter",
-   "number": "15",
-   "country": "US",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d6",
-   "name": "Ines Duarte",
-   "number": "16",
-   "country": "PT",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d7",
-   "name": "Rafael Gomez",
-   "number": "17",
-   "country": "ES",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d8",
-   "name": "Chloe Martin",
-   "number": "18",
-   "country": "FR",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d9",
-   "name": "Hugo Weber",
-   "number": "19",
-   "country": "DE",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d10",
-   "name": "Lena Fischer",
-   "number": "20",
-   "country": "DE",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d11",
-   "name": "Omar Haddad",
-   "number": "21",
-   "country": "JO",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d12",
-   "name": "Nina Kowalski",
-   "number": "22",
-   "country": "PL",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d13",
-   "name": "Felix Braun",
-   "number": "23",
-   "country": "AT",
-   "vehicle": "1:10 electric buggy"
-  },
-  {
-   "id": "d14",
-   "name": "Ada Okafor",
-   "number": "24",
-   "country": "NG",
-   "vehicle": "1:10 electric buggy"
-  }
- ],
- "classes": [
-  {
-   "id": "buggy",
-   "name": "1:10 2WD Buggy"
-  }
- ],
- "courses": [
-  {
-   "id": "track",
-   "name": "Club track",
-   "length_m": 285
-  }
- ],
- "rules": {
-  "classification": "A-main points order, then B-main places 3-6, then C-main places 3-4; a bumped driver is placed by their result in the higher main"
- },
- "brackets": [
-  {
-   "id": "mains",
-   "name": "Mains ladder",
-   "class": "buggy",
-   "type": "mains",
-   "sessions": [
-    "c-main",
-    "b-main",
-    "a-main"
-   ],
-   "rules": {
-    "run_order": "lowest first",
-    "seed_from": "q",
-    "fill": "seeds 1-6 in the A-main, 7-10 in the B-main, 11-14 in the C-main; two bump-ups into each higher main"
-   }
-  }
- ],
- "sessions": [
-  {
-   "id": "q",
-   "name": "Qualifying",
-   "kind": "qualifying",
-   "class": "buggy",
-   "course": "track",
-   "status": "run",
-   "format": {
-    "type": "timed",
-    "measure": "laps_then_time",
-    "time_limit_s": 300,
-    "combine": {
-     "how": "best"
-    },
-    "note": "4 rounds of 5 minutes; the best round counts; round heats not published"
-   },
-   "standings": [
-    {
-     "participant": "d1",
-     "position": 1,
-     "marks": {
-      "laps_then_time": {
-       "laps": 18,
-       "time": 281.0
-      }
-     },
-     "as_published": {
-      "Result": "18L-04:41.00"
-     }
-    },
-    {
-     "participant": "d2",
-     "position": 2,
-     "marks": {
-      "laps_then_time": {
-       "laps": 18,
-       "time": 284.47
-      }
-     },
-     "as_published": {
-      "Result": "18L-04:44.47"
-     }
-    },
-    {
-     "participant": "d3",
-     "position": 3,
-     "marks": {
-      "laps_then_time": {
-       "laps": 18,
-       "time": 287.94
-      }
-     },
-     "as_published": {
-      "Result": "18L-04:47.94"
-     }
-    },
-    {
-     "participant": "d4",
-     "position": 4,
-     "marks": {
-      "laps_then_time": {
-       "laps": 18,
-       "time": 291.41
-      }
-     },
-     "as_published": {
-      "Result": "18L-04:51.41"
-     }
-    },
-    {
-     "participant": "d5",
-     "position": 5,
-     "marks": {
-      "laps_then_time": {
-       "laps": 17,
-       "time": 283.0
-      }
-     },
-     "as_published": {
-      "Result": "17L-04:43.00"
-     }
-    },
-    {
-     "participant": "d6",
-     "position": 6,
-     "marks": {
-      "laps_then_time": {
-       "laps": 17,
-       "time": 286.3
-      }
-     },
-     "as_published": {
-      "Result": "17L-04:46.30"
-     }
-    },
-    {
-     "participant": "d7",
-     "position": 7,
-     "marks": {
-      "laps_then_time": {
-       "laps": 17,
-       "time": 289.6
-      }
-     },
-     "as_published": {
-      "Result": "17L-04:49.60"
-     }
-    },
-    {
-     "participant": "d8",
-     "position": 8,
-     "marks": {
-      "laps_then_time": {
-       "laps": 17,
-       "time": 292.9
-      }
-     },
-     "as_published": {
-      "Result": "17L-04:52.90"
-     }
-    },
-    {
-     "participant": "d9",
-     "position": 9,
-     "marks": {
-      "laps_then_time": {
-       "laps": 16,
-       "time": 283.0
-      }
-     },
-     "as_published": {
-      "Result": "16L-04:43.00"
-     }
-    },
-    {
-     "participant": "d10",
-     "position": 10,
-     "marks": {
-      "laps_then_time": {
-       "laps": 16,
-       "time": 286.3
-      }
-     },
-     "as_published": {
-      "Result": "16L-04:46.30"
-     }
-    },
-    {
-     "participant": "d11",
-     "position": 11,
-     "marks": {
-      "laps_then_time": {
-       "laps": 16,
-       "time": 289.6
-      }
-     },
-     "as_published": {
-      "Result": "16L-04:49.60"
-     }
-    },
-    {
-     "participant": "d12",
-     "position": 12,
-     "marks": {
-      "laps_then_time": {
-       "laps": 16,
-       "time": 292.9
-      }
-     },
-     "as_published": {
-      "Result": "16L-04:52.90"
-     }
-    },
-    {
-     "participant": "d13",
-     "position": 13,
-     "marks": {
-      "laps_then_time": {
-       "laps": 15,
-       "time": 283.0
-      }
-     },
-     "as_published": {
-      "Result": "15L-04:43.00"
-     }
-    },
-    {
-     "participant": "d14",
-     "position": 14,
-     "marks": {
-      "laps_then_time": {
-       "laps": 15,
-       "time": 286.3
-      }
-     },
-     "as_published": {
-      "Result": "15L-04:46.30"
-     }
-    }
-   ]
-  },
-  {
-   "id": "c-main",
-   "name": "C-Main",
-   "kind": "main",
-   "class": "buggy",
-   "course": "track",
-   "bracket": "mains",
-   "status": "run",
-   "format": {
-    "type": "mains",
-    "measure": "laps_then_time",
-    "time_limit_s": 300
-   },
-   "rules": {
-    "seeds": {
-     "from": "q",
-     "positions": [
-      11,
-      14
-     ]
-    },
-    "advance": [
-     {
-      "positions": [
-       1,
-       2
-      ],
-      "to": "b-main",
-      "reason": "bump-up",
-      "start": "back of the grid"
-     }
-    ]
-   },
-   "heats": [
-    {
-     "id": "c1",
-     "name": "C-Main",
-     "entries": [
-      {
-       "participant": "d12",
-       "position": 1,
-       "status": "finished",
-       "start": 2,
-       "lap_count": 18,
-       "total_time": 298.01,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 298.01
-        },
-        "best_lap": 15.932
-       }
-      },
-      {
-       "participant": "d11",
-       "position": 2,
-       "status": "finished",
-       "start": 1,
-       "lap_count": 18,
-       "total_time": 300.968,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 300.968
-        },
-        "best_lap": 15.708
-       }
-      },
-      {
-       "participant": "d14",
-       "position": 3,
-       "status": "finished",
-       "start": 4,
-       "lap_count": 18,
-       "total_time": 301.831,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 301.831
-        },
-        "best_lap": 15.973
-       }
-      },
-      {
-       "participant": "d13",
-       "position": 4,
-       "status": "finished",
-       "start": 3,
-       "lap_count": 18,
-       "total_time": 305.046,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 305.046
-        },
-        "best_lap": 16.063
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "b-main",
-   "name": "B-Main",
-   "kind": "main",
-   "class": "buggy",
-   "course": "track",
-   "bracket": "mains",
-   "status": "run",
-   "format": {
-    "type": "mains",
-    "measure": "laps_then_time",
-    "time_limit_s": 300
-   },
-   "rules": {
-    "seeds": {
-     "from": "q",
-     "positions": [
-      7,
-      10
-     ]
-    },
-    "advance": [
-     {
-      "positions": [
-       1,
-       2
-      ],
-      "to": "a-main",
-      "reason": "bump-up",
-      "start": "back of the grid"
-     }
-    ]
-   },
-   "heats": [
-    {
-     "id": "b1",
-     "name": "B-Main",
-     "entries": [
-      {
-       "participant": "d7",
-       "position": 1,
-       "status": "finished",
-       "start": 1,
-       "lap_count": 18,
-       "total_time": 298.077,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 298.077
-        },
-        "best_lap": 15.699
-       }
-      },
-      {
-       "participant": "d12",
-       "position": 2,
-       "status": "finished",
-       "start": 5,
-       "lap_count": 18,
-       "total_time": 299.952,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 299.952
-        },
-        "best_lap": 15.944
-       }
-      },
-      {
-       "participant": "d9",
-       "position": 3,
-       "status": "finished",
-       "start": 3,
-       "lap_count": 18,
-       "total_time": 302.896,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 302.896
-        },
-        "best_lap": 15.831
-       }
-      },
-      {
-       "participant": "d8",
-       "position": 4,
-       "status": "finished",
-       "start": 2,
-       "lap_count": 18,
-       "total_time": 304.439,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 304.439
-        },
-        "best_lap": 15.859
-       }
-      },
-      {
-       "participant": "d11",
-       "position": 5,
-       "status": "finished",
-       "start": 6,
-       "lap_count": 17,
-       "total_time": 305.786,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 305.786
-        },
-        "best_lap": 16.293
-       }
-      },
-      {
-       "participant": "d10",
-       "position": 6,
-       "status": "finished",
-       "start": 4,
-       "lap_count": 17,
-       "total_time": 307.596,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 307.596
-        },
-        "best_lap": 16.097
-       }
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "a-main",
-   "name": "A-Main (triple)",
-   "kind": "final",
-   "class": "buggy",
-   "course": "track",
-   "bracket": "mains",
-   "status": "run",
-   "format": {
-    "type": "mains",
-    "measure": "points",
-    "time_limit_s": 300,
-    "combine": {
-     "how": "sum",
-     "count": 2
-    }
-   },
-   "rules": {
-    "seeds": {
-     "from": "q",
-     "positions": [
-      1,
-      6
-     ]
-    },
-    "repeat": {
-     "count": 3,
-     "score": {
-      "points": [
-       10,
-       8,
-       6,
-       5,
-       4,
-       3,
-       2,
-       1
-      ],
-      "best_of": 2
-     }
-    },
-    "rank": [
-     "points",
-     "best single result",
-     "qualifying position"
-    ]
-   },
-   "heats": [
-    {
-     "id": "a1",
-     "name": "A-Main, leg 1",
-     "entries": [
-      {
-       "participant": "d1",
-       "position": 1,
-       "status": "finished",
-       "start": 1,
-       "lap_count": 18,
-       "total_time": 298.94,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 298.94
-        },
-        "best_lap": 15.617
-       }
-      },
-      {
-       "participant": "d2",
-       "position": 2,
-       "status": "finished",
-       "start": 2,
-       "lap_count": 18,
-       "total_time": 301.273,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 301.273
-        },
-        "best_lap": 16.066
-       }
-      },
-      {
-       "participant": "d4",
-       "position": 3,
-       "status": "finished",
-       "start": 4,
-       "lap_count": 18,
-       "total_time": 302.681,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 302.681
-        },
-        "best_lap": 16.086
-       }
-      },
-      {
-       "participant": "d3",
-       "position": 4,
-       "status": "finished",
-       "start": 3,
-       "lap_count": 18,
-       "total_time": 303.836,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 303.836
-        },
-        "best_lap": 15.766
-       }
-      },
-      {
-       "participant": "d12",
-       "position": 5,
-       "status": "finished",
-       "start": 8,
-       "lap_count": 17,
-       "total_time": 306.293,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 306.293
-        },
-        "best_lap": 16.184
-       }
-      },
-      {
-       "participant": "d5",
-       "position": 6,
-       "status": "finished",
-       "start": 5,
-       "lap_count": 17,
-       "total_time": 307.685,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 307.685
-        },
-        "best_lap": 16.017
-       }
-      },
-      {
-       "participant": "d7",
-       "position": 7,
-       "status": "finished",
-       "start": 7,
-       "lap_count": 17,
-       "total_time": 309.345,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 309.345
-        },
-        "best_lap": 16.266
-       }
-      },
-      {
-       "participant": "d6",
-       "position": 8,
-       "status": "dns",
-       "start": 6,
-       "note": "listed on the grid, did not start"
-      }
-     ],
-     "run": 1
-    },
-    {
-     "id": "a2",
-     "name": "A-Main, leg 2",
-     "entries": [
-      {
-       "participant": "d2",
-       "position": 1,
-       "status": "finished",
-       "start": 2,
-       "lap_count": 18,
-       "total_time": 298.561,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 298.561
-        },
-        "best_lap": 16.017
-       }
-      },
-      {
-       "participant": "d1",
-       "position": 2,
-       "status": "finished",
-       "start": 1,
-       "lap_count": 18,
-       "total_time": 300.579,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 300.579
-        },
-        "best_lap": 15.856
-       }
-      },
-      {
-       "participant": "d3",
-       "position": 3,
-       "status": "finished",
-       "start": 3,
-       "lap_count": 18,
-       "total_time": 302.45,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 302.45
-        },
-        "best_lap": 16.025
-       }
-      },
-      {
-       "participant": "d4",
-       "position": 4,
-       "status": "finished",
-       "start": 4,
-       "lap_count": 18,
-       "total_time": 304.286,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 304.286
-        },
-        "best_lap": 15.951
-       }
-      },
-      {
-       "participant": "d5",
-       "position": 5,
-       "status": "finished",
-       "start": 5,
-       "lap_count": 17,
-       "total_time": 306.996,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 306.996
-        },
-        "best_lap": 16.318
-       }
-      },
-      {
-       "participant": "d12",
-       "position": 6,
-       "status": "finished",
-       "start": 8,
-       "lap_count": 17,
-       "total_time": 308.66,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 308.66
-        },
-        "best_lap": 16.443
-       }
-      },
-      {
-       "participant": "d7",
-       "position": 7,
-       "status": "finished",
-       "start": 7,
-       "lap_count": 17,
-       "total_time": 309.773,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 309.773
-        },
-        "best_lap": 16.172
-       }
-      },
-      {
-       "participant": "d6",
-       "position": 8,
-       "status": "dns",
-       "start": 6,
-       "note": "listed on the grid, did not start"
-      }
-     ],
-     "run": 2
-    },
-    {
-     "id": "a3",
-     "name": "A-Main, leg 3",
-     "entries": [
-      {
-       "participant": "d1",
-       "position": 1,
-       "status": "finished",
-       "start": 1,
-       "lap_count": 18,
-       "total_time": 298.334,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 298.334
-        },
-        "best_lap": 15.628
-       }
-      },
-      {
-       "participant": "d3",
-       "position": 2,
-       "status": "finished",
-       "start": 3,
-       "lap_count": 18,
-       "total_time": 300.949,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 300.949
-        },
-        "best_lap": 15.92
-       }
-      },
-      {
-       "participant": "d2",
-       "position": 3,
-       "status": "finished",
-       "start": 2,
-       "lap_count": 18,
-       "total_time": 302.97,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 302.97
-        },
-        "best_lap": 15.835
-       }
-      },
-      {
-       "participant": "d5",
-       "position": 4,
-       "status": "finished",
-       "start": 5,
-       "lap_count": 18,
-       "total_time": 305.037,
-       "marks": {
-        "laps_then_time": {
-         "laps": 18,
-         "time": 305.037
-        },
-        "best_lap": 16.259
-       }
-      },
-      {
-       "participant": "d4",
-       "position": 5,
-       "status": "finished",
-       "start": 4,
-       "lap_count": 17,
-       "total_time": 305.501,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 305.501
-        },
-        "best_lap": 15.924
-       }
-      },
-      {
-       "participant": "d7",
-       "position": 6,
-       "status": "finished",
-       "start": 7,
-       "lap_count": 17,
-       "total_time": 308.765,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 308.765
-        },
-        "best_lap": 16.268
-       }
-      },
-      {
-       "participant": "d12",
-       "position": 7,
-       "status": "finished",
-       "start": 8,
-       "lap_count": 17,
-       "total_time": 310.771,
-       "marks": {
-        "laps_then_time": {
-         "laps": 17,
-         "time": 310.771
-        },
-        "best_lap": 16.319
-       }
-      },
-      {
-       "participant": "d6",
-       "position": 8,
-       "status": "dns",
-       "start": 6,
-       "note": "listed on the grid, did not start"
-      }
-     ],
-     "run": 3
-    }
-   ],
-   "standings": [
-    {
-     "participant": "d1",
-     "position": 1,
-     "points": 20,
-     "by_heat": {
-      "a1": 10,
-      "a2": 8,
-      "a3": 10
-     },
-     "dropped": [
-      "a2"
-     ]
-    },
-    {
-     "participant": "d2",
-     "position": 2,
-     "points": 18,
-     "by_heat": {
-      "a1": 8,
-      "a2": 10,
-      "a3": 6
-     },
-     "dropped": [
-      "a3"
-     ]
-    },
-    {
-     "participant": "d3",
-     "position": 3,
-     "points": 14,
-     "by_heat": {
-      "a1": 5,
-      "a2": 6,
-      "a3": 8
-     },
-     "dropped": [
-      "a1"
-     ]
-    },
-    {
-     "participant": "d4",
-     "position": 4,
-     "points": 11,
-     "by_heat": {
-      "a1": 6,
-      "a2": 5,
-      "a3": 4
-     },
-     "dropped": [
-      "a3"
-     ]
-    },
-    {
-     "participant": "d5",
-     "position": 5,
-     "points": 9,
-     "by_heat": {
-      "a1": 3,
-      "a2": 4,
-      "a3": 5
-     },
-     "dropped": [
-      "a1"
-     ]
-    },
-    {
-     "participant": "d12",
-     "position": 6,
-     "points": 7,
-     "by_heat": {
-      "a1": 4,
-      "a2": 3,
-      "a3": 2
-     },
-     "dropped": [
-      "a3"
-     ]
-    },
-    {
-     "participant": "d7",
-     "position": 7,
-     "points": 5,
-     "by_heat": {
-      "a1": 2,
-      "a2": 2,
-      "a3": 3
-     },
-     "dropped": [
-      "a1"
-     ]
-    },
-    {
-     "participant": "d6",
-     "position": 8,
-     "points": 0,
-     "by_heat": {
-      "a1": 0,
-      "a2": 0,
-      "a3": 0
-     },
-     "dropped": [
-      "a1"
-     ],
-     "status": "dns",
-     "note": "on the A-main grid from qualifying, did not start any leg (left the event)"
-    }
-   ]
-  }
- ],
- "progressions": [
-  {
-   "participant": "d1",
-   "from": {
-    "session": "q",
-    "position": 1
-   },
-   "to": {
-    "session": "a-main"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d2",
-   "from": {
-    "session": "q",
-    "position": 2
-   },
-   "to": {
-    "session": "a-main"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d3",
-   "from": {
-    "session": "q",
-    "position": 3
-   },
-   "to": {
-    "session": "a-main"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d4",
-   "from": {
-    "session": "q",
-    "position": 4
-   },
-   "to": {
-    "session": "a-main"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d5",
-   "from": {
-    "session": "q",
-    "position": 5
-   },
-   "to": {
-    "session": "a-main"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d6",
-   "from": {
-    "session": "q",
-    "position": 6
-   },
-   "to": {
-    "session": "a-main"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d7",
-   "from": {
-    "session": "q",
-    "position": 7
-   },
-   "to": {
-    "session": "b-main",
-    "heat": "b1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d8",
-   "from": {
-    "session": "q",
-    "position": 8
-   },
-   "to": {
-    "session": "b-main",
-    "heat": "b1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d9",
-   "from": {
-    "session": "q",
-    "position": 9
-   },
-   "to": {
-    "session": "b-main",
-    "heat": "b1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d10",
-   "from": {
-    "session": "q",
-    "position": 10
-   },
-   "to": {
-    "session": "b-main",
-    "heat": "b1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d11",
-   "from": {
-    "session": "q",
-    "position": 11
-   },
-   "to": {
-    "session": "c-main",
-    "heat": "c1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d12",
-   "from": {
-    "session": "q",
-    "position": 12
-   },
-   "to": {
-    "session": "c-main",
-    "heat": "c1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d13",
-   "from": {
-    "session": "q",
-    "position": 13
-   },
-   "to": {
-    "session": "c-main",
-    "heat": "c1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d14",
-   "from": {
-    "session": "q",
-    "position": 14
-   },
-   "to": {
-    "session": "c-main",
-    "heat": "c1"
-   },
-   "reason": "seed"
-  },
-  {
-   "participant": "d12",
-   "from": {
-    "session": "c-main",
-    "heat": "c1",
-    "position": 1
-   },
-   "to": {
-    "session": "b-main",
-    "heat": "b1",
-    "start": 5
-   },
-   "reason": "bump-up"
-  },
-  {
-   "participant": "d11",
-   "from": {
-    "session": "c-main",
-    "heat": "c1",
-    "position": 2
-   },
-   "to": {
-    "session": "b-main",
-    "heat": "b1",
-    "start": 6
-   },
-   "reason": "bump-up"
-  },
-  {
-   "participant": "d7",
-   "from": {
-    "session": "b-main",
-    "heat": "b1",
-    "position": 1
-   },
-   "to": {
-    "session": "a-main",
-    "start": 7
-   },
-   "reason": "bump-up"
-  },
-  {
-   "participant": "d12",
-   "from": {
-    "session": "b-main",
-    "heat": "b1",
-    "position": 2
-   },
-   "to": {
-    "session": "a-main",
-    "start": 8
-   },
-   "reason": "bump-up"
-  }
- ],
- "classifications": [
-  {
-   "id": "official",
-   "class": "buggy",
-   "kind": "official",
-   "published": true,
-   "method": "organizer's final results",
-   "entries": [
-    {
-     "participant": "d1",
-     "position": 1
-    },
-    {
-     "participant": "d2",
-     "position": 2
-    },
-    {
-     "participant": "d3",
-     "position": 3
-    },
-    {
-     "participant": "d4",
-     "position": 4
-    },
-    {
-     "participant": "d5",
-     "position": 5
-    },
-    {
-     "participant": "d12",
-     "position": 6
-    },
-    {
-     "participant": "d7",
-     "position": 7
-    },
-    {
-     "participant": "d6",
-     "position": 8,
-     "status": "dns"
-    },
-    {
-     "participant": "d9",
-     "position": 9
-    },
-    {
-     "participant": "d8",
-     "position": 10
-    },
-    {
-     "participant": "d11",
-     "position": 11
-    },
-    {
-     "participant": "d10",
-     "position": 12
-    },
-    {
-     "participant": "d14",
-     "position": 13
-    },
-    {
-     "participant": "d13",
-     "position": 14
-    }
-   ]
-  },
-  {
-   "id": "finish",
-   "class": "buggy",
-   "kind": "finish",
-   "published": false,
-   "method": "the official order, leaving out the A-main driver who did not start (an example of a consumer's own rule)",
-   "entries": [
-    {
-     "participant": "d1",
-     "position": 1
-    },
-    {
-     "participant": "d2",
-     "position": 2
-    },
-    {
-     "participant": "d3",
-     "position": 3
-    },
-    {
-     "participant": "d4",
-     "position": 4
-    },
-    {
-     "participant": "d5",
-     "position": 5
-    },
-    {
-     "participant": "d12",
-     "position": 6
-    },
-    {
-     "participant": "d7",
-     "position": 7
-    },
-    {
-     "participant": "d9",
-     "position": 8
-    },
-    {
-     "participant": "d8",
-     "position": 9
-    },
-    {
-     "participant": "d11",
-     "position": 10
-    },
-    {
-     "participant": "d10",
-     "position": 11
-    },
-    {
-     "participant": "d14",
-     "position": 12
-    },
-    {
-     "participant": "d13",
-     "position": 13
-    }
-   ]
-  },
-  {
-   "id": "speed",
-   "class": "buggy",
-   "kind": "speed",
-   "published": false,
-   "measure": "best_lap",
-   "course": "track",
-   "method": "best single lap in the mains (qualifying laps not published)",
-   "entries": [
-    {
-     "participant": "d1",
-     "position": 1,
-     "mark": 15.617
-    },
-    {
-     "participant": "d7",
-     "position": 2,
-     "mark": 15.699
-    },
-    {
-     "participant": "d11",
-     "position": 3,
-     "mark": 15.708
-    },
-    {
-     "participant": "d3",
-     "position": 4,
-     "mark": 15.766
-    },
-    {
-     "participant": "d9",
-     "position": 5,
-     "mark": 15.831
-    },
-    {
-     "participant": "d2",
-     "position": 6,
-     "mark": 15.835
-    },
-    {
-     "participant": "d8",
-     "position": 7,
-     "mark": 15.859
-    },
-    {
-     "participant": "d4",
-     "position": 8,
-     "mark": 15.924
-    },
-    {
-     "participant": "d12",
-     "position": 9,
-     "mark": 15.932
-    },
-    {
-     "participant": "d14",
-     "position": 10,
-     "mark": 15.973
-    },
-    {
-     "participant": "d5",
-     "position": 11,
-     "mark": 16.017
-    },
-    {
-     "participant": "d13",
-     "position": 12,
-     "mark": 16.063
-    },
-    {
-     "participant": "d10",
-     "position": 13,
-     "mark": 16.097
-    }
-   ]
-  },
-  {
-   "id": "makers",
-   "class": "buggy",
-   "kind": "points",
-   "scope": "manufacturer",
-   "published": false,
-   "method": "best two cars per maker in the official order, 10-8-6-5-4-3-2-1",
-   "entries": [
-    {
-     "org": "o1",
-     "position": 1,
-     "points": 16,
-     "members": [
-      "d1",
-      "d3"
-     ]
-    },
-    {
-     "org": "o2",
-     "position": 2,
-     "points": 13,
-     "members": [
-      "d2",
-      "d4"
-     ]
-    }
-   ]
-  }
- ],
- "organizations": [
-  {
-   "id": "o1",
-   "name": "Example Electrics",
-   "kind": "manufacturer",
-   "country": "US"
-  },
-  {
-   "id": "o2",
-   "name": "Kestrel",
-   "kind": "manufacturer",
-   "country": "SK"
-  },
-  {
-   "id": "o3",
-   "name": "Team Example Racing",
-   "kind": "team"
-  }
- ]
 }

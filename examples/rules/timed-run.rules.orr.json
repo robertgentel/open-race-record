@@ -1,0 +1,60 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-timed-run",
+  "name": "Finish the current lap within a grace period",
+  "version": "1",
+  "profile": "timed-run-v1",
+  "parameters": {
+    "start": "holeshot",
+    "duration": 60,
+    "finish": "finish-lap",
+    "grace": 10
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "The first crossing starts lap one",
+      "input": {
+        "crossings": [
+          4,
+          29,
+          54,
+          67,
+          69
+        ]
+      },
+      "expected": {
+        "lap_count": 3,
+        "elapsed": 67,
+        "laps": [
+          25,
+          25,
+          13
+        ]
+      }
+    },
+    {
+      "name": "No new lap at expiration",
+      "input": {
+        "crossings": [
+          5,
+          30,
+          60,
+          65
+        ]
+      },
+      "expected": {
+        "lap_count": 2,
+        "elapsed": 60,
+        "laps": [
+          25,
+          30
+        ]
+      }
+    }
+  ]
+}

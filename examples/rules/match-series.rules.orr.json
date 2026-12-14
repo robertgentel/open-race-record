@@ -1,0 +1,357 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-match-series",
+  "version": "1",
+  "name": "Three matches and a championship final",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "match-series-v1",
+  "parameters": {
+    "points": [
+      100,
+      75,
+      62,
+      51,
+      41,
+      34,
+      28,
+      24,
+      20,
+      16,
+      13,
+      10,
+      8,
+      7,
+      6,
+      5
+    ]
+  },
+  "tests": [
+    {
+      "name": "Repeat winner opens three points slots",
+      "input": {
+        "seeds": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16"
+        ],
+        "matches": [
+          {
+            "heats": [
+              [
+                "p1",
+                "p8",
+                "p9",
+                "p16"
+              ],
+              [
+                "p2",
+                "p7",
+                "p10",
+                "p15"
+              ],
+              [
+                "p3",
+                "p6",
+                "p11",
+                "p14"
+              ],
+              [
+                "p4",
+                "p5",
+                "p12",
+                "p13"
+              ]
+            ],
+            "final": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "times": [
+              {
+                "participant": "p8",
+                "lap_count": 3,
+                "total_time": 31
+              },
+              {
+                "participant": "p9",
+                "lap_count": 3,
+                "total_time": 32
+              },
+              {
+                "participant": "p16",
+                "lap_count": 3,
+                "total_time": 33
+              },
+              {
+                "participant": "p7",
+                "lap_count": 3,
+                "total_time": 34
+              },
+              {
+                "participant": "p10",
+                "lap_count": 3,
+                "total_time": 35
+              },
+              {
+                "participant": "p15",
+                "lap_count": 3,
+                "total_time": 36
+              },
+              {
+                "participant": "p6",
+                "lap_count": 3,
+                "total_time": 37
+              },
+              {
+                "participant": "p11",
+                "lap_count": 3,
+                "total_time": 38
+              },
+              {
+                "participant": "p14",
+                "lap_count": 3,
+                "total_time": 39
+              },
+              {
+                "participant": "p5",
+                "lap_count": 3,
+                "total_time": 40
+              },
+              {
+                "participant": "p12",
+                "lap_count": 3,
+                "total_time": 41
+              },
+              {
+                "participant": "p13",
+                "lap_count": 3,
+                "total_time": 42
+              }
+            ]
+          },
+          {
+            "heats": [
+              [
+                "p1",
+                "p7",
+                "p10",
+                "p13"
+              ],
+              [
+                "p2",
+                "p16",
+                "p15",
+                "p12"
+              ],
+              [
+                "p3",
+                "p9",
+                "p6",
+                "p5"
+              ],
+              [
+                "p4",
+                "p8",
+                "p11",
+                "p14"
+              ]
+            ],
+            "final": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "times": [
+              {
+                "participant": "p7",
+                "lap_count": 3,
+                "total_time": 31
+              },
+              {
+                "participant": "p10",
+                "lap_count": 3,
+                "total_time": 32
+              },
+              {
+                "participant": "p13",
+                "lap_count": 3,
+                "total_time": 33
+              },
+              {
+                "participant": "p16",
+                "lap_count": 3,
+                "total_time": 34
+              },
+              {
+                "participant": "p15",
+                "lap_count": 3,
+                "total_time": 35
+              },
+              {
+                "participant": "p12",
+                "lap_count": 3,
+                "total_time": 36
+              },
+              {
+                "participant": "p9",
+                "lap_count": 3,
+                "total_time": 37
+              },
+              {
+                "participant": "p6",
+                "lap_count": 3,
+                "total_time": 38
+              },
+              {
+                "participant": "p5",
+                "lap_count": 3,
+                "total_time": 39
+              },
+              {
+                "participant": "p8",
+                "lap_count": 3,
+                "total_time": 40
+              },
+              {
+                "participant": "p11",
+                "lap_count": 3,
+                "total_time": 41
+              },
+              {
+                "participant": "p14",
+                "lap_count": 3,
+                "total_time": 42
+              }
+            ]
+          },
+          {
+            "heats": [
+              [
+                "p1",
+                "p16",
+                "p15",
+                "p14"
+              ],
+              [
+                "p2",
+                "p13",
+                "p12",
+                "p11"
+              ],
+              [
+                "p3",
+                "p10",
+                "p9",
+                "p8"
+              ],
+              [
+                "p4",
+                "p7",
+                "p6",
+                "p5"
+              ]
+            ],
+            "final": [
+              "p1",
+              "p2",
+              "p3",
+              "p4"
+            ],
+            "times": [
+              {
+                "participant": "p16",
+                "lap_count": 3,
+                "total_time": 31
+              },
+              {
+                "participant": "p15",
+                "lap_count": 3,
+                "total_time": 32
+              },
+              {
+                "participant": "p14",
+                "lap_count": 3,
+                "total_time": 33
+              },
+              {
+                "participant": "p13",
+                "lap_count": 3,
+                "total_time": 34
+              },
+              {
+                "participant": "p12",
+                "lap_count": 3,
+                "total_time": 35
+              },
+              {
+                "participant": "p11",
+                "lap_count": 3,
+                "total_time": 36
+              },
+              {
+                "participant": "p10",
+                "lap_count": 3,
+                "total_time": 37
+              },
+              {
+                "participant": "p9",
+                "lap_count": 3,
+                "total_time": 38
+              },
+              {
+                "participant": "p8",
+                "lap_count": 3,
+                "total_time": 39
+              },
+              {
+                "participant": "p7",
+                "lap_count": 3,
+                "total_time": 40
+              },
+              {
+                "participant": "p6",
+                "lap_count": 3,
+                "total_time": 41
+              },
+              {
+                "participant": "p5",
+                "lap_count": 3,
+                "total_time": 42
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "qualified": [
+          "p1",
+          "p2",
+          "p3",
+          "p4"
+        ],
+        "race_off": [],
+        "open": 0
+      }
+    }
+  ]
+}

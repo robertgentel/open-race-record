@@ -1,0 +1,84 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-leg-points",
+  "version": "1",
+  "name": "Only finishers earn place points",
+  "profile": "leg-points-v1",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, finals appendix"
+  },
+  "parameters": {
+    "distance": 3,
+    "points": [
+      4,
+      3,
+      2,
+      1
+    ]
+  },
+  "tests": [
+    {
+      "name": "Only finishers earn place points",
+      "input": {
+        "legs": [
+          {
+            "id": "one",
+            "order": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ],
+            "lap_counts": [
+              3,
+              3,
+              1,
+              0
+            ]
+          },
+          {
+            "id": "two",
+            "order": [
+              "c",
+              "b",
+              "a",
+              "d"
+            ],
+            "lap_counts": [
+              3,
+              3,
+              3,
+              0
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "points": 6,
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "points": 6,
+            "position": 2
+          },
+          {
+            "participant": "c",
+            "points": 4,
+            "position": 3
+          },
+          {
+            "participant": "d",
+            "points": 0,
+            "position": 4
+          }
+        ]
+      }
+    }
+  ]
+}

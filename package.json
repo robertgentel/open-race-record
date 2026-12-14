@@ -1,6 +1,6 @@
 {
   "name": "open-race-record",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Open Race Record (ORR): an open JSON format for whole races, with its schemas, measure list and a viewer that draws any race file as a page.",
   "main": "index.js",
   "exports": {
@@ -9,11 +9,13 @@
     "./schema/*": "./schema/*",
     "./viewer": "./viewer/orr-view.js",
     "./viewer/*": "./viewer/*",
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./files": "./lib/files.js"
   },
   "files": [
     "schema/",
     "viewer/orr-view.js",
+    "viewer/orr-file.js",
     "viewer/orr-history.js",
     "viewer/orr-view.css",
     "viewer/viewer.html",
@@ -21,14 +23,25 @@
     "index.js",
     "lib/",
     "spec/orr.md",
+    "spec/guide.md",
+    "spec/javascript.md",
+    "spec/migration.md",
+    "spec/seasons.md",
+    "spec/rules.md",
+    "spec/competition.md",
+    "examples/rules/*.json",
     "CHANGELOG.md",
     "examples/*.json",
-    "!examples/*.entries.orr.json"
+    "!examples/*.entries.orr.json",
+    "tools/validate.js"
   ],
   "scripts": {
     "demo": "node tools/build-demo.js",
-    "test": "node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js",
-    "prepublishOnly": "npm test"
+    "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js",
+    "check:package": "node tools/check-package.js",
+    "prepublishOnly": "npm test",
+    "sync": "node tools/sync.js",
+    "validate": "node tools/validate.js"
   },
   "keywords": [
     "racing",
@@ -55,5 +68,8 @@
     "ajv": "^8.20.0",
     "ajv-formats": "^3.0.1",
     "fflate": "^0.8.4"
+  },
+  "bin": {
+    "orr-validate": "tools/validate.js"
   }
 }

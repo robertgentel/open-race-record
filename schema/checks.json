@@ -1,0 +1,214 @@
+{
+  "ORR-001": {
+    "kind": "error",
+    "description": "ids are unique: participants, classes, courses, sessions, classifications, ratings; heat ids within a session"
+  },
+  "ORR-002": {
+    "kind": "warning",
+    "description": "ids have no spaces"
+  },
+  "ORR-003": {
+    "kind": "error",
+    "description": "every racer named anywhere is in participants (or, in a season, is a participant or a ref)"
+  },
+  "ORR-004": {
+    "kind": "error",
+    "description": "every class named is in classes"
+  },
+  "ORR-005": {
+    "kind": "error",
+    "description": "when a file has several classes, every session says which"
+  },
+  "ORR-006": {
+    "kind": "error",
+    "description": "every session named (in a progression, bracket, seeding, cut or advance) is in the file"
+  },
+  "ORR-007": {
+    "kind": "error",
+    "description": "every heat named is in its session"
+  },
+  "ORR-008": {
+    "kind": "error",
+    "description": "every course named is in courses"
+  },
+  "ORR-009": {
+    "kind": "error",
+    "description": "every bracket named is in brackets"
+  },
+  "ORR-010": {
+    "kind": "error",
+    "description": "every organization named is in organizations"
+  },
+  "ORR-011": {
+    "kind": "error",
+    "description": "a classification supersedes one that is in the file"
+  },
+  "ORR-012": {
+    "kind": "error",
+    "description": "a protest that names a heat also names its session"
+  },
+  "ORR-013": {
+    "kind": "warning",
+    "description": "a participant has a name or callsign when known"
+  },
+  "ORR-014": {
+    "kind": "error",
+    "description": "a classification cannot replace itself, directly or through other classifications"
+  },
+  "ORR-020": {
+    "kind": "warning",
+    "description": "a team entry lists its members"
+  },
+  "ORR-021": {
+    "kind": "error",
+    "description": "each stint's racer is a member of the team"
+  },
+  "ORR-022": {
+    "kind": "error",
+    "description": "a stint does not end before it starts"
+  },
+  "ORR-023": {
+    "kind": "error",
+    "description": "stints do not overlap and are in lap order"
+  },
+  "ORR-024": {
+    "kind": "warning",
+    "description": "stints leave no laps uncovered"
+  },
+  "ORR-025": {
+    "kind": "error",
+    "description": "no stint runs past the entry's last lap"
+  },
+  "ORR-026": {
+    "kind": "warning",
+    "description": "a stint's time matches its laps"
+  },
+  "ORR-027": {
+    "kind": "error",
+    "description": "no pit stop comes after the entry's last lap"
+  },
+  "ORR-030": {
+    "kind": "warning",
+    "description": "lap_count matches the laps listed"
+  },
+  "ORR-031": {
+    "kind": "warning",
+    "description": "a best_N_consecutive mark matches the laps listed"
+  },
+  "ORR-032": {
+    "kind": "warning",
+    "description": "points add up from by_heat, less dropped heats"
+  },
+  "ORR-033": {
+    "kind": "warning",
+    "description": "a racer appears once in a heat"
+  },
+  "ORR-034": {
+    "kind": "warning",
+    "description": "a racer appears once in a standings table"
+  },
+  "ORR-035": {
+    "kind": "warning",
+    "description": "a racer appears once in a classification"
+  },
+  "ORR-036": {
+    "kind": "warning",
+    "description": "positions in an order never go backwards"
+  },
+  "ORR-037": {
+    "kind": "warning",
+    "description": "positions are whole numbers"
+  },
+  "ORR-040": {
+    "kind": "error",
+    "description": "a season rating's after_round is a round of the season"
+  },
+  "ORR-041": {
+    "kind": "error",
+    "description": "a rating's class is in classes"
+  },
+  "ORR-042": {
+    "kind": "error",
+    "description": "a dimension's parent is another dimension of the same rating"
+  },
+  "ORR-043": {
+    "kind": "error",
+    "description": "a rating's primary is one of its dimensions"
+  },
+  "ORR-044": {
+    "kind": "error",
+    "description": "strength-of-field figures name a dimension of the rating"
+  },
+  "ORR-045": {
+    "kind": "error",
+    "description": "each value is for a dimension the rating declares"
+  },
+  "ORR-046": {
+    "kind": "error",
+    "description": "a rank is not larger than the pool it is out of"
+  },
+  "ORR-047": {
+    "kind": "warning",
+    "description": "a racer appears once in a rating table"
+  },
+  "ORR-050": {
+    "kind": "error",
+    "description": "every round named in standings is a round of the season"
+  },
+  "ORR-051": {
+    "kind": "warning",
+    "description": "season points add up from by_round, less dropped rounds"
+  },
+  "ORR-052": {
+    "kind": "error",
+    "description": "a fractional drop is less than one"
+  },
+  "ORR-053": {
+    "kind": "error",
+    "description": "round selections cover each listed class once and do not reuse a result"
+  },
+  "ORR-054": {
+    "kind": "error",
+    "description": "season and operator dates are ordered, operators are known and each series selects calendar rounds, classes and earlier series"
+  },
+  "ORR-060": {
+    "kind": "error",
+    "description": "a racer has one entry in an entries file"
+  },
+  "ORR-061": {
+    "kind": "error",
+    "description": "with its race file: each entry is one of the race's participants"
+  },
+  "ORR-062": {
+    "kind": "warning",
+    "description": "paid_at only on a paid entry"
+  },
+  "ORR-070": {
+    "kind": "warning",
+    "description": "an x- key a file declares extensions for is declared"
+  },
+  "ORR-071": {
+    "kind": "error",
+    "description": "an x- value matches the schema its declaration gives"
+  },
+  "ORR-078": {
+    "kind": "error",
+    "description": "a ruling identifies the decision, authority, reason, scope and any earlier ruling it replaces"
+  },
+  "ORR-079": {
+    "kind": "error",
+    "description": "the version and field names agree on ORR 0.4 or 0.5"
+  },
+  "ORR-080": {
+    "kind": "error",
+    "description": "a rule reference names an exact edition and its content digest"
+  },
+  "ORR-081": {
+    "kind": "error",
+    "description": "test names and attempt IDs are unique in scope, expected rows cover the field and expected attempts are eligible"
+  },
+  "ORR-082": {
+    "kind": "error",
+    "description": "a rules file identifies its edition, source, profile and tests"
+  }
+}

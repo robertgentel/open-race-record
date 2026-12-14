@@ -1,0 +1,89 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-field-points",
+  "version": "1",
+  "name": "Club points and discards",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "field-points-v1",
+  "parameters": {
+    "per_beaten": 1,
+    "participation": 0,
+    "podium": [
+      3,
+      1
+    ],
+    "fastest_bonus": 1,
+    "counting": {
+      "mode": "half-plus-one",
+      "cap": 10
+    },
+    "tie": "countback-ten"
+  },
+  "tests": [
+    {
+      "name": "Guest in second, speed award before weighting, keep two",
+      "input": {
+        "rounds": [
+          {
+            "id": "r1",
+            "order": [
+              "a",
+              "guest",
+              "b"
+            ],
+            "excluded": [
+              "guest"
+            ],
+            "fastest": [
+              "b"
+            ]
+          },
+          {
+            "id": "r2",
+            "order": [
+              "b",
+              "a"
+            ],
+            "no_award": "Timer offline"
+          },
+          {
+            "id": "r3",
+            "order": [
+              "b",
+              "a"
+            ],
+            "fastest": [
+              "a"
+            ],
+            "weight": 2
+          }
+        ]
+      },
+      "expected": {
+        "keep": 2,
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 12,
+            "dropped": [
+              "r1"
+            ]
+          },
+          {
+            "participant": "a",
+            "position": 2,
+            "points": 9,
+            "dropped": [
+              "r2"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

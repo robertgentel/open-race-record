@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/entries.schema.json",
-  "title": "Open Race Record entries file (ORR 0.4)",
+  "title": "Open Race Record entries file (ORR 0.5)",
   "description": "Who entered a race, and where each entry stands: registered, paid (yes or no), checked in, checks passed. Private: kept by the organizer, never published with the race file.",
   "type": "object",
   "required": [
@@ -12,8 +12,7 @@
   ],
   "properties": {
     "orr": {
-      "type": "string",
-      "pattern": "^0\\.[0-9]+$"
+      "const": "0.5"
     },
     "kind": {
       "const": "entries"
@@ -37,7 +36,7 @@
     },
     "extensions": {
       "type": "object",
-      "description": "Declares the x- extensions this file uses (ORR 0.4).",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
       "propertyNames": {
         "pattern": "^x-"
       },

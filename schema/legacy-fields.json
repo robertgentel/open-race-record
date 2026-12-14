@@ -1,0 +1,53 @@
+{
+  "season": {
+    "": {
+      "series": "calendar",
+      "x-orr-series": "series",
+      "x-orr-league": "league",
+      "x-orr-stages": "stages",
+      "x-orr-rule": "rule_ref"
+    },
+    "series/*": {
+      "x-orr-rule": "rule_ref"
+    },
+    "rounds/*": {
+      "x-ore-results": "results"
+    },
+    "stages/*": {
+      "x-orr-rule": "rule_ref"
+    },
+    "scoring/points": {
+      "x-ore-field-points": "field_points",
+      "x-ore-use-position": "use_position"
+    },
+    "scoring/counting": {
+      "x-ore-drop-fraction": "drop_fraction"
+    },
+    "series/*/scoring/points": {
+      "x-ore-field-points": "field_points",
+      "x-ore-use-position": "use_position"
+    },
+    "series/*/scoring/counting": {
+      "x-ore-drop-fraction": "drop_fraction"
+    }
+  },
+  "race": {
+    "": {
+      "x-orr-stages": "stages"
+    },
+    "stages/*": {
+      "x-orr-rule": "rule_ref"
+    },
+    "sessions/*": {
+      "x-orr-rule": "rule_ref"
+    },
+    "sessions/*/heats/*/entries/*": {
+      "x-orr-attempt": "attempt"
+    }
+  },
+  "interpretation": {
+    "orders/*": {
+      "x-orr-rule": "rule_ref"
+    }
+  }
+}

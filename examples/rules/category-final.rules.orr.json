@@ -1,0 +1,122 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-category-final",
+  "name": "Separate category final",
+  "version": "1",
+  "profile": "category-final-v1",
+  "parameters": {
+    "places": 4,
+    "min_origins": 4,
+    "max_overlap": 2
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Two entrants also made the overall final",
+      "input": {
+        "overall": [
+          "a",
+          "b",
+          "c",
+          "d",
+          "e",
+          "f",
+          "g"
+        ],
+        "finalists": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "eligible": [
+          {
+            "participant": "a",
+            "origin": "region0"
+          },
+          {
+            "participant": "d",
+            "origin": "region1"
+          },
+          {
+            "participant": "e",
+            "origin": "region2"
+          },
+          {
+            "participant": "f",
+            "origin": "region3"
+          },
+          {
+            "participant": "g",
+            "origin": "region4"
+          }
+        ]
+      },
+      "expected": {
+        "status": "ready",
+        "order": [
+          "a",
+          "d",
+          "e",
+          "f"
+        ]
+      }
+    },
+    {
+      "name": "Three entrants overlap",
+      "input": {
+        "overall": [
+          "a",
+          "d",
+          "e",
+          "b",
+          "c",
+          "f",
+          "g"
+        ],
+        "finalists": [
+          "a",
+          "d",
+          "e",
+          "b"
+        ],
+        "eligible": [
+          {
+            "participant": "a",
+            "origin": "region0"
+          },
+          {
+            "participant": "d",
+            "origin": "region1"
+          },
+          {
+            "participant": "e",
+            "origin": "region2"
+          },
+          {
+            "participant": "f",
+            "origin": "region3"
+          },
+          {
+            "participant": "g",
+            "origin": "region4"
+          }
+        ]
+      },
+      "expected": {
+        "status": "overall",
+        "order": [
+          "a",
+          "d",
+          "e",
+          "f",
+          "g"
+        ]
+      }
+    }
+  ]
+}

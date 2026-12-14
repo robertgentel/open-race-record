@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title | escape }} · ORR</title>
+  <link rel="stylesheet" href="{{ '/assets/docs.css' | relative_url }}">
+  <script defer src="{{ '/assets/docs.js' | relative_url }}"></script>
+</head>
+<body>
+  <a class="skip" href="#document">Skip to content</a>
+  <header>
+    <a class="brand" href="{{ '/' | relative_url }}">Open Race Record</a>
+    <nav aria-label="Documentation">
+      <a href="{{ '/spec/guide.html' | relative_url }}">Guide</a>
+      <a href="{{ '/spec/orr.html' | relative_url }}">Reference</a>
+      <a href="{{ '/spec/seasons.html' | relative_url }}">Seasons</a>
+      <a href="{{ '/spec/rules.html' | relative_url }}">Rules</a>
+      <a href="{{ '/spec/competition.html' | relative_url }}">Calculations</a>
+      <a href="{{ '/spec/javascript.html' | relative_url }}">JavaScript</a>
+      <a href="{{ '/demo/' | relative_url }}">Try the viewer</a>
+    </nav>
+  </header>
+  <div class="document">
+    <aside hidden>
+      <details>
+        <summary>On this page</summary>
+        <nav aria-label="Page contents"></nav>
+      </details>
+    </aside>
+    <main id="document">
+      {{ content }}
+    </main>
+  </div>
+  <footer>
+    <a href="#document">Back to top</a>
+    <a href="{{ '/spec/migration.html' | relative_url }}">Moving from 0.4</a>
+    <a href="https://github.com/robertgentel/open-race-record">Source on GitHub</a>
+  </footer>
+</body>
+</html>

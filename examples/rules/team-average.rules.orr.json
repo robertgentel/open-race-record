@@ -1,0 +1,89 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-team-average",
+  "name": "Mean of each member’s best three-lap mark",
+  "version": "1",
+  "profile": "team-average-v1",
+  "parameters": {
+    "laps": 3
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "A missing member cannot shrink the denominator",
+      "input": {
+        "teams": [
+          {
+            "id": "a",
+            "members": [
+              {
+                "id": "a0",
+                "mark": 28,
+                "laps": 3
+              },
+              {
+                "id": "a1",
+                "mark": 32,
+                "laps": 3
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "members": [
+              {
+                "id": "b0",
+                "mark": 29,
+                "laps": 3
+              },
+              {
+                "id": "b1",
+                "mark": 31,
+                "laps": 3
+              },
+              {
+                "id": "b2",
+                "mark": 30,
+                "laps": 3
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "members": [
+              {
+                "id": "c0",
+                "mark": 24,
+                "laps": 3
+              },
+              {
+                "id": "c1",
+                "mark": null,
+                "laps": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "position": 1
+          }
+        ],
+        "incomplete": [
+          "c"
+        ]
+      }
+    }
+  ]
+}

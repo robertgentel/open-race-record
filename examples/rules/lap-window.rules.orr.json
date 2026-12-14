@@ -1,0 +1,87 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-lap-window",
+  "version": "1",
+  "name": "Best three consecutive laps",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "lap-window-v1",
+  "parameters": {
+    "mode": "consecutive",
+    "laps": 3
+  },
+  "tests": [
+    {
+      "name": "Use the adjudicated run only",
+      "input": {
+        "runs": [
+          {
+            "id": "old",
+            "laps": [
+              8,
+              8,
+              8
+            ],
+            "excluded": "Rerun elected"
+          },
+          {
+            "id": "new",
+            "laps": [
+              11,
+              {
+                "time": 5,
+                "valid": false
+              },
+              10,
+              12,
+              11
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "mark": 33,
+        "sources": [
+          {
+            "run": "new",
+            "lap": 3
+          },
+          {
+            "run": "new",
+            "lap": 4
+          },
+          {
+            "run": "new",
+            "lap": 5
+          }
+        ]
+      }
+    },
+    {
+      "name": "No joining across heats",
+      "input": {
+        "runs": [
+          {
+            "id": "a",
+            "laps": [
+              10,
+              10
+            ]
+          },
+          {
+            "id": "b",
+            "laps": [
+              9
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "no-mark"
+      }
+    }
+  ]
+}

@@ -1,28 +1,22 @@
-# Open Race Record (ORR) · version 0.4.2 (draft)
+# Open Race Record · format reference
 
-Made for racing, so it fits any competition. Racing is the hardest case: many entrants at once, rounds, heats,
-laps and times. Anything simpler is a setting of the same pieces: a one-on-one match is a heat with two entrants, a
-team match is a heat between two teams, a tournament is a bracket, and a score goes in `points` or `marks`.
+ORR 0.5 · [Moving from 0.4](migration.md) · [Changes in 0.5.0](../CHANGELOG.md)
 
-One JSON file per event: the plan before it is run (format, rounds, how it is judged) and everything it produced: who
-raced, every session and heat, laps and times, who advanced where and why, and the orders built from it. Any racing
-(drones, RC cars, karting, running heats, swimming) and any format (timed qualifying, heats, mains with bump-ups,
-single or double elimination, points rounds, Chase the Ace). Other kinds of file hold seasons, racers across many
-races, someone's own reading of a race, and bundles of files.
+For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
+For an importer, start with the [JavaScript guide](javascript.md).
 
-Why: most result formats keep only the final order. Keeping the sessions, heats, laps and progressions too means
-anyone can rebuild, check or re-rank a race later, and a race page can show its whole story.
+| Task | Relevant fields and checks |
+|---|---|
+| Identify a file | [Required keys](#versions-required-keys-and-extensions), [extensions](#versions-required-keys-and-extensions), [validation codes](#checks-beyond-the-schema) |
+| Record an event | [Event](#event), [participants](#participants), [classes](#classes-and-courses), [registration](#entering-and-registration) |
+| Follow a run | [Sessions](#sessions), [heat entries](#entries), [measures](#measures), [timer readings](#transponders-and-timing-readings) |
+| Explain the result | [Progressions](#progressions), [brackets](#brackets), [classifications](#classifications), [protests](#protests), [rulings](#rulings) |
+| Track a competition | [Organizations](#gear-teams-and-manufacturers), [seasons](#seasons), [ratings](#ratings), [racer identities](#racers-files) |
+| Preserve evidence | [Printed values](#keeping-the-source-as-published), [interpretations](#interpretation-files), [revision bundles](#optional-revision-bundles) |
 
-Design principle: every variant is a setting of the same few pieces (participants, sessions, heats, entries,
-progressions, classifications, brackets), not a new piece.
-
-Status: draft. It has been used to archive nearly a thousand real drone races, and it changes as real races show what
-is missing. Until 1.0, a minor version may still change things.
-
-Tools in this repository: JSON Schema in `schema/`, the measure list (`schema/measures.json`), a validator
-(`python3 tools/validate.py FILE...`), a writer (`tools/orr_lib.py`: `write()` validates and saves, and refuses a
-file with errors), a web viewer in `viewer/`, and complete examples in `examples/`. Programs in any language take
-measure names from `schema/measures.json`, so the same measure is always spelled the same way.
+A race records the event and its outcomes. A season references races. A rule describes a calculation.
+An interpretation records someone's reading of the evidence. A collection lists files that travel together.
+Keep private registration information in a separate entries file.
 
 ## Rules of the format
 
@@ -30,11 +24,11 @@ measure names from `schema/measures.json`, so the same measure is always spelled
   source shows them. Never fill a gap by guessing; leave the field out.
 - **Raw first, derived last.** Sessions, heats and progressions are what happened; classifications are orders built
   from them, and each says how.
-- **Every fact can point to its source** (`event.sources`, and `source` on any object: a URL or an archived file).
-- **Every object can say where its own official copy is** (`url`): on the file, the event, a
+- **Cite the evidence.** Use `event.sources` for a race, `sources` for a season and local `source` fields where supported.
+- **Link the official copy.** Use `url` where supported, including on the event, a
   participant, class, session, heat, classification, bracket, season round, racer, rules file or collection, the page
   or file where that thing is published by whoever owns it ("the official results of this race are here"). `source`
-  says where a fact was read from; `url` says where the thing itself lives. Optional everywhere.
+  says where a fact was read from; `url` says where the thing itself lives. Optional.
 - **The cell as printed has one place:** `as_published` (see "Keeping the source as published"). Fields hold the
   clean value (seconds, integers, codes); `as_published` holds the text it came from when they differ or are odd.
 - **IDs are local to the file**, short, stable and without spaces (`p12`, `q1`, `q1h3`). Participant, session,
@@ -47,24 +41,24 @@ measure names from `schema/measures.json`, so the same measure is always spelled
   For example, keep the finish order even if the event date and all lap times are lost.
 - **Spelling:** keys are `snake_case`; enumerated values are `kebab-case` (`bracket-double`, `drop-to-losers`),
   except measure names, which are `snake_case` because they are also keys in `marks` (see Measures).
-- **Notes:** `note` on any object is plain English for a human: a string, or a list of strings. Facts a program
+- **Notes:** A supported `note` field is plain English for a human: a string, or a list of strings. Facts a program
   should read go in fields, not notes.
 
 ## Versions, required keys and extensions
 
-Every file starts with its version and kind:
+Use `"orr": "0.5"` and one of the following values for `kind`.
 
-```json
-{"orr": "0.4", "kind": "race", ...}
-{"orr": "0.4", "kind": "season", ...}
-{"orr": "0.4", "kind": "racers", ...}
-{"orr": "0.4", "kind": "interpretation", ...}
-{"orr": "0.4", "kind": "collection", ...}
-{"orr": "0.4", "kind": "entries", ...}
-```
+| Kind | Record |
+|---|---|
+| `race` | [One event](#the-race-file), including its plan or results |
+| `season` | [Rounds and series](#seasons) on one calendar |
+| `rules` | [A specific edition of a rule](#reusable-rules-files) |
+| `interpretation` | [An attributed reading](#interpretation-files) of the evidence |
+| `entries` | [Private sign-ups](#entering-and-registration) |
+| `racers` | [Identities across events](#racers-files) |
+| `collection` | [A manifest](#collections-many-files-as-one) listing related files |
 
-`orr` is `MAJOR.MINOR`: a patch release of the spec (0.4.1) does not change what files say. A minor version only adds keys or values, or renames with a deprecation: readers keep
-accepting the old spelling for one minor version. `kind` defaults to `race`.
+`orr` is `MAJOR.MINOR`: package 0.5.0 writes `"0.5"`. Patch releases keep the same file marker. The 0.5 readers accept 0.4 documents with their original keys. See the [migration guide](migration.md) before renaming fields. `kind` defaults to `race`.
 
 **Required** in a race file (everything else is optional):
 
@@ -80,7 +74,7 @@ accepting the old spelling for one minor version. `kind` defaults to `race`.
 | progression | `participant`, `reason`, and `to` (with `session`) unless the reason is `eliminated` or `withdrew` |
 | classification | `id`, `kind`, `published`, `entries` (and `class` when more than one class) |
 
-In a season file: `orr`, `kind: "season"`, `series` (`id`, `name`), `season` (`id`), `rounds` (each with `id`).
+In a season file: `orr`, `kind: "season"`, `calendar` (`id`, `name`), `season` (`id`), `rounds` (each with `id`).
 
 **Extending:** any object may carry keys that start with `x-` (`"x-acme-basis": "..."`, `"x-acme-timer":
 {...}`). Tools ignore `x-` keys they don't know and must keep them when they rewrite a file. Any other key not in
@@ -92,16 +86,38 @@ that has no field goes in `as_published`.
 object, so anyone can add their own category with its own structure and others can read and check it:
 
 ```json
-"extensions": {
-  "x-acme-timer": {
-    "about": "Timer export fields kept as received: node, frequency, pass records",
-    "by": "acme-timing", "version": "4.1",
-    "on": ["participant", "heat", "entry"],
-    "schema": {"type": "object", "properties": {"node": {"type": "integer"}, "frequency": {"type": "integer"}}}
-  },
-  "x-acme-weather": {
-    "about": "Conditions on race day", "by": "acme", "version": "1",
-    "on": ["event"], "schema": "https://example.org/weather.schema.json"
+{
+  "extensions": {
+    "x-acme-timer": {
+      "about": "Timer export fields kept as received: node, frequency, pass records",
+      "by": "acme-timing",
+      "version": "4.1",
+      "on": [
+        "participant",
+        "heat",
+        "entry"
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "integer"
+          },
+          "frequency": {
+            "type": "integer"
+          }
+        }
+      }
+    },
+    "x-acme-weather": {
+      "about": "Conditions on race day",
+      "by": "acme",
+      "version": "1",
+      "on": [
+        "event"
+      ],
+      "schema": "https://example.org/weather.schema.json"
+    }
   }
 }
 ```
@@ -111,7 +127,7 @@ object, so anyone can add their own category with its own structure and others c
 - `about` (required) says what it holds; `by`, `version`, `url` are optional.
 - `on` (optional) lists the objects it may appear on (`file`, `event`, `participant`, `organization`, `class`,
   `session`, `heat`, `entry`, `classification`, `round`, ...).
-- `schema` (optional) is a JSON Schema for the value, inline or by URL. `validate.py` checks every value of a declared
+- `schema` (optional) is a JSON Schema for the value, inline or by URL. The validator checks every value of a declared
   extension against an inline schema, and warns about an `x-` key used in the file but not declared there.
 - Undeclared `x-` keys stay valid, and tools still keep extensions they don't know when they
   rewrite a file. An extension that many files use becomes a proper key in the next version.
@@ -120,44 +136,131 @@ object, so anyone can add their own category with its own structure and others c
 goes in an extension like these.
 
 ```json
-"extensions": {
-  "x-acme-skill": {"about": "The racer's league skill level at the time of the race", "by": "acme-league",
-                      "on": ["participant"], "schema": {"enum": ["pro", "sport", "novice"]}},
-  "x-acme-class-eligibility": {"about": "Who may enter a class", "by": "acme-league", "on": ["class"],
-                               "schema": {"type": "object", "properties": {"min_age": {"type": "integer"},
-                                          "max_age": {"type": "integer"}, "licence": {"type": "string"}}}},
-  "x-acme-timer-node": {"about": "Timer node, frequency and calibration for the racer in a heat",
-                         "by": "acme-timing", "on": ["entry"],
-                         "schema": {"type": "object", "properties": {"node": {"type": "integer"},
-                                    "frequency_mhz": {"type": "integer"}, "enter_at": {"type": "integer"},
-                                    "exit_at": {"type": "integer"}}}}
+{
+  "extensions": {
+    "x-acme-skill": {
+      "about": "The racer's league skill level at the time of the race",
+      "by": "acme-league",
+      "on": [
+        "participant"
+      ],
+      "schema": {
+        "enum": [
+          "pro",
+          "sport",
+          "novice"
+        ]
+      }
+    },
+    "x-acme-class-eligibility": {
+      "about": "Who may enter a class",
+      "by": "acme-league",
+      "on": [
+        "class"
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "min_age": {
+            "type": "integer"
+          },
+          "max_age": {
+            "type": "integer"
+          },
+          "licence": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "x-acme-timer-node": {
+      "about": "Timer node, frequency and calibration for the racer in a heat",
+      "by": "acme-timing",
+      "on": [
+        "entry"
+      ],
+      "schema": {
+        "type": "object",
+        "properties": {
+          "node": {
+            "type": "integer"
+          },
+          "frequency_mhz": {
+            "type": "integer"
+          },
+          "enter_at": {
+            "type": "integer"
+          },
+          "exit_at": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "callsign": "JBerg",
+      "x-acme-skill": "pro"
+    }
+  ],
+  "classes": [
+    {
+      "id": "junior",
+      "name": "Junior",
+      "x-acme-class-eligibility": {
+        "max_age": 16
+      }
+    }
+  ]
 }
+```
 
-"participants": [{"id": "p1", "callsign": "JBerg", "x-acme-skill": "pro"}]
-"classes": [{"id": "junior", "name": "Junior", "x-acme-class-eligibility": {"max_age": 16}}]
-"entries": [{"participant": "p1", "x-acme-timer-node": {"node": 1, "frequency_mhz": 5658, "enter_at": 96}}]
+Use the declared timer extension on an entry inside a heat.
+
+```json
+{
+  "entries": [
+    {
+      "participant": "p1",
+      "x-acme-timer-node": {
+        "node": 1,
+        "frequency_mhz": 5658,
+        "enter_at": 96
+      }
+    }
+  ]
+}
 ```
 
 ## The race file
 
+This complete race identifies one entrant when no results have survived.
+The [first race guide](guide.md#record-a-result) adds a finish order and its source.
+
 ```json
 {
-  "orr": "0.4", "kind": "race",
-  "event":        { ... },
-  "participants": [ ... ],
-  "organizations": [ ... ],
-  "classes":      [ ... ],
-  "courses":      [ ... ],
-  "rules":        { ... },
-  "brackets":     [ ... ],
-  "sessions":     [ ... ],
-  "progressions": [ ... ],
-  "classifications": [ ... ],
-  "ratings":      [ ... ],
-  "protests":     [ ... ],
-  "note": "..."
+  "orr": "0.5",
+  "kind": "race",
+  "event": {
+    "id": "dock-sprint"
+  },
+  "participants": [
+    {
+      "id": "car12",
+      "callsign": "Finch"
+    }
+  ]
 }
 ```
+
+Add `sessions` and their `heats` for individual runs. Use `progressions` to show who
+advanced and `classifications` for results. The [worked example](#example-shortened)
+links a qualifying session, a final and a finish order.
+
+The following JSON snippets show individual objects or fields to place in a record.
+A complete file includes `orr` at the top level.
 
 ### event
 
@@ -167,10 +270,34 @@ goes in an extension like these.
 `file`). Optional, when the source gives them:
 
 ```json
-{"timing": {"system": "Acme Timer", "version": "4.1.0", "note": "8-node timer, minimum lap 5 s"},
- "officials": [{"role": "race director", "name": "Ana Ruiz"}, {"role": "jury president", "name": "Jonas Berg"}],
- "conditions": {"weather": "sunny", "temperature_c": 24, "wind": "light, gusting 6 m/s"},
- "videos": [{"url": "https://video.example.org/live-day-1", "title": "Livestream, day 1"}]}
+{
+  "timing": {
+    "system": "Acme Timer",
+    "version": "4.1.0",
+    "note": "8-node timer, minimum lap 5 s"
+  },
+  "officials": [
+    {
+      "role": "race director",
+      "name": "Ana Ruiz"
+    },
+    {
+      "role": "jury president",
+      "name": "Jonas Berg"
+    }
+  ],
+  "conditions": {
+    "weather": "sunny",
+    "temperature_c": 24,
+    "wind": "light, gusting 6 m/s"
+  },
+  "videos": [
+    {
+      "url": "https://video.example.org/live-day-1",
+      "title": "Livestream, day 1"
+    }
+  ]
+}
 ```
 
 - `timing`: the timing system actually used (`system`, `version`, `note`). The timing *rule* (minimum lap time) is
@@ -187,16 +314,57 @@ goes in an extension like these.
 Who took part, once each.
 
 ```json
-{"id": "p1", "ref": "example:valley:100001", "name": "Berg Jonas", "callsign": "JBerg",
- "country": "ESP", "team": "Team Spain", "number": "49", "vehicle": "5-inch",
- "licence": "111244", "national_licence": "ES-0091",
- "ids": {"valley_league": "12345", "acme_timing": "jberg-7", "wikidata": "Q00000001"},
- "divisions": ["Junior"], "gender": "m", "birth_date": "2009", "age": 17, "age_date": "2026-06-13",
- "hometown": "Sevilla", "club": "Drone Club Sevilla", "sponsors": ["Example Motors"],
- "equipment": {"frame": "Kestrel 5", "motors": "2207 1950KV", "battery": "6S 1100 mAh", "vtx": "analog 25 mW",
-               "radio": "2.4 GHz", "goggles": "digital"},
- "aliases": [{"name": "Jonas Berg", "where": "lap sheet"}, {"callsign": "J-BERG", "where": "heat 3 card"}],
- "as_published": {"flag": "esp.png", "Sex": "M"}}
+{
+  "id": "p1",
+  "ref": "example:valley:100001",
+  "name": "Berg Jonas",
+  "callsign": "JBerg",
+  "country": "ESP",
+  "team": "Team Spain",
+  "number": "49",
+  "vehicle": "5-inch",
+  "licence": "111244",
+  "national_licence": "ES-0091",
+  "ids": {
+    "valley_league": "12345",
+    "acme_timing": "jberg-7",
+    "wikidata": "Q00000001"
+  },
+  "divisions": [
+    "Junior"
+  ],
+  "gender": "m",
+  "birth_date": "2009",
+  "age": 17,
+  "age_date": "2026-06-13",
+  "hometown": "Sevilla",
+  "club": "Drone Club Sevilla",
+  "sponsors": [
+    "Example Motors"
+  ],
+  "equipment": {
+    "frame": "Kestrel 5",
+    "motors": "2207 1950KV",
+    "battery": "6S 1100 mAh",
+    "vtx": "analog 25 mW",
+    "radio": "2.4 GHz",
+    "goggles": "digital"
+  },
+  "aliases": [
+    {
+      "name": "Jonas Berg",
+      "where": "lap sheet"
+    },
+    {
+      "callsign": "J-BERG",
+      "where": "heat 3 card"
+    }
+  ],
+  "as_published": {
+    "flag": "esp.png",
+    "Sex": "M"
+  }
+}
 ```
 
 - `name`, `callsign`, `country`, `team`, `number`: as the source writes them (`country` as printed: `ESP`, `DE`,
@@ -250,13 +418,24 @@ record). Two layouts are two courses.
 One block of racing: practice, a qualifying round, an elimination round, a main, a final.
 
 ```json
-{"id": "r16", "name": "Round of 16", "kind": "bracket-round", "class": "open", "tier": "Pro",
- "course": "c1", "date": "2026-06-13", "bracket": "main", "status": "run",
- "format": {"type": "bracket-double", "measure": "first_to_laps", "laps": 3, "time_limit_s": 120,
-            "note": "top 2 of each heat advance"},
- "rules": { ... },
- "heats": [ ... ],
- "standings": [ ... ]}
+{
+  "id": "r16",
+  "name": "Round of 16",
+  "kind": "bracket-round",
+  "class": "open",
+  "tier": "Pro",
+  "course": "c1",
+  "date": "2026-06-13",
+  "bracket": "main",
+  "status": "run",
+  "format": {
+    "type": "bracket-double",
+    "measure": "first_to_laps",
+    "laps": 3,
+    "time_limit_s": 120,
+    "note": "top 2 of each heat advance"
+  }
+}
 ```
 
 - `kind`: `practice`, `qualifying`, `heat-round`, `bracket-round`, `main`, `final`, `race` (the one race that decides
@@ -288,15 +467,41 @@ brackets or ladders), `run` (1, 2, 3… when the same heat is run again: a final
 One shape for a racer's result, used in heat `entries`, session `standings` and classification `entries`:
 
 ```json
-{"participant": "p1", "position": 1, "status": "finished",
- "start": 2, "seed": 3, "channel": "R1", "frequency_mhz": 5658,
- "lap_count": 3, "laps": [13.62, 13.71, 13.58], "holeshot": 1.92, "total_time": 43.13,
- "marks": {"best_lap": 13.58, "best_3_consecutive": 40.91},
- "points": 10,
- "penalties": [{"what": "missed gate 4", "effect": "+1 lap", "count": 1, "rule": "section 5.3",
-                "by": "race director"}],
- "as_published": {"Laps/Time": "3/43.130"},
- "note": "..."}
+{
+  "participant": "p1",
+  "position": 1,
+  "status": "finished",
+  "start": 2,
+  "seed": 3,
+  "channel": "R1",
+  "frequency_mhz": 5658,
+  "lap_count": 3,
+  "laps": [
+    13.62,
+    13.71,
+    13.58
+  ],
+  "holeshot": 1.92,
+  "total_time": 43.13,
+  "marks": {
+    "best_lap": 13.58,
+    "best_3_consecutive": 40.91
+  },
+  "points": 10,
+  "penalties": [
+    {
+      "what": "missed gate 4",
+      "effect": "+1 lap",
+      "count": 1,
+      "rule": "section 5.3",
+      "by": "race director"
+    }
+  ],
+  "as_published": {
+    "Laps/Time": "3/43.130"
+  },
+  "note": "..."
+}
 ```
 
 - `position`: the place as published. `status`: `finished`, `dnf` (started, did not finish), `dns` (entered or
@@ -336,10 +541,26 @@ A named set of sessions that make one bracket, ladder or mains ladder. Needed wh
 (a main bracket and a bracket for places 17–32; ladders A and B; a mains ladder) and to say how they connect.
 
 ```json
-{"id": "b17", "name": "Ranking 17th to 32nd places", "class": "open", "type": "bracket-double",
- "places": [17, 32], "sessions": ["s9", "s10", "s11"],
- "seeding": {"from": "s1", "method": "racers knocked out of the 1st elimination round"},
- "note": "printed inside the main bracket sheet; its race numbers restart at 1"}
+{
+  "id": "b17",
+  "name": "Ranking 17th to 32nd places",
+  "class": "open",
+  "type": "bracket-double",
+  "places": [
+    17,
+    32
+  ],
+  "sessions": [
+    "s9",
+    "s10",
+    "s11"
+  ],
+  "seeding": {
+    "from": "s1",
+    "method": "racers knocked out of the 1st elimination round"
+  },
+  "note": "printed inside the main bracket sheet; its race numbers restart at 1"
+}
 ```
 
 `type` uses the `format.type` values. `places`: the overall places it decides. `sessions`: its sessions in run
@@ -351,8 +572,21 @@ second bracket stay in heat `name`; heat IDs stay unique.
 Who moved from where to where, and why. This is what makes brackets, mains ladders and bump-ups rebuildable.
 
 ```json
-{"participant": "p7", "from": {"session": "b-main", "heat": "bh1", "position": 1},
- "to": {"session": "a-main", "heat": "ah1", "seed": 9, "start": 9}, "reason": "bump-up"}
+{
+  "participant": "p7",
+  "from": {
+    "session": "b-main",
+    "heat": "bh1",
+    "position": 1
+  },
+  "to": {
+    "session": "a-main",
+    "heat": "ah1",
+    "seed": 9,
+    "start": 9
+  },
+  "reason": "bump-up"
+}
 ```
 
 `reason`: `advance` (made the cut), `bump-up` (from a lower main into a higher one), `lcq` (won a last-chance
@@ -365,9 +599,22 @@ qualifier), `repechage`, `wildcard`, `bye`, `seed` (placed by qualifying or rank
 Orders built from the above, each saying what it is and how it was built.
 
 ```json
-{"id": "speed", "class": "open", "kind": "speed", "measure": "best_3_consecutive", "course": "c1",
- "method": "best 3 consecutive laps in one run, any session (the ranking's own rule)", "published": false,
- "entries": [{"participant": "p1", "position": 1, "mark": 40.91}]}
+{
+  "id": "speed",
+  "class": "open",
+  "kind": "speed",
+  "measure": "best_3_consecutive",
+  "course": "c1",
+  "method": "best 3 consecutive laps in one run, any session (the ranking's own rule)",
+  "published": false,
+  "entries": [
+    {
+      "participant": "p1",
+      "position": 1,
+      "mark": 40.91
+    }
+  ]
+}
 ```
 
 `kind`: `official` (the organizer's overall order), `finish`, `speed`, `points`, `qualifying` (the organizer's
@@ -381,8 +628,18 @@ use the `finish` and `speed` classifications as the race's finish order and spee
 Protests and appeals, and what came of them, when the source publishes them:
 
 ```json
-{"id": "pr1", "by": "p4", "against": "p2", "session": "wb2", "heat": "wb2h1", "about": "cut gate 3 on lap 2",
- "outcome": "upheld", "decision": "p2 given +1 lap; heat order changed", "decided_by": "jury", "date": "2026-06-14"}
+{
+  "id": "pr1",
+  "by": "p4",
+  "against": "p2",
+  "session": "wb2",
+  "heat": "wb2h1",
+  "about": "cut gate 3 on lap 2",
+  "outcome": "upheld",
+  "decision": "p2 given +1 lap; heat order changed",
+  "decided_by": "jury",
+  "date": "2026-06-14"
+}
 ```
 
 `outcome`: `upheld`, `rejected`, `withdrawn`, `pending`. `by` and `against` are participant IDs (`against` may be left
@@ -395,16 +652,46 @@ Who built what each participant raced, and which teams, clubs, nations and maker
 scored for makers and teams as well as drivers (Formula 1's constructors, RC's manufacturer cups, drone teams' and
 nations' cups) and gear can be counted across races. Recorded only when a source publishes it.
 
-**`organizations`** (top level, in race and season files): every maker, team, club, nation, sponsor, federation or
-school the file names, once each.
+An **organization** is an entity such as a club, maker or team. A **league** is a competition an
+organization operates. One club can operate a league and field a team in the same event.
+Use its ID for each role. A change of [league operator](seasons.md#league-operators) can leave
+the league, calendar and event identities intact.
+
+List each entity once in top-level `organizations` in each race or season file that needs it.
 
 ```json
-"organizations": [
- {"id": "o1", "name": "AMC", "kind": "manufacturer", "country": "US", "aliases": ["Acme Motor Company"]},
- {"id": "o2", "name": "Kestrel Racing", "kind": "team"},
- {"id": "o3", "name": "Team Spain", "kind": "nation", "country": "ES"},
- {"id": "o4", "name": "Example Electrics", "kind": "manufacturer", "ids": {"wikidata": "Q00000002"}}
-]
+{
+  "organizations": [
+    {
+      "id": "o1",
+      "name": "AMC",
+      "kind": "manufacturer",
+      "country": "US",
+      "aliases": [
+        "Acme Motor Company"
+      ]
+    },
+    {
+      "id": "o2",
+      "name": "Kestrel Racing",
+      "kind": "team"
+    },
+    {
+      "id": "o3",
+      "name": "Team Spain",
+      "kind": "nation",
+      "country": "ES"
+    },
+    {
+      "id": "o4",
+      "name": "Example Electrics",
+      "kind": "manufacturer",
+      "ids": {
+        "wikidata": "Q00000002"
+      }
+    }
+  ]
+}
 ```
 
 `kind`: `manufacturer`, `team`, `club`, `nation`, `sponsor`, `federation`, `school`, `organizer`, `other`. Also
@@ -414,8 +701,19 @@ team's maker), `aliases`, `as_published`, `source`, `note`. `name` is as the sou
 **`orgs`** on a participant: role → organization ID (or a list).
 
 ```json
-{"id": "p4", "name": "Ana Ruiz", "team": "Kestrel Racing",
- "orgs": {"team": "o2", "nation": "o3", "constructor": "o1", "sponsor": ["o1"]}}
+{
+  "id": "p4",
+  "name": "Ana Ruiz",
+  "team": "Kestrel Racing",
+  "orgs": {
+    "team": "o2",
+    "nation": "o3",
+    "constructor": "o1",
+    "sponsor": [
+      "o1"
+    ]
+  }
+}
 ```
 
 Roles: `team` (the team they raced for), `entrant` (who entered them, when not the team: F1's entrant), `constructor`
@@ -425,12 +723,25 @@ unit supplier), `club`, `nation` (a national team), `sponsor`, `school`. The pri
 **`equipment`**: what was raced, by part. Each part is the text as printed, or an object:
 
 ```json
-"equipment": {
- "frame":  {"brand": "Kestrel", "model": "Kestrel 5"},
- "motors": {"brand": "AMC", "model": "AM2207", "spec": "1950KV", "org": "o1"},
- "video":  {"brand": "Example Digital", "model": "V3"},
- "battery": "6S 1100 mAh",
- "radio":  "2.4 GHz"
+{
+  "equipment": {
+    "frame": {
+      "brand": "Kestrel",
+      "model": "Kestrel 5"
+    },
+    "motors": {
+      "brand": "AMC",
+      "model": "AM2207",
+      "spec": "1950KV",
+      "org": "o1"
+    },
+    "video": {
+      "brand": "Example Digital",
+      "model": "V3"
+    },
+    "battery": "6S 1100 mAh",
+    "radio": "2.4 GHz"
+  }
 }
 ```
 
@@ -447,9 +758,24 @@ something else in that heat (a spare drone, a second chassis); the participant's
 may list the `members` whose results made the score:
 
 ```json
-{"id": "makers", "kind": "points", "scope": "manufacturer", "published": true,
- "method": "best two cars per maker in each A-main, 10-8-6-5-4-3-2-1",
- "entries": [{"org": "o4", "position": 1, "points": 46, "members": ["p1", "p7"]}]}
+{
+  "id": "makers",
+  "kind": "points",
+  "scope": "manufacturer",
+  "published": true,
+  "method": "best two cars per maker in each A-main, 10-8-6-5-4-3-2-1",
+  "entries": [
+    {
+      "org": "o4",
+      "position": 1,
+      "points": 46,
+      "members": [
+        "p1",
+        "p7"
+      ]
+    }
+  ]
+}
 ```
 
 A season's `champions` entry may also name an `org` (constructors' champion).
@@ -461,8 +787,10 @@ A season's `champions` entry may also name an `org` (constructors' champion).
 - **Staggered and handicap starts:** `start_offset_s` on a heat entry (seconds after the start signal; negative
   for a head start).
 - **Several classes in one heat:** `class` on a heat entry; then one classification per class.
-- **Orders changed after the race:** a classification may `supersedes` another (its ID) with `as_of` (date or
-  date-time) and the reason in `note`: the provisional order and the final one are both kept.
+- **Orders changed after the race.** Keep both the provisional and final tables. Put the earlier
+  classification's ID in `supersedes` on its replacement. Use `as_of` for the date or timestamp
+  and `note` for the reason. The referenced table must exist in the file. A table cannot
+  replace itself, even through other tables. Array order does not determine which table is current.
 - **Advancing on time across heats** ("fastest losers"): progression reason `fastest-loser`.
 - **The organizer's name for a measure:** `measure_label` on a session's `format` or a classification, as printed
   ("Best 3 Consecutive", "Q-Time"). The measure itself is still a vocabulary name.
@@ -473,16 +801,79 @@ A **stint** is one part of one entry's run: who raced it, which laps, on what. A
 endurance driver's turn at the wheel, and an F1 car's run on one set of tyres. One list holds them all, cut at every
 handover or pit stop.
 
-```json
-{"participant": "t1", "position": 1, "lap_count": 6, "laps": [22.05, 20.5, 21.9, 20.29, 21.74, 20.33],
- "stints": [{"member": "p3", "name": "Leg 1", "lap_from": 1, "lap_to": 2, "time": 42.55},
-            {"member": "p2", "name": "Leg 2", "lap_from": 3, "lap_to": 4, "time": 42.19},
-            {"member": "p1", "name": "Leg 3", "lap_from": 5, "lap_to": 6, "time": 42.07}]}
+One relay entry with three drivers
 
-{"participant": "p1", "lap_count": 18, "laps": [ ... ],
- "stints": [{"lap_from": 1, "lap_to": 7, "equipment": {"tyres": "medium"}},
-            {"lap_from": 8, "lap_to": 18, "equipment": {"tyres": "hard"}}],
- "pit_stops": [{"lap": 7, "time_s": 2.4, "lane_s": 21.8, "what": "tyres", "note": "under the safety car"}]}
+```json
+{
+  "participant": "t1",
+  "position": 1,
+  "lap_count": 6,
+  "laps": [
+    22.05,
+    20.5,
+    21.9,
+    20.29,
+    21.74,
+    20.33
+  ],
+  "stints": [
+    {
+      "member": "p3",
+      "name": "Leg 1",
+      "lap_from": 1,
+      "lap_to": 2,
+      "time": 42.55
+    },
+    {
+      "member": "p2",
+      "name": "Leg 2",
+      "lap_from": 3,
+      "lap_to": 4,
+      "time": 42.19
+    },
+    {
+      "member": "p1",
+      "name": "Leg 3",
+      "lap_from": 5,
+      "lap_to": 6,
+      "time": 42.07
+    }
+  ]
+}
+```
+
+One driver with a tyre change after lap seven
+
+```json
+{
+  "participant": "p1",
+  "lap_count": 18,
+  "stints": [
+    {
+      "lap_from": 1,
+      "lap_to": 7,
+      "equipment": {
+        "tyres": "medium"
+      }
+    },
+    {
+      "lap_from": 8,
+      "lap_to": 18,
+      "equipment": {
+        "tyres": "hard"
+      }
+    }
+  ],
+  "pit_stops": [
+    {
+      "lap": 7,
+      "time_s": 2.4,
+      "lane_s": 21.8,
+      "what": "tyres",
+      "note": "under the safety car"
+    }
+  ]
+}
 ```
 
 - The entry's `participant` is a team (`type: "team"`, with `members`) when several people share it, or a racer.
@@ -502,9 +893,23 @@ handover or pit stop.
 What stopped, slowed or restarted a heat, in `race_control` on the heat:
 
 ```json
-"race_control": [{"kind": "safety-car", "lap_from": 7, "lap_to": 9, "participants": ["p9"],
-                  "what": "car stopped at turn 4"},
-                 {"kind": "restart", "lap_from": 10}]
+{
+  "race_control": [
+    {
+      "kind": "safety-car",
+      "lap_from": 7,
+      "lap_to": 9,
+      "participants": [
+        "p9"
+      ],
+      "what": "car stopped at turn 4"
+    },
+    {
+      "kind": "restart",
+      "lap_from": 10
+    }
+  ]
+}
 ```
 
 `kind`: `safety-car`, `virtual-safety-car`, `full-course-yellow`, `yellow`, `red-flag`, `false-start`, `restart`,
@@ -528,8 +933,20 @@ counts unresolved, record any reconstruction separately in an interpretation fil
 Each part is a session (`Q1`, `Q2`, `Q3`) with the same `group` and `format.type: "knockout"`:
 
 ```json
-{"id": "q1", "name": "Q1", "group": "Qualifying", "kind": "qualifying",
- "format": {"type": "knockout", "measure": "best_lap", "cut": {"advance": 15, "to": "q2"}}}
+{
+  "id": "q1",
+  "name": "Q1",
+  "group": "Qualifying",
+  "kind": "qualifying",
+  "format": {
+    "type": "knockout",
+    "measure": "best_lap",
+    "cut": {
+      "advance": 15,
+      "to": "q2"
+    }
+  }
+}
 ```
 
 `format.cut`: the best `advance` go on to the session `to` (each with a progression, reason `advance`); the rest
@@ -542,9 +959,29 @@ Rally stages, two-run slalom and downhill, multi-day races decided on total time
 (`kind: "stage"`, a `group` for each day or leg of stages), and the result is a classification that adds them up:
 
 ```json
-{"id": "overall", "kind": "official", "published": true, "measure": "total_time", "sessions": ["ss1", "ss2", "ss3"],
- "entries": [{"participant": "p2", "position": 1, "mark": 1432.8,
-              "by_session": {"ss1": 471.2, "ss2": 488.0, "ss3": 473.6}}]}
+{
+  "id": "overall",
+  "kind": "official",
+  "published": true,
+  "measure": "total_time",
+  "sessions": [
+    "ss1",
+    "ss2",
+    "ss3"
+  ],
+  "entries": [
+    {
+      "participant": "p2",
+      "position": 1,
+      "mark": 1432.8,
+      "by_session": {
+        "ss1": 471.2,
+        "ss2": 488.0,
+        "ss3": 473.6
+      }
+    }
+  ]
+}
 ```
 
 `sessions`: the sessions added up. `by_session`: each one's value. Time penalties go in each stage entry's
@@ -581,8 +1018,20 @@ staggered start), `laps` (laps given). The result after it is the measure `corre
 A race in a simulator is a race like any other, on a course with `environment: "virtual"` and a `sim`:
 
 ```json
-"sim": {"title": "Example Sim", "version": "1.14.2", "track": "Example Ring, GP layout", "track_version": "2026.1",
-        "settings": {"damage": "realistic", "tyre_wear": "2x", "assists": "off"}, "server": "League server 3"}
+{
+  "sim": {
+    "title": "Example Sim",
+    "version": "1.14.2",
+    "track": "Example Ring, GP layout",
+    "track_version": "2026.1",
+    "settings": {
+      "damage": "realistic",
+      "tyre_wear": "2x",
+      "assists": "off"
+    },
+    "server": "League server 3"
+  }
+}
 ```
 
 `sim` may sit on the event (all of it), a session or a course. `settings` are as the organizer prints them. A
@@ -594,12 +1043,37 @@ racer's sim account is in `ids` (`{"example_sim": "user-1042"}`), the virtual ca
 Entry terms are public and go in the race file, on the event (and on a class, for class-specific terms):
 
 ```json
-"entry": {"opens": "2026-03-01", "closes": "2026-05-15", "max_entries": 64,
-          "fees": [{"amount": 30, "currency": "EUR", "note": "per team"},
-                   {"amount": 20, "currency": "EUR", "class": "junior"}],
-          "requirements": [{"what": "racing licence number", "required": true},
-                           {"what": "minimum age", "value": 14}],
-          "contact": "races@example.org", "url": "https://example.org/enter"}
+{
+  "entry": {
+    "opens": "2026-03-01",
+    "closes": "2026-05-15",
+    "max_entries": 64,
+    "fees": [
+      {
+        "amount": 30,
+        "currency": "EUR",
+        "note": "per team"
+      },
+      {
+        "amount": 20,
+        "currency": "EUR",
+        "class": "junior"
+      }
+    ],
+    "requirements": [
+      {
+        "what": "racing licence number",
+        "required": true
+      },
+      {
+        "what": "minimum age",
+        "value": 14
+      }
+    ],
+    "contact": "races@example.org",
+    "url": "https://example.org/enter"
+  }
+}
 ```
 
 Each racer's own entry is private and goes in a separate **entries file**, `EVENT.entries.orr.json`, kept by the
@@ -607,12 +1081,37 @@ organizer and never published with the race file. A race file never holds regist
 details, so publishing it can never leak them.
 
 ```json
-{"orr": "0.4", "kind": "entries", "event": "example-valley-open-2026", "updated": "2026-05-14T18:00:00Z",
- "entries": [{"participant": "p1", "status": "confirmed", "registered_at": "2026-04-02",
-              "paid": true, "paid_at": "2026-04-02", "checked_in": true, "checked_in_at": "2026-06-13T08:30:00Z",
-              "checks": [{"what": "tech inspection", "passed": true, "by": "race director"},
-                         {"what": "licence", "passed": true}],
-              "contact": {"email": "racer@example.org"}}]}
+{
+  "orr": "0.5",
+  "kind": "entries",
+  "event": "example-valley-open-2026",
+  "updated": "2026-05-14T18:00:00Z",
+  "entries": [
+    {
+      "participant": "p1",
+      "status": "confirmed",
+      "registered_at": "2026-04-02",
+      "paid": true,
+      "paid_at": "2026-04-02",
+      "checked_in": true,
+      "checked_in_at": "2026-06-13T08:30:00Z",
+      "checks": [
+        {
+          "what": "tech inspection",
+          "passed": true,
+          "by": "race director"
+        },
+        {
+          "what": "licence",
+          "passed": true
+        }
+      ],
+      "contact": {
+        "email": "racer@example.org"
+      }
+    }
+  ]
+}
 ```
 
 - `event`: the race file's event `id`. `participant`: the participant `id` in that race file.
@@ -636,18 +1135,72 @@ A file can hold several systems, the same system at several dates, and one block
 (`scope`), so a racer's record can show each rating apart.
 
 ```json
-"ratings": [{"id": "pre", "system": "Example Rating", "version": "2", "as_of": "2026-05-08", "when": "before",
-             "scope": {"region": "world", "discipline": "5-inch racing"},
-             "dimensions": [{"key": "overall", "name": "Overall", "unit": "points", "higher_is_better": true},
-                            {"key": "speed", "name": "Speed", "parent": "overall"},
-                            {"key": "racecraft", "name": "Racecraft", "parent": "overall"},
-                            {"key": "safety", "name": "Safety", "unit": "licence and rating"}],
-             "primary": "overall",
-             "field": [{"dimension": "overall", "value": 1812, "method": "mean of the top 4"}],
-             "entries": [{"participant": "p1",
-                          "values": {"overall": {"value": 1843, "rank": 12, "of": 2380, "uncertainty": 45, "count": 18},
-                                     "speed": 1902, "racecraft": 1790,
-                                     "safety": {"value": 3.87, "grade": "A"}}}]}]
+{
+  "ratings": [
+    {
+      "id": "pre",
+      "system": "Example Rating",
+      "version": "2",
+      "as_of": "2026-05-08",
+      "when": "before",
+      "scope": {
+        "region": "world",
+        "discipline": "5-inch racing"
+      },
+      "dimensions": [
+        {
+          "key": "overall",
+          "name": "Overall",
+          "unit": "points",
+          "higher_is_better": true
+        },
+        {
+          "key": "speed",
+          "name": "Speed",
+          "parent": "overall"
+        },
+        {
+          "key": "racecraft",
+          "name": "Racecraft",
+          "parent": "overall"
+        },
+        {
+          "key": "safety",
+          "name": "Safety",
+          "unit": "licence and rating"
+        }
+      ],
+      "primary": "overall",
+      "field": [
+        {
+          "dimension": "overall",
+          "value": 1812,
+          "method": "mean of the top 4"
+        }
+      ],
+      "entries": [
+        {
+          "participant": "p1",
+          "values": {
+            "overall": {
+              "value": 1843,
+              "rank": 12,
+              "of": 2380,
+              "uncertainty": 45,
+              "count": 18
+            },
+            "speed": 1902,
+            "racecraft": 1790,
+            "safety": {
+              "value": 3.87,
+              "grade": "A"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
 ```
 
 - `system` (required), `version`, `as_of` (the date or time the ratings stood at), `when`: `before` (as the racers
@@ -690,13 +1243,12 @@ classification's `measure` and in `rules.win.type`. `N` is a whole number writte
 | `corrected_time` | seconds | the time after a handicap (see Handicaps) |
 | `elimination` | position | order of elimination in an elimination race, last out first |
 
-The vocabulary lives in `schema/measures.json`: names, value types, meanings, the words a page shows, and every
-alias seen in the wild. Every tool reads that one file (Python through `tools/measures.py`; the viewer carries a copy
-that `tools/sync.py` keeps exact). Writers get names from `orr_lib.measure()`, which maps aliases ("avg 3 best laps" → `best_3_laps_avg`) and
-refuses an unknown name with a suggestion; the validator names the fix too. Where the source names a measure ORR
-doesn't have, use `published_time` (or the nearest honest one), put the organizer's label in `measure_label`, and
-add the measure to `schema/measures.json` and this table, once, in its general form (with N). Don't stretch a measure: a
-3-lap race time from the start is `time_3_laps`, not `best_3_consecutive`.
+[The measure list](../schema/measures.json) defines names, value types, meanings, display
+labels and recognized aliases. In JavaScript, `measure("avg 3 best laps")` returns
+`best_3_laps_avg`. Unknown names raise an error. Use `published_time` when the source
+prints a time without identifying its meaning. Preserve the original label in `measure_label`.
+A three-lap race timed from the start uses `time_3_laps`. The fastest three consecutive
+laps within a run use `best_3_consecutive`.
 
 Which runs count (one run, best of the session, any session of the event) is said by `format.combine` for a
 session and by `method` for a classification.
@@ -710,8 +1262,15 @@ session and by `method` for a classification.
   inside it. One object per thing, not `KEY_as_published` keys (`result_as_published` → `as_published.result`).
 
   ```json
-  {"participant": "p3", "position": 5, "status": "dnf",
-   "as_published": {"Result": "Did not complete laps", "Place": "5*"}}
+  {
+    "participant": "p3",
+    "position": 5,
+    "status": "dnf",
+    "as_published": {
+      "Result": "Did not complete laps",
+      "Place": "5*"
+    }
+  }
   ```
 
 - **Typos and odd cells:** keep the cell in `as_published`; put the corrected value in the field only when the
@@ -720,8 +1279,17 @@ session and by `method` for a classification.
   normally the place, leave the contradicting value out, list the field in `withheld` and say why in `note`:
 
   ```json
-  {"participant": "p8", "position": 3, "withheld": ["total_time"],
-   "as_published": {"Time": "0:52.10"}, "note": "time faster than the winner's; place kept, time left out"}
+  {
+    "participant": "p8",
+    "position": 3,
+    "withheld": [
+      "total_time"
+    ],
+    "as_published": {
+      "Time": "0:52.10"
+    },
+    "note": "time faster than the winner's; place kept, time left out"
+  }
   ```
 
 - **Racer details that differ between pages** go in the participant's `aliases`.
@@ -748,15 +1316,50 @@ A planned session has `status: "planned"` (later `"run"`, `"cancelled"`, `"chang
 `rules` block also records, after the race, how a session was actually seeded and run.
 
 ```json
-{"id": "r16", "class": "open", "kind": "bracket-round", "name": "Round of 16", "status": "planned",
- "rules": {
-   "heat_size": 4, "heats": 4,
-   "seeding": {"from": "q", "method": "standard bracket: 1 v 16 v 17 v 32, ..."},
-   "win": {"type": "first_to_laps", "laps": 3, "time_limit_s": 120},
-   "advance": [{"positions": [1, 2], "to": "qf", "reason": "advance"},
-               {"positions": [3, 4], "to": "lb-r1", "reason": "drop-to-losers"}],
-   "tie_break": ["total time", "best lap", "qualifying position"],
-   "dnf": "placed below finishers, by laps completed then time"}}
+{
+  "id": "r16",
+  "class": "open",
+  "kind": "bracket-round",
+  "name": "Round of 16",
+  "status": "planned",
+  "rules": {
+    "heat_size": 4,
+    "heats": 4,
+    "seeding": {
+      "from": "q",
+      "method": "standard bracket: 1 v 16 v 17 v 32, ..."
+    },
+    "win": {
+      "type": "first_to_laps",
+      "laps": 3,
+      "time_limit_s": 120
+    },
+    "advance": [
+      {
+        "positions": [
+          1,
+          2
+        ],
+        "to": "qf",
+        "reason": "advance"
+      },
+      {
+        "positions": [
+          3,
+          4
+        ],
+        "to": "lb-r1",
+        "reason": "drop-to-losers"
+      }
+    ],
+    "tie_break": [
+      "total time",
+      "best lap",
+      "qualifying position"
+    ],
+    "dnf": "placed below finishers, by laps completed then time"
+  }
+}
 ```
 
 `seeding.from` is a session ID (or `{"session": "q1", "heat": "q1h2"}`); `seeding.method` and `seeding.note` say
@@ -771,12 +1374,32 @@ racers again until a condition is met or a count is reached. Each run is a heat 
 and `dropped` when it is scored). `repeat` says when it stops and `rank` how racers are ordered at the end:
 
 ```json
-{"id": "f", "class": "open", "kind": "final", "name": "Final (Chase the Ace)",
- "rules": {
-   "heat_size": 4, "win": {"type": "first_to_laps", "laps": 3},
-   "repeat": {"until": {"wins": 2}, "max_heats": 5, "same_racers": true,
-              "if_max_reached": "most wins, then the last heat's order"},
-   "rank": ["the racer who reached 2 wins first", "heat wins", "position in the last heat"]}}
+{
+  "id": "f",
+  "class": "open",
+  "kind": "final",
+  "name": "Final (Chase the Ace)",
+  "rules": {
+    "heat_size": 4,
+    "win": {
+      "type": "first_to_laps",
+      "laps": 3
+    },
+    "repeat": {
+      "until": {
+        "wins": 2
+      },
+      "max_heats": 5,
+      "same_racers": true,
+      "if_max_reached": "most wins, then the last heat's order"
+    },
+    "rank": [
+      "the racer who reached 2 wins first",
+      "heat wins",
+      "position in the last heat"
+    ]
+  }
+}
 ```
 
 Best of 3 is `"until": {"wins": 2}, "max_heats": 3`; one-off final is no `repeat` at all; sudden death is
@@ -787,17 +1410,89 @@ Best of 3 is `"until": {"wins": 2}, "max_heats": 3`; one-off final is no `repeat
 up:
 
 ```json
-{"brackets": [{"id": "mains", "type": "mains", "sessions": ["c-main", "b-main", "a-main"],
-               "rules": {"run_order": "lowest first", "seed_from": "q", "main_size": 10,
-                         "fill": "best seeds in the A-main, leaving room for the bump-ups"}}],
- "sessions": [
-   {"id": "c-main", "kind": "main", "name": "C-Main", "bracket": "mains",
-    "rules": {"seeds": {"from": "q", "positions": [19, 26]},
-              "advance": [{"positions": [1, 2], "to": "b-main", "reason": "bump-up", "start": "back of the grid"}]}},
-   {"id": "a-main", "kind": "main", "name": "A-Main", "bracket": "mains",
-    "rules": {"seeds": {"from": "q", "positions": [1, 8]},
-              "repeat": {"count": 3, "score": {"points": [10, 8, 6, 5, 4, 3, 2, 1], "best_of": 2}},
-              "rank": ["points", "best single result", "qualifying position"]}}]}
+{
+  "brackets": [
+    {
+      "id": "mains",
+      "type": "mains",
+      "sessions": [
+        "c-main",
+        "b-main",
+        "a-main"
+      ],
+      "rules": {
+        "run_order": "lowest first",
+        "seed_from": "q",
+        "main_size": 10,
+        "fill": "best seeds in the A-main, leaving room for the bump-ups"
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "c-main",
+      "kind": "main",
+      "name": "C-Main",
+      "bracket": "mains",
+      "rules": {
+        "seeds": {
+          "from": "q",
+          "positions": [
+            19,
+            26
+          ]
+        },
+        "advance": [
+          {
+            "positions": [
+              1,
+              2
+            ],
+            "to": "b-main",
+            "reason": "bump-up",
+            "start": "back of the grid"
+          }
+        ]
+      }
+    },
+    {
+      "id": "a-main",
+      "kind": "main",
+      "name": "A-Main",
+      "bracket": "mains",
+      "rules": {
+        "seeds": {
+          "from": "q",
+          "positions": [
+            1,
+            8
+          ]
+        },
+        "repeat": {
+          "count": 3,
+          "score": {
+            "points": [
+              10,
+              8,
+              6,
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "best_of": 2
+          }
+        },
+        "rank": [
+          "points",
+          "best single result",
+          "qualifying position"
+        ]
+      }
+    }
+  ]
+}
 ```
 
 The common variants are all settings of the same pieces:
@@ -821,32 +1516,156 @@ Common formats can be named and reused as templates (`"template": "double-elim-3
 
 ## Seasons
 
-A season is its own file, `SERIES-SEASON.season.orr.json`, because it spans many race files. It gives the title;
-it never decides a race result (the race files do that). One file holds every class of the season. It can be written before
-the season (the calendar and the rules) and filled in as rounds are run, like a race plan.
+A season file (`SERIES-SEASON.season.orr.json`) links events to a calendar. Each race file
+keeps its own result. The season file can start with planned dates and acquire standings as
+events run. A season may span weeks or years, overlap another season, or have no known end.
+Only its ID is required inside `season`. When present, `end` must be on or after `start`.
+
+The required top-level `calendar` identifies the recurring calendar. The pair
+`calendar.id/season.id` identifies the season in archives. Keep these keys stable across edits.
+
+**League and series.** Use `league` to name the ongoing competition and
+reference the organizations that operate it. Use `series` for parallel or overlapping
+groups of rounds with independent scoring. See [field definitions and constraints](seasons.md#write-the-relationships)
+and the [Harbor example](../examples/harbor.season.orr.json). A season with one table can
+omit both fields.
 
 ```json
-{"orr": "0.4", "kind": "season",
- "series": {"id": "valley", "name": "Valley League", "organizer": "Valley FPV Club", "country": "ES"},
- "season": {"id": "2021", "name": "2021 season", "start": "2021-02-07", "end": "2021-12-12"},
- "classes": [{"id": "open", "name": "Open"}, {"id": "tw", "name": "Tiny Whoop"}],
- "participants": [{"id": "ana", "ref": "example:ana-ruiz", "name": "Ana Ruiz"}],
- "rounds": [{"id": "r1", "date": "2021-02-07", "event": "valley-2021-02-07-open", "classes": ["open", "tw"],
-             "status": "run", "weight": 1, "must_count": false},
-            {"id": "r2", "date": "2021-03-14", "event": "valley-2021-03-14-open", "classes": ["open"], "status": "run"},
-            {"id": "final", "date": "2021-12-12", "event": "valley-2021-12-12-final", "weight": 2, "must_count": true}],
- "scoring": {
-   "points": {"by_position": [25, 20, 16, 13, 11, 10, 9, 8, 7, 6], "beyond": 1, "dnf": 0, "dns": 0,
-              "from": "finish"},
-   "bonus": [{"for": "fastest lap", "points": 1}],
-   "counting": {"best": 6, "of": "rounds run", "note": "best 6 results count; the final always counts and is worth double"},
-   "tie_break": ["most wins", "most seconds", "head to head", "best result in the final", "last round"],
-   "eligibility": {"min_rounds": 3, "members_only": true},
-   "published_rule": "https://… (the rule as the organizer wrote it)"},
- "standings": [{"class": "open", "after_round": "final", "published": true,
-                "entries": [{"participant": "ana", "position": 1, "points": 75,
-                             "by_round": {"r1": 25, "r2": 20, "final": 50}, "dropped": ["r2"]}]}],
- "champions": [{"class": "open", "participant": "ana", "source": "club champions page"}]}
+{
+  "orr": "0.5",
+  "kind": "season",
+  "calendar": {
+    "id": "valley",
+    "name": "Valley League",
+    "organizer": "Valley FPV Club",
+    "country": "ES"
+  },
+  "season": {
+    "id": "2021",
+    "name": "2021 season",
+    "start": "2021-02-07",
+    "end": "2021-12-12"
+  },
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    },
+    {
+      "id": "tw",
+      "name": "Tiny Whoop"
+    }
+  ],
+  "participants": [
+    {
+      "id": "ana",
+      "ref": "example:ana-ruiz",
+      "name": "Ana Ruiz"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "r1",
+      "date": "2021-02-07",
+      "event": "valley-2021-02-07-open",
+      "classes": [
+        "open",
+        "tw"
+      ],
+      "status": "run",
+      "weight": 1,
+      "must_count": false
+    },
+    {
+      "id": "r2",
+      "date": "2021-03-14",
+      "event": "valley-2021-03-14-open",
+      "classes": [
+        "open"
+      ],
+      "status": "run"
+    },
+    {
+      "id": "final",
+      "date": "2021-12-12",
+      "event": "valley-2021-12-12-final",
+      "weight": 2,
+      "must_count": true
+    }
+  ],
+  "scoring": {
+    "points": {
+      "by_position": [
+        25,
+        20,
+        16,
+        13,
+        11,
+        10,
+        9,
+        8,
+        7,
+        6
+      ],
+      "beyond": 1,
+      "dnf": 0,
+      "dns": 0,
+      "from": "finish"
+    },
+    "bonus": [
+      {
+        "for": "fastest lap",
+        "points": 1
+      }
+    ],
+    "counting": {
+      "best": 2,
+      "of": "rounds run",
+      "note": "Count two results including the double points final."
+    },
+    "tie_break": [
+      "most wins",
+      "most seconds",
+      "head to head",
+      "best result in the final",
+      "last round"
+    ],
+    "eligibility": {
+      "min_rounds": 3,
+      "members_only": true
+    },
+    "published_rule": "https://example.org/valley/2021/points"
+  },
+  "standings": [
+    {
+      "class": "open",
+      "after_round": "final",
+      "published": true,
+      "entries": [
+        {
+          "participant": "ana",
+          "position": 1,
+          "points": 75,
+          "by_round": {
+            "r1": 25,
+            "r2": 20,
+            "final": 50
+          },
+          "dropped": [
+            "r2"
+          ]
+        }
+      ]
+    }
+  ],
+  "champions": [
+    {
+      "class": "open",
+      "participant": "ana",
+      "source": "club champions page"
+    }
+  ]
+}
 ```
 
 - **Rounds:** `status` is `run`, `planned`, `cancelled` or `moved`; `event` is the race file's event ID. The
@@ -870,10 +1689,10 @@ the season (the calendar and the rules) and filled in as rounds are run, like a 
   decides on its own (`must_count` and all other rounds `weight` 0), points carried into a final (`seeding` of the
   final from the standings, in the race file), team championships (`participant` is a team).
 
-### Optional scoring extensions (draft)
+### Scoring options
 
-These optional keys describe championship calculations. They use the existing 0.4 extension mechanism.
-A reader can always display the published table. A calculator that cannot apply a scoring extension
+These optional fields describe scoring within a season or series.
+A reader can always display the published table. A calculator that cannot apply a scoring option
 should report that limitation before presenting a recalculation as equivalent.
 
 A round can select specific results for each championship class. This lets a race publish one combined
@@ -883,10 +1702,20 @@ finish while two divisions award championship points separately.
 {
   "id": "r1",
   "event": "spring",
-  "classes": ["open", "sport"],
-  "x-ore-results": [
-    {"class": "open", "classification": "overall-open"},
-    {"class": "sport", "source_class": "open", "session": "sport-final"}
+  "classes": [
+    "open",
+    "sport"
+  ],
+  "results": [
+    {
+      "class": "open",
+      "classification": "overall-open"
+    },
+    {
+      "class": "sport",
+      "source_class": "open",
+      "session": "sport-final"
+    }
   ]
 }
 ```
@@ -904,24 +1733,38 @@ Example `scoring` for one point per participant beaten, one point for participat
 {
   "points": {
     "from": "finish",
-    "x-ore-field-points": {"per_beaten": 1, "participation": 1, "podium": [5, 3, 1]},
-    "x-ore-use-position": ["dns"]
+    "field_points": {
+      "per_beaten": 1,
+      "participation": 1,
+      "podium": [
+        5,
+        3,
+        1
+      ]
+    },
+    "use_position": [
+      "dns"
+    ]
   },
   "counting": {
     "of": "rounds run",
-    "x-ore-drop-fraction": {"numerator": 1, "denominator": 3, "rounding": "floor"}
+    "drop_fraction": {
+      "numerator": 1,
+      "denominator": 3,
+      "rounding": "floor"
+    }
   }
 }
 ```
 
-- `x-ore-field-points` replaces `by_position` and `beyond`. Count strictly lower placed entrants in the
+- `field_points` replaces `by_position` and `beyond`. Count strictly lower placed entrants in the
   same field. Add the participation amount and the bonus at the printed position, with zero bonus beyond
   the list. Tied racers do not beat one another. For places 1, 2, 2, 4 the example awards 9, 5, 5, 1.
   A gap unexplained by ties needs review. A partial order cannot establish field size.
-- `x-ore-use-position` scores a listed status (`dns`, `dnf`, `dq`) by an explicit position. Never infer a
+- `use_position` scores a listed status (`dns`, `dnf`, `dq`) by an explicit position. Never infer a
   missing place. A status cannot also have a fixed points value. Fixed-status rows are outside the
   placed field. Awarding a place to a nonstarter does not make that result a start.
-- `x-ore-drop-fraction` replaces `best` and `drop_worst`. Multiply the number of rounds run in the class
+- `drop_fraction` replaces `best` and `drop_worst`. Multiply the number of rounds run in the class
   by the fraction, then round the drop count down (`floor`), up (`ceil`) or to nearest with halves up
   (`round`). The numerator must be smaller than the denominator. Apply `drops_after` and protect
   `must_count` rounds. Absences use up drops before recorded results. With five rounds and the example
@@ -932,10 +1775,36 @@ Example `scoring` for one point per participant beaten, one point for participat
 How the timing knew who crossed the line. Not gear: a field of its own.
 
 ```json
-"participants": [{"id": "p1", "callsign": "JBerg", "transponder": {"system": "acme", "id": "1234567"}}]
+{
+  "participants": [
+    {
+      "id": "p1",
+      "callsign": "JBerg",
+      "transponder": {
+        "system": "acme",
+        "id": "1234567"
+      }
+    }
+  ]
+}
+```
 
-"entries": [{"participant": "p1", "channel": "R1", "frequency_mhz": 5658,
-             "transponder": {"system": "valley_timer", "id": "node 1"}}]
+A heat can record the transponder used for that run.
+
+```json
+{
+  "entries": [
+    {
+      "participant": "p1",
+      "channel": "R1",
+      "frequency_mhz": 5658,
+      "transponder": {
+        "system": "valley_timer",
+        "id": "node 1"
+      }
+    }
+  ]
+}
 ```
 
 - `transponder`: `system` (the timing system's name, lower-case, named by the writer the way `ids` systems are) and
@@ -951,12 +1820,45 @@ A heat can keep every crossing the timer recorded, before or apart from how they
 the result; passes are the evidence. Both can be present, and a file may have passes and no laps.
 
 ```json
-"passes": [
-  {"t": 3.412, "gate": "finish", "transponder": "node 1", "participant": "p1", "lap": 0, "signal": 142},
-  {"t": 17.030, "gate": "finish", "transponder": "node 1", "participant": "p1", "lap": 1},
-  {"t": 17.410, "gate": "finish", "transponder": "node 1", "status": "deleted", "note": "double count"},
-  {"t": 30.660, "gate": "finish", "transponder": "1234999", "status": "unassigned"},
-  {"t": 31.100, "gate": "finish", "participant": "p2", "entered": "manual", "note": "added by the race director"}]
+{
+  "passes": [
+    {
+      "t": 3.412,
+      "gate": "finish",
+      "transponder": "node 1",
+      "participant": "p1",
+      "lap": 0,
+      "signal": 142
+    },
+    {
+      "t": 17.03,
+      "gate": "finish",
+      "transponder": "node 1",
+      "participant": "p1",
+      "lap": 1
+    },
+    {
+      "t": 17.41,
+      "gate": "finish",
+      "transponder": "node 1",
+      "status": "deleted",
+      "note": "double count"
+    },
+    {
+      "t": 30.66,
+      "gate": "finish",
+      "transponder": "1234999",
+      "status": "unassigned"
+    },
+    {
+      "t": 31.1,
+      "gate": "finish",
+      "participant": "p2",
+      "entered": "manual",
+      "note": "added by the race director"
+    }
+  ]
+}
 ```
 
 - `t`: seconds from the heat's start (or `time`, a clock time as recorded, when there is no start). `gate`: `finish`
@@ -979,18 +1881,62 @@ can publish one. It records links and their evidence, never the rule that decide
 racers is that tool's own rule, as with any use of the data.
 
 ```json
-{"orr": "0.4", "kind": "racers", "by": "example-ranking", "date": "2026-12-13",
- "racers": [
-  {"id": "example:racer:p-0001",
-   "names": [{"name": "Marta Gil", "from": "2017-10-13"}],
-   "callsigns": [{"callsign": "MGil", "from": "2017-10-13"}],
-   "countries": [{"country": "ES", "from": "2017-10-13", "basis": "national championship entry"}],
-   "ids": {"valley_league": "mgil"},
-   "transponders": [{"system": "acme", "id": "1234567", "from": "2019-03-01"}],
-   "entries": [{"race": "example-valley-open-2017", "participant": "p5", "basis": "same callsign and country"}]}],
- "merges": [{"into": "example:racer:p-0001", "from": "timer:ES:MGIL", "date": "2026-12-13",
-             "reason": "the same racer under a timing handle"}],
- "splits": []}
+{
+  "orr": "0.5",
+  "kind": "racers",
+  "by": "example-ranking",
+  "date": "2026-12-13",
+  "racers": [
+    {
+      "id": "example:racer:p-0001",
+      "names": [
+        {
+          "name": "Marta Gil",
+          "from": "2017-10-13"
+        }
+      ],
+      "callsigns": [
+        {
+          "callsign": "MGil",
+          "from": "2017-10-13"
+        }
+      ],
+      "countries": [
+        {
+          "country": "ES",
+          "from": "2017-10-13",
+          "basis": "national championship entry"
+        }
+      ],
+      "ids": {
+        "valley_league": "mgil"
+      },
+      "transponders": [
+        {
+          "system": "acme",
+          "id": "1234567",
+          "from": "2019-03-01"
+        }
+      ],
+      "entries": [
+        {
+          "race": "example-valley-open-2017",
+          "participant": "p5",
+          "basis": "same callsign and country"
+        }
+      ]
+    }
+  ],
+  "merges": [
+    {
+      "into": "example:racer:p-0001",
+      "from": "timer:ES:MGIL",
+      "date": "2026-12-13",
+      "reason": "the same racer under a timing handle"
+    }
+  ],
+  "splits": []
+}
 ```
 
 - `racers[].id`: stable, never reused. `names`, `callsigns`, `countries`: over time, each with `from` (and `to` when
@@ -1009,24 +1955,110 @@ a forum post, a season table recounted under other rules. It need not follow any
 file, so it is also how old races with only a partial record get in. A ranking chooses which interpretations it uses.
 
 ```json
-{"orr": "0.4", "kind": "interpretation", "by": "Jonas Berg", "date": "2026-12-13",
- "about": {"race": "valley-2016-10-15-open", "name": "Valley Open, 15 Oct 2016", "date": "2016-10-15"},
- "orders": [
-  {"kind": "finish", "class": "open", "method": "the club's printed final, read from the photo of the board",
-   "complete": false,
-   "entries": [{"position": 1, "racer": "example:racer:p-1", "name": "Ana Ruiz"},
-               {"position": 2, "name": "Kestrel"}]}],
- "sources": [{"url": "https://example.org/post", "note": "results photo"}],
- "note": "..."}
+{
+  "orr": "0.5",
+  "kind": "interpretation",
+  "by": "Jonas Berg",
+  "date": "2026-12-13",
+  "about": {
+    "race": "valley-2016-10-15-open",
+    "name": "Valley Open, 15 Oct 2016",
+    "date": "2016-10-15"
+  },
+  "orders": [
+    {
+      "kind": "finish",
+      "class": "open",
+      "method": "the club's printed final, read from the photo of the board",
+      "complete": false,
+      "entries": [
+        {
+          "position": 1,
+          "racer": "example:racer:p-1",
+          "name": "Ana Ruiz"
+        },
+        {
+          "position": 2,
+          "name": "Kestrel"
+        }
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://example.org/post",
+      "note": "results photo"
+    }
+  ],
+  "note": "..."
+}
 ```
 
-- `about`: what it interprets: `race` (a race file's event `id`), or `season` (a season file's `series` and
+- `about`: what it interprets: `race` (a race file's event `id`), or `season` (a season file's `calendar` and
   `season` ids), or, when there is no file, `name`, `date` and where (`venue`, `country`).
 - `orders`: each with `kind` (`finish`, `speed`, `qualifying`, `standings` for a season table), `class`, `method`
   (how it was read or decided, in words), `complete` (false when only part of the field is known) and `entries`
   (`position`, and `racer` from a racers file or `participant` from the race file or just a `name`; `mark` and
   `points` when given).
 - `by` and `date` are required: an interpretation is always someone's. `sources` say what it was read from.
+
+## Rulings
+
+A ruling records an actual decision by an authority. Use it when a race director grants a
+rerun, a jury applies a penalty or a league makes a one-off exception to its points system.
+An unexplained difference between the handbook and a published award stays an unexplained
+difference. Preserve the published result and document the calculation separately.
+
+A race or season can have a top-level `rulings` array. This entry from the
+[Valley Open](../examples/valley-open.orr.json) refers to one attempt.
+
+```json
+{
+  "id": "refund-1",
+  "scope": {
+    "session": "q",
+    "heat": "h1",
+    "participant": "a"
+  },
+  "by": "Race director",
+  "date": "2026-06-10",
+  "decision": "Refund the first attempt.",
+  "reason": "A timing fault affected this run.",
+  "source": "Qualifying log, decision 1"
+}
+```
+
+| Field | Meaning |
+|---|---|
+| `id` | Required, unique within this record's rulings. |
+| `by` | Required. The person or body that issued the ruling. An official role is enough. |
+| `scope` | Required. Identify the affected record or subset as described below. |
+| `decision`, `reason` | Required text. State what the authority decided and why. |
+| `date`, `source` | Date of the decision and a citation to the evidence, when known. |
+| `supersedes` | ID of an earlier ruling in this array that this one replaces. Each earlier ruling may be replaced once. Keep it in the record. |
+
+Use `{"whole":true}` alone for a decision applying to the entire record. Otherwise give
+one or more local references. A race allows `class`, `participant`, `session`, `heat` and
+`classification`. A heat requires its session. A named participant must have an entry in
+that heat. A season allows `class`, `participant`, `series` and `round`. The participant may
+also be an external reference. When both series and round are specified, the round must
+belong to that series. A specified class must be eligible for the series and round. The class must agree with any named session or classification that identifies a class.
+
+A ruling documents authority. Its text never runs as a scoring instruction. Store the effect
+on the affected record, such as a [refunded attempt](rules.md#connecting-attempts-to-a-race)
+or published points. Keep the original laps and rule edition. Use a [revision](#optional-revision-bundles)
+to preserve a change to the record. An [interpretation](#interpretation-files) can explain
+an alternative calculation without changing the organizer's decision.
+
+## Reusable rules files
+
+A [rules file](rules.md) defines one version of a competition rule and supplies examples with expected results.
+Use `rule_ref` on a season, series, stage, eligible session or interpretation order to identify its
+exact edition and content. Ordinary race `rules`, season `scoring` and published results remain usable independently.
+A race or season can list [multiple stages](rules.md#multiple-stages) in `stages`.
+See [season points](rules.md#season-points-v1), [qualifying attempts](rules.md#qualifying-attempts-v1) and
+[competition profiles](competition.md) for timing reviews, boards, invitations, brackets and finals. The [schema](../schema/rules.schema.json)
+describes the file and reference.
 
 ## Collections: many files as one
 
@@ -1035,28 +2067,57 @@ hands a set of them over as one: a season with its races, a whole archive, a ben
 same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ```json
-{"orr": "0.4", "kind": "collection", "id": "valley-2021", "name": "Valley League 2021, all races",
- "by": "valley-fpv-club", "date": "2026-12-13", "licence": "CC-BY-4.0", "url": "https://example.org/valley-2021.zip",
- "files": [
-   {"path": "valley-2021.season.orr.json", "kind": "season", "id": "valley/2021", "sha256": "..."},
-   {"path": "races/valley-2021-02-07-open.orr.json", "kind": "race", "id": "valley-2021-02-07-open", "sha256": "..."},
-   {"path": "racers.orr.json", "kind": "racers", "sha256": "..."},
-   {"path": "../shared/valley-rules.orr.json", "kind": "rules", "url": "https://example.org/rules/valley-1.json"}],
- "note": "..."}
+{
+  "orr": "0.5",
+  "kind": "collection",
+  "id": "valley-2021",
+  "name": "Valley League 2021, all races",
+  "by": "valley-fpv-club",
+  "date": "2026-12-13",
+  "licence": "CC-BY-4.0",
+  "url": "https://example.org/valley-2021.zip",
+  "files": [
+    {
+      "path": "valley-2021.season.orr.json",
+      "kind": "season",
+      "id": "valley/2021",
+      "sha256": "..."
+    },
+    {
+      "path": "races/valley-2021-02-07-open.orr.json",
+      "kind": "race",
+      "id": "valley-2021-02-07-open",
+      "sha256": "..."
+    },
+    {
+      "path": "racers.orr.json",
+      "kind": "racers",
+      "sha256": "..."
+    },
+    {
+      "path": "rules/valley.rules.orr.json",
+      "kind": "rules",
+      "id": "valley",
+      "version": "1",
+      "sha256": "..."
+    }
+  ],
+  "note": "..."
+}
 ```
 
 - `files`: every file in the set, with its `path` inside the folder, `kind`, `id` (the race's event id, the season's
-  `series/season`), and `sha256` so a reader can tell a file was not changed. A file kept elsewhere has a `url`
+  `calendar.id/season.id`, or the rules ID with a separate `version`), and `sha256` so a reader can tell a file was not changed. A file kept elsewhere has a `url`
   instead of a path inside the folder.
 - `by`, `date`, `licence` (an SPDX id, or the terms in words), `url` (where the official copy of the collection is),
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
 - A single file is still a valid way to share one race; a collection is for more than one.
 
-## Optional revision bundles (draft)
+## Optional revision bundles
 
 A race or a season can travel alone. To include prior versions, package its **current** JSON file once
-in a collection and list a second file of kind `history`. This draft profile is optional. The current
-record still uses the plain 0.4 format. A reader that does not support histories can read that file
+in a collection and list a second file of kind `history`. This profile is optional. The current
+record still uses the plain 0.5 format. A reader that does not support histories can read that file
 directly. An older ZIP reader may reject the extra member.
 
 A one-record archive contains `collection.orr.json`, `race.orr.json` (or `season.orr.json`) and
@@ -1068,7 +2129,7 @@ the race into its history. Unedited records need no history. Private registratio
 
 ### History version 1
 
-A history is a JSON object with `orr: "0.4"`, `kind: "history"`, `version: 1`, `base` (original
+A history is a JSON object with `orr` set to the original record version (`"0.4"` or `"0.5"`), `kind: "history"`, `version: 1`, `base` (original
 record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
 preceding revision ID, or `base` for the first change. The head of an empty history is its base.
 Order comes from the array, even if the clocks of two operators disagree.
@@ -1082,7 +2143,22 @@ A correction can change several fields atomically. A split of one interval into 
 this single inverse change:
 
 ```json
-{"path":["sessions",0,"heats",0,"entries",0,"laps"],"at":1,"remove":2,"restore":[36.84]}
+{
+  "path": [
+    "sessions",
+    0,
+    "heats",
+    0,
+    "entries",
+    0,
+    "laps"
+  ],
+  "at": 1,
+  "remove": 2,
+  "restore": [
+    36.84
+  ]
+}
 ```
 
 Starting at the current record, walk revisions newest to oldest. Apply each revision's inverse
@@ -1094,7 +2170,7 @@ object creation. Paths refer to this exact revision, never another copy or a reo
   in `restore`. Both numbers are nonnegative integers. No out-of-bounds access.
 - Otherwise `restore: [value]` restores the member or existing array slot. `restore: []` removes
   a newly added object member. A missing member and a null value are distinct.
-- Record kind and stable event or series/season identity must remain the same. An undo may conflict
+- Record kind and stable event or calendar/season identity must remain the same. An undo may conflict
   with later changes. Resolve such conflicts before appending a correction.
 
 ### Integrity and publication
@@ -1107,7 +2183,8 @@ original record. Each revision ID is the fingerprint of
 File checksums in the collection still cover the exact file bytes.
 
 Verify the manifest, file checksums and head, verify each revision against its resulting document
-before applying its inverse changes, then verify the base. A missing or damaged link invalidates
+before applying its inverse changes, then verify the base. Check that the recovered original
+record has the version named in the history, even if later revisions upgraded the format. A missing or damaged link invalidates
 the history. A trusted external head is needed to detect replacement with a different valid chain.
 Fingerprints do not authenticate authors. Publishing the current record and publishing the full
 history are separate decisions. Review displaced values, evidence and author labels for privacy.
@@ -1119,33 +2196,119 @@ not retroactively change which competitors actually started a heat.
 
 ## Example (shortened)
 
-Complete, valid examples are in `examples/`.
+This is a complete race file with one qualifying result and one final. See [more examples](https://github.com/robertgentel/open-race-record/tree/main/examples).
 
 ```json
-{"orr": "0.4", "kind": "race",
- "event": {"id": "example-valley-open-2026", "name": "Example Valley Open 2026",
-           "date": "2026-06-13", "sport": "fpv-drone", "organizer": "Valley FPV Club", "country": "ES",
-           "sources": [{"url": "https://results.example.org/valley-open-2026", "file": "sources/valley-open-2026.html"}]},
- "participants": [{"id": "p1", "ref": "example:valley:100002", "name": "Luca Moretti", "callsign": "LMoretti"}],
- "classes": [{"id": "open", "name": "Open 5-inch"}],
- "sessions": [
-   {"id": "q", "class": "open", "kind": "qualifying", "name": "Qualifying",
-    "format": {"type": "timed", "measure": "best_3_consecutive"},
-    "standings": [{"participant": "p1", "position": 1, "marks": {"best_3_consecutive": 40.91}}]},
-   {"id": "f", "class": "open", "kind": "final", "name": "Final",
-    "heats": [{"id": "f1", "entries": [{"participant": "p1", "position": 1, "lap_count": 3, "total_time": 42.1}]}]}],
- "progressions": [{"participant": "p1", "from": {"session": "q", "position": 1}, "to": {"session": "f", "heat": "f1"}, "reason": "seed"}],
- "classifications": [{"id": "finish", "class": "open", "kind": "finish", "published": false,
-                      "method": "final, then by round reached", "entries": [{"participant": "p1", "position": 1}]}]}
+{
+  "orr": "0.5",
+  "kind": "race",
+  "event": {
+    "id": "example-valley-open-2026",
+    "name": "Example Valley Open 2026",
+    "date": "2026-06-13",
+    "sport": "fpv-drone",
+    "organizer": "Valley FPV Club",
+    "country": "ES",
+    "sources": [
+      {
+        "url": "https://results.example.org/valley-open-2026",
+        "file": "sources/valley-open-2026.html"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "ref": "example:valley:100002",
+      "name": "Luca Moretti",
+      "callsign": "LMoretti"
+    }
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open 5-inch"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "q",
+      "class": "open",
+      "kind": "qualifying",
+      "name": "Qualifying",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive"
+      },
+      "standings": [
+        {
+          "participant": "p1",
+          "position": 1,
+          "marks": {
+            "best_3_consecutive": 40.91
+          }
+        }
+      ]
+    },
+    {
+      "id": "f",
+      "class": "open",
+      "kind": "final",
+      "name": "Final",
+      "heats": [
+        {
+          "id": "f1",
+          "entries": [
+            {
+              "participant": "p1",
+              "position": 1,
+              "lap_count": 3,
+              "total_time": 42.1
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "participant": "p1",
+      "from": {
+        "session": "q",
+        "position": 1
+      },
+      "to": {
+        "session": "f",
+        "heat": "f1"
+      },
+      "reason": "seed"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "class": "open",
+      "kind": "finish",
+      "published": false,
+      "method": "final, then by round reached",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        }
+      ]
+    }
+  ]
+}
 ```
 
 ## Checks beyond the schema
 
-The JSON Schemas in `schema/` check each file's shape. Some rules a schema cannot express, mostly that a name points
-at something that exists. `tools/validate.py` checks these, and gives each its code so another validator can match
-them one by one. An error means the file is wrong; a warning means it is probably wrong, or worth a look.
+JSON Schema checks the structure of each file. The [validator](javascript.md#check-files)
+also checks relationships such as which participant a result names. Errors fail validation.
+Warnings flag a possible discrepancy for review. They leave the supplied evidence intact.
 
-<!-- checks:begin (made by tools/sync.py from tools/validate.py) -->
+<!-- checks:begin (made by tools/sync.js from schema/checks.json) -->
 | Code | Kind | Check |
 |---|---|---|
 | ORR-001 | error | ids are unique: participants, classes, courses, sessions, classifications, ratings; heat ids within a session |
@@ -1161,6 +2324,7 @@ them one by one. An error means the file is wrong; a warning means it is probabl
 | ORR-011 | error | a classification supersedes one that is in the file |
 | ORR-012 | error | a protest that names a heat also names its session |
 | ORR-013 | warning | a participant has a name or callsign when known |
+| ORR-014 | error | a classification cannot replace itself, directly or through other classifications |
 | ORR-020 | warning | a team entry lists its members |
 | ORR-021 | error | each stint's racer is a member of the team |
 | ORR-022 | error | a stint does not end before it starts |
@@ -1189,33 +2353,41 @@ them one by one. An error means the file is wrong; a warning means it is probabl
 | ORR-051 | warning | season points add up from by_round, less dropped rounds |
 | ORR-052 | error | a fractional drop is less than one |
 | ORR-053 | error | round selections cover each listed class once and do not reuse a result |
+| ORR-054 | error | season and operator dates are ordered, operators are known and each series selects calendar rounds, classes and earlier series |
 | ORR-060 | error | a racer has one entry in an entries file |
 | ORR-061 | error | with its race file: each entry is one of the race's participants |
 | ORR-062 | warning | paid_at only on a paid entry |
 | ORR-070 | warning | an x- key a file declares extensions for is declared |
 | ORR-071 | error | an x- value matches the schema its declaration gives |
+| ORR-078 | error | a ruling identifies the decision, authority, reason, scope and any earlier ruling it replaces |
+| ORR-079 | error | the version and field names agree on ORR 0.4 or 0.5 |
+| ORR-080 | error | a rule reference names an exact edition and its content digest |
+| ORR-081 | error | test names and attempt IDs are unique in scope, expected rows cover the field and expected attempts are eligible |
+| ORR-082 | error | a rules file identifies its edition, source, profile and tests |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them
 
-Held now (with the pieces above): timed qualifying (best lap, best N consecutive, average of best N, N-lap race
-time, laps then time), heats, first to N laps, most laps in a time, single and double elimination, ladders,
-several brackets in one event (places 17–32), mains ladders with bump-ups, LCQs, repeated finals (Chase the Ace,
-best of N, triple A-main with points), points rounds with best-N-of-M counting, seeding by qualifying, draw or
-ranking, repechage, heats → semis → finals by place, places without named heats, racers listed but not racing,
-advancing on time across heats (fastest losers), staggered and handicap starts, several classes in one heat, orders
-changed after the race (penalties, protests), gate-by-gate splits (see "Other fields" and "protests"), team
-entries and relays, endurance with driver changes and pit stops, tyre stints, knockout qualifying, starting grids
-with penalties, race control (safety car, red flag, restart, a heat run again), stages added up, drag racing (reaction
-time, dial-in, breakout), elimination and points races, handicaps and corrected time, discards within an event, sim
-racing, entry terms and registration.
+Start with the structure of a result. The event's name rarely tells you which evidence to keep.
+Check the actual rule edition before calculating a result from the record.
 
-To add when a real race needs it:
+| Format | What to preserve | Where to start |
+|---|---|---|
+| Timed qualifying, time trials, first to N laps | Each attempt, start convention, laps and published measure | [Measures](#measures) and [attempts](rules.md#connecting-attempts-to-a-race) |
+| Single or double elimination, ladders, last chances, repechage | Heat results and who moved to which next heat, including the reason | [Brackets](#brackets), [progressions](#progressions), [draw replay](competition.md#draw-v1) |
+| Heats, semis and finals | Places, time qualifiers and any unrecorded heats | [Sessions](#sessions) and [classifications](#classifications) |
+| Repeated finals and points rounds | Each start, individual leg scores, drops and tiebreaks | [Finals](competition.md#finals) and [round points](competition.md#round-points-v1) |
+| Two layouts or tracks | Separate track results and the method used to combine them | [Boards and invitations](competition.md#boards-and-invitations) |
+| Staggered starts and corrected times | Start offsets, raw times and the published adjustment | [Handicaps](#handicaps) |
+| Rally, slalom and downhill | Individual stage results and the combined time | [Stages](#stages-added-up) |
+| Drag racing and duels | Opponent, reaction time, dial-in and breakout | [Head to head](#head-to-head-and-reaction-times) |
+| Track cycling | Sprints, eliminations and points within a race | [Elimination and points races](#elimination-and-points-races) |
+| Teams, relay and endurance | Team result, individual legs, driver changes, pit stops and penalties | [Stints](#teams-legs-and-stints), [race control](#race-control) and [sim racing](#sim-racing) |
+| Season or cup | Calendar, recorded awards, counted rounds and any published title | [Seasons](#seasons) and [overlapping series](seasons.md) |
 
-- **Reverse or partly reversed grids** and **draws**: a `seeding.method`.
+**Remaining gap.** The draw profile describes how entrants advance through a known bracket.
+A general method for deriving the initial seeds, including partly reversed grids, remains open.
 
-## Open questions (add as they come up)
+## Open questions
 
-- Rules files: a `rules` kind of file, a named and versioned way to turn races into orders or seasons into standings,
-  that race, season and interpretation files point to? Declarative where possible, with code and test cases for the
-  rest? Under discussion.
+- Which additional scoring profiles have independent implementations and shared test cases?

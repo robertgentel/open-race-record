@@ -1,0 +1,89 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-group-points",
+  "name": "Team matches with a fastest-win tiebreak",
+  "version": "1",
+  "profile": "group-points-v1",
+  "parameters": {
+    "points": [
+      4,
+      3,
+      2,
+      1
+    ],
+    "dnf": 0,
+    "dns": 0,
+    "dq": 0,
+    "direction": "high",
+    "tie": "wins-time"
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Count winning times only",
+      "input": {
+        "heats": [
+          {
+            "id": "r1",
+            "entries": [
+              {
+                "participant": "a",
+                "position": 1,
+                "total_time": 31
+              },
+              {
+                "participant": "b",
+                "position": 2
+              },
+              {
+                "participant": "c",
+                "status": "dnf"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "entries": [
+              {
+                "participant": "b",
+                "position": 1,
+                "total_time": 30
+              },
+              {
+                "participant": "a",
+                "position": 2
+              },
+              {
+                "participant": "c",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 7
+          },
+          {
+            "participant": "a",
+            "position": 2,
+            "points": 7
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 2
+          }
+        ]
+      }
+    }
+  ]
+}

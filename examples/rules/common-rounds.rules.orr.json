@@ -1,0 +1,74 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-common-rounds",
+  "version": "1",
+  "name": "Interrupted qualifying",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "common-rounds-v1",
+  "parameters": {
+    "minimum": 5
+  },
+  "tests": [
+    {
+      "name": "Shared cutoff needs a ruling",
+      "input": {
+        "pilots": [
+          {
+            "id": "a",
+            "rounds": [
+              "r0",
+              "r1",
+              "r2",
+              "r3",
+              "r4",
+              "r5"
+            ]
+          },
+          {
+            "id": "b",
+            "rounds": [
+              "r0",
+              "r1",
+              "r2",
+              "r3",
+              "r4"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "count": 5,
+        "status": "review"
+      }
+    },
+    {
+      "name": "A pilot has yet to fly",
+      "input": {
+        "pilots": [
+          {
+            "id": "a",
+            "rounds": [
+              "r0",
+              "r1",
+              "r2",
+              "r3",
+              "r4"
+            ]
+          },
+          {
+            "id": "b",
+            "rounds": []
+          }
+        ]
+      },
+      "expected": {
+        "count": 0,
+        "status": "postpone"
+      }
+    }
+  ]
+}

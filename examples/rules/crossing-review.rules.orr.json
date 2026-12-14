@@ -1,0 +1,40 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-crossing-review",
+  "version": "1",
+  "name": "Missed crossing review",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "crossing-review-v1",
+  "parameters": {},
+  "tests": [
+    {
+      "name": "Estimates stay separate from measured intervals",
+      "input": {
+        "laps": [
+          12,
+          10,
+          20,
+          11,
+          12
+        ],
+        "lap": 3,
+        "best": 31
+      },
+      "expected": {
+        "review": "yes",
+        "estimates": [
+          32,
+          33
+        ],
+        "whole": [
+          30,
+          31
+        ]
+      }
+    }
+  ]
+}

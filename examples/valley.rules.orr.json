@@ -1,0 +1,187 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-qualifying",
+  "version": "1",
+  "name": "Valley qualifying",
+  "source": {
+    "status": "interpretation",
+    "reference": "Valley Open briefing, section 2"
+  },
+  "profile": "qualifying-attempts-v1",
+  "parameters": {
+    "limit": 2,
+    "duration": 120,
+    "laps": 3
+  },
+  "tests": [
+    {
+      "name": "Finish a lap started before the deadline",
+      "input": {
+        "attempts": [
+          {
+            "id": "a",
+            "status": "flown",
+            "entry": {
+              "holeshot": 10,
+              "laps": [
+                40,
+                40,
+                40,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempt": "a",
+        "mark": 120
+      }
+    },
+    {
+      "name": "No new lap at the deadline",
+      "input": {
+        "attempts": [
+          {
+            "id": "a",
+            "status": "flown",
+            "entry": {
+              "holeshot": 10,
+              "laps": [
+                50,
+                60,
+                1
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "no-mark"
+      }
+    },
+    {
+      "name": "Invalid laps break the run and separate attempts stay separate",
+      "input": {
+        "attempts": [
+          {
+            "id": "a",
+            "status": "flown",
+            "entry": {
+              "holeshot": 2,
+              "laps": [
+                11,
+                11,
+                {
+                  "time": 8,
+                  "valid": false
+                },
+                10,
+                10
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "status": "flown",
+            "entry": {
+              "holeshot": 2,
+              "laps": [
+                9,
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "status": "no-mark"
+      }
+    },
+    {
+      "name": "A refund releases a slot and a forfeit consumes one",
+      "input": {
+        "attempts": [
+          {
+            "id": "p",
+            "status": "practice"
+          },
+          {
+            "id": "r",
+            "status": "refunded",
+            "reason": "Clock stopped"
+          },
+          {
+            "id": "a",
+            "status": "forfeit"
+          },
+          {
+            "id": "b",
+            "status": "flown",
+            "entry": {
+              "holeshot": 1,
+              "laps": [
+                14,
+                10,
+                11,
+                12
+              ]
+            }
+          },
+          {
+            "id": "c",
+            "status": "flown",
+            "entry": {
+              "holeshot": 1,
+              "laps": [
+                9,
+                9,
+                9
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempt": "b",
+        "mark": 33
+      }
+    },
+    {
+      "name": "Earlier attempt wins an exact tie",
+      "input": {
+        "attempts": [
+          {
+            "id": "a",
+            "status": "flown",
+            "entry": {
+              "holeshot": 0,
+              "laps": [
+                10.1,
+                10.2,
+                10.3
+              ]
+            }
+          },
+          {
+            "id": "b",
+            "status": "flown",
+            "entry": {
+              "holeshot": 0,
+              "laps": [
+                10,
+                10,
+                10.6
+              ]
+            }
+          }
+        ]
+      },
+      "expected": {
+        "attempt": "a",
+        "mark": 30.6
+      }
+    }
+  ]
+}

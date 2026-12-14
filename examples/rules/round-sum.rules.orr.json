@@ -1,0 +1,68 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-round-sum",
+  "version": "1",
+  "name": "Best two mains",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "round-sum-v1",
+  "parameters": {
+    "best": 2,
+    "tie": "last"
+  },
+  "tests": [
+    {
+      "name": "Last leg separates identical sums",
+      "input": {
+        "legs": [
+          {
+            "id": "r1",
+            "order": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "id": "r2",
+            "order": [
+              "b",
+              "a",
+              "c"
+            ]
+          },
+          {
+            "id": "r3",
+            "order": [
+              "c",
+              "b",
+              "a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 3
+          },
+          {
+            "participant": "a",
+            "position": 2,
+            "points": 3
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 4
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -4,12 +4,12 @@ const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const template = read("tools/demo.html.in");
-const examples = {};
-for (const [, src] of template.matchAll(/data-src="([^"]+)"/g)) {
+const examples = [];
+for (const [, src] of template.matchAll(/<option value="([^"]+)"/g)) {
   const text = read("demo/" + src);
   const doc = JSON.parse(text);
-  if (!doc.event && doc.kind !== "season") throw Error("Expected a race or season: " + src);
-  examples[src] = text;
+  if (!doc.event && !["season","rules"].includes(doc.kind)) throw Error("Expected a race, season or rules file: " + src);
+  examples.push(`<script type="application/json" data-example="${src}">${text.replaceAll("<", "\\u003c")}</script>`);
 }
 // Package the same modules for offline viewing, without a runtime CDN.
 const wrap = file => `(function(){const module={exports:{}},exports=module.exports;
@@ -33,9 +33,10 @@ const ORRHistory = (function(){
 `;
 const html = template
   .replace("/* viewer styles */", () => read("viewer/orr-view.css"))
+  .replace("/* file controls */", () => read("viewer/orr-file.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/* viewer code */", () => read("viewer/orr-view.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/* history code */", () => historyViewer.replace(/<\/script/gi, "<\\/script"))
-  .replace("EXAMPLES", () => JSON.stringify(examples).replaceAll("<", "\\u003c"));
+  .replace("<!-- embedded examples -->", () => examples.join("\n"));
 if (process.argv.includes("--check")) {
   if (historyViewer !== read("viewer/orr-history.js")) throw Error("Refresh the history viewer with npm run demo");
   if (html !== read("demo/index.html")) throw Error("Refresh the demo with npm run demo");

@@ -1,0 +1,48 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-double-elimination-16",
+  "version": "1",
+  "name": "Sixteen seed bracket",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "double-elimination-16-v1",
+  "parameters": {},
+  "tests": [
+    {
+      "name": "Opening field",
+      "input": {
+        "seeds": [
+          "p1",
+          "p2",
+          "p3",
+          "p4",
+          "p5",
+          "p6",
+          "p7",
+          "p8",
+          "p9",
+          "p10",
+          "p11",
+          "p12",
+          "p13",
+          "p14",
+          "p15",
+          "p16"
+        ],
+        "heats": []
+      },
+      "expected": {
+        "next": 1,
+        "field": [
+          "p3",
+          "p6",
+          "p11",
+          "p14"
+        ]
+      }
+    }
+  ]
+}

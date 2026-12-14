@@ -1,0 +1,99 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-invitation",
+  "version": "1",
+  "name": "Wildcard pass-down and standings",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "invitation-v1",
+  "parameters": {
+    "capacity": 4,
+    "minimum": 6,
+    "depth": 3
+  },
+  "tests": [
+    {
+      "name": "Deduplicate awardees and stop at a tied cut",
+      "input": {
+        "prior": [
+          "club:a"
+        ],
+        "events": [
+          {
+            "id": "small",
+            "eligible_count": 5,
+            "order": [
+              "club:d",
+              "club:c",
+              "club:a"
+            ]
+          },
+          {
+            "id": "full",
+            "eligible_count": 6,
+            "order": [
+              "club:a",
+              "club:b",
+              "club:c"
+            ]
+          },
+          {
+            "id": "last",
+            "eligible_count": 6,
+            "order": [
+              "club:a",
+              "club:b",
+              "club:c"
+            ]
+          },
+          {
+            "id": "spent",
+            "eligible_count": 6,
+            "order": [
+              "club:a",
+              "club:b",
+              "club:c",
+              "club:d"
+            ]
+          }
+        ],
+        "board": [
+          {
+            "ref": "club:a",
+            "position": 1
+          },
+          {
+            "ref": "club:b",
+            "position": 2
+          },
+          {
+            "ref": "club:c",
+            "position": 3
+          },
+          {
+            "ref": "club:d",
+            "position": 4
+          },
+          {
+            "ref": "club:e",
+            "position": 4
+          }
+        ]
+      },
+      "expected": {
+        "invited": [
+          "club:b",
+          "club:c"
+        ],
+        "pending": [
+          "club:d",
+          "club:e"
+        ],
+        "open": 1
+      }
+    }
+  ]
+}

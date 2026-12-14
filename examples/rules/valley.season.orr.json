@@ -1,0 +1,35 @@
+{
+  "orr": "0.5",
+  "kind": "season",
+  "calendar": {
+    "id": "valley",
+    "name": "Valley Regional"
+  },
+  "season": {
+    "id": "2026"
+  },
+  "rounds": [],
+  "stages": [
+    {
+      "id": "points",
+      "rule_ref": {
+        "id": "valley-attendance-points",
+        "version": "1",
+        "content": "1f8e70fdb3623fc507f396789265090b0b81a11cbb973beedd58e53c874fb6f8"
+      },
+      "note": "Count every eligible event in this region."
+    },
+    {
+      "id": "invitations",
+      "rule_ref": {
+        "id": "valley-invitation",
+        "version": "1",
+        "content": "6709a27d5e59d57f9b6981d6090b3987d160806b5971a682137263adc05b0ec8"
+      },
+      "uses": [
+        "points"
+      ],
+      "note": "Start with prior invitations and confirmed event orders. Fill remaining places from the points table."
+    }
+  ]
+}

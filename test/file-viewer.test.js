@@ -1,0 +1,90 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const test = require("node:test");
+const vm = require("node:vm");
+
+function viewer() {
+  const document = {
+    createDocumentFragment() {
+      return {textContent: "", append(part) { this.textContent += part.textContent ?? part; }};
+    },
+    createElement() { return {}; }
+  };
+  const controls = vm.runInNewContext(fs.readFileSync("viewer/orr-file.js", "utf8") + "\nORRFile",
+    {document, ORRView: require("open-race-record/viewer")});
+  const button = () => ({setAttribute() {}});
+  const buttons = {"#preview":button(), "#source":button()};
+  const toggle = {querySelector: selector => buttons[selector]};
+  const out = {querySelectorAll: () => [], replaceChildren() {}};
+  const code = {
+    hasChildNodes() { return !!this.text; },
+    replaceChildren(content = "") { this.text = content.textContent ?? content; }
+  };
+  const screen = controls.attach(out, code, toggle);
+  return {screen, toggle, code, show:buttons["#source"].onclick};
+}
+
+test("the JSON view keeps number spellings, strings and empty containers", () => {
+  const {screen, code, show} = viewer();
+  for (const extra of ["", "a".repeat(500000)]) {
+    const record = {orr:"0.5", event:{id:"open"}, participants:[],
+      "x-example":[{}, [], '<b>"quoted" : [ ]</b>', null, false, extra, 123]};
+    const number = "9007199254740993.00";
+    screen.clear();
+    screen.render(JSON.stringify(record).replace("123", number));
+    show();
+    assert.equal(code.text, JSON.stringify(record, null, 2).replace("123", number));
+  }
+});
+
+test("choosing another file clears the previous source and refuses private entries", () => {
+  const {screen, toggle, code, show} = viewer();
+  screen.render(fs.readFileSync("examples/valley-open.orr.json","utf8"));
+  show();
+  assert.match(code.text, /refunded/);
+  screen.clear();
+  assert.throws(() => screen.render(fs.readFileSync("examples/fpv-team-relay.entries.orr.json","utf8")), /private/);
+  assert.equal(code.text, "");
+  assert.equal(toggle.hidden, true);
+});
+
+test("a calculated order cannot hide a published tie with the same entrant sequence", () => {
+  const orr = require("open-race-record");
+  const finish = {id:"finish",kind:"finish",published:false,
+    entries:[{participant:"a",position:1},{participant:"b",position:2}]};
+  const official = {id:"issued",kind:"official",published:true,
+    entries:[{participant:"a",position:1},{participant:"b",position:1}]};
+  const race = {orr:"0.5",event:{id:"open"},participants:[{id:"a"},{id:"b"}],
+    classifications:[finish,official]};
+  assert.equal(orr.validate(race).valid, true);
+  const html = orr.renderHTML(race);
+  const [primary, secondary] = html.split("Finish order · Calculated");
+  assert.match(primary, /Final result · Published/);
+  assert.equal(primary.match(/>1<\/td>/g).length, 2);
+  assert.match(secondary, />2<\/td>/);
+  assert.doesNotMatch(orr.renderHTML(race, {omit:["results"]}), /Published|Calculated/);
+});
+
+test("the viewer keeps similar class IDs separate and refuses an unknown filter", () => {
+  const {renderHTML} = require("open-race-record/viewer");
+  const race = {orr:"0.5",event:{id:"club"},participants:[],
+    classes:["A","a","a-2","甲","乙"].map(id => ({id,name:id}))};
+  const html = renderHTML(race);
+  const tabs = [...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(tabs).size, race.classes.length);
+  for (const id of tabs) assert.ok(html.includes('class="orr-class" id="' + id + '"'));
+  assert.match(renderHTML(race, {classId:"missing"}), /Unknown class/);
+});
+
+test("lap times carry across minute boundaries and a single invalid lap remains visible", () => {
+  const {_secs, renderHTML} = require("open-race-record/viewer");
+  assert.equal(_secs(119.9998), "2:00.000");
+  assert.equal(_secs(3599.9999), "1:00:00.000");
+  const doc = {event:{id:"race"}, participants:[{id:"p"}], sessions:[{id:"q",kind:"qualifying",
+    heats:[{id:"h",entries:[{participant:"p", laps:[{time:12.345,valid:false}]}]}]}]};
+  const html = renderHTML(doc);
+  assert.match(html, /<del>12\.345<\/del> \(invalid\)/);
+  assert.doesNotMatch(html, /Best lap/);
+});

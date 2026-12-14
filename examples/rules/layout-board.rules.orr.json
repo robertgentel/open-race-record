@@ -1,0 +1,99 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-layout-board",
+  "version": "1",
+  "name": "Season speed on one layout",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "layout-board-v1",
+  "parameters": {
+    "layout": "red",
+    "measure": "best_3_consecutive"
+  },
+  "tests": [
+    {
+      "name": "Preserve tied sources and exclude a disallowed mark",
+      "input": {
+        "events": [
+          {
+            "id": "r1",
+            "date": "2026-06-10",
+            "layout": "red",
+            "measure": "best_3_consecutive",
+            "entries": [
+              {
+                "ref": "club:a",
+                "mark": 32,
+                "heat": "h1"
+              },
+              {
+                "ref": "club:b",
+                "mark": 31,
+                "heat": "h1"
+              },
+              {
+                "ref": "club:c",
+                "mark": 31,
+                "heat": "h1"
+              }
+            ]
+          },
+          {
+            "id": "r2",
+            "date": "2026-06-11",
+            "layout": "red",
+            "measure": "best_3_consecutive",
+            "entries": [
+              {
+                "ref": "club:a",
+                "mark": 30,
+                "heat": "h1"
+              },
+              {
+                "ref": "club:b",
+                "mark": 31,
+                "heat": "h1"
+              },
+              {
+                "ref": "club:c",
+                "excluded": "Run voided"
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "board": [
+          {
+            "ref": "club:a",
+            "position": 1,
+            "mark": 30,
+            "events": [
+              "r2"
+            ]
+          },
+          {
+            "ref": "club:b",
+            "position": 2,
+            "mark": 31,
+            "events": [
+              "r1",
+              "r2"
+            ]
+          },
+          {
+            "ref": "club:c",
+            "position": 2,
+            "mark": 31,
+            "events": [
+              "r1"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

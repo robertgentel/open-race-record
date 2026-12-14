@@ -1,0 +1,112 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "hillside-cup",
+  "version": "2026.1",
+  "name": "Hillside Cup points",
+  "source": {
+    "status": "proposal",
+    "reference": "Hillside Club draft handbook, section 4"
+  },
+  "profile": "season-points-v1",
+  "parameters": {
+    "points": {
+      "from": "finish",
+      "by_position": [
+        10,
+        6,
+        4
+      ],
+      "beyond": 1
+    }
+  },
+  "tests": [
+    {
+      "name": "Double final and a missed round",
+      "input": {
+        "rounds": [
+          {
+            "order": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "weight": 2,
+            "order": [
+              "b",
+              "c",
+              "a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 26
+          },
+          {
+            "participant": "a",
+            "position": 2,
+            "points": 18
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 16
+          },
+          {
+            "participant": "d",
+            "position": 4,
+            "points": 1
+          }
+        ]
+      }
+    },
+    {
+      "name": "Equal totals share a place",
+      "input": {
+        "rounds": [
+          {
+            "order": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "order": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1,
+            "points": 16
+          },
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 16
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 8
+          }
+        ]
+      }
+    }
+  ]
+}

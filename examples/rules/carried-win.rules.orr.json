@@ -1,0 +1,74 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-carried-win",
+  "version": "1",
+  "name": "A carried win survives an opening loss",
+  "profile": "carried-win-v1",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, finals appendix"
+  },
+  "parameters": {
+    "wins": 2
+  },
+  "tests": [
+    {
+      "name": "A carried win survives an opening loss",
+      "input": {
+        "credit": {
+          "participant": "a",
+          "heat": "upper"
+        },
+        "legs": [
+          {
+            "id": "one",
+            "order": [
+              "b",
+              "a",
+              "c"
+            ]
+          },
+          {
+            "id": "two",
+            "order": [
+              "a",
+              "c",
+              "b"
+            ]
+          },
+          {
+            "id": "extra",
+            "order": [
+              "b",
+              "c",
+              "a"
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "points": 3,
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "points": 4,
+            "position": 2
+          },
+          {
+            "participant": "c",
+            "points": 5,
+            "position": 3
+          }
+        ],
+        "uncounted": [
+          "extra"
+        ]
+      }
+    }
+  ]
+}

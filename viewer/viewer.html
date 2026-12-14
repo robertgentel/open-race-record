@@ -3,28 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ORR viewer</title>
+<title>Open Race Record · Viewer</title>
 <link rel="stylesheet" href="orr-view.css">
-<style>body{margin:0 auto;max-width:1100px;padding:1em}#pick{border:2px dashed #ccc;border-radius:8px;padding:1.5em;text-align:center;color:#666;font-family:system-ui,sans-serif}</style>
+<style>
+  body{margin:0 auto;max-width:1100px;padding:1em;color:#182434;font:16px/1.5 system-ui,sans-serif}
+  header.controls{display:flex;align-items:center;gap:.75em;flex-wrap:wrap;border-bottom:1px solid #d6dfe7;padding:.75em 0}
+  h1{margin:0 auto 0 0;font-size:1.25em;letter-spacing:-.035em}
+  button{font:inherit;cursor:pointer;color:#183d5b;background:#fff;border-radius:6px;border:1px solid #b8c4ce;padding:.45em .9em}
+  button[aria-pressed=true],#open{background:#173854;color:white;border-color:#173854}
+  #file{overflow-wrap:anywhere;color:#516075;margin:1em 0}
+</style>
 </head>
 <body>
-<div id="pick">Drop an <b>.orr.json</b> file or <b>history ZIP</b> here, or <label><u>choose one</u><input type="file" accept=".json,.zip,application/json,application/zip" hidden></label>.
-  A page can also be opened as <code>viewer.html?src=race.orr.json</code>.</div>
-<div id="out"></div>
+<header class="controls">
+  <h1>Open Race Record</h1>
+  <div id="switch" role="group" aria-label="View" hidden>
+    <button id="preview" aria-pressed="true" aria-controls="out">Preview</button>
+    <button id="source" aria-pressed="false" aria-controls="json">JSON</button>
+  </div>
+  <button id="open">Open file</button>
+  <input id="pick" type="file" accept=".json,.zip,application/json,application/zip" hidden>
+</header>
+<main>
+  <p id="file" role="status">Drop an ORR JSON file or a single-record history ZIP here. Your files stay in your browser.</p>
+  <div id="out"></div>
+  <pre class="orr-json" id="json" tabindex="0" aria-label="Formatted JSON" hidden></pre>
+</main>
 <script src="orr-view.js"></script>
 <script src="orr-history.js"></script>
+<script src="orr-file.js"></script>
 <script>
-  const out = document.getElementById("out"), pick = document.getElementById("pick");
-  const show = doc => { out.innerHTML = ORRView.renderHTML(doc); ORRView.enhance(out); document.title = (doc.event?.name || doc.series?.name || "Race") + " · ORR viewer"; pick.hidden = true; };
-  const fail = e => { out.innerHTML = `<p>Could not read that file: ${String(e.message || e).replace(/[<&]/g, "")}</p>`; };
-  const read = f => (/\.zip$/i.test(f.name)
-    ? f.arrayBuffer().then(b=>ORRHistory.readHistory(b)).then(bundle=>ORRHistory.showHistory(out,bundle,ORRView))
-    : f.text().then(t => show(JSON.parse(t)))).catch(fail);
-  pick.querySelector("input").addEventListener("change", e => e.target.files[0] && read(e.target.files[0]));
+  const get = id => document.getElementById(id);
+  const out = get("out"), picker = get("pick"), info = get("file");
+  const screenView = ORRFile.attach(out, get("json"), get("switch"));
+  let request = 0;
+  async function load(file, src) {
+    const current = ++request;
+    screenView.clear();
+    info.textContent = "Loading…";
+    document.title = "Open Race Record · Viewer";
+    try {
+      if (src) {
+        const response = await fetch(src);
+        if (!response.ok) throw Error("HTTP " + response.status);
+        file = new File([await response.blob()], new URL(src,location.href).pathname.split("/").pop());
+      }
+      if (/\.zip$/i.test(file.name)) {
+        const bundle = await ORRHistory.readHistory(await file.arrayBuffer());
+        if (current !== request) return;
+        info.textContent = file.name;
+        return await ORRHistory.showHistory(out, bundle, ORRView);
+      }
+      const text = await file.text();
+      if (current !== request) return;
+      const doc = screenView.render(text);
+      info.textContent = file.name + " · ORR " + doc.orr;
+    } catch (e) {
+      if (current === request) {
+        screenView.clear();
+        info.textContent = "Could not read that file. " + e.message;
+      }
+    }
+  }
+  get("open").onclick = () => picker.click();
+  picker.onchange = () => {
+    if (picker.files[0]) load(picker.files[0]);
+    picker.value = "";
+  };
   addEventListener("dragover", e => e.preventDefault());
-  addEventListener("drop", e => { e.preventDefault(); e.dataTransfer.files[0] && read(e.dataTransfer.files[0]); });
+  addEventListener("drop", e => {
+    e.preventDefault();
+    if (e.dataTransfer.files[0]) load(e.dataTransfer.files[0]);
+  });
   const src = new URLSearchParams(location.search).get("src");
-  if (src) fetch(src).then(r=>r.blob()).then(b=>read(new File([b], new URL(src,location.href).pathname))).catch(fail);
+  if (src) load(null, src);
 </script>
 </body>
 </html>

@@ -1,681 +1,681 @@
 {
- "orr": "0.4",
- "kind": "race",
- "event": {
-  "id": "example-kart-sprint-2026",
-  "name": "Example Kart Sprint 2026",
-  "date": "2026-08-22",
-  "sport": "karting",
-  "url": "https://results.example.org/kart-sprint-2026",
-  "note": "fictional event and rating systems, written to show how ORR records ratings"
- },
- "participants": [
-  {
-   "id": "k1",
-   "name": "Alba Ferreira",
-   "callsign": "AFerreira"
+  "orr": "0.5",
+  "kind": "race",
+  "event": {
+    "id": "example-kart-sprint-2026",
+    "name": "Example Kart Sprint 2026",
+    "date": "2026-08-22",
+    "sport": "karting",
+    "url": "https://results.example.org/kart-sprint-2026",
+    "note": "fictional event and rating systems, written to show how ORR records ratings"
   },
-  {
-   "id": "k2",
-   "name": "Jonas Lind",
-   "callsign": "JLind"
-  },
-  {
-   "id": "k3",
-   "name": "Maya Chen",
-   "callsign": "MChen"
-  },
-  {
-   "id": "k4",
-   "name": "Omar Haddad",
-   "callsign": "OHaddad"
-  },
-  {
-   "id": "k5",
-   "name": "Elif Demir",
-   "callsign": "EDemir"
-  },
-  {
-   "id": "k6",
-   "name": "Rory Quinn",
-   "callsign": "RQuinn"
-  },
-  {
-   "id": "k7",
-   "name": "Sofia Rossi",
-   "callsign": "SRossi"
-  },
-  {
-   "id": "k8",
-   "name": "Tomas Novak",
-   "callsign": "TNovak"
-  }
- ],
- "courses": [
-  {
-   "id": "c1",
-   "name": "Example Kart Circuit",
-   "length_m": 1020,
-   "environment": "outdoor"
-  }
- ],
- "sessions": [
-  {
-   "id": "race",
-   "name": "Race",
-   "kind": "race",
-   "course": "c1",
-   "format": {
-    "type": "heats",
-    "measure": "time_12_laps",
-    "laps": 12
-   },
-   "heats": [
+  "participants": [
     {
-     "id": "race-h",
-     "name": "Race",
-     "entries": [
-      {
-       "participant": "k1",
-       "position": 1,
-       "lap_count": 12,
-       "laps": [
-        46.588,
-        45.985,
-        45.946,
-        45.683,
-        45.883,
-        45.839,
-        45.821,
-        46.113,
-        45.661,
-        45.625,
-        46.085,
-        45.816
-       ],
-       "total_time": 551.045,
-       "marks": {
-        "best_lap": 45.625
-       }
-      },
-      {
-       "participant": "k6",
-       "position": 2,
-       "lap_count": 12,
-       "laps": [
-        47.131,
-        45.833,
-        45.962,
-        46.135,
-        45.957,
-        46.129,
-        46.016,
-        45.794,
-        45.784,
-        46.226,
-        45.795,
-        45.832
-       ],
-       "total_time": 552.594,
-       "marks": {
-        "best_lap": 45.784
-       }
-      },
-      {
-       "participant": "k2",
-       "position": 3,
-       "lap_count": 12,
-       "laps": [
-        46.734,
-        45.9,
-        45.917,
-        46.212,
-        45.84,
-        45.843,
-        46.027,
-        46.009,
-        46.212,
-        46.154,
-        45.913,
-        45.837
-       ],
-       "total_time": 552.598,
-       "marks": {
-        "best_lap": 45.837
-       }
-      },
-      {
-       "participant": "k5",
-       "position": 4,
-       "lap_count": 12,
-       "laps": [
-        46.978,
-        46.039,
-        46.104,
-        45.813,
-        45.863,
-        46.227,
-        46.067,
-        46.114,
-        45.814,
-        45.966,
-        46.221,
-        46.091
-       ],
-       "total_time": 553.297,
-       "marks": {
-        "best_lap": 45.813
-       }
-      },
-      {
-       "participant": "k7",
-       "position": 5,
-       "lap_count": 12,
-       "laps": [
-        46.946,
-        46.235,
-        46.305,
-        46.116,
-        46.127,
-        46.272,
-        46.017,
-        46.064,
-        46.185,
-        46.196,
-        45.897,
-        45.934
-       ],
-       "total_time": 554.294,
-       "marks": {
-        "best_lap": 45.897
-       }
-      },
-      {
-       "participant": "k3",
-       "position": 6,
-       "lap_count": 12,
-       "laps": [
-        47.39,
-        46.566,
-        46.087,
-        46.439,
-        46.506,
-        46.397,
-        46.181,
-        46.47,
-        46.436,
-        46.168,
-        46.392,
-        46.181
-       ],
-       "total_time": 557.213,
-       "marks": {
-        "best_lap": 46.087
-       }
-      },
-      {
-       "participant": "k4",
-       "position": 7,
-       "lap_count": 12,
-       "laps": [
-        47.341,
-        46.589,
-        46.588,
-        46.619,
-        46.744,
-        46.839,
-        46.901,
-        46.909,
-        46.917,
-        46.816,
-        46.574,
-        46.509
-       ],
-       "total_time": 561.346,
-       "marks": {
-        "best_lap": 46.509
-       }
-      },
-      {
-       "participant": "k8",
-       "position": 8,
-       "lap_count": 12,
-       "laps": [
-        47.478,
-        46.872,
-        46.856,
-        46.996,
-        46.893,
-        46.636,
-        46.892,
-        47.002,
-        46.683,
-        46.515,
-        46.697,
-        46.65
-       ],
-       "total_time": 562.17,
-       "marks": {
-        "best_lap": 46.515
-       }
-      }
-     ]
+      "id": "k1",
+      "name": "Alba Ferreira",
+      "callsign": "AFerreira"
+    },
+    {
+      "id": "k2",
+      "name": "Jonas Lind",
+      "callsign": "JLind"
+    },
+    {
+      "id": "k3",
+      "name": "Maya Chen",
+      "callsign": "MChen"
+    },
+    {
+      "id": "k4",
+      "name": "Omar Haddad",
+      "callsign": "OHaddad"
+    },
+    {
+      "id": "k5",
+      "name": "Elif Demir",
+      "callsign": "EDemir"
+    },
+    {
+      "id": "k6",
+      "name": "Rory Quinn",
+      "callsign": "RQuinn"
+    },
+    {
+      "id": "k7",
+      "name": "Sofia Rossi",
+      "callsign": "SRossi"
+    },
+    {
+      "id": "k8",
+      "name": "Tomas Novak",
+      "callsign": "TNovak"
     }
-   ]
-  }
- ],
- "classifications": [
-  {
-   "id": "official",
-   "kind": "official",
-   "published": true,
-   "measure": "time_12_laps",
-   "method": "time for 12 laps",
-   "entries": [
+  ],
+  "courses": [
     {
-     "participant": "k1",
-     "position": 1,
-     "lap_count": 12,
-     "total_time": 551.045
-    },
-    {
-     "participant": "k6",
-     "position": 2,
-     "lap_count": 12,
-     "total_time": 552.594
-    },
-    {
-     "participant": "k2",
-     "position": 3,
-     "lap_count": 12,
-     "total_time": 552.598
-    },
-    {
-     "participant": "k5",
-     "position": 4,
-     "lap_count": 12,
-     "total_time": 553.297
-    },
-    {
-     "participant": "k7",
-     "position": 5,
-     "lap_count": 12,
-     "total_time": 554.294
-    },
-    {
-     "participant": "k3",
-     "position": 6,
-     "lap_count": 12,
-     "total_time": 557.213
-    },
-    {
-     "participant": "k4",
-     "position": 7,
-     "lap_count": 12,
-     "total_time": 561.346
-    },
-    {
-     "participant": "k8",
-     "position": 8,
-     "lap_count": 12,
-     "total_time": 562.17
+      "id": "c1",
+      "name": "Example Kart Circuit",
+      "length_m": 1020,
+      "environment": "outdoor"
     }
-   ]
-  }
- ],
- "ratings": [
-  {
-   "id": "rating-before",
-   "system": "Example Rating",
-   "version": "2",
-   "as_of": "2026-08-21",
-   "when": "before",
-   "scope": {
-    "region": "world",
-    "discipline": "sprint karting"
-   },
-   "dimensions": [
+  ],
+  "sessions": [
     {
-     "key": "overall",
-     "name": "Overall",
-     "unit": "points",
-     "higher_is_better": true
-    },
-    {
-     "key": "speed",
-     "name": "Speed",
-     "parent": "overall",
-     "about": "from lap times against the same drivers"
-    },
-    {
-     "key": "racecraft",
-     "name": "Racecraft",
-     "parent": "overall",
-     "about": "from places against the same drivers"
-    },
-    {
-     "key": "consistency",
-     "name": "Consistency",
-     "unit": "percent",
-     "about": "share of races finished"
+      "id": "race",
+      "name": "Race",
+      "kind": "race",
+      "course": "c1",
+      "format": {
+        "type": "heats",
+        "measure": "time_12_laps",
+        "laps": 12
+      },
+      "heats": [
+        {
+          "id": "race-h",
+          "name": "Race",
+          "entries": [
+            {
+              "participant": "k1",
+              "position": 1,
+              "lap_count": 12,
+              "laps": [
+                46.588,
+                45.985,
+                45.946,
+                45.683,
+                45.883,
+                45.839,
+                45.821,
+                46.113,
+                45.661,
+                45.625,
+                46.085,
+                45.816
+              ],
+              "total_time": 551.045,
+              "marks": {
+                "best_lap": 45.625
+              }
+            },
+            {
+              "participant": "k6",
+              "position": 2,
+              "lap_count": 12,
+              "laps": [
+                47.131,
+                45.833,
+                45.962,
+                46.135,
+                45.957,
+                46.129,
+                46.016,
+                45.794,
+                45.784,
+                46.226,
+                45.795,
+                45.832
+              ],
+              "total_time": 552.594,
+              "marks": {
+                "best_lap": 45.784
+              }
+            },
+            {
+              "participant": "k2",
+              "position": 3,
+              "lap_count": 12,
+              "laps": [
+                46.734,
+                45.9,
+                45.917,
+                46.212,
+                45.84,
+                45.843,
+                46.027,
+                46.009,
+                46.212,
+                46.154,
+                45.913,
+                45.837
+              ],
+              "total_time": 552.598,
+              "marks": {
+                "best_lap": 45.837
+              }
+            },
+            {
+              "participant": "k5",
+              "position": 4,
+              "lap_count": 12,
+              "laps": [
+                46.978,
+                46.039,
+                46.104,
+                45.813,
+                45.863,
+                46.227,
+                46.067,
+                46.114,
+                45.814,
+                45.966,
+                46.221,
+                46.091
+              ],
+              "total_time": 553.297,
+              "marks": {
+                "best_lap": 45.813
+              }
+            },
+            {
+              "participant": "k7",
+              "position": 5,
+              "lap_count": 12,
+              "laps": [
+                46.946,
+                46.235,
+                46.305,
+                46.116,
+                46.127,
+                46.272,
+                46.017,
+                46.064,
+                46.185,
+                46.196,
+                45.897,
+                45.934
+              ],
+              "total_time": 554.294,
+              "marks": {
+                "best_lap": 45.897
+              }
+            },
+            {
+              "participant": "k3",
+              "position": 6,
+              "lap_count": 12,
+              "laps": [
+                47.39,
+                46.566,
+                46.087,
+                46.439,
+                46.506,
+                46.397,
+                46.181,
+                46.47,
+                46.436,
+                46.168,
+                46.392,
+                46.181
+              ],
+              "total_time": 557.213,
+              "marks": {
+                "best_lap": 46.087
+              }
+            },
+            {
+              "participant": "k4",
+              "position": 7,
+              "lap_count": 12,
+              "laps": [
+                47.341,
+                46.589,
+                46.588,
+                46.619,
+                46.744,
+                46.839,
+                46.901,
+                46.909,
+                46.917,
+                46.816,
+                46.574,
+                46.509
+              ],
+              "total_time": 561.346,
+              "marks": {
+                "best_lap": 46.509
+              }
+            },
+            {
+              "participant": "k8",
+              "position": 8,
+              "lap_count": 12,
+              "laps": [
+                47.478,
+                46.872,
+                46.856,
+                46.996,
+                46.893,
+                46.636,
+                46.892,
+                47.002,
+                46.683,
+                46.515,
+                46.697,
+                46.65
+              ],
+              "total_time": 562.17,
+              "marks": {
+                "best_lap": 46.515
+              }
+            }
+          ]
+        }
+      ]
     }
-   ],
-   "primary": "overall",
-   "field": [
+  ],
+  "classifications": [
     {
-     "dimension": "overall",
-     "value": 1846,
-     "method": "mean of the top 4"
+      "id": "official",
+      "kind": "official",
+      "published": true,
+      "measure": "time_12_laps",
+      "method": "time for 12 laps",
+      "entries": [
+        {
+          "participant": "k1",
+          "position": 1,
+          "lap_count": 12,
+          "total_time": 551.045
+        },
+        {
+          "participant": "k6",
+          "position": 2,
+          "lap_count": 12,
+          "total_time": 552.594
+        },
+        {
+          "participant": "k2",
+          "position": 3,
+          "lap_count": 12,
+          "total_time": 552.598
+        },
+        {
+          "participant": "k5",
+          "position": 4,
+          "lap_count": 12,
+          "total_time": 553.297
+        },
+        {
+          "participant": "k7",
+          "position": 5,
+          "lap_count": 12,
+          "total_time": 554.294
+        },
+        {
+          "participant": "k3",
+          "position": 6,
+          "lap_count": 12,
+          "total_time": 557.213
+        },
+        {
+          "participant": "k4",
+          "position": 7,
+          "lap_count": 12,
+          "total_time": 561.346
+        },
+        {
+          "participant": "k8",
+          "position": 8,
+          "lap_count": 12,
+          "total_time": 562.17
+        }
+      ]
     }
-   ],
-   "method": "each driver's rating the day before the race, from the system's published table",
-   "url": "https://ratings.example.org/2026-08-21",
-   "entries": [
+  ],
+  "ratings": [
     {
-     "participant": "k1",
-     "values": {
-      "overall": {
-       "value": 1837,
-       "rank": 120,
-       "of": 1240,
-       "uncertainty": 72,
-       "count": 18
+      "id": "rating-before",
+      "system": "Example Rating",
+      "version": "2",
+      "as_of": "2026-08-21",
+      "when": "before",
+      "scope": {
+        "region": "world",
+        "discipline": "sprint karting"
       },
-      "speed": 1821,
-      "racecraft": 1923,
-      "consistency": 92
-     }
+      "dimensions": [
+        {
+          "key": "overall",
+          "name": "Overall",
+          "unit": "points",
+          "higher_is_better": true
+        },
+        {
+          "key": "speed",
+          "name": "Speed",
+          "parent": "overall",
+          "about": "from lap times against the same drivers"
+        },
+        {
+          "key": "racecraft",
+          "name": "Racecraft",
+          "parent": "overall",
+          "about": "from places against the same drivers"
+        },
+        {
+          "key": "consistency",
+          "name": "Consistency",
+          "unit": "percent",
+          "about": "share of races finished"
+        }
+      ],
+      "primary": "overall",
+      "field": [
+        {
+          "dimension": "overall",
+          "value": 1846,
+          "method": "mean of the top 4"
+        }
+      ],
+      "method": "each driver's rating the day before the race, from the system's published table",
+      "url": "https://ratings.example.org/2026-08-21",
+      "entries": [
+        {
+          "participant": "k1",
+          "values": {
+            "overall": {
+              "value": 1837,
+              "rank": 120,
+              "of": 1240,
+              "uncertainty": 72,
+              "count": 18
+            },
+            "speed": 1821,
+            "racecraft": 1923,
+            "consistency": 92
+          }
+        },
+        {
+          "participant": "k2",
+          "values": {
+            "overall": {
+              "value": 1784,
+              "rank": 193,
+              "of": 1240,
+              "uncertainty": 62,
+              "count": 16
+            },
+            "speed": 1704,
+            "racecraft": 1865,
+            "consistency": 83
+          }
+        },
+        {
+          "participant": "k3",
+          "values": {
+            "overall": {
+              "value": 1694,
+              "rank": 242,
+              "of": 1240,
+              "uncertainty": 71,
+              "count": 33
+            },
+            "speed": 1657,
+            "racecraft": 1640,
+            "consistency": 87
+          }
+        },
+        {
+          "participant": "k4",
+          "values": {
+            "overall": {
+              "value": 1588,
+              "rank": 276,
+              "of": 1240,
+              "uncertainty": 49,
+              "count": 25
+            },
+            "speed": 1550,
+            "racecraft": 1606,
+            "consistency": 89
+          }
+        },
+        {
+          "participant": "k5",
+          "values": {
+            "overall": {
+              "value": 1842,
+              "rank": 83,
+              "of": 1240,
+              "uncertainty": 59,
+              "count": 21
+            },
+            "speed": 1820,
+            "racecraft": 1761,
+            "consistency": 81
+          }
+        },
+        {
+          "participant": "k6",
+          "values": {
+            "overall": {
+              "value": 1889,
+              "rank": 59,
+              "of": 1240,
+              "uncertainty": 55,
+              "count": 23
+            },
+            "speed": 1865,
+            "racecraft": 1936,
+            "consistency": 86
+          }
+        },
+        {
+          "participant": "k7",
+          "values": {
+            "overall": {
+              "value": 1814,
+              "rank": 160,
+              "of": 1240,
+              "uncertainty": 52,
+              "count": 29
+            },
+            "speed": 1777,
+            "racecraft": 1826,
+            "consistency": 81
+          }
+        },
+        {
+          "participant": "k8",
+          "values": {
+            "overall": {
+              "value": 1553,
+              "rank": 316,
+              "of": 1240,
+              "uncertainty": 77,
+              "count": 3,
+              "provisional": true
+            },
+            "speed": 1561,
+            "racecraft": 1513,
+            "consistency": 87
+          }
+        }
+      ]
     },
     {
-     "participant": "k2",
-     "values": {
-      "overall": {
-       "value": 1784,
-       "rank": 193,
-       "of": 1240,
-       "uncertainty": 62,
-       "count": 16
-      },
-      "speed": 1704,
-      "racecraft": 1865,
-      "consistency": 83
-     }
+      "id": "rating-after",
+      "system": "Example Rating",
+      "version": "2",
+      "as_of": "2026-08-23",
+      "when": "after",
+      "dimensions": [
+        {
+          "key": "overall",
+          "name": "Overall",
+          "unit": "points",
+          "higher_is_better": true
+        }
+      ],
+      "primary": "overall",
+      "method": "the system's table once this race was counted",
+      "entries": [
+        {
+          "participant": "k1",
+          "values": {
+            "overall": {
+              "value": 1859,
+              "change": 22
+            }
+          }
+        },
+        {
+          "participant": "k2",
+          "values": {
+            "overall": {
+              "value": 1806,
+              "change": 22
+            }
+          }
+        },
+        {
+          "participant": "k3",
+          "values": {
+            "overall": {
+              "value": 1698,
+              "change": 4
+            }
+          }
+        },
+        {
+          "participant": "k4",
+          "values": {
+            "overall": {
+              "value": 1590,
+              "change": 2
+            }
+          }
+        },
+        {
+          "participant": "k5",
+          "values": {
+            "overall": {
+              "value": 1823,
+              "change": -19
+            }
+          }
+        },
+        {
+          "participant": "k6",
+          "values": {
+            "overall": {
+              "value": 1884,
+              "change": -5
+            }
+          }
+        },
+        {
+          "participant": "k7",
+          "values": {
+            "overall": {
+              "value": 1804,
+              "change": -10
+            }
+          }
+        },
+        {
+          "participant": "k8",
+          "values": {
+            "overall": {
+              "value": 1556,
+              "change": 3
+            }
+          }
+        }
+      ]
     },
     {
-     "participant": "k3",
-     "values": {
-      "overall": {
-       "value": 1694,
-       "rank": 242,
-       "of": 1240,
-       "uncertainty": 71,
-       "count": 33
-      },
-      "speed": 1657,
-      "racecraft": 1640,
-      "consistency": 87
-     }
-    },
-    {
-     "participant": "k4",
-     "values": {
-      "overall": {
-       "value": 1588,
-       "rank": 276,
-       "of": 1240,
-       "uncertainty": 49,
-       "count": 25
-      },
-      "speed": 1550,
-      "racecraft": 1606,
-      "consistency": 89
-     }
-    },
-    {
-     "participant": "k5",
-     "values": {
-      "overall": {
-       "value": 1842,
-       "rank": 83,
-       "of": 1240,
-       "uncertainty": 59,
-       "count": 21
-      },
-      "speed": 1820,
-      "racecraft": 1761,
-      "consistency": 81
-     }
-    },
-    {
-     "participant": "k6",
-     "values": {
-      "overall": {
-       "value": 1889,
-       "rank": 59,
-       "of": 1240,
-       "uncertainty": 55,
-       "count": 23
-      },
-      "speed": 1865,
-      "racecraft": 1936,
-      "consistency": 86
-     }
-    },
-    {
-     "participant": "k7",
-     "values": {
-      "overall": {
-       "value": 1814,
-       "rank": 160,
-       "of": 1240,
-       "uncertainty": 52,
-       "count": 29
-      },
-      "speed": 1777,
-      "racecraft": 1826,
-      "consistency": 81
-     }
-    },
-    {
-     "participant": "k8",
-     "values": {
-      "overall": {
-       "value": 1553,
-       "rank": 316,
-       "of": 1240,
-       "uncertainty": 77,
-       "count": 3,
-       "provisional": true
-      },
-      "speed": 1561,
-      "racecraft": 1513,
-      "consistency": 87
-     }
+      "id": "ladder",
+      "system": "Example Club Ladder",
+      "as_of": "2026-08-21",
+      "when": "before",
+      "dimensions": [
+        {
+          "key": "points",
+          "name": "Ladder points",
+          "higher_is_better": true
+        },
+        {
+          "key": "tier",
+          "name": "Tier"
+        }
+      ],
+      "primary": "points",
+      "entries": [
+        {
+          "participant": "k6",
+          "values": {
+            "points": 120,
+            "tier": {
+              "grade": "Gold"
+            }
+          }
+        },
+        {
+          "participant": "k1",
+          "values": {
+            "points": 109,
+            "tier": {
+              "grade": "Gold"
+            }
+          }
+        },
+        {
+          "participant": "k5",
+          "values": {
+            "points": 98,
+            "tier": {
+              "grade": "Silver"
+            }
+          }
+        },
+        {
+          "participant": "k7",
+          "values": {
+            "points": 87,
+            "tier": {
+              "grade": "Silver"
+            }
+          }
+        },
+        {
+          "participant": "k2",
+          "values": {
+            "points": 76,
+            "tier": {
+              "grade": "Silver"
+            }
+          }
+        },
+        {
+          "participant": "k3",
+          "values": {
+            "points": 65,
+            "tier": {
+              "grade": "Bronze"
+            }
+          }
+        },
+        {
+          "participant": "k4",
+          "values": {
+            "points": 54,
+            "tier": {
+              "grade": "Bronze"
+            }
+          }
+        },
+        {
+          "participant": "k8",
+          "values": {
+            "points": 43,
+            "tier": {
+              "grade": "Bronze"
+            }
+          }
+        }
+      ]
     }
-   ]
-  },
-  {
-   "id": "rating-after",
-   "system": "Example Rating",
-   "version": "2",
-   "as_of": "2026-08-23",
-   "when": "after",
-   "dimensions": [
-    {
-     "key": "overall",
-     "name": "Overall",
-     "unit": "points",
-     "higher_is_better": true
-    }
-   ],
-   "primary": "overall",
-   "method": "the system's table once this race was counted",
-   "entries": [
-    {
-     "participant": "k1",
-     "values": {
-      "overall": {
-       "value": 1859,
-       "change": 22
-      }
-     }
-    },
-    {
-     "participant": "k2",
-     "values": {
-      "overall": {
-       "value": 1806,
-       "change": 22
-      }
-     }
-    },
-    {
-     "participant": "k3",
-     "values": {
-      "overall": {
-       "value": 1698,
-       "change": 4
-      }
-     }
-    },
-    {
-     "participant": "k4",
-     "values": {
-      "overall": {
-       "value": 1590,
-       "change": 2
-      }
-     }
-    },
-    {
-     "participant": "k5",
-     "values": {
-      "overall": {
-       "value": 1823,
-       "change": -19
-      }
-     }
-    },
-    {
-     "participant": "k6",
-     "values": {
-      "overall": {
-       "value": 1884,
-       "change": -5
-      }
-     }
-    },
-    {
-     "participant": "k7",
-     "values": {
-      "overall": {
-       "value": 1804,
-       "change": -10
-      }
-     }
-    },
-    {
-     "participant": "k8",
-     "values": {
-      "overall": {
-       "value": 1556,
-       "change": 3
-      }
-     }
-    }
-   ]
-  },
-  {
-   "id": "ladder",
-   "system": "Example Club Ladder",
-   "as_of": "2026-08-21",
-   "when": "before",
-   "dimensions": [
-    {
-     "key": "points",
-     "name": "Ladder points",
-     "higher_is_better": true
-    },
-    {
-     "key": "tier",
-     "name": "Tier"
-    }
-   ],
-   "primary": "points",
-   "entries": [
-    {
-     "participant": "k6",
-     "values": {
-      "points": 120,
-      "tier": {
-       "grade": "Gold"
-      }
-     }
-    },
-    {
-     "participant": "k1",
-     "values": {
-      "points": 109,
-      "tier": {
-       "grade": "Gold"
-      }
-     }
-    },
-    {
-     "participant": "k5",
-     "values": {
-      "points": 98,
-      "tier": {
-       "grade": "Silver"
-      }
-     }
-    },
-    {
-     "participant": "k7",
-     "values": {
-      "points": 87,
-      "tier": {
-       "grade": "Silver"
-      }
-     }
-    },
-    {
-     "participant": "k2",
-     "values": {
-      "points": 76,
-      "tier": {
-       "grade": "Silver"
-      }
-     }
-    },
-    {
-     "participant": "k3",
-     "values": {
-      "points": 65,
-      "tier": {
-       "grade": "Bronze"
-      }
-     }
-    },
-    {
-     "participant": "k4",
-     "values": {
-      "points": 54,
-      "tier": {
-       "grade": "Bronze"
-      }
-     }
-    },
-    {
-     "participant": "k8",
-     "values": {
-      "points": 43,
-      "tier": {
-       "grade": "Bronze"
-      }
-     }
-    }
-   ]
-  }
- ]
+  ]
 }

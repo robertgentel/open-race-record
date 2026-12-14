@@ -1,0 +1,94 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-team-places",
+  "name": "Team classification by finish places",
+  "version": "1",
+  "profile": "team-places-v1",
+  "parameters": {
+    "best": 3
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Complete teams first, then best individual place",
+      "input": {
+        "teams": [
+          {
+            "id": "north",
+            "members": [
+              {
+                "participant": "a",
+                "position": 2
+              },
+              {
+                "participant": "b",
+                "position": 5
+              },
+              {
+                "participant": "c",
+                "position": 8
+              }
+            ]
+          },
+          {
+            "id": "east",
+            "members": [
+              {
+                "participant": "d",
+                "position": 1
+              },
+              {
+                "participant": "e",
+                "position": 3
+              }
+            ]
+          },
+          {
+            "id": "south",
+            "members": [
+              {
+                "participant": "f",
+                "position": 4
+              },
+              {
+                "participant": "g",
+                "position": 6
+              },
+              {
+                "participant": "h",
+                "position": 7
+              },
+              {
+                "participant": "i",
+                "position": 12
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "north",
+            "position": 1,
+            "points": 15
+          },
+          {
+            "participant": "south",
+            "position": 2,
+            "points": 17
+          },
+          {
+            "participant": "east",
+            "position": 3,
+            "points": 4
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-start-calls",
+  "version": "1",
+  "name": "Confirmed early starts",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "start-calls-v1",
+  "parameters": {},
+  "tests": [
+    {
+      "name": "A new match resets warnings",
+      "input": {
+        "calls": [
+          {
+            "id": "c0",
+            "participant": "a",
+            "kind": "qualifying",
+            "scope": "q",
+            "continued": true
+          },
+          {
+            "id": "c1",
+            "participant": "a",
+            "kind": "match",
+            "scope": "m1"
+          },
+          {
+            "id": "c2",
+            "participant": "a",
+            "kind": "match",
+            "scope": "m1"
+          },
+          {
+            "id": "c3",
+            "participant": "a",
+            "kind": "match",
+            "scope": "m2"
+          }
+        ]
+      },
+      "expected": {
+        "actions": [
+          "exclude-first-lap",
+          "warning",
+          "heat-dq",
+          "warning"
+        ]
+      }
+    }
+  ]
+}

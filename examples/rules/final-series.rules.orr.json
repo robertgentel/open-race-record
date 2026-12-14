@@ -1,0 +1,74 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-final-series",
+  "name": "Two wins and a qualifying tiebreak",
+  "version": "1",
+  "profile": "final-series-v1",
+  "parameters": {
+    "wins": 2,
+    "tie": "qualifying-mark"
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Earlier speed separates equal totals",
+      "input": {
+        "legs": [
+          {
+            "id": "one",
+            "order": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "id": "two",
+            "order": [
+              "a",
+              "c",
+              "b"
+            ]
+          }
+        ],
+        "qualifying": [
+          {
+            "participant": "a",
+            "mark": 30
+          },
+          {
+            "participant": "b",
+            "mark": 28
+          },
+          {
+            "participant": "c",
+            "mark": 29
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1,
+            "points": 2
+          },
+          {
+            "participant": "b",
+            "position": 2,
+            "points": 5
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 5
+          }
+        ]
+      }
+    }
+  ]
+}

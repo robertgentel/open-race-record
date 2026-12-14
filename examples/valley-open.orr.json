@@ -1,0 +1,128 @@
+{
+  "orr": "0.5",
+  "kind": "race",
+  "event": {
+    "id": "valley-open",
+    "name": "Valley Open",
+    "date": "2026-06-10"
+  },
+  "participants": [
+    {
+      "id": "a",
+      "callsign": "River"
+    },
+    {
+      "id": "b",
+      "callsign": "Finch"
+    }
+  ],
+  "rulings": [
+    {
+      "id": "refund-1",
+      "by": "Race director",
+      "date": "2026-06-10",
+      "scope": {
+        "session": "q",
+        "heat": "h1",
+        "participant": "a"
+      },
+      "decision": "Refund the first attempt.",
+      "reason": "A timing fault affected this run.",
+      "source": "Qualifying log, decision 1"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "q",
+      "kind": "qualifying",
+      "name": "Timed qualifying",
+      "rule_ref": {
+        "id": "valley-qualifying",
+        "version": "1",
+        "content": "7f8dde5a7b49a00c5e5466f12f0d5a35bc9750b871c8ab08a141680b267239df"
+      },
+      "heats": [
+        {
+          "id": "h1",
+          "status": "run",
+          "entries": [
+            {
+              "participant": "a",
+              "holeshot": 1,
+              "laps": [
+                9,
+                9,
+                9
+              ],
+              "attempt": {
+                "sequence": 1,
+                "status": "refunded",
+                "reason": "Director voided this run after a timing fault"
+              }
+            },
+            {
+              "participant": "b",
+              "holeshot": 1,
+              "laps": [
+                10,
+                11,
+                11
+              ],
+              "attempt": {
+                "sequence": 1,
+                "status": "flown"
+              }
+            }
+          ]
+        },
+        {
+          "id": "h2",
+          "status": "run",
+          "entries": [
+            {
+              "participant": "a",
+              "holeshot": 1,
+              "laps": [
+                12,
+                12,
+                12
+              ],
+              "attempt": {
+                "sequence": 2,
+                "status": "flown"
+              }
+            },
+            {
+              "participant": "b",
+              "status": "dns",
+              "attempt": {
+                "sequence": 2,
+                "status": "forfeit",
+                "reason": "Declined the second run"
+              }
+            }
+          ]
+        },
+        {
+          "id": "h3",
+          "status": "run",
+          "entries": [
+            {
+              "participant": "a",
+              "holeshot": 1,
+              "laps": [
+                11,
+                10,
+                10
+              ],
+              "attempt": {
+                "sequence": 3,
+                "status": "flown"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

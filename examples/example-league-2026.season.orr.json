@@ -1,7 +1,7 @@
 {
-  "orr": "0.4",
+  "orr": "0.5",
   "kind": "season",
-  "series": {
+  "calendar": {
     "id": "example-league",
     "name": "Example League (fictional)",
     "organizer": "Example Valley FPV Club",

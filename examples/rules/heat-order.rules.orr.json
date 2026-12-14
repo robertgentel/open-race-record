@@ -1,0 +1,67 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-heat-order",
+  "name": "Finishes and confirmed progress",
+  "version": "1",
+  "profile": "heat-order-v1",
+  "parameters": {
+    "distance": 3,
+    "unfinished": "progress",
+    "tie": "shared"
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Director confirms relative progress at the same gate",
+      "input": {
+        "entries": [
+          {
+            "participant": "a",
+            "lap_count": 3,
+            "total_time": 32
+          },
+          {
+            "participant": "b",
+            "lap_count": 2,
+            "gate": 5,
+            "progress": 2
+          },
+          {
+            "participant": "c",
+            "lap_count": 2,
+            "gate": 5,
+            "progress": 1
+          },
+          {
+            "participant": "d",
+            "dq": "Confirmed false start"
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "c",
+            "position": 2
+          },
+          {
+            "participant": "b",
+            "position": 3
+          },
+          {
+            "participant": "d",
+            "position": 4
+          }
+        ]
+      }
+    }
+  ]
+}

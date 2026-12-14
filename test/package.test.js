@@ -6,7 +6,7 @@ const fs = require("node:fs");
 const {zipSync, unzipSync} = require("fflate");
 const orr = require("open-race-record");
 const season = require("../examples/example-league-2026.season.orr.json");
-const race = {orr:"0.4", event:{id:"open"}, participants:[{id:"one"}]};
+const race = {orr:"0.5", event:{id:"open"}, participants:[{id:"one"}]};
 
 test("viewer and module exports agree", async () => {
   const esm = await import("open-race-record");
@@ -30,7 +30,7 @@ test("partial records retain extensions and declarations", () => {
 });
 
 test("reject invalid records and unsupported versions", () => {
-  for (const doc of [null, {}, {...race, event:{}}, {...race, kind:"unknown"}, {...race, orr:"0.5"}]) {
+  for (const doc of [null, {}, {...race, event:{}}, {...race, kind:"unknown"}, {...race, orr:"0.6"}]) {
     assert.equal(orr.validate(doc).valid, false);
     assert.throws(() => orr.write(doc));
   }
@@ -57,22 +57,22 @@ test("private entries cannot be bundled as races", async () => {
 
 test("optional scoring extensions validate selectors, field points and drop rounding", () => {
   const doc = structuredClone(season);
-  doc.rounds[0]["x-ore-results"] = [{class:"open", session:"final"}];
-  const points = {from:"finish", "x-ore-field-points":{participation:1,per_beaten:1,podium:[5,3,1]},
-    "x-ore-use-position":["dns"]};
-  const counting = {"x-ore-drop-fraction":{numerator:1,denominator:3,rounding:"floor"}};
+  doc.rounds[0]["results"] = [{class:"open", session:"final"}];
+  const points = {from:"finish", "field_points":{participation:1,per_beaten:1,podium:[5,3,1]},
+    "use_position":["dns"]};
+  const counting = {"drop_fraction":{numerator:1,denominator:3,rounding:"floor"}};
   doc.scoring = {points,counting};
   assert.deepEqual(orr.read(orr.write(doc)),doc);
   for (const edit of [
     d => d.scoring.points.by_position=[1],
     d => d.scoring.points.dns=0,
     d => d.scoring.counting.best=4,
-    d => d.scoring.counting["x-ore-drop-fraction"].numerator=3,
-    d => d.rounds[0]["x-ore-results"][0].class="missing",
-    d => d.rounds[0]["x-ore-results"].push({class:"open",session:"other"}),
-    d => d.scoring.counting["x-ore-drop-fraction"].denominator=0,
-    d => delete d.scoring.counting["x-ore-drop-fraction"].rounding,
-    d => d.rounds[0]["x-ore-results"][0].classification="other"
+    d => d.scoring.counting["drop_fraction"].numerator=3,
+    d => d.rounds[0]["results"][0].class="missing",
+    d => d.rounds[0]["results"].push({class:"open",session:"other"}),
+    d => d.scoring.counting["drop_fraction"].denominator=0,
+    d => delete d.scoring.counting["drop_fraction"].rounding,
+    d => d.rounds[0]["results"][0].classification="other"
   ]) {
     const bad=structuredClone(doc);
     edit(bad);
@@ -81,7 +81,7 @@ test("optional scoring extensions validate selectors, field points and drop roun
 });
 
 test("interpretations preserve independent attribution and partial results", () => {
-  const doc = {orr:"0.4", kind:"interpretation", by:"Club", date:"2026-12-14", about:{race:"open"},
+  const doc = {orr:"0.5", kind:"interpretation", by:"Club", date:"2026-12-14", about:{race:"open"},
     orders:[{kind:"speed", method:"Video review", complete:false, entries:[{position:1,name:"<tag>",mark:0}]}]};
   assert.deepEqual(orr.read(orr.write(doc)),doc);
   const html = orr.renderHTML(doc);

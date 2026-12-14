@@ -1,0 +1,79 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-cup-awards",
+  "name": "Capped field points with podium bonuses",
+  "version": "1",
+  "profile": "cup-awards-v1",
+  "parameters": {
+    "base_cap": 40,
+    "min_origins": 2,
+    "bonus": [
+      {
+        "divisor": 5,
+        "cap": 8
+      },
+      {
+        "divisor": 8,
+        "cap": 5
+      },
+      {
+        "divisor": 13,
+        "cap": 3
+      }
+    ]
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Share the occupied places before rounding up",
+      "input": {
+        "entries": [
+          {
+            "ref": "club:a",
+            "origin": "east",
+            "position": 1
+          },
+          {
+            "ref": "club:b",
+            "origin": "west",
+            "position": 1
+          },
+          {
+            "ref": "club:c",
+            "origin": "east",
+            "position": 3
+          },
+          {
+            "ref": "club:d",
+            "origin": "west",
+            "position": 4
+          }
+        ]
+      },
+      "expected": {
+        "awards": [
+          {
+            "ref": "club:a",
+            "points": 5
+          },
+          {
+            "ref": "club:b",
+            "points": 5
+          },
+          {
+            "ref": "club:c",
+            "points": 3
+          },
+          {
+            "ref": "club:d",
+            "points": 1
+          }
+        ]
+      }
+    }
+  ]
+}

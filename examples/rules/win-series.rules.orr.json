@@ -1,0 +1,148 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-win-series",
+  "version": "1",
+  "name": "First to two wins",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "win-series-v1",
+  "parameters": {
+    "wins": 2,
+    "distance": 3,
+    "opening_win": true
+  },
+  "tests": [
+    {
+      "name": "An eligible opener wins immediately",
+      "input": {
+        "eligible": {
+          "participant": "a",
+          "reason": "Confirmed unbeaten top seed"
+        },
+        "legs": [
+          {
+            "id": "h1",
+            "order": [
+              "a",
+              "b",
+              "c"
+            ],
+            "lap_counts": [
+              3,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1,
+            "points": 1
+          },
+          {
+            "participant": "b",
+            "position": 2,
+            "points": 2
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 3
+          }
+        ],
+        "voids": []
+      }
+    },
+    {
+      "name": "No finish cancels opening privilege",
+      "input": {
+        "eligible": {
+          "participant": "a",
+          "reason": "Confirmed unbeaten top seed"
+        },
+        "legs": [
+          {
+            "id": "h0",
+            "order": [
+              "a",
+              "b",
+              "c"
+            ],
+            "lap_counts": [
+              2,
+              2,
+              1
+            ]
+          },
+          {
+            "id": "h1",
+            "order": [
+              "a",
+              "b",
+              "c"
+            ],
+            "lap_counts": [
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "id": "h2",
+            "order": [
+              "b",
+              "c",
+              "a"
+            ],
+            "lap_counts": [
+              3,
+              3,
+              2
+            ]
+          },
+          {
+            "id": "h3",
+            "order": [
+              "b",
+              "c",
+              "a"
+            ],
+            "lap_counts": [
+              3,
+              3,
+              1
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 4
+          },
+          {
+            "participant": "c",
+            "position": 2,
+            "points": 7
+          },
+          {
+            "participant": "a",
+            "position": 3,
+            "points": 7
+          }
+        ],
+        "voids": [
+          "h0"
+        ]
+      }
+    }
+  ]
+}

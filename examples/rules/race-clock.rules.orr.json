@@ -1,0 +1,88 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-race-clock",
+  "name": "Sudden death after a timed race",
+  "version": "1",
+  "profile": "race-clock-v1",
+  "parameters": {
+    "mode": "overtime",
+    "duration": 60
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "A trailing team crossing first cannot win",
+      "input": {
+        "groups": [
+          {
+            "id": "a",
+            "members": [
+              {
+                "id": "a0",
+                "crossings": [
+                  30,
+                  67
+                ]
+              },
+              {
+                "id": "a1",
+                "crossings": [
+                  50
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "members": [
+              {
+                "id": "b0",
+                "crossings": [
+                  20,
+                  60,
+                  64
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "members": [
+              {
+                "id": "c0",
+                "crossings": [
+                  50,
+                  61
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "lap_count": 2
+          },
+          {
+            "participant": "a",
+            "position": 2,
+            "lap_count": 2
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "lap_count": 1
+          }
+        ],
+        "pending": []
+      }
+    }
+  ]
+}

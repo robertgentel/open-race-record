@@ -1,0 +1,79 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-attendance-points",
+  "version": "1",
+  "name": "Regional attendance points",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "attendance-points-v1",
+  "parameters": {
+    "cap": 24
+  },
+  "tests": [
+    {
+      "name": "Capped field with eligible places only",
+      "input": {
+        "events": [
+          {
+            "id": "a",
+            "size": 28,
+            "entries": [
+              {
+                "ref": "club:a",
+                "position": 1
+              },
+              {
+                "ref": "club:b",
+                "position": 3
+              },
+              {
+                "ref": "club:c",
+                "position": 25
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "size": 3,
+            "entries": [
+              {
+                "ref": "club:b",
+                "position": 1
+              },
+              {
+                "ref": "club:a",
+                "position": 2
+              },
+              {
+                "ref": "club:c",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "ref": "club:a",
+            "position": 1,
+            "points": 26
+          },
+          {
+            "ref": "club:b",
+            "position": 2,
+            "points": 25
+          },
+          {
+            "ref": "club:c",
+            "position": 3,
+            "points": 2
+          }
+        ]
+      }
+    }
+  ]
+}

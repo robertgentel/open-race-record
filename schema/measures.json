@@ -1,6 +1,6 @@
 {
   "$comment": "ORR measure vocabulary: the one list of measure names, shared by every tool. {n} stands for a whole number written in the name.",
-  "orr": "0.4",
+  "orr": "0.5",
   "measures": [
     {
       "name": "best_lap",

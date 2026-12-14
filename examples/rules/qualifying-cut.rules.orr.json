@@ -1,0 +1,168 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-qualifying-cut",
+  "name": "Average of three individual laps",
+  "version": "1",
+  "profile": "qualifying-cut-v1",
+  "parameters": {
+    "mode": "average",
+    "laps": 3,
+    "compare_extra": true
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Fourth lap decides the cut despite a quicker partial flight",
+      "input": {
+        "places": 2,
+        "pilots": [
+          {
+            "id": "a",
+            "runs": [
+              {
+                "id": "h1",
+                "laps": [
+                  9,
+                  9,
+                  9
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "runs": [
+              {
+                "id": "h1",
+                "laps": [
+                  10,
+                  11
+                ]
+              },
+              {
+                "id": "h2",
+                "laps": [
+                  9,
+                  14
+                ]
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "runs": [
+              {
+                "id": "h1",
+                "laps": [
+                  10,
+                  10,
+                  10
+                ]
+              },
+              {
+                "id": "h2",
+                "laps": [
+                  12
+                ]
+              }
+            ]
+          },
+          {
+            "id": "d",
+            "runs": [
+              {
+                "id": "h1",
+                "laps": [
+                  7,
+                  7
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "c",
+            "position": 2
+          },
+          {
+            "participant": "b",
+            "position": 3
+          },
+          {
+            "participant": "d",
+            "position": 4
+          }
+        ],
+        "qualified": [
+          "a",
+          "c"
+        ],
+        "pending": [],
+        "open": 0
+      }
+    },
+    {
+      "name": "No spare laps require a fly-off",
+      "input": {
+        "places": 1,
+        "pilots": [
+          {
+            "id": "a",
+            "runs": [
+              {
+                "id": "h1",
+                "laps": [
+                  8,
+                  9,
+                  10
+                ]
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "runs": [
+              {
+                "id": "h1",
+                "laps": [
+                  9,
+                  9,
+                  9
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "position": 1
+          }
+        ],
+        "qualified": [],
+        "pending": [
+          "a",
+          "b"
+        ],
+        "open": 1
+      }
+    }
+  ]
+}

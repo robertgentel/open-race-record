@@ -1,2 +1,10 @@
 title: Open Race Record
 description: An open JSON format for whole races and seasons.
+titles_from_headings:
+  strip_title: false
+defaults:
+  - scope:
+      path: "spec"
+      type: pages
+    values:
+      layout: default

@@ -1,0 +1,64 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "valley-distance-finish",
+  "version": "1",
+  "name": "Finish on next crossing",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Valley league handbook, 2026 draft"
+  },
+  "profile": "distance-finish-v1",
+  "parameters": {
+    "distance": 3
+  },
+  "tests": [
+    {
+      "name": "A crash needs review",
+      "input": {
+        "entries": [
+          {
+            "participant": "a",
+            "crossings": [
+              10,
+              20,
+              30
+            ]
+          },
+          {
+            "participant": "b",
+            "crossings": [
+              17,
+              32,
+              47
+            ]
+          },
+          {
+            "participant": "c",
+            "crossings": [
+              15
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "winner": "a",
+        "review": [
+          "c"
+        ],
+        "finishes": [
+          {
+            "participant": "a",
+            "lap_count": 3,
+            "total_time": 30
+          },
+          {
+            "participant": "b",
+            "lap_count": 2,
+            "total_time": 32
+          }
+        ]
+      }
+    }
+  ]
+}

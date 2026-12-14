@@ -1,0 +1,120 @@
+{
+  "orr": "0.5",
+  "kind": "rules",
+  "id": "lake-round-points",
+  "name": "Zero for first and best two rounds",
+  "version": "1",
+  "profile": "round-points-v1",
+  "parameters": {
+    "count_by_rounds": [
+      0,
+      1,
+      2,
+      2,
+      2
+    ],
+    "first": 0,
+    "tie": "fastest-counted",
+    "second_score": true,
+    "sit_out": false
+  },
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Lake Series handbook, competition formats"
+  },
+  "tests": [
+    {
+      "name": "Shortened qualifying uses the second score",
+      "input": {
+        "rounds": [
+          "Q1",
+          "Q2"
+        ],
+        "pilots": [
+          {
+            "id": "a",
+            "results": [
+              {
+                "position": 1
+              },
+              {
+                "position": 3
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "results": [
+              {
+                "position": 2
+              },
+              {
+                "position": 1
+              }
+            ]
+          },
+          {
+            "id": "c",
+            "results": [
+              {
+                "position": 3
+              },
+              {
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "standings": [
+          {
+            "participant": "b",
+            "position": 1,
+            "points": 0
+          },
+          {
+            "participant": "a",
+            "position": 2,
+            "points": 0
+          },
+          {
+            "participant": "c",
+            "position": 3,
+            "points": 2
+          }
+        ],
+        "pending": []
+      }
+    },
+    {
+      "name": "One complete round is insufficient",
+      "input": {
+        "rounds": [
+          "Q1"
+        ],
+        "pilots": [
+          {
+            "id": "a",
+            "results": [
+              {
+                "position": 1
+              }
+            ]
+          },
+          {
+            "id": "b",
+            "results": [
+              {
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "expected": {
+        "status": "void"
+      }
+    }
+  ]
+}
