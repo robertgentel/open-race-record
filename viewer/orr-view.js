@@ -21,7 +21,7 @@
  */
 (function (root) {
   "use strict";
-  var VERSION = "0.4.1";
+  var VERSION = "0.4.2";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -94,22 +94,28 @@
   }
 
   function makeWho(doc, o) {
-    var parts = {};
+    var parts = Object.create(null);
     (doc.participants || []).forEach(function (p) { parts[p.id] = p; });
-    var orgs = {};
+    (doc.participants || []).forEach(function (p) {
+      if (p.ref && !parts[p.ref]) parts[p.ref] = p;
+    });
+    var orgs = Object.create(null);
     (doc.organizations || []).forEach(function (g) { orgs[g.id] = g; });
+    function label(p) {
+      return esc(p.callsign || p.name || ("Unknown participant (" + p.id + ")"));
+    }
     var who = function (pid) {
       var p = parts[pid] || {id: pid};
       var h = o.name ? o.name(p) : null;
       if (h == null) {
-        h = esc(p.callsign || p.name || pid);
+        h = label(p);
         if (p.callsign && p.name && p.name !== p.callsign) h += ' <span class="orr-sub">' + esc(p.name) + "</span>";
       }
       var u = o.href ? o.href(p) : null;
       return u ? '<a href="' + esc(u) + '">' + h + "</a>" : h;
     };
     who.org = function (id) { var g = orgs[id] || {}; return esc(g.name || id); };
-    who.short = function (pid) { var p = parts[pid] || {id: pid}; return esc(p.callsign || p.name || pid); };
+    who.short = function (pid) { var p = parts[pid] || {id: pid}; return label(p); };
     who.members = function (pid) { var p = parts[pid]; return p && p.members ? p.members : null; };
     who.label = function (E) {  // "Team" when every entry is a team, else "Racer"
       return E.length && E.every(function (e) { var p = parts[e.participant]; return p && p.type === "team"; }) ? "Team" : "Racer";
@@ -278,6 +284,34 @@
     return esc(Math.round(v) === v ? String(v) : String(Math.round(v * 100) / 100));
   }
 
+  function className(doc, id) {
+    var c = (doc.classes || []).find(function (item) { return item.id === id; });
+    return esc(c && c.name || id);
+  }
+
+  function seasonHTML(doc, who, o) {
+    var series = doc.series || {}, season = doc.season || {};
+    var h = '<div class="orr" data-orr-version="' + VERSION + '">';
+    if (!(o.omit || []).includes("header")) {
+      h += '<header class="orr-head"><h2>' + [series.name || series.id, season.name || season.id]
+        .filter(Boolean).map(esc).join(" · ") + "</h2></header>";
+    }
+    if (!(o.omit || []).includes("ratings")) h += ratingsSection(doc, who, o);
+    (doc.standings || []).forEach(function (s) {
+      if (o.classId && s.class && o.classId !== s.class) return;
+      h += "<h3>Standings" + (s.class ? " · " + className(doc, s.class) : "") +
+        (s.after_round ? " · after " + esc(s.after_round) : "") + "</h3>";
+      h += table([["Place",1],["Entrant",0],["Points",1]], (s.entries || []).map(function (e) {
+        return [esc(e.position), e.org ? who.org(e.org) : who(e.participant), esc(e.points)];
+      }));
+    });
+    if ((doc.rounds || []).length) {
+      h += "<h3>Rounds</h3>" + table([["Round",0],["Date",0],["Event",0],["Status",0]],
+        doc.rounds.map(function (r) { return [esc(r.name || r.id), esc(r.date), esc(r.event), esc(r.status)]; }));
+    }
+    return h + "</div>";
+  }
+
   function ratingsSection(doc, who, o) {
     var R = (doc.ratings || []).filter(function (r) {
       return (r.entries || []).length && (!o.classId || !r.class || r.class === o.classId);
@@ -299,7 +333,7 @@
       });
       var when = {before: "before the race", after: "after the race"}[r.when];
       var h = "<h4>" + esc(r.system) + ' <span class="orr-m">' +
-        [r.version ? "version " + esc(r.version) : "", when, r.as_of ? "as of " + esc(r.as_of) : ""].filter(Boolean).map(function (x) { return "· " + x; }).join(" ") + "</span></h4>";
+        [r.class ? className(doc, r.class) : "", r.after_round ? "after " + esc(r.after_round) : "", r.version ? "version " + esc(r.version) : "", when, r.as_of ? "as of " + esc(r.as_of) : ""].filter(Boolean).map(function (x) { return "· " + x; }).join(" ") + "</span></h4>";
       if (r.method) h += '<p class="orr-m">' + esc(r.method) + "</p>";
       if ((r.field || []).length) h += '<p class="orr-m">Field: ' + r.field.map(function (f) {
         var d = dims.filter(function (x) { return x.key === f.dimension; })[0];
@@ -311,7 +345,8 @@
           var v = val(e, d);
           if (v.value == null && v.grade == null) return "";
           var extra = [];
-          if (v.rank != null) extra.push("#" + v.rank + (v.of ? " of " + v.of : ""));
+          if (v.rank != null) extra.push("#" + esc(v.rank) + (v.of ? " of " + esc(v.of) : ""));
+          if (typeof v.uncertainty === "number") extra.push("uncertainty " + ratingNum(v.uncertainty));
           if (typeof v.change === "number" && v.change) extra.push((v.change > 0 ? "+" : "\u2212") + ratingNum(Math.abs(v.change)));
           if (v.provisional) extra.push("provisional");
           return (v.grade != null ? esc(v.grade) + (v.value != null ? " " : "") : "") + (v.value != null ? ratingNum(v.value) : "") +
@@ -323,6 +358,7 @@
 
   function renderHTML(doc, options) {
     var o = options || {}, P = o.idPrefix || "orr", who = makeWho(doc, o);
+    if (doc.kind === "season") return seasonHTML(doc, who, o);
     var classes = (doc.classes || []).slice();
     if (!classes.length) classes = [{id: "_", name: ""}];
     var single = classes.length === 1;
@@ -333,8 +369,8 @@
     var h = '<div class="orr" data-orr-version="' + VERSION + '">';
     if (!o.omit || o.omit.indexOf("header") < 0) {
       var ev = doc.event || {};
-      if (!o.classId && (ev.name || ev.date)) h += '<header class="orr-head"><h2>' + esc(ev.name || "") + '</h2><p class="orr-m">' +
-        [ev.date_end && ev.date_end !== ev.date ? ev.date + " to " + ev.date_end : ev.date, ev.venue && (ev.venue.name || ev.venue), ev.country,
+      if (!o.classId && (ev.name || ev.id || ev.date || ev.date_end)) h += '<header class="orr-head"><h2>' + esc(ev.name || ev.id || "") + '</h2><p class="orr-m">' +
+        [ev.date_end && ev.date_end !== ev.date ? (ev.date ? ev.date + " to " : "Ended ") + ev.date_end : ev.date, ev.venue && (ev.venue.name || ev.venue), ev.country,
          ev.sim && [ev.sim.title, ev.sim.version].filter(Boolean).join(" ") + (ev.sim.track ? ", " + ev.sim.track : "")]
           .filter(Boolean).map(esc).join(" · ") + "</p></header>";
     }

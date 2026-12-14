@@ -1,4 +1,4 @@
-# Open Race Record (ORR) · version 0.4.1 (draft)
+# Open Race Record (ORR) · version 0.4.2 (draft)
 
 Made for racing, so it fits any competition. Racing is the hardest case: many entrants at once, rounds, heats,
 laps and times. Anything simpler is a setting of the same pieces: a one-on-one match is a heat with two entrants, a
@@ -42,7 +42,9 @@ measure names from `schema/measures.json`, so the same measure is always spelled
   file is better). A participant's identity outside the file goes in `ref` (for a ranking, its racer ID).
 - **Units and types:** times are seconds as numbers (`41.23`, never `"0:41.23"`). Dates are ISO (`2026-06-13`).
   Positions are whole numbers from 1; tied racers share a position.
-- **Unknown means absent**, never `0`, `""` or `null`.
+- **Unknown means absent.** Keep every known fact even when other details are lost. Omit unknown values.
+  Keep recorded zeroes and `false`. Never substitute an empty string, `null` or an invented label for missing data.
+  For example, keep the finish order even if the event date and all lap times are lost.
 - **Spelling:** keys are `snake_case`; enumerated values are `kebab-case` (`bracket-double`, `drop-to-losers`),
   except measure names, which are `snake_case` because they are also keys in `marks` (see Measures).
 - **Notes:** `note` on any object is plain English for a human: a string, or a list of strings. Facts a program
@@ -69,8 +71,8 @@ accepting the old spelling for one minor version. `kind` defaults to `race`.
 | Object | Required keys |
 |---|---|
 | file | `orr`, `event`, `participants` |
-| event | `id`, `name`, `date`, `sport` |
-| participant | `id`, and at least one of `name`, `callsign`, `ref`, `number` |
+| event | `id` |
+| participant | `id` |
 | session | `id`, `kind` (and `class` when the file has more than one class) |
 | heat | `id`, `entries` |
 | entry (heat, standings, classification) | `participant` |
@@ -219,6 +221,9 @@ Who took part, once each.
   tool.
 - `aliases`: other spellings of this racer's `name` or `callsign` in the same source (another page, a lap sheet, a
   local-script name), each with `where`. The participant's own `name` is the one from the main results table.
+- **Unnamed participants.** Give each distinct entrant a local ID, for example `{"id":"p47"}`. Use that ID
+  for their results just as for a named entrant. A missing name and callsign trigger a warning even when a
+  number or external reference survives. A reference to an undeclared participant is still an error.
 - **Callsign-only sources** (most timing software): give `callsign` and no `name`. **Flag-only
   countries**: `country` is the code the flag image stands for, and `as_published.flag` the image name, so the
   reader knows it was read from a flag.
@@ -1028,6 +1033,7 @@ them one by one. An error means the file is wrong; a warning means it is probabl
 | ORR-010 | error | every organization named is in organizations |
 | ORR-011 | error | a classification supersedes one that is in the file |
 | ORR-012 | error | a protest that names a heat also names its session |
+| ORR-013 | warning | a participant has a name or callsign when known |
 | ORR-020 | warning | a team entry lists its members |
 | ORR-021 | error | each stint's racer is a member of the team |
 | ORR-022 | error | a stint does not end before it starts |

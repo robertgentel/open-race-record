@@ -17,8 +17,61 @@ Drawing a race well is the hard part of results software, and here it's done.
 an FPV drone bracket, an FPV team relay, an RC mains ladder and a kart race with ratings, each one ORR file. Download
 one, change it, and drop it back in.
 
-**Status: 0.4.1, draft.** ORR already holds nearly a thousand real drone races, with over 30,000 heats. It will
+**Status: 0.4.2, draft.** ORR already holds nearly a thousand real drone races, with over 30,000 heats. It will
 change before 1.0 as more sports, timing systems and organizers use it.
+
+## JavaScript quick start
+
+Install with `npm install open-race-record`. Use Node.js 22.12 or newer. Both ES modules and
+CommonJS work. This example renders a downloaded race and saves a formatted copy.
+
+```js
+import { readFile, writeFile } from "node:fs/promises";
+import { read, write, renderHTML } from "open-race-record";
+
+const race = read(await readFile("race.orr.json"));
+await writeFile("results.html", renderHTML(race));
+await writeFile("copy.orr.json", write(race));
+```
+
+For a browser app, import the lightweight viewer from `open-race-record/viewer` and its
+stylesheet from `open-race-record/viewer/orr-view.css`. See the [viewer guide](viewer/README.md)
+for plain script tags, rendering options and class tabs.
+
+### Records and extensions
+
+- `validate(doc)` returns `{valid, errors}` for a parsed ORR 0.4 race, season or private entries
+  document. Errors are strings. A missing kind means race. Keep entries files private.
+- `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
+  Both throw on invalid records. Pass JSON values only.
+- `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.
+  `getExtension(object, "x-club")` reads the value on a record or nested object. Unknown
+  extensions survive a JSON round trip.
+- The JavaScript checks cover the bundled schemas. Use the repository's
+  [Python validator](tools/validate.py) for cross-references, inline extension schemas and
+  other [checks beyond the schema](spec/orr.md#checks-beyond-the-schema).
+- The schema files are available under `open-race-record/schema/` as `race.schema.json`,
+  `season.schema.json`, `entries.schema.json` and the measure list `measures.json`.
+
+### Season ZIPs
+
+```js
+import { readFile, writeFile } from "node:fs/promises";
+import { readSeason, writeSeason } from "open-race-record";
+
+const { season, races, manifest } = await readSeason(await readFile("season.orr.zip"));
+console.log(manifest.name, races.length);
+await writeFile("copy.orr.zip", await writeSeason({ season, races }));
+```
+
+Pass an optional second argument `{collectionId: "league-2026"}` to `writeSeason` to set the collection ID. The default is the series and season IDs joined with a slash.
+
+These helpers handle self-contained collections with one season and its race files.
+The reader verifies each listed path, kind, ID and SHA-256 digest and returns races in manifest
+order. The writer generates a new manifest and paths, so keep the original archive if you need
+custom manifest metadata. Both use Web Crypto and limit archives to 4,096 files and 64 MiB each
+for the compressed and expanded totals. External references, directory entries, private entries
+and extra files are unsupported.
 
 ## Why ORR
 
@@ -182,7 +235,7 @@ The full specification is [`spec/orr.md`](spec/orr.md).
 - `tools/orr_lib.py`: `write()` validates and saves a file, and refuses a file with errors.
 - `viewer/`: the viewer: a JavaScript library and a standalone page.
 - `examples/`: complete, valid example files. All made up.
-- `demo/`: the demo page.
+- `demo/`: the self-contained demo page. Edit `tools/demo.html.in` and run `npm run demo` after changing the template, viewer or examples.
 
 ## Road to 1.0
 

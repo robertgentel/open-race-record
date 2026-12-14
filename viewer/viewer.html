@@ -14,7 +14,7 @@
 <script src="orr-view.js"></script>
 <script>
   const out = document.getElementById("out"), pick = document.getElementById("pick");
-  const show = doc => { out.innerHTML = ORRView.renderHTML(doc); ORRView.enhance(out); document.title = (doc.event?.name || "Race") + " · ORR viewer"; pick.hidden = true; };
+  const show = doc => { out.innerHTML = ORRView.renderHTML(doc); ORRView.enhance(out); document.title = (doc.event?.name || doc.series?.name || "Race") + " · ORR viewer"; pick.hidden = true; };
   const fail = e => { out.innerHTML = `<p>Could not read that file: ${String(e.message || e).replace(/[<&]/g, "")}</p>`; };
   const read = f => f.text().then(t => show(JSON.parse(t))).catch(fail);
   pick.querySelector("input").addEventListener("change", e => e.target.files[0] && read(e.target.files[0]));

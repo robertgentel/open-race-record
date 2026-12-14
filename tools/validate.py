@@ -44,6 +44,7 @@ CHECKS = [
     ("ORR-010", "error", r"unknown organization", "every organization named is in organizations"),
     ("ORR-011", "error", r"supersedes an unknown classification", "a classification supersedes one that is in the file"),
     ("ORR-012", "error", r"protest names a heat without its session", "a protest that names a heat also names its session"),
+    ("ORR-013", "warning", r"participant without name or callsign", "a participant has a name or callsign when known"),
     ("ORR-020", "warning", r"team without members", "a team entry lists its members"),
     ("ORR-021", "error", r"stint member is not in the team", "each stint's racer is a member of the team"),
     ("ORR-022", "error", r"stint ends before it starts", "a stint does not end before it starts"),
@@ -623,6 +624,10 @@ def validate_doc(doc, kind, validators):
     if validators:
         errors += schema_errors(validators[kind], doc)
     e2, w2 = {"season": season_checks, "entries": entries_checks}.get(kind, race_checks)(doc)
+    if kind in ("race", "season"):
+        for person in doc.get("participants") or []:
+            if isinstance(person, dict) and person.get("id") and not (person.get("name") or person.get("callsign")):
+                warnings.append(("participant without name or callsign", f"participant {person['id']}"))
     e3, w3 = extension_checks(doc)
     return errors + e2 + e3, warnings + w2 + w3
 

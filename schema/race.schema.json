@@ -387,10 +387,7 @@
         }
       },
       "required": [
-        "id",
-        "name",
-        "date",
-        "sport"
+        "id"
       ],
       "patternProperties": {
         "^x-": true
@@ -662,28 +659,6 @@
       },
       "required": [
         "id"
-      ],
-      "anyOf": [
-        {
-          "required": [
-            "name"
-          ]
-        },
-        {
-          "required": [
-            "callsign"
-          ]
-        },
-        {
-          "required": [
-            "ref"
-          ]
-        },
-        {
-          "required": [
-            "number"
-          ]
-        }
       ],
       "patternProperties": {
         "^x-": true

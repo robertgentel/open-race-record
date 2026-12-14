@@ -2,6 +2,14 @@
 
 Open Race Record versions, newest first.
 
+## 0.4.2 (draft)
+
+- Prepare the first npm package with the viewer, schemas, JSON helpers, extension declarations
+  and checked season ZIPs. Files still use `"orr": "0.4"`.
+
+- Race events and participants now require only their IDs. The validator warns about unnamed participants
+  (ORR-013), and the viewer labels them by ID. Omit missing names and callsigns when converting results.
+
 ## 0.4.1 (draft)
 
 Fixes before anyone builds on 0.4. Files still say `"orr": "0.4"`.
