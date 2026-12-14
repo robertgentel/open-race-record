@@ -1,24 +1,10 @@
 # Open Race Record (ORR)
 
-**An open format for whole races, and the code to show them.**
+Open Race Record (ORR) is a JSON format for race and season data. A race file can contain a finish order alone or include sessions, heats, laps, penalties and progressions. A season file links races and can include standings and ratings. Private registration details belong in a separate entries file.
 
-**Made for racing, so it fits any competition.** Racing is the hardest case: many entrants at once, rounds, heats,
-laps and times. Anything simpler fits the same pieces: a one-on-one match is a heat with two entrants, a team match
-is a heat between two teams, and a tournament is a bracket.
+[Specification](spec/orr.md) · [Schemas](schema/) · [Viewer demo](https://robertgentel.github.io/open-race-record/demo/) · [Example files](examples/)
 
-Most results formats keep only the final order. ORR keeps the whole race in one JSON file: who entered, every
-session, heat and lap, who moved on and why, pit stops and relay legs, penalties and restarts, and how the final order
-was decided. Anyone can check it, rebuild it or rank it again later.
-
-It comes with a viewer that turns any ORR file into a complete race page, ready to drop into your app or website.
-Drawing a race well is the hard part of results software, and here it's done.
-
-**[Try the demo](https://robertgentel.github.io/open-race-record/demo/)**: an F1 Grand Prix, a sim endurance race,
-an FPV drone bracket, an FPV team relay, an RC mains ladder and a kart race with ratings, each one ORR file. Download
-one, change it, and drop it back in.
-
-**Status: 0.4.2, draft.** ORR already holds nearly a thousand real drone races, with over 30,000 heats. It will
-change before 1.0 as more sports, timing systems and organizers use it.
+The current draft is 0.4.2. Files use `"orr": "0.4"`. Omit unknown values when a source is incomplete.
 
 ## JavaScript quick start
 
@@ -73,38 +59,12 @@ custom manifest metadata. Both use Web Crypto and limit archives to 4,096 files 
 for the compressed and expanded totals. External references, directory entries, private entries
 and extra files are unsupported.
 
-## Why ORR
-
-- **Any sport, any format.** Drones, cars, karts, RC, sim racing, running, swimming, cycling, and matches of
-  every kind. Timed qualifying, heats, brackets, mains with bump-ups, knockout qualifying, endurance, relays,
-  stages, seasons.
-- **From registration to results.** ORR carries an event from its announcement, through entry fees,
-  registration, payment and check-in, to heats, results and season standings. Who paid and checked in stays in a
-  private entries file, apart from the race file you publish.
-- **The whole story, not just the podium.** Laps, heats and progressions are kept, so a result can always be checked
-  against what happened.
-- **Display included.** The viewer draws the final result, the fastest laps, and how the result was decided, down to
-  every heat.
-- **Open.** Apache 2.0. Any key starting with `x-` is allowed anywhere, so you can add what you need and still write
-  valid ORR.
-
-## What you can build with it
-
-- **A club or league site that runs its races:** publish the event, take registrations, mark who paid and checked
-  in, seed the heats, record the results and show the race pages, all from the same file.
-- **Timing software** that exports ORR, so every results site, ranking and archive can read it without a custom
-  importer.
-- **A race calendar** that lists events, entry terms and requirements, then links to the results when they're in.
-- **Rankings and ratings** across organizers and countries, built on results that say how they were decided.
-  Ratings with as many dimensions as a system has can be stored with each race, in season tables and in each
-  racer's history.
-- **An archive** of a sport's history that keeps every heat, not just the winners.
-
 ## Show any race file as a page
 
 ```js
-const ORRView = require("./viewer/orr-view.js");
+const ORRView = require("open-race-record/viewer");
 const html = ORRView.renderHTML(raceFile);   // a complete race page as HTML: at build time or in the browser
+container.innerHTML = html;
 ORRView.enhance(container);                  // optional, in a browser: class tabs
 ```
 
@@ -142,9 +102,7 @@ and the viewer draws every heat. **In the spec**: the format holds it; no exampl
 
 The full list is in the spec: [Coverage](spec/orr.md#coverage-racing-formats-and-whether-orr-holds-them).
 
-## Quick start
-
-Check a file:
+## Validate a file from a checkout
 
 ```sh
 pip install jsonschema
