@@ -518,6 +518,11 @@ the first gate"}`. A false start is `{"kind": "false-start", "participants": ["p
 heat was started again, and a `penalties` entry on the racer's result if one was given. The rule itself (when a
 heat is rerun, what a false start costs) goes in `rules`.
 
+For a partial rerun, keep both heats. Use a race control entry to identify who reran and why.
+Reserve `replaces` and a whole-heat `void` for replacement of the entire heat. Preserve the published
+classification or progression for the affected places. If the source leaves the choice of which attempt
+counts unresolved, record any reconstruction separately in an interpretation file.
+
 ## Knockout qualifying
 
 Each part is a session (`Q1`, `Q2`, `Q3`) with the same `group` and `format.type: "knockout"`:
@@ -865,6 +870,63 @@ the season (the calendar and the rules) and filled in as rounds are run, like a 
   decides on its own (`must_count` and all other rounds `weight` 0), points carried into a final (`seeding` of the
   final from the standings, in the race file), team championships (`participant` is a team).
 
+### Optional scoring extensions (draft)
+
+These optional keys describe championship calculations. They use the existing 0.4 extension mechanism.
+A reader can always display the published table. A calculator that cannot apply a scoring extension
+should report that limitation before presenting a recalculation as equivalent.
+
+A round can select specific results for each championship class. This lets a race publish one combined
+finish while two divisions award championship points separately.
+
+```json
+{
+  "id": "r1",
+  "event": "spring",
+  "classes": ["open", "sport"],
+  "x-ore-results": [
+    {"class": "open", "classification": "overall-open"},
+    {"class": "sport", "source_class": "open", "session": "sport-final"}
+  ]
+}
+```
+
+Each selector gives the destination season class and exactly one source ID in that race. Use a current
+participant `finish` or `official` classification, or the standings of a named session. The race class
+must match the destination unless `source_class` names it explicitly. These selections replace
+`points.from` for the whole round. A selected round needs one source per listed class. Do not count
+the same source twice. One event can serve multiple rounds when their explicit class lists are disjoint.
+Use the ordinary `from: "session:ID"` form when the same session supplies every round.
+
+Example `scoring` for one point per participant beaten, one point for participating, and podium bonuses:
+
+```json
+{
+  "points": {
+    "from": "finish",
+    "x-ore-field-points": {"per_beaten": 1, "participation": 1, "podium": [5, 3, 1]},
+    "x-ore-use-position": ["dns"]
+  },
+  "counting": {
+    "of": "rounds run",
+    "x-ore-drop-fraction": {"numerator": 1, "denominator": 3, "rounding": "floor"}
+  }
+}
+```
+
+- `x-ore-field-points` replaces `by_position` and `beyond`. Count strictly lower placed entrants in the
+  same field. Add the participation amount and the bonus at the printed position, with zero bonus beyond
+  the list. Tied racers do not beat one another. For places 1, 2, 2, 4 the example awards 9, 5, 5, 1.
+  A gap unexplained by ties needs review. A partial order cannot establish field size.
+- `x-ore-use-position` scores a listed status (`dns`, `dnf`, `dq`) by an explicit position. Never infer a
+  missing place. A status cannot also have a fixed points value. Fixed-status rows are outside the
+  placed field. Awarding a place to a nonstarter does not make that result a start.
+- `x-ore-drop-fraction` replaces `best` and `drop_worst`. Multiply the number of rounds run in the class
+  by the fraction, then round the drop count down (`floor`), up (`ceil`) or to nearest with halves up
+  (`round`). The numerator must be smaller than the denominator. Apply `drops_after` and protect
+  `must_count` rounds. Absences use up drops before recorded results. With five rounds and the example
+  fraction, drop one and count four. With one absence all four recorded results count.
+
 ## Transponders and timing readings
 
 How the timing knew who crossed the line. Not gear: a field of its own.
@@ -990,6 +1052,71 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
 - A single file is still a valid way to share one race; a collection is for more than one.
 
+## Optional revision bundles (draft)
+
+A race or a season can travel alone. To include prior versions, package its **current** JSON file once
+in a collection and list a second file of kind `history`. This draft profile is optional. The current
+record still uses the plain 0.4 format. A reader that does not support histories can read that file
+directly. An older ZIP reader may reject the extra member.
+
+A one-record archive contains `collection.orr.json`, `race.orr.json` (or `season.orr.json`) and
+`history.orr.json`. In a season collection, put each history beside its subject, for example
+`races/1.history.orr.json` beside `races/1.orr.json`. A history row in the manifest has the same
+`id` as its subject, `for` equal to the subject's path, the latest revision fingerprint in `head`,
+and the usual `path`, `kind` and file `sha256`. At most one history per subject. Do not copy
+the race into its history. Unedited records need no history. Private registration files are excluded.
+
+### History version 1
+
+A history is a JSON object with `orr: "0.4"`, `kind: "history"`, `version: 1`, `base` (original
+record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
+preceding revision ID, or `base` for the first change. The head of an empty history is its base.
+Order comes from the array, even if the clocks of two operators disagree.
+
+Each revision contains `id`, `by` (public author or role), `at` (UTC timestamp ending in Z),
+`action`, `reason` and a nonempty `changes` array. Optionally include `source` (text evidence
+reference) and a lap `target` with session, heat and participant IDs and zero-based lap array
+`index`. For reassignment include destination `to` and `toIndex`. An `undo` action also names the
+earlier revision in `undo`. Reverting is a new revision. It preserves the previous history.
+A correction can change several fields atomically. A split of one interval into two might store
+this single inverse change:
+
+```json
+{"path":["sessions",0,"heats",0,"entries",0,"laps"],"at":1,"remove":2,"restore":[36.84]}
+```
+
+Starting at the current record, walk revisions newest to oldest. Apply each revision's inverse
+changes in array order. A path is a nonempty array of literal object keys and zero-based numeric
+array indexes. Only follow the document's own properties. No expression evaluation or implicit
+object creation. Paths refer to this exact revision, never another copy or a reordered list.
+
+- With `at`, the path selects an array. Replace `remove` elements starting at `at` with the items
+  in `restore`. Both numbers are nonnegative integers. No out-of-bounds access.
+- Otherwise `restore: [value]` restores the member or existing array slot. `restore: []` removes
+  a newly added object member. A missing member and a null value are distinct.
+- Record kind and stable event or series/season identity must remain the same. An undo may conflict
+  with later changes. Resolve such conflicts before appending a correction.
+
+### Integrity and publication
+
+For JSON fingerprints, use SHA-256 of compact UTF-8 JSON with ECMAScript primitive serialization,
+recursively sorted object keys in UTF-16 code unit order and unchanged array order. Use interoperable
+JSON values, unique object keys and lowercase hexadecimal digests. The base fingerprint covers the
+original record. Each revision ID is the fingerprint of
+`{"parent": previousID, "content": fingerprint(resultingRecord), "entry": revisionWithoutId}`.
+File checksums in the collection still cover the exact file bytes.
+
+Verify the manifest, file checksums and head, verify each revision against its resulting document
+before applying its inverse changes, then verify the base. A missing or damaged link invalidates
+the history. A trusted external head is needed to detect replacement with a different valid chain.
+Fingerprints do not authenticate authors. Publishing the current record and publishing the full
+history are separate decisions. Review displaced values, evidence and author labels for privacy.
+
+A revision describes an edit to a record. A heat rerun still uses the race control model.
+A revised published classification still uses `supersedes` where the source gives both orders.
+Keep a different reading of unchanged evidence in an interpretation. A later correction does
+not retroactively change which competitors actually started a heat.
+
 ## Example (shortened)
 
 Complete, valid examples are in `examples/`.
@@ -1060,6 +1187,8 @@ them one by one. An error means the file is wrong; a warning means it is probabl
 | ORR-047 | warning | a racer appears once in a rating table |
 | ORR-050 | error | every round named in standings is a round of the season |
 | ORR-051 | warning | season points add up from by_round, less dropped rounds |
+| ORR-052 | error | a fractional drop is less than one |
+| ORR-053 | error | round selections cover each listed class once and do not reuse a result |
 | ORR-060 | error | a racer has one entry in an entries file |
 | ORR-061 | error | with its race file: each entry is one of the race's participants |
 | ORR-062 | warning | paid_at only on a paid entry |

@@ -29,3 +29,12 @@ example files, checks every heat is drawn, and checks the measure labels against
 ## Seasons
 
 Open a season JSON file to view its rating tables, championship standings and rounds. Ratings show the recorded system, class, score dimensions, rank and uncertainty when provided. The viewer does not calculate results or load linked races.
+
+### Inspecting corrections
+
+Open the standalone viewer or the demo and drop a single race or season history ZIP.
+The latest record opens first. Select an earlier revision to inspect it without changing the
+file. The browser checks the archive and revision hashes locally. Like the JSON viewer,
+it is not a full schema or authorship validator. Use the package reader for multi-race
+season archives. Keep the generated orr-history.js beside viewer.html. Refresh the
+offline viewer and demo with npm run demo after changing the reader.

@@ -30,7 +30,7 @@ for plain script tags, rendering options and class tabs.
 
 ### Records and extensions
 
-- `validate(doc)` returns `{valid, errors}` for a parsed ORR 0.4 race, season or private entries
+- `validate(doc)` returns `{valid, errors}` for a parsed ORR 0.4 race, season, interpretation or private entries
   document. Errors are strings. A missing kind means race. Keep entries files private.
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
@@ -43,15 +43,59 @@ for plain script tags, rendering options and class tabs.
 - The schema files are available under `open-race-record/schema/` as `race.schema.json`,
   `season.schema.json`, `entries.schema.json` and the measure list `measures.json`.
 
+### Optional [revision history](spec/orr.md#optional-revision-bundles-draft)
+
+The history and interpretation APIs are available in the source tree. The npm release at 0.4.2 predates them.
+
+The draft history API stores the current document once and a separate list of reversible
+changes. The software computes revision IDs. A race needs no revision fields of its own.
+
+```js
+import { startHistory, appendRevision, writeHistory, readHistory, atRevision, undoRevision } from "open-race-record";
+
+const original = await startHistory(race);
+const corrected = structuredClone(original.record);
+corrected.event.name = "Valley Open";
+const edited = await appendRevision(original, corrected, {
+  expectedHead: original.head, by: "Race director", at: new Date().toISOString(),
+  action: "correct", reason: "Corrected event title"
+});
+const zip = await writeHistory(edited);
+const verified = await readHistory(zip, {expectedHead: edited.head});
+const oldRace = await atRevision(verified, verified.history.base);
+const reverted = await undoRevision(verified, edited.head, {
+  expectedHead: verified.head, by: "Race director", at: new Date().toISOString(),
+  reason: "Restored the original title"
+});
+```
+
+The current file is available as `verified.record`. Check an external head when available.
+The application must compare and save the expected head atomically for concurrent writers.
+Undo rejects overlapping later edits. A splice reserves the affected array. The reader limits
+each history to 4,096 revisions and 512 MiB of cumulative canonical revision data during
+verification. Use the history ZIP reader for individual race or season histories.
+
+To attach an edited race to a season ZIP, pass `histories: [{kind:"race", id:edited.record.event.id,
+history:edited.history, head:edited.head}]` and include the current race in `races`. Use kind
+`season` and its series/season ID for season edits. Review the entire history before sharing.
+
+Use `await selectRevisions(collection, selections)` to verify the stored histories and
+choose the inputs for a calculation. Each selection is a `{kind, id, revision}` object.
+Omitted records use the current version. The result contains season, races, the selected
+revision IDs in revisions, and a content fingerprint. It omits the history logs.
+A selected document can still contain personal information. Check it before sharing.
+Use `await fingerprint(record)` for the canonical digest of a single JSON document.
+Use `write(edited.record)` to export only the latest JSON.
+
 ### Season ZIPs
 
 ```js
 import { readFile, writeFile } from "node:fs/promises";
 import { readSeason, writeSeason } from "open-race-record";
 
-const { season, races, manifest } = await readSeason(await readFile("season.orr.zip"));
+const { season, races, manifest, histories } = await readSeason(await readFile("season.orr.zip"));
 console.log(manifest.name, races.length);
-await writeFile("copy.orr.zip", await writeSeason({ season, races }));
+await writeFile("copy.orr.zip", await writeSeason({ season, races, histories }));
 ```
 
 Pass an optional second argument `{collectionId: "league-2026"}` to `writeSeason` to set the collection ID. The default is the series and season IDs joined with a slash.
@@ -188,7 +232,7 @@ The full specification is [`spec/orr.md`](spec/orr.md).
 ## In this repository
 
 - `spec/orr.md`: the specification.
-- `schema/`: JSON Schema (draft 2020-12) for race, season and entries files, and `measures.json`: the measure names
+- `schema/`: JSON Schema (draft 2020-12) for race, season, interpretation and entries files, and `measures.json`: the measure names
   (`best_lap`, `best_3_consecutive`, ...), what each means, the words a page shows, and the aliases seen in the wild.
 - `tools/validate.py`: checks files against the schema and against the rules a schema can't express, each with its
   code (`ORR-001` ...).

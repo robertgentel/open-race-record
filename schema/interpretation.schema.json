@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/interpretation.schema.json",
+  "title": "Open Race Record (ORR) 0.4 interpretation",
+  "type": "object",
+  "required": ["orr", "kind", "by", "date", "about", "orders"],
+  "properties": {
+    "orr": {"const": "0.4"},
+    "kind": {"const": "interpretation"},
+    "by": {"$ref": "#/$defs/text"},
+    "date": {"type": "string", "format": "date"},
+    "about": {
+      "type": "object",
+      "anyOf": [{"required": ["race"]}, {"required": ["season"]}, {"required": ["name"]}],
+      "dependentRequired": {"revision":["content"]},
+      "properties": {
+        "race": {"$ref": "#/$defs/text"},
+        "revision": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "content": {"type":"string","pattern":"^[0-9a-f]{64}$"},
+        "name": {"$ref": "#/$defs/text"},
+        "season": {"oneOf": [{"$ref": "#/$defs/text"}, {"type": "object", "minProperties": 1}]}
+      }
+    },
+    "orders": {
+      "type": "array", "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["kind", "method", "complete", "entries"],
+        "properties": {
+          "kind": {"enum": ["finish", "speed", "qualifying", "standings"]},
+          "method": {"$ref": "#/$defs/text"},
+          "complete": {"type": "boolean"},
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object", "required": ["position"],
+              "anyOf": [{"required": ["racer"]}, {"required": ["participant"]}, {"required": ["name"]}],
+              "properties": {
+                "position": {"type": "integer", "minimum": 1},
+                "racer": {"$ref": "#/$defs/text"},
+                "participant": {"$ref": "#/$defs/text"},
+                "name": {"$ref": "#/$defs/text"},
+                "mark": {"type": "number"},
+                "points": {"type": "number"}
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {"text": {"type": "string", "pattern": "\\S"}}
+}

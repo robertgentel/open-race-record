@@ -72,6 +72,8 @@ CHECKS = [
     ("ORR-050", "error", r"after_round names an unknown round|by_round/dropped names an unknown round",
      "every round named in standings is a round of the season"),
     ("ORR-051", "warning", r"points differ from by_round minus dropped", "season points add up from by_round, less dropped rounds"),
+    ("ORR-052", "error", r"invalid drop fraction", "a fractional drop is less than one"),
+    ("ORR-053", "error", r"invalid result selection", "round selections cover each listed class once and do not reuse a result"),
     ("ORR-060", "error", r"racer entered twice", "a racer has one entry in an entries file"),
     ("ORR-061", "error", r"entry names a racer who is not in the race file", "with its race file: each entry is one of the race's participants"),
     ("ORR-062", "warning", r"paid_at on an entry that is not paid", "paid_at only on a paid entry"),
@@ -104,7 +106,7 @@ def load_validators():
         return None, ("jsonschema is not installed: schema checks skipped, built-in checks only. "
                       "Install it with: pip install jsonschema")
     schemas = {}
-    for kind in ("race", "season", "entries"):
+    for kind in ("race", "season", "entries", "interpretation"):
         with open(os.path.join(SCHEMA_DIR, f"{kind}.schema.json"), encoding="utf-8") as f:
             schemas[kind] = json.load(f)
     try:
@@ -519,7 +521,36 @@ def season_checks(doc):
 
     rating_checks(doc.get("ratings", []), lambda pid, where: who(pid, where), classes, rounds,
                   lambda l, d: errors.append((l, d)), lambda l, d: warnings.append((l, d)))
+    scoring = doc.get("scoring")
+    counting = scoring.get("counting") if isinstance(scoring, dict) else None
+    fraction = counting.get("x-ore-drop-fraction") if isinstance(counting, dict) else None
+    if isinstance(fraction, dict):
+        n, d = fraction.get("numerator"), fraction.get("denominator")
+        if isinstance(n, (int, float)) and isinstance(d, (int, float)) and n >= d:
+            errors.append(("invalid drop fraction", "numerator must be less than denominator"))
+    sources = set()
     for r in doc.get("rounds", []):
+        selections = r.get("x-ore-results")
+        if isinstance(selections, list):
+            targets = set()
+            expected = r.get("classes") or []
+            for item in selections:
+                if not isinstance(item, dict) or not isinstance(item.get("class"), str):
+                    continue
+                key = item["class"]
+                if key in targets or (classes and key not in classes) or (expected and key not in expected):
+                    errors.append(("invalid result selection", f"round {r.get('id')}: invalid or repeated class {key}"))
+                targets.add(key)
+                if not r.get("event") or r.get("status") in ("planned", "cancelled", "moved"):
+                    continue
+                source = (r["event"], item.get("session"), item.get("classification"))
+                if not all(x is None or isinstance(x, str) for x in source):
+                    continue
+                if source in sources:
+                    errors.append(("invalid result selection", f"round {r.get('id')}: repeated source"))
+                sources.add(source)
+            if any(key not in targets for key in expected):
+                errors.append(("invalid result selection", f"round {r.get('id')}: missing class"))
         for c in r.get("classes", []) or []:
             if classes and c not in classes:
                 errors.append(("unknown class", f"round {r.get('id')}: {c!r}"))
@@ -573,7 +604,17 @@ def entries_checks(doc, race=None):
     return errors, warnings
 
 
+def interpretation_checks(doc):
+    errors = []
+    for key in ("by", "date", "about", "orders"):
+        if not doc.get(key):
+            errors.append(("missing interpretation field", key))
+    return errors, []
+
+
 def file_kind(path, doc):
+    if doc.get("kind") == "interpretation":
+        return "interpretation"
     if doc.get("kind") == "season" or path.endswith(".season.orr.json"):
         return "season"
     if doc.get("kind") == "entries" or path.endswith(".entries.orr.json"):
@@ -623,7 +664,7 @@ def validate_doc(doc, kind, validators):
         return [("not a JSON object", "")], []
     if validators:
         errors += schema_errors(validators[kind], doc)
-    e2, w2 = {"season": season_checks, "entries": entries_checks}.get(kind, race_checks)(doc)
+    e2, w2 = {"interpretation": interpretation_checks, "season": season_checks, "entries": entries_checks}.get(kind, race_checks)(doc)
     if kind in ("race", "season"):
         for person in doc.get("participants") or []:
             if isinstance(person, dict) and person.get("id") and not (person.get("name") or person.get("callsign")):

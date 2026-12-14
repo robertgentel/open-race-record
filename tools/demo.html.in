@@ -33,7 +33,7 @@
  <button data-src="../examples/kart-sprint-ratings.orr.json">Kart race with ratings</button>
  <button data-src="../examples/example-league-2026.season.orr.json">League season</button>
 </div>
-<div id="pick">Or drop your own <b>.orr.json</b> file here, or <label><u>choose one</u><input type="file" accept=".json,application/json" hidden></label>.
+<div id="pick">Or drop your own <b>.orr.json</b> file or <b>history ZIP</b> here, or <label><u>choose one</u><input type="file" accept=".json,.zip,application/json,application/zip" hidden></label>.
  Files stay in your browser.</div>
 <p id="own">To make your own: download one of the examples, change it in any text editor, and drop it back here.</p>
 <p id="src"></p>
@@ -42,6 +42,7 @@
  <a href="https://madlab.com">MadLab</a>. Open Race Record is licensed under
  <a href="https://github.com/robertgentel/open-race-record/blob/main/LICENSE">Apache 2.0</a>.</footer>
 <script>/* viewer code */</script>
+<script>/* history code */</script>
 <script type="application/json" id="examples">EXAMPLES</script>
 <script>
  const out = document.getElementById("out"), srcLine = document.getElementById("src");
@@ -55,6 +56,13 @@
    srcLine.textContent = "";
    out.textContent = "Loading…";
    try {
+     if (file && /\.zip$/i.test(file.name)) {
+       const bundle = await ORRHistory.readHistory(await file.arrayBuffer());
+       if (current !== request) return;
+       srcLine.textContent = "File: " + file.name;
+       document.title = "Revision history · Open Race Record";
+       return await ORRHistory.showHistory(out,bundle,ORRView);
+     }
      let text;
      if (file) text = await file.text();
      else if (Object.prototype.hasOwnProperty.call(examples, src)) text = examples[src];

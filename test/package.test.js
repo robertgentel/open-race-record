@@ -54,3 +54,40 @@ test("private entries cannot be bundled as races", async () => {
   const entries = require("../examples/fpv-team-relay.entries.orr.json");
   await assert.rejects(orr.writeSeason({season, races:[entries]}), /Expected race/);
 });
+
+test("optional scoring extensions validate selectors, field points and drop rounding", () => {
+  const doc = structuredClone(season);
+  doc.rounds[0]["x-ore-results"] = [{class:"open", session:"final"}];
+  const points = {from:"finish", "x-ore-field-points":{participation:1,per_beaten:1,podium:[5,3,1]},
+    "x-ore-use-position":["dns"]};
+  const counting = {"x-ore-drop-fraction":{numerator:1,denominator:3,rounding:"floor"}};
+  doc.scoring = {points,counting};
+  assert.deepEqual(orr.read(orr.write(doc)),doc);
+  for (const edit of [
+    d => d.scoring.points.by_position=[1],
+    d => d.scoring.points.dns=0,
+    d => d.scoring.counting.best=4,
+    d => d.scoring.counting["x-ore-drop-fraction"].numerator=3,
+    d => d.rounds[0]["x-ore-results"][0].class="missing",
+    d => d.rounds[0]["x-ore-results"].push({class:"open",session:"other"}),
+    d => d.scoring.counting["x-ore-drop-fraction"].denominator=0,
+    d => delete d.scoring.counting["x-ore-drop-fraction"].rounding,
+    d => d.rounds[0]["x-ore-results"][0].classification="other"
+  ]) {
+    const bad=structuredClone(doc);
+    edit(bad);
+    assert.equal(orr.validate(bad).valid,false);
+  }
+});
+
+test("interpretations preserve independent attribution and partial results", () => {
+  const doc = {orr:"0.4", kind:"interpretation", by:"Club", date:"2026-12-14", about:{race:"open"},
+    orders:[{kind:"speed", method:"Video review", complete:false, entries:[{position:1,name:"<tag>",mark:0}]}]};
+  assert.deepEqual(orr.read(orr.write(doc)),doc);
+  const html = orr.renderHTML(doc);
+  assert.match(html,/Partial/);
+  assert.match(html,/&lt;tag&gt;/);
+  assert.doesNotMatch(html,/<tag>/);
+  assert.equal(orr.validate({...doc,by:""}).valid,false);
+  assert.equal(orr.validate({...doc,orders:[{...doc.orders[0],entries:[{position:1}]}]}).valid,false);
+});

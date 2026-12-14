@@ -17,3 +17,13 @@ exports.declareExtension = records.declareExtension;
 exports.getExtension = records.getExtension;
 exports.readSeason = archives.readSeason;
 exports.writeSeason = archives.writeSeason;
+
+const history = require("./lib/history.js");
+exports.startHistory = history.startHistory;
+exports.appendRevision = history.appendRevision;
+exports.atRevision = history.atRevision;
+exports.writeHistory = history.writeHistory;
+exports.readHistory = history.readHistory;
+exports.undoRevision = history.undoRevision;
+exports.fingerprint = history.fingerprint;
+exports.selectRevisions = require("./lib/revisions.js").selectRevisions;

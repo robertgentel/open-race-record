@@ -201,7 +201,8 @@
     var E = h.entries || [];
     var best = function (e) {
       if (e.marks && num(e.marks.best_lap) != null) return e.marks.best_lap;
-      var l = (e.laps || []).filter(function (x) { return num(x) != null && x > 0; });
+      var l = (e.laps || []).map(function (x) { return x && typeof x === "object" ? (x.valid === false ? null : x.time) : x; })
+        .filter(function (x) { return num(x) != null && x > 0; });
       return l.length ? Math.min.apply(null, l) : null;
     };
     var has = function (f) { return E.some(function (e) { return f(e) != null && f(e) !== ""; }); };
@@ -219,14 +220,14 @@
     if (E.some(function (e) { return (e.laps || []).length > 1; })) cols.push(["Laps", 0, function (e) {
       var L = e.laps || [];
       if (!L.length) return "";
-      var txt = '<span class="orr-laps">' + L.map(function (x) { var v = typeof x === "object" && x ? x.time : x; return num(v) == null ? "–" : v.toFixed(2); }).join(" · ") + "</span>";
+      var txt = '<span class="orr-laps">' + L.map(function (x) { var v = typeof x === "object" && x ? x.time : x; return num(v) == null ? "–" : x.valid === false ? "<del>" + v.toFixed(2) + "</del> (invalid)" : v.toFixed(2); }).join(" · ") + "</span>";
       return L.length > 20 ? '<details class="orr-lapx"><summary>' + L.length + " laps</summary>" + txt + "</details>" : txt; }]);
     return table(cols.map(function (c) { return [c[0], c[1]]; }), E.map(function (e) { return cols.map(function (c) { return c[2](e); }); }), "orr-heat");
   }
 
   function sessionBlock(s, who, o) {
     var heats = s.heats || [];
-    var open = (o.open || ["race", "final", "main", "bracket-round"]).indexOf(s.kind) >= 0;
+    var open = (o.openSession && s.id === o.openSession) || (o.open || ["race", "final", "main", "bracket-round"]).indexOf(s.kind) >= 0;
     var n = heats.length, fmt = s.format && s.format.type ? s.format.type.replace(/-/g, " ") : "";
     var h = '<details class="orr-s orr-k-' + esc(s.kind || "x") + '"' + (open ? " open" : "") + "><summary><b>" + esc((s.group && s.name && s.name.indexOf(s.group) < 0 ? s.group + " · " : "") + (s.name || KIND_LABEL[s.kind] || s.id)) +
       "</b> <span class=\"orr-m\">" + [n > 1 ? n + " heats" : "", fmt && fmt !== "heats" ? esc(fmt) : "", s.date ? esc(s.date) : ""]
@@ -242,7 +243,9 @@
   function classSection(doc, cid, single, o, who) {
     var C = (doc.classifications || []).filter(function (c) { return inClass(c, cid, single) && (c.entries || []).length; });
     var S = (doc.sessions || []).filter(function (s) { return inClass(s, cid, single) && (s.heats || []).length; });
-    var R = roles(C), h = "";
+    var superseded = (doc.classifications || []).map(function (c) { return c.supersedes; }).filter(Boolean);
+    var old = C.filter(function (c) { return superseded.indexOf(c.id) >= 0; });
+    var R = roles(C.filter(function (c) { return superseded.indexOf(c.id) < 0; })), h = "";
     var omit = o.omit || [];
     if (omit.indexOf("results") < 0) {
       var fin = R.finish || R.official, spd = R.speed;
@@ -271,6 +274,9 @@
       decided += '<div class="orr-q"><h4>' + (/qualif|organizer/i.test(c.id + " " + (c.name || "")) || c.kind === "speed" ? "Qualifying ranking" : esc(c.name || CLASS_LABEL[c.kind] || (SCOPE[c.scope] ? SCOPE[c.scope][1] : cap(c.kind)))) +
         (ml ? ' <span class="orr-m">· ' + esc(ml) + "</span>" : "") + "</h4>" +
         (c.method && (!ml || c.method.indexOf(ml) < 0) ? '<p class="orr-m">' + esc(c.method) + "</p>" : "") + classTable(c, who, ml ? cap(ml.replace(/\s*\(.*\)$/, "")) : "Result") + "</div>";
+    });
+    if (omit.indexOf("results") < 0) old.forEach(function (c) {
+      decided += "<details><summary>Superseded result · " + esc(c.name || c.id) + "</summary>" + classTable(c, who) + "</details>";
     });
     decided += after.map(function (s) { return sessionBlock(s, who, o); }).join("");
     if (decided) h += '<div class="orr-decided"><h3>How the result was decided</h3>' + decided + "</div>";
@@ -356,7 +362,24 @@
     }).join("") + "</div>";
   }
 
+  function interpretationHTML(doc) {
+    var about = doc.about || {}, season = about.season || "";
+    var title = about.name || about.race || (typeof season === "string" ? season : season.season);
+    var h = '<div class="orr"><h2>Interpretation · ' + esc(title) + '</h2><p>' +
+      esc(doc.by) + ' · ' + esc(doc.date) + '</p>';
+    (doc.orders || []).forEach(function (order) {
+      h += '<h3>' + esc(order.kind) + (order.class ? ' · ' + esc(order.class) : '') +
+        (order.complete ? '' : ' · Partial') + '</h3><p>' + esc(order.method) + '</p>';
+      h += table([["Place", true], ["Participant"], ["Mark", true], ["Points", true]],
+        order.entries.map(function (e) {
+          return [esc(e.position), esc(e.name || e.racer || e.participant), esc(e.mark), esc(e.points)];
+        }));
+    });
+    return h + (doc.note ? '<p>' + esc(doc.note) + '</p>' : '') + '</div>';
+  }
+
   function renderHTML(doc, options) {
+    if (doc.kind === "interpretation") return interpretationHTML(doc);
     var o = options || {}, P = o.idPrefix || "orr", who = makeWho(doc, o);
     if (doc.kind === "season") return seasonHTML(doc, who, o);
     var classes = (doc.classes || []).slice();

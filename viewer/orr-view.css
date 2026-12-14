@@ -19,3 +19,7 @@
 .orr-tabs a[aria-selected=true]{color:var(--orr-fg);border-bottom-color:var(--orr-accent)}
 .orr-js .orr-cn{display:none}
 .orr-rc{margin:.2em 0 .6em}.orr-lapx>summary{cursor:pointer;font-size:.8em;color:var(--orr-muted)}
+.orr-history{background:var(--orr-head);border-left:3px solid var(--orr-accent);padding:.8em 1em}
+.orr-history label{display:flex;gap:.7em;align-items:center;font-weight:600;flex-wrap:wrap}
+.orr-history select{font:inherit;font-size:.9em;max-width:100%;padding:.4em;border:1px solid var(--orr-line);border-radius:.3em;background:white;color:#111}
+.orr-history p{margin:.5em 0 0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
