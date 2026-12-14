@@ -2,7 +2,11 @@
 
 Open Race Record (ORR) is a JSON format for race and season data. A race file can contain a finish order alone or include sessions, heats, laps, penalties and progressions. A season file links races and can include standings and ratings. Private registration details belong in a separate entries file.
 
-[Specification](spec/orr.md) · [Schemas](schema/) · [Viewer demo](https://robertgentel.github.io/open-race-record/demo/) · [Example files](examples/)
+## [Read the Open Race Record documentation](https://robertgentel.github.io/open-race-record/spec/orr.html)
+
+Start with the [format rules](https://robertgentel.github.io/open-race-record/spec/orr.html#rules-of-the-format), then see how to [record a race](https://robertgentel.github.io/open-race-record/spec/orr.html#the-race-file) or [build a season](https://robertgentel.github.io/open-race-record/spec/orr.html#seasons).
+
+[JavaScript quick start](https://robertgentel.github.io/open-race-record/#javascript-quick-start) · [Viewer demo](https://robertgentel.github.io/open-race-record/demo/) · [Example files](https://github.com/robertgentel/open-race-record/tree/main/examples) · [JSON schemas](https://github.com/robertgentel/open-race-record/tree/main/schema)
 
 The current draft is 0.4.2. Files use `"orr": "0.4"`. Omit unknown values when a source is incomplete.
 
