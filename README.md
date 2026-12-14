@@ -83,11 +83,18 @@ and score it differently. A standalone race needs none of this structure.
 
 ## JavaScript quick start
 
-This checkout contains **package 0.5.0 (unreleased)**. New records use `"orr": "0.5"`.
+**Package 0.5.0** uses `"orr": "0.5"` for new records.
 The reader also accepts 0.4 records and preserves their original fields.
 See [moving from 0.4](spec/migration.md) for upgrades.
 
-With Node.js 22.12 or newer, run these commands in the repository root.
+With Node.js 22.12 or newer, install the package in your project.
+
+```sh
+npm install open-race-record
+npx orr-validate --warnings node_modules/open-race-record/examples/valley-open.orr.json
+```
+
+If you cloned this repository, run these commands in its root instead.
 
 ```sh
 npm ci
@@ -115,9 +122,8 @@ console.log(racer.callsign, firstRun.attempt.status, firstRun.laps.join(", "));
 The output is `River refunded 9, 9, 9`. The reader validates the record. Your application
 decides how to score it.
 
-To use this version in another project, run `npm pack` here, then install the resulting
-archive there with `npm install /path/to/open-race-record-0.5.0.tgz`. The package includes
-the `orr-validate` command. Try `npx orr-validate --warnings my-race.orr.json`.
+Check your own files with `npx orr-validate --warnings my-race.orr.json` in a project with
+the package installed. In a checkout use `npm run validate -- --warnings my-race.orr.json`.
 
 [Build a results page](spec/javascript.md#build-a-results-page) ·
 [Embed the viewer](viewer/README.md#embed-a-race) ·

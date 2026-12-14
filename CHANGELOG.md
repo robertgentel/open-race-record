@@ -2,7 +2,7 @@
 
 Open Race Record versions, newest first.
 
-## 0.5.0 (unreleased)
+## 0.5.0
 
 - Write new files with `"orr": "0.5"`. Read and preserve 0.4 files. The optional JavaScript
   `upgrade` helper creates a separate 0.5 record. See [migration](spec/migration.md).
