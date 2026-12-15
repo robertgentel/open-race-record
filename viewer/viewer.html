@@ -25,7 +25,7 @@
   <input id="pick" type="file" accept=".json,.zip,application/json,application/zip" hidden>
 </header>
 <main>
-  <p id="file" role="status">Drop an ORR JSON file or a single-record history ZIP here. Your files stay in your browser.</p>
+  <p id="file" role="status">Drop an JSON file, meet ZIP or single-record history ZIP here. Your files stay in your browser.</p>
   <div id="out"></div>
   <pre class="orr-json" id="json" tabindex="0" aria-label="Formatted JSON" hidden></pre>
 </main>
@@ -49,9 +49,10 @@
         file = new File([await response.blob()], new URL(src,location.href).pathname.split("/").pop());
       }
       if (/\.zip$/i.test(file.name)) {
-        const bundle = await ORRHistory.readHistory(await file.arrayBuffer());
+        const bundle = await ORRHistory.openArchive(await file.arrayBuffer());
         if (current !== request) return;
         info.textContent = file.name;
+        if (bundle.meet) return screenView.render(JSON.stringify(bundle.meet));
         return await ORRHistory.showHistory(out, bundle, ORRView);
       }
       const text = await file.text();

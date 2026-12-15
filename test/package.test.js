@@ -18,7 +18,7 @@ test("viewer and module exports agree", async () => {
 test("all repository examples round trip", () => {
   for (const name of fs.readdirSync("examples").filter(name => name.endsWith(".json"))) {
     const input = fs.readFileSync("examples/" + name);
-    assert.deepEqual(orr.read(orr.write(orr.read(input))), JSON.parse(input));
+    assert.deepEqual(orr.read(orr.write(orr.read(input))), orr.normalize(JSON.parse(input)));
   }
 });
 
@@ -30,7 +30,7 @@ test("partial records retain extensions and declarations", () => {
 });
 
 test("reject invalid records and unsupported versions", () => {
-  for (const doc of [null, {}, {...race, event:{}}, {...race, kind:"unknown"}, {...race, orr:"0.6"}]) {
+  for (const doc of [null, {}, {...race, event:{}}, {...race, kind:"unknown"}, {...race, orr:"9.9"}]) {
     assert.equal(orr.validate(doc).valid, false);
     assert.throws(() => orr.write(doc));
   }

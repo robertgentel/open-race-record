@@ -1,0 +1,16 @@
+{
+  "orr": "0.6",
+  "name": "Dock Sprint",
+  "date": "2026-12-12",
+  "published": true,
+  "results": [
+    {
+      "position": 1,
+      "callsign": "Kite"
+    },
+    {
+      "position": 2,
+      "callsign": "Finch"
+    }
+  ]
+}

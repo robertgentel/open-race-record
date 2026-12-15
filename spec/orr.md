@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.5 · [Moving from 0.4](migration.md) · [Changes in 0.5.0](../CHANGELOG.md)
+ORR 0.6 draft · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -46,7 +46,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.5"` and one of the following values for `kind`.
+Use `"orr": "0.6"` and one of the following values for `kind`.
 
 | Kind | Record |
 |---|---|
@@ -57,10 +57,13 @@ Use `"orr": "0.5"` and one of the following values for `kind`.
 | `entries` | [Private sign-ups](#entering-and-registration) |
 | `racers` | [Identities across events](#racers-files) |
 | `collection` | [A manifest](#collections-many-files-as-one) listing related files |
+| `catalogue` | [An index](catalogue.md) of known races, including those without files |
 
-`orr` is `MAJOR.MINOR`: package 0.5.0 writes `"0.5"`. Patch releases keep the same file marker. The 0.5 readers accept 0.4 documents with their original keys. See the [migration guide](migration.md) before renaming fields. `kind` defaults to `race`.
+The `orr` marker uses the major and minor numbers of the format. Patch releases keep
+the same marker. The default `kind` is `race`. A [compact race](meet.md) expands into a
+full race before reference checks. Use the full form for extensions, multiple classes or timing.
 
-**Required** in a race file (everything else is optional):
+**Required keys in the full race form**
 
 | Object | Required keys |
 |---|---|
@@ -464,6 +467,10 @@ brackets or ladders), `run` (1, 2, 3… when the same heat is run again: a final
 
 ### entries
 
+In a heat, put `evidence` on the affected entry when timing coverage differs
+between entrants. A racer can have a confirmed finish and only some lap times.
+See [evidence for one entrant](catalogue.md#when-one-entrant-loses-timing).
+
 One shape for a racer's result, used in heat `entries`, session `standings` and classification `entries`:
 
 ```json
@@ -596,6 +603,12 @@ qualifier), `repechage`, `wildcard`, `bye`, `seed` (placed by qualifying or rank
 
 ### classifications
 
+In 0.6 the optional `field` is a nonempty string that identifies a single contest within an
+event and class. A class may run two independent races on the same day. Give the morning
+qualifying and finish orders `field: "morning"` and the afternoon orders `field: "afternoon"`.
+Keep a separate classification ID for each order. A consumer must not pair orders from
+different fields or guess which of several unlabelled orders belong together.
+
 Orders built from the above, each saying what it is and how it was built.
 
 ```json
@@ -622,6 +635,10 @@ qualifying result), `grid` (the start order of the session named in `session`, p
 organizer published this order; `false` means it was built from the sessions. `measure` says what `mark` is. A ranking may
 use the `finish` and `speed` classifications as the race's finish order and speed order. A points order
 (the organizer's overall results by points) puts each racer's total in `points`.
+
+Publication and completeness are independent. If only some rows survive, mark
+`evidence.results.coverage` as `partial` on that classification. Keep the
+original places. See [partial tables](catalogue.md#when-only-part-of-a-table-survives).
 
 ### protests
 
@@ -1948,6 +1965,33 @@ racers is that tool's own rule, as with any use of the data.
   `basis` for the link. `merges` and `splits` keep the history when two racers turn out to be one, or one two.
 - Personal data follows the participant rules: optional everywhere, published only as the sources published it.
 
+### Merging accounts and splitting results
+
+[Example registry](../examples/valley.racers.orr.json) · [Registry schema](../schema/racers.schema.json)
+
+Save the file as `club.racers.orr.json`. Only `orr`, `kind` and `racers` are required at
+the root. Give the registry a stable `id` to use [revision history](#collections-many-files-as-one).
+Use `by`, `date` and `note` for the maintainer, edition date and context.
+
+- A merge redirects `from` to `into`. Each source has one target. A chain must end at a
+  listed racer and cannot loop. Both IDs may remain listed to preserve earlier information.
+- A split moves only the listed `entries` from one identity to another. Give each entry a
+  `race` event ID and a local `participant` ID. In the example, a shared timing account usually
+  belongs to `club:1`. Only participant `p4` at `spring` belongs to `club:2` instead.
+  Both endpoints must resolve to distinct listed racers. Each entry can have one original
+  link and one split from that link. Keep superseded decisions in earlier revisions.
+- Include a `reason` with each merge or split. Add `by`, `date`, `source` or `note` where known.
+  Dates document decisions. To reproduce an earlier mapping, select its registry revision.
+- Use one event ID per race within a registry. Keep separate registries for archives whose
+  event IDs overlap. A race's participant IDs and recorded positions stay intact.
+- A shared callsign, account or transponder can be evidence of a possible match. The file
+  does not prescribe automatic matching. Keep unresolved entries separate for review.
+
+For example, an organizer who finds that a timing account was lent out for one race can add
+a split, record a new registry revision and recalculate the relevant standings. The original
+race and earlier registry remain available for comparison. Keep identity evidence and history
+private unless explicitly cleared for sharing.
+
 ## Interpretation files
 
 Someone's own reading of a race or a season, done their way: a finish order rebuilt by hand, a podium remembered from
@@ -2062,6 +2106,9 @@ describes the file and reference.
 
 ## Collections: many files as one
 
+See the [meet layout](meet.md) for a single competition split across files.
+
+
 Race, season, racers, interpretation and rules files are separate files that point at each other by id. A collection
 hands a set of them over as one: a season with its races, a whole archive, a benchmark dataset. It is a folder (or the
 same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
@@ -2117,10 +2164,10 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 A race or a season can travel alone. To include prior versions, package its **current** JSON file once
 in a collection and list a second file of kind `history`. This profile is optional. The current
-record still uses the plain 0.5 format. A reader that does not support histories can read that file
+record still uses its original format. A reader that does not support histories can read that file
 directly. An older ZIP reader may reject the extra member.
 
-A one-record archive contains `collection.orr.json`, `race.orr.json` (or `season.orr.json`) and
+A one-record archive contains `collection.orr.json`, `race.orr.json` (or `season.orr.json` or `racers.orr.json`) and
 `history.orr.json`. In a season collection, put each history beside its subject, for example
 `races/1.history.orr.json` beside `races/1.orr.json`. A history row in the manifest has the same
 `id` as its subject, `for` equal to the subject's path, the latest revision fingerprint in `head`,
@@ -2129,7 +2176,7 @@ the race into its history. Unedited records need no history. Private registratio
 
 ### History version 1
 
-A history is a JSON object with `orr` set to the original record version (`"0.4"` or `"0.5"`), `kind: "history"`, `version: 1`, `base` (original
+A history is a JSON object with `orr` set to the original record version (`"0.4"`, `"0.5"` or `"0.6"`), `kind: "history"`, `version: 1`, `base` (original
 record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
 preceding revision ID, or `base` for the first change. The head of an empty history is its base.
 Order comes from the array, even if the clocks of two operators disagree.
@@ -2170,7 +2217,7 @@ object creation. Paths refer to this exact revision, never another copy or a reo
   in `restore`. Both numbers are nonnegative integers. No out-of-bounds access.
 - Otherwise `restore: [value]` restores the member or existing array slot. `restore: []` removes
   a newly added object member. A missing member and a null value are distinct.
-- Record kind and stable event or calendar/season identity must remain the same. An undo may conflict
+- Record kind and stable event, registry or calendar/season identity must remain the same. An undo may conflict
   with later changes. Resolve such conflicts before appending a correction.
 
 ### Integrity and publication
@@ -2360,10 +2407,12 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-070 | warning | an x- key a file declares extensions for is declared |
 | ORR-071 | error | an x- value matches the schema its declaration gives |
 | ORR-078 | error | a ruling identifies the decision, authority, reason, scope and any earlier ruling it replaces |
-| ORR-079 | error | the version and field names agree on ORR 0.4 or 0.5 |
+| ORR-079 | error | field names match the declared ORR version |
 | ORR-080 | error | a rule reference names an exact edition and its content digest |
 | ORR-081 | error | test names and attempt IDs are unique in scope, expected rows cover the field and expected attempts are eligible |
 | ORR-082 | error | a rules file identifies its edition, source, profile and tests |
+| ORR-083 | error | catalogue keys and record locations are unique, and each audit matches the indexed content and revision |
+| ORR-084 | error | racer IDs and entry links are unambiguous, redirects terminate and split decisions identify specific entries |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

@@ -11,11 +11,16 @@ they have. Start with the smallest record that answers your question.
 | A finish board, including one from years ago | [A race](#record-a-result) | The published order |
 | Timing and advancement data | [Sessions and heats](#follow-a-racer) | How each entrant reached the final |
 | A calendar, a points table or several cups | [A season](seasons.md) | Which races count for each title |
+| An archive with gaps | [A race catalogue](catalogue.md) | Which races have records and what is missing |
+| One racer using several accounts | [A racer registry](orr.md#racers-files) | How race entries and identity corrections are linked |
 | A handbook | [A rules edition](rules.md) | The calculation, its source and worked tests |
 | A disagreement or a correction | [Decisions and history](#when-the-record-changes) | What was published, who changed it and why |
 | A list of sign-ups or payments | [Private entries](orr.md#entering-and-registration) | Registration status for the organizer |
 
 ## Record a result
+
+For a single finish board, try the [compact form](meet.md#one-finish-board).
+The longer example below shows how each position links to a participant and a source.
 
 On 9 January, Kite wins the Dock Sprint. Finch finishes second. The organizer posts the order
 but the timing computer fails. Save this as `dock.orr.json` and open it in the

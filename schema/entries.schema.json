@@ -12,7 +12,10 @@
   ],
   "properties": {
     "orr": {
-      "const": "0.5"
+      "enum": [
+        "0.5",
+        "0.6"
+      ]
     },
     "kind": {
       "const": "entries"

@@ -1,0 +1,47 @@
+{
+  "orr": "0.5",
+  "kind": "racers",
+  "id": "valley-register",
+  "racers": [
+    {
+      "id": "club:1",
+      "entries": [
+        {
+          "race": "valley-open",
+          "participant": "a",
+          "basis": "Registration list"
+        }
+      ]
+    },
+    {
+      "id": "club:2",
+      "entries": [
+        {
+          "race": "valley-open",
+          "participant": "b",
+          "basis": "Registration list"
+        }
+      ]
+    }
+  ],
+  "merges": [
+    {
+      "from": "timing:7",
+      "into": "club:1",
+      "reason": "The club confirmed both accounts belong to the same racer."
+    }
+  ],
+  "splits": [
+    {
+      "from": "club:1",
+      "into": "club:2",
+      "entries": [
+        {
+          "race": "spring",
+          "participant": "p4"
+        }
+      ],
+      "reason": "The two racers shared a timing account at this meeting."
+    }
+  ]
+}

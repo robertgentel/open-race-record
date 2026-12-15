@@ -63,9 +63,9 @@ const ORRFile = (() => {
       if (!text.trim()) throw Error("The file is empty.");
       const doc = JSON.parse(text);
       if (doc?.kind === "entries") throw Error("Entries contain private registration details. Open a public race record instead.");
-      if (!doc?.orr || !(["season", "rules", "interpretation"].includes(doc.kind) ||
-          (doc.event && (doc.kind === "race" || doc.kind == null)))) {
-        throw Error("Choose an ORR race, season, rules or interpretation file.");
+      if (!doc?.orr || !(["season", "rules", "interpretation", "catalogue", "racers"].includes(doc.kind) ||
+          ((doc.event || (doc.orr === "0.6" && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
+        throw Error("Choose an ORR race, season, catalogue, racers, rules or interpretation file.");
       }
       out.innerHTML = ORRView.renderHTML(doc);
       ORRView.enhance(out);

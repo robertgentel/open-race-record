@@ -1,12 +1,17 @@
 # ORR viewer
 
-Open [the standalone viewer](https://robertgentel.github.io/open-race-record/viewer/viewer.html) and choose a race, season, interpretation or rules
-JSON file. You can also drag a single-record history ZIP onto the page. For offline use, open `viewer/viewer.html` from the checkout. To explore bundled examples, try the [demo](https://robertgentel.github.io/open-race-record/demo/).
+[Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json) to explore the Valley Open or choose another example.
+
+If you have your own file, open [the standalone viewer](https://robertgentel.github.io/open-race-record/viewer/viewer.html) and choose a race, season, catalogue, racers, interpretation or rules
+JSON file. You can also drag a [meet ZIP](../spec/meet.md) or a single-record history ZIP onto the page. For offline use, open `viewer/viewer.html` from the checkout.
 
 Choose **Preview** to read the results or **JSON** to inspect the same file with indentation
 and highlighted fields. The JSON view keeps number spellings and field order. Large files
-use plain text with indentation. The demo groups its examples by races, seasons and rules.
+use plain text with indentation. The demo groups its examples by races, seasons, archives and rules.
 Use **Download JSON** to get an example you can edit and reopen.
+
+Open a [catalogue](../spec/catalogue.md) to search the archive or filter for races without a linked record. The viewer reads only the catalogue itself.
+The registry preview shows counts only. The JSON view contains the full registry.
 
 The file picker reads local files in your browser. Entries files contain private registration
 details and are excluded from both views. History ZIPs open in the revision viewer.

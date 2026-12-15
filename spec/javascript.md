@@ -21,11 +21,16 @@ for plain script tags, rendering options and class tabs.
 
 ## Records and extensions
 
-- `validate(doc)` returns `{valid, errors}` for a parsed ORR 0.4 or 0.5 race, season, rules, interpretation or private entries
+Use `open-race-record/data` for the data library alone. The main entry also loads the viewer.
+`normalize(doc)` validates a parsed object and expands a compact finish board. The returned
+object can share the input when it already has the full shape. Treat it as read-only.
+See [meet files](meet.md) for lazy loading, assembly and ZIP export.
+
+- `validate(doc)` returns `{valid, errors}` for a parsed ORR race, season, catalogue, racers, rules, interpretation or private entries
   document. Errors are strings. A missing kind means race. Keep entries files private.
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
-- `upgrade(doc)` returns a 0.5 copy of an existing record. Keep immutable 0.4 rule editions intact.
+- `upgrade(doc)` moves 0.4 fields to the 0.5 vocabulary and preserves newer markers. Keep immutable 0.4 rule editions intact.
 - `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.
   `getExtension(object, "x-club")` reads the value on a record or nested object. Unknown
   extensions survive a JSON round trip.
@@ -35,7 +40,7 @@ for plain script tags, rendering options and class tabs.
   returns the canonical name, value type and applicable lap count and aggregation.
   Unknown measures raise an error. Suggestions never change a record.
 - The schema files are available under `open-race-record/schema/` as `race.schema.json`,
-  `season.schema.json`, `entries.schema.json`, `interpretation.schema.json`, `rules.schema.json`, `competition.schema.json` and the measure list `measures.json`.
+  `racers.schema.json`, `catalogue.schema.json`, `evidence.schema.json`, `season.schema.json`, `entries.schema.json`, `interpretation.schema.json`, `rules.schema.json`, `competition.schema.json` and the measure list `measures.json`.
 
 ## Build a results page
 
@@ -177,7 +182,7 @@ The application must compare and save the expected head atomically for concurren
 Undo rejects overlapping later edits. It also checks the session, heat and participant
 before restoring an entry, even when the edit has no lap target. A splice reserves the affected array. The reader limits
 each history to 4,096 revisions and 512 MiB of cumulative canonical revision data during
-verification. Use the history ZIP reader for individual race or season histories.
+verification. Use the history ZIP reader for individual race, season or racer registry histories.
 
 To attach an edited race to a season ZIP, pass `histories: [{kind:"race", id:edited.record.event.id,
 history:edited.history, head:edited.head}]` and include the current race in `races`. Use kind

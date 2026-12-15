@@ -14,7 +14,7 @@ try {
   const [pkg] = JSON.parse(npm(["pack","--json","--pack-destination",tmp]));
   const paths = pkg.files.map(f=>f.path);
   assert(!paths.some(p=>/\.(entries|history)\.orr\.json$|\.zip$/.test(p)));
-  for (const p of ["spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
+  for (const p of ["schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
     "tools/validate.js","schema/checks.json","schema/legacy-fields.json","examples/harbor.season.orr.json"]) assert(paths.includes(p),p);
   fs.writeFileSync(join(tmp,"package.json"),JSON.stringify({private:true}));
   npm(["install","--ignore-scripts","--no-audit","--no-fund",join(tmp,pkg.filename)],tmp);
@@ -35,10 +35,14 @@ try {
     const copy = await readSeason(await writeSeason({season,races:[]}));
     assert.equal(copy.season.calendar.id,"cup");
     assert.match(viewer.renderHTML(read(write(season))), /Cup/);
-    assert.equal(require("open-race-record/schema/season.schema.json").properties.orr.const,season.orr);
+    assert.ok(require("open-race-record/schema/season.schema.json").properties.orr.enum.includes(season.orr));
+    const data=await import("open-race-record/data");
+    assert.equal(data.renderHTML,undefined);
+    const sample=data.normalize({orr:"0.6",results:[{name:"Example",position:1}]});
+    assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.equal(doc.orr,season.orr,file);
+      assert.ok(["0.5","0.6"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});

@@ -30,7 +30,7 @@ test("a 0.4 round trip preserves identity and source, and upgrades only owned fi
   assert.equal(await orr.fingerprint(read),before);
   assert.equal(orr.renderHTML(doc),orr.renderHTML(oldSeason));
   for(const bad of [{...oldSeason,calendar:doc.calendar},{...doc,"x-orr-league":doc.league},
-    {...doc,orr:"0.6"},{...doc,orr:"0.4"},{...oldSeason,orr:"0.5"}])
+    {...doc,orr:"9.9"},{...doc,orr:"0.4"},{...oldSeason,orr:"0.5"}])
     assert.equal(orr.validate(bad).valid,false);
 });
 

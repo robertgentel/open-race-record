@@ -19,6 +19,9 @@ function sync(file, begin, end, content) {
   console.log("Updated " + file);
 }
 
+sync("viewer/orr-view.js", "/* finish:begin */", "  /* finish:end */",
+  require("../lib/compact.js").expandFinish.toString().split("\n").map(line => "  " + line).join("\n"));
+
 const labels = measures.map(({name, label}) => "    [" + JSON.stringify(name) + ", " + JSON.stringify(label) + "]");
 sync("viewer/orr-view.js", "/* measures:begin (made by tools/sync.js from schema/measures.json) */",
   "  /* measures:end */", "  var MEASURES = [\n" + labels.join(",\n") + "];");

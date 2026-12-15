@@ -32,3 +32,8 @@
 .orr-json span{color:#406814}
 .orr-json i{color:#a03721;font-style:normal}
 @media(max-width:650px){.orr-json{padding:.75em;font-size:13px}}
+.orr-filters:not([hidden]){display:flex;flex-wrap:wrap;gap:1em;align-items:center;margin:1em 0}
+.orr-filters input[type=search]{font:inherit;padding:.35em;border:1px solid var(--orr-line);border-radius:.3em;max-width:100%}
+.orr-catalogue .orr-t{min-width:42em;overflow-wrap:anywhere}
+.orr-catalogue .orr-t th:nth-child(2),.orr-catalogue .orr-t th:nth-child(3){width:27%}
+.orr-catalogue [data-orr-gap]{color:var(--orr-accent)}

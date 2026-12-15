@@ -2,6 +2,19 @@
 
 Open Race Record versions, newest first.
 
+## 0.6.0 draft
+
+- Record one finish board without managing local IDs. Read it through the same API as a full race.
+- Pair qualifying, speed and finish orders using a contest key within an event and class.
+- Load one session at a time from a [meet directory](spec/meet.md) and share the entire meet in a ZIP.
+- Import the data API separately through `open-race-record/data`.
+- [Race catalogues](spec/catalogue.md) can list missing races alongside local files,
+  archive members and links. Snapshots can identify the record and audit version.
+- Record evidence coverage for a race, session, heat, individual heat entry, classification or standings
+  table. The viewer shows partial results alongside the available places.
+- Keep racer identities, merges and scoped splits in a separate, versioned registry.
+- Open a populated race from the README and reach the repository from the docs navigation.
+
 ## 0.5.0
 
 - Write new files with `"orr": "0.5"`. Read and preserve 0.4 files. The optional JavaScript

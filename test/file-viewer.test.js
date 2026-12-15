@@ -88,3 +88,26 @@ test("lap times carry across minute boundaries and a single invalid lap remains 
   assert.match(html, /<del>12\.345<\/del> \(invalid\)/);
   assert.doesNotMatch(html, /Best lap/);
 });
+
+test("the file picker accepts a standalone catalogue", () => {
+  const {screen} = viewer();
+  assert.equal(screen.render(fs.readFileSync("examples/valley.catalogue.orr.json","utf8")).kind,"catalogue");
+});
+
+test("the README demo opens a bundled race without a file upload", () => {
+  const readme = fs.readFileSync("README.md", "utf8");
+  const link = readme.match(/\[Open the race demo\]\(([^)]+)\)/);
+  const url = new URL(link[1]);
+  assert.equal(url.pathname, "/open-race-record/demo/");
+  const src = url.searchParams.get("src");
+  assert.ok(src);
+  const html = fs.readFileSync("demo/index.html", "utf8");
+  const example = [...html.matchAll(/<script type="application\/json" data-example="([^"]+)">([\s\S]*?)<\/script>/g)]
+    .find(match => match[1] === src);
+  assert.ok(example);
+  const {screen, toggle} = viewer();
+  const race = screen.render(example[2]);
+  assert.equal(race.event.name, "Valley Open");
+  assert.equal(toggle.hidden, false);
+  assert.match(require("open-race-record/viewer").renderHTML(race), /Timed qualifying/);
+});

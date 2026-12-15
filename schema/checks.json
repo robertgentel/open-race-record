@@ -197,7 +197,7 @@
   },
   "ORR-079": {
     "kind": "error",
-    "description": "the version and field names agree on ORR 0.4 or 0.5"
+    "description": "field names match the declared ORR version"
   },
   "ORR-080": {
     "kind": "error",
@@ -210,5 +210,13 @@
   "ORR-082": {
     "kind": "error",
     "description": "a rules file identifies its edition, source, profile and tests"
+  },
+  "ORR-083": {
+    "kind": "error",
+    "description": "catalogue keys and record locations are unique, and each audit matches the indexed content and revision"
+  },
+  "ORR-084": {
+    "kind": "error",
+    "description": "racer IDs and entry links are unambiguous, redirects terminate and split decisions identify specific entries"
   }
 }

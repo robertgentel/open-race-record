@@ -1,0 +1,112 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/finish.schema.json",
+  "title": "Compact finish board",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "orr",
+    "results"
+  ],
+  "properties": {
+    "orr": {
+      "const": "0.6"
+    },
+    "kind": {
+      "const": "race"
+    },
+    "id": {
+      "$ref": "race.schema.json#/$defs/event/properties/id"
+    },
+    "name": {
+      "$ref": "race.schema.json#/$defs/event/properties/name"
+    },
+    "date": {
+      "$ref": "race.schema.json#/$defs/event/properties/date"
+    },
+    "sport": {
+      "$ref": "race.schema.json#/$defs/event/properties/sport"
+    },
+    "sources": {
+      "$ref": "race.schema.json#/$defs/event/properties/sources"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/event/properties/note"
+    },
+    "published": {
+      "type": "boolean"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "race.schema.json#/$defs/participant/properties/name"
+          },
+          "callsign": {
+            "$ref": "race.schema.json#/$defs/participant/properties/callsign"
+          },
+          "ref": {
+            "$ref": "race.schema.json#/$defs/participant/properties/ref"
+          },
+          "position": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/position"
+          },
+          "status": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/status"
+          },
+          "lap_count": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/lap_count"
+          },
+          "total_time": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/total_time"
+          },
+          "points": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/points"
+          },
+          "note": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/note"
+          }
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "callsign"
+                ]
+              },
+              {
+                "required": [
+                  "ref"
+                ]
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "position"
+                ]
+              },
+              {
+                "required": [
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

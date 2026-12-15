@@ -8,7 +8,7 @@ const examples = [];
 for (const [, src] of template.matchAll(/<option value="([^"]+)"/g)) {
   const text = read("demo/" + src);
   const doc = JSON.parse(text);
-  if (!doc.event && !["season","rules"].includes(doc.kind)) throw Error("Expected a race, season or rules file: " + src);
+  if (!doc.event && !doc.results && !["season","rules","catalogue"].includes(doc.kind)) throw Error("Expected a race, season, catalogue or rules file: " + src);
   examples.push(`<script type="application/json" data-example="${src}">${text.replaceAll("<", "\\u003c")}</script>`);
 }
 // Package the same modules for offline viewing, without a runtime CDN.
@@ -28,7 +28,17 @@ const ORRHistory = (function(){
   const zip=${wrap("lib/zip.js")};
   const {reverse,readHistory}=${wrap("lib/history.js")};
   ${read("tools/history-browser.js")}
-  return {readHistory,showHistory};
+  const {openMeet}=${wrap("lib/meet.js")};
+  async function openArchive(bytes) {
+    const files=zip.unpack(bytes);
+    const raw=files.get(zip.manifestPath);
+    if (!raw) throw Error("Missing collection manifest");
+    if (JSON.parse(new TextDecoder().decode(raw)).layout==="meet") {
+      return {meet:await (await openMeet(files)).assemble()};
+    }
+    return readHistory(bytes);
+  }
+  return {readHistory,showHistory,openArchive};
 })();
 `;
 const html = template

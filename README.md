@@ -8,15 +8,15 @@ You can read and write ORR in any language. This repository includes the specifi
 JSON schemas, a browser viewer and a JavaScript library with a command-line validator.
 
 **[Read the guide](https://robertgentel.github.io/open-race-record/spec/guide.html)** ·
-**[Try the viewer](https://robertgentel.github.io/open-race-record/demo/)** ·
+**[Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json)** ·
 [Format reference](https://robertgentel.github.io/open-race-record/spec/orr.html) ·
 [JavaScript API](https://robertgentel.github.io/open-race-record/spec/javascript.html) ·
-[JSON schemas](https://github.com/robertgentel/open-race-record/tree/main/schema)
+[JSON schemas](https://github.com/robertgentel/open-race-record/tree/main/schema) ·
+[GitHub repository](https://github.com/robertgentel/open-race-record)
 
 ## Try a race
 
-[View the Valley Open](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json).
-River flew three qualifying runs. The [rules](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley.rules.orr.json)
+In the Valley Open demo, River flew three qualifying runs. The [rules](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley.rules.orr.json)
 allow two attempts. Why was there a third run?
 
 1. Expand **Timed qualifying**. In heat `h1`, the timer recorded three nine-second laps for River.
@@ -49,6 +49,13 @@ the start signal to the first crossing, recorded separately from the laps.
 You can also [open your own file](https://robertgentel.github.io/open-race-record/viewer/viewer.html).
 Local files stay in your browser. For offline use, open `demo/index.html` from a checkout
 and follow the [local guide](spec/guide.md).
+
+## One board or an entire weekend
+
+A [simple finish board](https://robertgentel.github.io/open-race-record/demo/?src=../examples/club-sprint.orr.json)
+needs just the results and the information you have about the event. Keep a large meeting
+in [separate files](spec/meet.md) if you want to load sessions individually. Both forms
+produce the same race structure for analysis.
 
 ## What can I record?
 
@@ -83,9 +90,9 @@ and score it differently. A standalone race needs none of this structure.
 
 ## JavaScript quick start
 
-**Package 0.5.0** uses `"orr": "0.5"` for new records.
-The reader also accepts 0.4 records and preserves their original fields.
-See [moving from 0.4](spec/migration.md) for upgrades.
+The 0.6 draft adds a [short finish board](examples/club-sprint.orr.json) and
+[modular meet files](spec/meet.md). Use the checkout for these draft features.
+Older records and signed rule editions keep their original version markers.
 
 With Node.js 22.12 or newer, install the package in your project.
 
@@ -136,11 +143,12 @@ the package installed. In a checkout use `npm run validate -- --warnings my-race
 |---|---|---|
 | [race](spec/orr.md#the-race-file) | One event, from the plan to the results | Schema, readers and viewer |
 | [season](spec/seasons.md) | Rounds, series and their standings | Schema, readers and viewer |
+| [catalogue](spec/catalogue.md) | A race index with sources, evidence and gaps | Schema, readers and viewer |
 | [rules](spec/rules.md) | A rule edition with sources and worked tests | Schema, readers and viewer |
 | [interpretation](spec/orr.md#interpretation-files) | An attributed reading of a race or season | Schema, readers and viewer |
 | [entries](spec/orr.md#entering-and-registration) | Private registration, payment and check-in records | Schema and readers. Keep private. |
-| [collection](spec/orr.md#collections-many-files-as-one) | A manifest of related files | Season and history ZIP helpers |
-| [racers](spec/orr.md#racers-files) | Racer identities across events | Specification only |
+| [collection](spec/orr.md#collections-many-files-as-one) | A manifest of related files | Season, meet and history ZIP helpers |
+| [racers](spec/orr.md#racers-files) | Racer identities, merges and splits | Schema, readers and revision history |
 
 ## Contributing
 
@@ -158,7 +166,7 @@ validation messages. Remove private registration details and unpublished history
 
 ### Road to 1.0
 
-- Add schemas and validation for `racers` and `collection` files.
+- Add schema validation for standalone collection manifests.
 - Test the [rules specification](spec/rules.md) against more formats and independent implementations.
 - Let races and seasons reference shared class definitions.
 - Build converters for timing systems and results pages in separate repositories.

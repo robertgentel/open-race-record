@@ -1,0 +1,40 @@
+{
+  "orr": "0.5",
+  "kind": "catalogue",
+  "name": "Valley race archive",
+  "scope": "Spring and summer meetings in 2026",
+  "coverage": "partial",
+  "races": [
+    {
+      "id": "spring",
+      "name": "Spring Sprint",
+      "when": "May 2026",
+      "source": "Club newsletter, June issue",
+      "note": "Ask the club for the finish board.",
+      "evidence": {
+        "results": {
+          "coverage": "missing"
+        },
+        "laps": {
+          "coverage": "lost",
+          "source": "Timekeeper’s report"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "name": "Valley Open",
+      "date": "2026-06-10",
+      "record": {
+        "path": "valley-open.orr.json"
+      },
+      "evidence": {
+        "qualifying": {
+          "coverage": "partial",
+          "origin": "recorded",
+          "note": "Only the first group’s attempts survive."
+        }
+      }
+    }
+  ]
+}

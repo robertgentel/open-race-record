@@ -38,6 +38,11 @@
 .orr-json span{color:#406814}
 .orr-json i{color:#a03721;font-style:normal}
 @media(max-width:650px){.orr-json{padding:.75em;font-size:13px}}
+.orr-filters:not([hidden]){display:flex;flex-wrap:wrap;gap:1em;align-items:center;margin:1em 0}
+.orr-filters input[type=search]{font:inherit;padding:.35em;border:1px solid var(--orr-line);border-radius:.3em;max-width:100%}
+.orr-catalogue .orr-t{min-width:42em;overflow-wrap:anywhere}
+.orr-catalogue .orr-t th:nth-child(2),.orr-catalogue .orr-t th:nth-child(3){width:27%}
+.orr-catalogue [data-orr-gap]{color:var(--orr-accent)}
 </style>
 <style>
   *{box-sizing:border-box}
@@ -99,6 +104,7 @@
     <select id="examples">
       <option value="" disabled hidden>Choose an example</option>
         <optgroup label="Races">
+          <option value="../examples/club-sprint.orr.json">Simple finish board</option>
           <option value="../examples/f1-grand-prix.orr.json">F1 Grand Prix</option>
           <option value="../examples/sim-endurance.orr.json">Sim endurance</option>
           <option value="../examples/drone-qualifying-double-elim.orr.json">FPV bracket</option>
@@ -111,6 +117,9 @@
           <option value="../examples/example-league-2026.season.orr.json">League season</option>
           <option value="../examples/harbor.season.orr.json">Overlapping series</option>
           <option value="../examples/rules/valley.season.orr.json">Regional plan</option>
+        </optgroup>
+        <optgroup label="Archives">
+          <option value="../examples/valley.catalogue.orr.json">Race catalogue</option>
         </optgroup>
         <optgroup label="Rules">
           <option value="../examples/hillside.rules.orr.json">Points rules</option>
@@ -164,7 +173,7 @@
  */
 (function (root) {
   "use strict";
-  var VERSION = "0.5.0";
+  var VERSION = "0.6.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -305,7 +314,7 @@
     if (hasMark) head.push([timeLabel || "Time", 1]);
     if (hasTime) head.push(["Time", 1]);
     if (hasPoints) head.push(["Points", 1]);
-    return table(head, c.entries.map(function (e) {
+    return evidenceHTML(c.evidence) + table(head, c.entries.map(function (e) {
       var name = e.org != null && who.org ? who.org(e.org) : who(e.participant);
       if (e.org != null && e.members && e.members.length) name += ' <span class="orr-sub">' + e.members.map(function (m) { return who(m); }).join(", ") + "</span>";
       else if (e.participant != null && who.members && who.members(e.participant)) name += ' <span class="orr-sub">' + who.members(e.participant).map(who.short).join(", ") + "</span>";
@@ -352,6 +361,9 @@
     };
     var has = function (f) { return E.some(function (e) { return f(e) != null && f(e) !== ""; }); };
     var cols = [["#", 1, pos], [who.label(E), 0, function (e) { return who(e.participant); }]];
+    if (has(function (e) { return e.evidence; })) cols.push(["Evidence", 0, function (e) {
+      return evidenceHTML(e.evidence);
+    }]);
     if (has(function (e) { return e.attempt || e["x-orr-attempt"]; })) cols.push(["Attempt", 0, function (e) {
       var a = e.attempt || e["x-orr-attempt"];
       return a ? esc(a.sequence) + " · " + esc(a.status) + (a.reason ? '<span class="orr-note">' + esc(a.reason) + '</span>' : "") : "";
@@ -485,6 +497,7 @@
         html += "<h3>Standings" + (s.class ? " · " + className(doc, s.class) : "") +
           (s.after_round ? " · after " + esc(names.get(s.after_round) || s.after_round) : "") +
           (s.published === true ? " · Published" : s.published === false ? " · Calculated" : "") + "</h3>";
+        html += evidenceHTML(s.evidence);
         var breakdown = (s.entries || []).some(function (e) { return e.by_round; });
         var head = [["Place",1],["Entrant",0],["Points",1]];
         if (breakdown) head.push(["By round",0]);
@@ -711,7 +724,121 @@
     return h + (doc.note ? '<p>' + esc(doc.note) + '</p>' : '') + '</div>';
   }
 
+  function evidenceHTML(evidence) {
+    return Object.keys(evidence || {}).filter(function (key) { return !key.startsWith("x-"); }).map(function (key) {
+      var claim = evidence[key];
+      return "<div>" + esc(key) + " · " + esc(claim.coverage) +
+        (claim.origin ? " (" + esc(claim.origin) + ")" : "") +
+        detail(claim.source) + detail(claim.note) + "</div>";
+    }).join("");
+  }
+
+  function detail(value) {
+    return value ? '<span class="orr-note">' + esc(Array.isArray(value) ? value.join(" · ") : value) + "</span>" : "";
+  }
+
+  function raceEvidence(doc, classId) {
+    var rows = [];
+    function add(scope, item) {
+      var text = evidenceHTML(item.evidence);
+      if (text) rows.push([esc(scope), text]);
+    }
+    add("Race", doc);
+    (doc.sessions || []).forEach(function (session) {
+      if (classId && session.class && session.class !== classId) return;
+      var name = session.name || session.id;
+      add(name, session);
+      (session.heats || []).forEach(function (heat) { add(name + " / " + (heat.name || heat.id), heat); });
+    });
+    return rows.length ? "<h3>Evidence</h3>" + table([["Scope"], ["Coverage"]], rows) : "";
+  }
+
+  function catalogueHTML(doc) {
+    var linked = 0;
+    var rows = doc.races.map(function (entry) {
+      var s = entry.snapshot, r = entry.record, a = s && s.audit;
+      if (r) linked++;
+      var location = r ? esc(r.path || r.url) + detail(r.member) : '<strong data-orr-gap>No record</strong>';
+      var title = entry.name || (s && s.name) || entry.id;
+      var date = entry.date || entry.when || (s && s.date);
+      var evidence = evidenceHTML(entry.evidence);
+      if (s && s.evidence) evidence += "<strong>Record</strong>" + evidenceHTML(s.evidence);
+      var counts = s ? detail(s.participants + " participants · " + s.heats + " heats · " +
+        s.lap_times + " lap times · " + s.classifications + " classifications") : "";
+      var audit = a ? esc(a.findings) + " findings" + detail(a.checked + " checked · " + a.unavailable + " unavailable") +
+        detail(a.policy + " · " + a.run) : "—";
+      return [esc(date || "Unknown"), "<strong>" + esc(title) + "</strong>" + (title === entry.id ? "" : detail(entry.id)) +
+        detail(entry.source) + detail(entry.note), location + counts + (s && s.revision ? detail("Revision " + s.revision) : ""),
+        evidence || "—", audit];
+    });
+    return '<div class="orr"><div class="orr-catalogue"><header class="orr-head"><h2>' + esc(doc.name || "Race catalogue") +
+      '</h2><p class="orr-m">' + [doc.scope, doc.coverage && doc.coverage + " list", rows.length + " races",
+      linked + " linked", (rows.length - linked) + " without a record"].filter(Boolean).map(esc).join(" · ") +
+      detail(doc.note) + '</p></header><div class="orr-filters" hidden><label>Find a race <input type="search"></label>' +
+      '<label><input type="checkbox"> Only races without a record</label><output aria-live="polite"></output></div>' +
+      table([["Date"], ["Race"], ["Record"], ["Evidence"], ["Audit"]], rows) +
+      '<p class="orr-note">A dash means no information was supplied. Links are listed without opening the files.</p></div></div>';
+  }
+
+  function enableSearch(controls) {
+    if (!controls.hidden) return;
+    var box = controls.parentElement;
+    var search = controls.querySelector('input[type="search"]'), gaps = controls.querySelector('input[type="checkbox"]');
+    var rows = Array.from(box.querySelectorAll("tbody tr"), function (tr) {
+      return {tr:tr, text:tr.textContent.toLowerCase(), gap:!!tr.querySelector("[data-orr-gap]")};
+    });
+    function filter() {
+      var term = search.value.trim().toLowerCase(), count = 0;
+      rows.forEach(function (row) {
+        row.tr.hidden = (gaps.checked && !row.gap) || !row.text.includes(term);
+        if (!row.tr.hidden) count++;
+      });
+      controls.querySelector("output").textContent = count + " of " + rows.length;
+    }
+    search.addEventListener("input", filter);
+    gaps.addEventListener("change", filter);
+    controls.hidden = false;
+    filter();
+  }
+
+  /* finish:begin */
+  function expandFinish(doc) {
+    if (doc?.orr !== "0.6" || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
+    function keys(row, allowed, label) {
+      if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
+      for (const key of Object.keys(row)) {
+        if (!allowed.includes(key)) throw Error(label + ": unexpected " + key);
+      }
+    }
+    keys(doc, ["orr","kind","id","date","name","sport","sources","published","results","note"], "compact race");
+    if (!Array.isArray(doc.results) || !doc.results.length) throw Error("Expected at least one result");
+    const {id = "local", date, name, sport, sources, note, published = false} = doc;
+    const participants = [], refs = new Set();
+    const entries = doc.results.map((row, index) => {
+      const label = "Result " + (index + 1);
+      keys(row, ["name","callsign","ref","position","status","lap_count","total_time","points","note"], label);
+      const {name, callsign, ref, ...result} = row;
+      if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
+      if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");
+      if (ref !== undefined) refs.add(ref);
+      if (result.position === undefined && result.status === undefined) throw Error(label + ": missing position or status");
+      const participant = "p" + (index + 1);
+      participants.push({id:participant, ...(name !== undefined && {name}), ...(callsign !== undefined && {callsign}),
+        ...(ref !== undefined && {ref})});
+      return {participant, ...result};
+    });
+    const event = {id};
+    for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
+    return {orr:"0.6",kind:"race",event,participants,
+      classifications:[{id:"finish",kind:"finish",published,entries}], ...(note !== undefined && {note})};
+  }
+  /* finish:end */
   function renderHTML(doc, options) {
+    doc = expandFinish(doc);
+    if (doc.kind === "racers") return '<div class="orr"><header class="orr-head"><h2>Racer registry</h2></header><p>' +
+      esc(doc.racers.length) + " racers · " + esc((doc.merges || []).length) + " merges · " +
+      esc((doc.splits || []).length) + " splits</p></div>";
+    if (doc.kind === "catalogue") return catalogueHTML(doc);
     if (doc.kind === "rules") return rulesHTML(doc);
     if (doc.kind === "interpretation") return interpretationHTML(doc);
     var o = options || {}, P = esc(o.idPrefix || "orr"), who = makeWho(doc, o);
@@ -739,7 +866,7 @@
          ev.sim && [ev.sim.title, ev.sim.version].filter(Boolean).join(" ") + (ev.sim.track ? ", " + ev.sim.track : "")]
           .filter(Boolean).map(esc).join(" · ") + "</p></header>";
     }
-    h += stagesHTML(doc) + rulingsHTML(doc, who, o);
+    h += raceEvidence(doc, o.classId) + stagesHTML(doc) + rulingsHTML(doc, who, o);
     (doc.sessions || []).forEach(function (s) {
       if (!o.classId || !s.class || s.class === o.classId) h += ruleLink(s, "Rules for " + (s.name || s.id));
     });
@@ -758,6 +885,7 @@
 
   function enhance(el) {
     if (!el || !el.querySelectorAll) return;
+    el.querySelectorAll(".orr-filters").forEach(enableSearch);
     el.querySelectorAll(".orr").forEach(function (box) {
       var tabs = box.querySelectorAll(".orr-tabs a"), secs_ = box.querySelectorAll(".orr-class");
       if (!tabs.length) return;
@@ -897,8 +1025,12 @@ const same = (a,b) => a===b || canonical(a)===canonical(b);
 
 function identity(record) {
   const kind=record.kind ?? "race";
-  check(["race","season"].includes(kind),"History supports race and season files");
-  check(["0.4","0.5"].includes(record.orr),"Missing record identity");
+  check(["race","season","racers"].includes(kind),"History supports race, season and racers files");
+  check(["0.4","0.5","0.6"].includes(record.orr),"Missing record identity");
+  if (kind==="racers") {
+    check(text(record.id),"Missing registry identity");
+    return {kind,id:record.id};
+  }
   if (kind==="race") {
     check(text(record.event?.id),"Missing record identity");
     return {kind,id:record.event.id};
@@ -988,7 +1120,7 @@ async function revisionId(parent,record,entry) {
 
 async function verifyCurrent(bundle) {
   const {record,history,head:expected}=bundle;
-  check(["0.4","0.5"].includes(history.orr) && history.kind==="history" && history.version===1 &&
+  check(["0.4","0.5","0.6"].includes(history.orr) && history.kind==="history" && history.version===1 &&
     Array.isArray(history.revisions) && expected===head(history),"Invalid history head");
   const rows=history.revisions;
   if (!rows.length) check(await fingerprint(record)===history.base,"Base record changed");
@@ -1027,7 +1159,7 @@ async function atRevision(input,wanted=input.head) {
   const {history,record}=bundle;
   const key=identity(record);
   const rows=history.revisions;
-  check(["0.4","0.5"].includes(history.orr) && history.kind==="history" && history.version===1 &&
+  check(["0.4","0.5","0.6"].includes(history.orr) && history.kind==="history" && history.version===1 &&
     Array.isArray(rows) && bundle.head===head(history),"Invalid history");
   // Bound verification work in addition to the ZIP expansion limit.
   let remaining=512*1024*1024;
@@ -1111,7 +1243,7 @@ async function readHistory(bytes,{expectedHead}={}) {
   const files=unpack(bytes);
   check(files.size===3 && files.has(manifestPath),"Expected a history collection");
   const manifest=decode(files.get(manifestPath));
-  check(["0.4","0.5"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
+  check(["0.4","0.5","0.6"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
   files.delete(manifestPath);
   const side=manifest.files.find(f=>f.kind==="history");
   check(side && manifest.files.some(f=>f.kind!=="history" && f.path===side.for) &&
@@ -1190,7 +1322,125 @@ function showHistory(out,bundle,viewer) {
   return render();
 }
 
-  return {readHistory,showHistory};
+  const {openMeet}=(function(){const module={exports:{}},exports=module.exports;
+"use strict";
+
+const {pack, unpack, manifestPath, encode, digest, limit, maxFiles} = require("./zip.js");
+const {read, write} = require("./records.js");
+const sections = ["participants","classes","courses","sessions","progressions","brackets",
+  "classifications","protests","rulings","ratings","organizations"];
+const decode = bytes => JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+function need(ok, message) {
+  if (!ok) throw Error(message);
+}
+
+// The directory form is useful for local edits and object storage. Paths are
+// generated by this library and never derived from labels or participant IDs.
+async function splitMeet(input, {chunkSize = 1} = {}) {
+  need(Number.isSafeInteger(chunkSize) && chunkSize > 0, "Expected a positive chunk size");
+  const race = read(write(input));
+  need(race.orr === "0.6" && (race.kind ?? "race") === "race", "Expected a 0.6 race");
+  const manifest = {orr:"0.6", kind:"collection", layout:"meet", id:race.event.id, files:[]};
+  const files = new Map();
+  let size = 0;
+  async function add(section, index, value) {
+    const path = section === "event" ? "event.orr.json" : section + "/" + index + ".orr.json";
+    const data = encode(JSON.stringify(value, null, 2) + "\n");
+    size += data.length;
+    need(size <= limit && files.size < maxFiles - 1, "Meet exceeds collection limits");
+    files.set(path, data);
+    manifest.files.push({path, kind:"part", section, sha256:await digest(data)});
+  }
+  const header = {...race};
+  for (const key of sections) if (Array.isArray(race[key])) delete header[key];
+  await add("event", 0, header);
+  for (const key of sections) {
+    if (!Array.isArray(race[key])) continue;
+    const rows = race[key];
+    const stride = key === "sessions" ? chunkSize : Math.max(1,rows.length);
+    for (let i = 0; i < Math.max(1,rows.length); i += stride) {
+      await add(key, 1 + i / stride, rows.slice(i, i + stride));
+    }
+  }
+  const data = encode(JSON.stringify(manifest, null, 2) + "\n");
+  need(size + data.length <= limit, "Meet exceeds collection limits");
+  files.set(manifestPath, data);
+  return files;
+}
+
+// No filesystem or network access. Only a caller-supplied loader can read a part.
+async function openMeet(input) {
+  const files = typeof input === "function" ? null : input instanceof Map ? input : unpack(input);
+  const load = files ? path => files.get(path) : input;
+  let size = 0;
+  async function bytes(path) {
+    const data = await load(path);
+    need(data instanceof Uint8Array, "Missing meet part: " + path);
+    size += data.length;
+    need(size <= limit, "Meet exceeds collection limits");
+    return new Uint8Array(data);
+  }
+  const manifest = decode(await bytes(manifestPath));
+  need(manifest?.orr === "0.6" && manifest.kind === "collection" && manifest.layout === "meet" &&
+    typeof manifest.id === "string" && manifest.id && Array.isArray(manifest.files) &&
+    manifest.files.length < maxFiles, "Invalid meet manifest");
+  const entries = new Map(), counts = new Map(), cache = new Map();
+  for (const item of manifest.files) {
+    const {section, path, kind, sha256} = item;
+    const n = (counts.get(section) ?? 0) + 1;
+    need(kind === "part" && (section === "event" || sections.includes(section)) &&
+      typeof sha256 === "string" && /^[a-f0-9]{64}$/.test(sha256) &&
+      path === (section === "event" ? "event.orr.json" : section + "/" + n + ".orr.json") &&
+      !entries.has(path) && (n === 1 || section === "sessions"), "Invalid meet path or duplicate section");
+    entries.set(path,item);
+    counts.set(section,n);
+  }
+  need(counts.has("event") && counts.has("participants"), "Missing event or participants");
+  if (files) need(files.size === entries.size + 1, "Unlisted meet files");
+  async function part(path) {
+    need(entries.has(path), "Unknown meet part");
+    if (!cache.has(path)) cache.set(path, (async () => {
+      const data = await bytes(path);
+      need(await digest(data) === entries.get(path).sha256, "Changed meet part: " + path);
+      const value = decode(data);
+      if (entries.get(path).section === "event") {
+        need(value?.orr === "0.6" && (value.kind ?? "race") === "race" && value.event?.id === manifest.id &&
+          !sections.some(key => Object.hasOwn(value,key)), "Invalid meet header");
+      } else need(Array.isArray(value), "Expected an array in " + path);
+      return value;
+    })());
+    return structuredClone(await cache.get(path));
+  }
+  async function assemble() {
+    const record = await part("event.orr.json");
+    for (const {section,path} of entries.values()) {
+      if (section === "event") continue;
+      const rows = record[section] ??= [];
+      for (const row of await part(path)) rows.push(row);
+    }
+    // Only the assembled race has enough context to verify cross-part references.
+    return read(JSON.stringify(record));
+  }
+  return {manifest:structuredClone(manifest), part, assemble};
+}
+
+async function writeMeet(input, options) {
+  return pack(Object.fromEntries(await splitMeet(input, options)));
+}
+
+module.exports = {splitMeet, openMeet, writeMeet};
+
+return module.exports;})();
+  async function openArchive(bytes) {
+    const files=zip.unpack(bytes);
+    const raw=files.get(zip.manifestPath);
+    if (!raw) throw Error("Missing collection manifest");
+    if (JSON.parse(new TextDecoder().decode(raw)).layout==="meet") {
+      return {meet:await (await openMeet(files)).assemble()};
+    }
+    return readHistory(bytes);
+  }
+  return {readHistory,showHistory,openArchive};
 })();
 </script>
 <script>// Shared controls for the standalone page and offline demo.
@@ -1258,9 +1508,9 @@ const ORRFile = (() => {
       if (!text.trim()) throw Error("The file is empty.");
       const doc = JSON.parse(text);
       if (doc?.kind === "entries") throw Error("Entries contain private registration details. Open a public race record instead.");
-      if (!doc?.orr || !(["season", "rules", "interpretation"].includes(doc.kind) ||
-          (doc.event && (doc.kind === "race" || doc.kind == null)))) {
-        throw Error("Choose an ORR race, season, rules or interpretation file.");
+      if (!doc?.orr || !(["season", "rules", "interpretation", "catalogue", "racers"].includes(doc.kind) ||
+          ((doc.event || (doc.orr === "0.6" && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
+        throw Error("Choose an ORR race, season, catalogue, racers, rules or interpretation file.");
       }
       out.innerHTML = ORRView.renderHTML(doc);
       ORRView.enhance(out);
@@ -1273,6 +1523,23 @@ const ORRFile = (() => {
   }
   return {attach};
 })();
+</script>
+<script type="application/json" data-example="../examples/club-sprint.orr.json">{
+  "orr": "0.6",
+  "name": "Dock Sprint",
+  "date": "2026-12-12",
+  "published": true,
+  "results": [
+    {
+      "position": 1,
+      "callsign": "Kite"
+    },
+    {
+      "position": 2,
+      "callsign": "Finch"
+    }
+  ]
+}
 </script>
 <script type="application/json" data-example="../examples/f1-grand-prix.orr.json">{
   "orr": "0.5",
@@ -9859,6 +10126,47 @@ const ORRFile = (() => {
   ]
 }
 </script>
+<script type="application/json" data-example="../examples/valley.catalogue.orr.json">{
+  "orr": "0.5",
+  "kind": "catalogue",
+  "name": "Valley race archive",
+  "scope": "Spring and summer meetings in 2026",
+  "coverage": "partial",
+  "races": [
+    {
+      "id": "spring",
+      "name": "Spring Sprint",
+      "when": "May 2026",
+      "source": "Club newsletter, June issue",
+      "note": "Ask the club for the finish board.",
+      "evidence": {
+        "results": {
+          "coverage": "missing"
+        },
+        "laps": {
+          "coverage": "lost",
+          "source": "Timekeeper’s report"
+        }
+      }
+    },
+    {
+      "id": "open",
+      "name": "Valley Open",
+      "date": "2026-06-10",
+      "record": {
+        "path": "valley-open.orr.json"
+      },
+      "evidence": {
+        "qualifying": {
+          "coverage": "partial",
+          "origin": "recorded",
+          "note": "Only the first group’s attempts survive."
+        }
+      }
+    }
+  ]
+}
+</script>
 <script type="application/json" data-example="../examples/hillside.rules.orr.json">{
   "orr": "0.5",
   "kind": "rules",
@@ -10787,12 +11095,13 @@ const ORRFile = (() => {
   function explain(src, doc) {
     const harbor = src === "../examples/harbor.season.orr.json";
     const valley = src === "../examples/valley-open.orr.json";
-    if (!harbor && !valley && doc.kind !== "rules") return;
+    const catalogue = doc.kind === "catalogue";
+    if (!catalogue && !harbor && !valley && doc.kind !== "rules") return;
     const link = document.createElement("a");
-    const page = harbor ? "seasons" : valley ? "guide" : "rules";
+    const page = catalogue ? "catalogue" : harbor ? "seasons" : valley ? "guide" : "rules";
     link.href = "../spec/" + page + (offline ? ".md" : ".html") + (valley ? "#follow-a-racer" : "");
-    link.textContent = harbor ? "Compare the two tables" : valley ? "Follow River’s attempts" : "How to read a rules file";
-    learn.textContent = harbor ? "Kite earns 3 season points and 20 cup points for the same win. " :
+    link.textContent = catalogue ? "Read about catalogues" : harbor ? "Compare the two tables" : valley ? "Follow River’s attempts" : "How to read a rules file";
+    learn.textContent = catalogue ? "The club knows about two races but has results for only one. " : harbor ? "Kite earns 3 season points and 20 cup points for the same win. " :
       valley ? "A timing fault led to a refund. The original laps remain in the record. " :
       "Each test pairs a scoring question with the expected result. ";
     learn.append(link);
@@ -10810,9 +11119,10 @@ const ORRFile = (() => {
     document.title = "Open Race Record · Viewer";
     try {
       if (file && /\.zip$/i.test(file.name)) {
-        const bundle = await ORRHistory.readHistory(await file.arrayBuffer());
+        const bundle = await ORRHistory.openArchive(await file.arrayBuffer());
         if (current !== request) return;
         info.textContent = file.name;
+        if (bundle.meet) return screenView.render(JSON.stringify(bundle.meet));
         document.title = "Revision history · Open Race Record";
         return await ORRHistory.showHistory(out, bundle, ORRView);
       }

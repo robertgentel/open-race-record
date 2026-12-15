@@ -21,7 +21,7 @@
  */
 (function (root) {
   "use strict";
-  var VERSION = "0.5.0";
+  var VERSION = "0.6.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -162,7 +162,7 @@
     if (hasMark) head.push([timeLabel || "Time", 1]);
     if (hasTime) head.push(["Time", 1]);
     if (hasPoints) head.push(["Points", 1]);
-    return table(head, c.entries.map(function (e) {
+    return evidenceHTML(c.evidence) + table(head, c.entries.map(function (e) {
       var name = e.org != null && who.org ? who.org(e.org) : who(e.participant);
       if (e.org != null && e.members && e.members.length) name += ' <span class="orr-sub">' + e.members.map(function (m) { return who(m); }).join(", ") + "</span>";
       else if (e.participant != null && who.members && who.members(e.participant)) name += ' <span class="orr-sub">' + who.members(e.participant).map(who.short).join(", ") + "</span>";
@@ -209,6 +209,9 @@
     };
     var has = function (f) { return E.some(function (e) { return f(e) != null && f(e) !== ""; }); };
     var cols = [["#", 1, pos], [who.label(E), 0, function (e) { return who(e.participant); }]];
+    if (has(function (e) { return e.evidence; })) cols.push(["Evidence", 0, function (e) {
+      return evidenceHTML(e.evidence);
+    }]);
     if (has(function (e) { return e.attempt || e["x-orr-attempt"]; })) cols.push(["Attempt", 0, function (e) {
       var a = e.attempt || e["x-orr-attempt"];
       return a ? esc(a.sequence) + " · " + esc(a.status) + (a.reason ? '<span class="orr-note">' + esc(a.reason) + '</span>' : "") : "";
@@ -342,6 +345,7 @@
         html += "<h3>Standings" + (s.class ? " · " + className(doc, s.class) : "") +
           (s.after_round ? " · after " + esc(names.get(s.after_round) || s.after_round) : "") +
           (s.published === true ? " · Published" : s.published === false ? " · Calculated" : "") + "</h3>";
+        html += evidenceHTML(s.evidence);
         var breakdown = (s.entries || []).some(function (e) { return e.by_round; });
         var head = [["Place",1],["Entrant",0],["Points",1]];
         if (breakdown) head.push(["By round",0]);
@@ -568,7 +572,121 @@
     return h + (doc.note ? '<p>' + esc(doc.note) + '</p>' : '') + '</div>';
   }
 
+  function evidenceHTML(evidence) {
+    return Object.keys(evidence || {}).filter(function (key) { return !key.startsWith("x-"); }).map(function (key) {
+      var claim = evidence[key];
+      return "<div>" + esc(key) + " · " + esc(claim.coverage) +
+        (claim.origin ? " (" + esc(claim.origin) + ")" : "") +
+        detail(claim.source) + detail(claim.note) + "</div>";
+    }).join("");
+  }
+
+  function detail(value) {
+    return value ? '<span class="orr-note">' + esc(Array.isArray(value) ? value.join(" · ") : value) + "</span>" : "";
+  }
+
+  function raceEvidence(doc, classId) {
+    var rows = [];
+    function add(scope, item) {
+      var text = evidenceHTML(item.evidence);
+      if (text) rows.push([esc(scope), text]);
+    }
+    add("Race", doc);
+    (doc.sessions || []).forEach(function (session) {
+      if (classId && session.class && session.class !== classId) return;
+      var name = session.name || session.id;
+      add(name, session);
+      (session.heats || []).forEach(function (heat) { add(name + " / " + (heat.name || heat.id), heat); });
+    });
+    return rows.length ? "<h3>Evidence</h3>" + table([["Scope"], ["Coverage"]], rows) : "";
+  }
+
+  function catalogueHTML(doc) {
+    var linked = 0;
+    var rows = doc.races.map(function (entry) {
+      var s = entry.snapshot, r = entry.record, a = s && s.audit;
+      if (r) linked++;
+      var location = r ? esc(r.path || r.url) + detail(r.member) : '<strong data-orr-gap>No record</strong>';
+      var title = entry.name || (s && s.name) || entry.id;
+      var date = entry.date || entry.when || (s && s.date);
+      var evidence = evidenceHTML(entry.evidence);
+      if (s && s.evidence) evidence += "<strong>Record</strong>" + evidenceHTML(s.evidence);
+      var counts = s ? detail(s.participants + " participants · " + s.heats + " heats · " +
+        s.lap_times + " lap times · " + s.classifications + " classifications") : "";
+      var audit = a ? esc(a.findings) + " findings" + detail(a.checked + " checked · " + a.unavailable + " unavailable") +
+        detail(a.policy + " · " + a.run) : "—";
+      return [esc(date || "Unknown"), "<strong>" + esc(title) + "</strong>" + (title === entry.id ? "" : detail(entry.id)) +
+        detail(entry.source) + detail(entry.note), location + counts + (s && s.revision ? detail("Revision " + s.revision) : ""),
+        evidence || "—", audit];
+    });
+    return '<div class="orr"><div class="orr-catalogue"><header class="orr-head"><h2>' + esc(doc.name || "Race catalogue") +
+      '</h2><p class="orr-m">' + [doc.scope, doc.coverage && doc.coverage + " list", rows.length + " races",
+      linked + " linked", (rows.length - linked) + " without a record"].filter(Boolean).map(esc).join(" · ") +
+      detail(doc.note) + '</p></header><div class="orr-filters" hidden><label>Find a race <input type="search"></label>' +
+      '<label><input type="checkbox"> Only races without a record</label><output aria-live="polite"></output></div>' +
+      table([["Date"], ["Race"], ["Record"], ["Evidence"], ["Audit"]], rows) +
+      '<p class="orr-note">A dash means no information was supplied. Links are listed without opening the files.</p></div></div>';
+  }
+
+  function enableSearch(controls) {
+    if (!controls.hidden) return;
+    var box = controls.parentElement;
+    var search = controls.querySelector('input[type="search"]'), gaps = controls.querySelector('input[type="checkbox"]');
+    var rows = Array.from(box.querySelectorAll("tbody tr"), function (tr) {
+      return {tr:tr, text:tr.textContent.toLowerCase(), gap:!!tr.querySelector("[data-orr-gap]")};
+    });
+    function filter() {
+      var term = search.value.trim().toLowerCase(), count = 0;
+      rows.forEach(function (row) {
+        row.tr.hidden = (gaps.checked && !row.gap) || !row.text.includes(term);
+        if (!row.tr.hidden) count++;
+      });
+      controls.querySelector("output").textContent = count + " of " + rows.length;
+    }
+    search.addEventListener("input", filter);
+    gaps.addEventListener("change", filter);
+    controls.hidden = false;
+    filter();
+  }
+
+  /* finish:begin */
+  function expandFinish(doc) {
+    if (doc?.orr !== "0.6" || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
+    function keys(row, allowed, label) {
+      if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
+      for (const key of Object.keys(row)) {
+        if (!allowed.includes(key)) throw Error(label + ": unexpected " + key);
+      }
+    }
+    keys(doc, ["orr","kind","id","date","name","sport","sources","published","results","note"], "compact race");
+    if (!Array.isArray(doc.results) || !doc.results.length) throw Error("Expected at least one result");
+    const {id = "local", date, name, sport, sources, note, published = false} = doc;
+    const participants = [], refs = new Set();
+    const entries = doc.results.map((row, index) => {
+      const label = "Result " + (index + 1);
+      keys(row, ["name","callsign","ref","position","status","lap_count","total_time","points","note"], label);
+      const {name, callsign, ref, ...result} = row;
+      if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
+      if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");
+      if (ref !== undefined) refs.add(ref);
+      if (result.position === undefined && result.status === undefined) throw Error(label + ": missing position or status");
+      const participant = "p" + (index + 1);
+      participants.push({id:participant, ...(name !== undefined && {name}), ...(callsign !== undefined && {callsign}),
+        ...(ref !== undefined && {ref})});
+      return {participant, ...result};
+    });
+    const event = {id};
+    for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
+    return {orr:"0.6",kind:"race",event,participants,
+      classifications:[{id:"finish",kind:"finish",published,entries}], ...(note !== undefined && {note})};
+  }
+  /* finish:end */
   function renderHTML(doc, options) {
+    doc = expandFinish(doc);
+    if (doc.kind === "racers") return '<div class="orr"><header class="orr-head"><h2>Racer registry</h2></header><p>' +
+      esc(doc.racers.length) + " racers · " + esc((doc.merges || []).length) + " merges · " +
+      esc((doc.splits || []).length) + " splits</p></div>";
+    if (doc.kind === "catalogue") return catalogueHTML(doc);
     if (doc.kind === "rules") return rulesHTML(doc);
     if (doc.kind === "interpretation") return interpretationHTML(doc);
     var o = options || {}, P = esc(o.idPrefix || "orr"), who = makeWho(doc, o);
@@ -596,7 +714,7 @@
          ev.sim && [ev.sim.title, ev.sim.version].filter(Boolean).join(" ") + (ev.sim.track ? ", " + ev.sim.track : "")]
           .filter(Boolean).map(esc).join(" · ") + "</p></header>";
     }
-    h += stagesHTML(doc) + rulingsHTML(doc, who, o);
+    h += raceEvidence(doc, o.classId) + stagesHTML(doc) + rulingsHTML(doc, who, o);
     (doc.sessions || []).forEach(function (s) {
       if (!o.classId || !s.class || s.class === o.classId) h += ruleLink(s, "Rules for " + (s.name || s.id));
     });
@@ -615,6 +733,7 @@
 
   function enhance(el) {
     if (!el || !el.querySelectorAll) return;
+    el.querySelectorAll(".orr-filters").forEach(enableSearch);
     el.querySelectorAll(".orr").forEach(function (box) {
       var tabs = box.querySelectorAll(".orr-tabs a"), secs_ = box.querySelectorAll(".orr-class");
       if (!tabs.length) return;

@@ -119,6 +119,10 @@ test("Pages navigation and interactive examples point to local build inputs", ()
   const demo = fs.readFileSync("tools/demo.html.in","utf8");
   const links = [...layout.matchAll(/'\/([^']*)' \| relative_url/g)].map(m => m[1]);
   assert.ok(links.includes("spec/orr.html"));
+  const repo = "https://github.com/robertgentel/open-race-record";
+  const nav = layout.match(/<nav aria-label="Documentation">([\s\S]*?)<\/nav>/);
+  assert.ok(nav?.[1].includes(`href="${repo}">GitHub repository</a>`));
+  assert.ok(fs.readFileSync("README.md","utf8").includes(`[GitHub repository](${repo})`));
   for (const file of ["README.md","viewer/README.md", ...fs.readdirSync("spec").map(name => "spec/"+name)]) {
     const text = fs.readFileSync(file,"utf8");
     for (const [,link] of text.matchAll(/\]\((https:\/\/[^ )]+)\)/g)) {

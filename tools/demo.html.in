@@ -65,6 +65,7 @@
     <select id="examples">
       <option value="" disabled hidden>Choose an example</option>
         <optgroup label="Races">
+          <option value="../examples/club-sprint.orr.json">Simple finish board</option>
           <option value="../examples/f1-grand-prix.orr.json">F1 Grand Prix</option>
           <option value="../examples/sim-endurance.orr.json">Sim endurance</option>
           <option value="../examples/drone-qualifying-double-elim.orr.json">FPV bracket</option>
@@ -77,6 +78,9 @@
           <option value="../examples/example-league-2026.season.orr.json">League season</option>
           <option value="../examples/harbor.season.orr.json">Overlapping series</option>
           <option value="../examples/rules/valley.season.orr.json">Regional plan</option>
+        </optgroup>
+        <optgroup label="Archives">
+          <option value="../examples/valley.catalogue.orr.json">Race catalogue</option>
         </optgroup>
         <optgroup label="Rules">
           <option value="../examples/hillside.rules.orr.json">Points rules</option>
@@ -129,12 +133,13 @@
   function explain(src, doc) {
     const harbor = src === "../examples/harbor.season.orr.json";
     const valley = src === "../examples/valley-open.orr.json";
-    if (!harbor && !valley && doc.kind !== "rules") return;
+    const catalogue = doc.kind === "catalogue";
+    if (!catalogue && !harbor && !valley && doc.kind !== "rules") return;
     const link = document.createElement("a");
-    const page = harbor ? "seasons" : valley ? "guide" : "rules";
+    const page = catalogue ? "catalogue" : harbor ? "seasons" : valley ? "guide" : "rules";
     link.href = "../spec/" + page + (offline ? ".md" : ".html") + (valley ? "#follow-a-racer" : "");
-    link.textContent = harbor ? "Compare the two tables" : valley ? "Follow River’s attempts" : "How to read a rules file";
-    learn.textContent = harbor ? "Kite earns 3 season points and 20 cup points for the same win. " :
+    link.textContent = catalogue ? "Read about catalogues" : harbor ? "Compare the two tables" : valley ? "Follow River’s attempts" : "How to read a rules file";
+    learn.textContent = catalogue ? "The club knows about two races but has results for only one. " : harbor ? "Kite earns 3 season points and 20 cup points for the same win. " :
       valley ? "A timing fault led to a refund. The original laps remain in the record. " :
       "Each test pairs a scoring question with the expected result. ";
     learn.append(link);
@@ -152,9 +157,10 @@
     document.title = "Open Race Record · Viewer";
     try {
       if (file && /\.zip$/i.test(file.name)) {
-        const bundle = await ORRHistory.readHistory(await file.arrayBuffer());
+        const bundle = await ORRHistory.openArchive(await file.arrayBuffer());
         if (current !== request) return;
         info.textContent = file.name;
+        if (bundle.meet) return screenView.render(JSON.stringify(bundle.meet));
         document.title = "Revision history · Open Race Record";
         return await ORRHistory.showHistory(out, bundle, ORRView);
       }

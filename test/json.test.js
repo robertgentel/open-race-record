@@ -32,7 +32,7 @@ test("documentation uses readable JSON and valid complete records", () => {
       const body = match[2].replace(new RegExp("^" + match[1], "gm"), "");
       checkJSON(body, location);
       const doc = JSON.parse(body);
-      if (doc?.orr && !["collection", "racers"].includes(doc.kind)) {
+      if (doc?.orr && doc.kind !== "collection") {
         const {errors, warnings} = inspect(doc);
         assert.deepEqual([...errors, ...warnings], [], location);
       }

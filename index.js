@@ -10,6 +10,7 @@ exports.enhance = viewer.enhance;
 exports.measureText = viewer.measureText;
 exports.version = viewer.version;
 exports._secs = viewer._secs;
+exports.normalize = records.normalize;
 exports.validate = records.validate;
 exports.inspect = records.inspect;
 const measures = require("./lib/measures.js");
@@ -36,3 +37,8 @@ const rules = require("./lib/rules.js");
 exports.ruleReference = rules.ruleReference;
 exports.resolveRules = rules.resolveRules;
 exports.validateRuleInput = records.validateRuleInput;
+
+const meet = require("./lib/meet.js");
+exports.splitMeet = meet.splitMeet;
+exports.openMeet = meet.openMeet;
+exports.writeMeet = meet.writeMeet;
