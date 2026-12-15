@@ -90,9 +90,9 @@ and score it differently. A standalone race needs none of this structure.
 
 ## JavaScript quick start
 
-The 0.6 draft adds a [short finish board](examples/club-sprint.orr.json) and
-[modular meet files](spec/meet.md). Use the checkout for these draft features.
-Older records and signed rule editions keep their original version markers.
+Package 0.6.0 supports [compact finish boards](examples/club-sprint.orr.json) and
+[modular meet files](spec/meet.md). Use `"orr": "0.6"` for new records.
+Older records and rule editions keep their original version markers.
 
 With Node.js 22.12 or newer, install the package in your project.
 
@@ -159,9 +159,9 @@ validation messages. Remove private registration details and unpublished history
 ### Working on ORR
 
 - Run `npm ci` and `npm test`. Use `npm run check:package` to test the installed package, CLI and documentation examples.
-- Edit [the demo template](tools/demo.html.in) and run `npm run demo` after changes to examples, viewer assets or history support.
+- Edit [the demo template](https://github.com/robertgentel/open-race-record/blob/main/tools/demo.html.in) and run `npm run demo` after changes to examples, viewer assets or history support.
 - After changing [measures](schema/measures.json) or [validation checks](schema/checks.json), run `npm run sync` followed by `npm run demo`.
-- Edit [the profile definitions](tools/build-profiles.js) and run `node tools/build-profiles.js` to rebuild the competition schema.
+- Edit [the profile definitions](https://github.com/robertgentel/open-race-record/blob/main/tools/build-profiles.js) and run `node tools/build-profiles.js` to rebuild the competition schema.
 - See the [changelog](CHANGELOG.md) for release details.
 
 ### Road to 1.0

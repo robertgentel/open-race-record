@@ -38,7 +38,7 @@ test("reject invalid records and unsupported versions", () => {
 });
 
 test("season archives preserve race order and verify manifest contents", async () => {
-  const races = [race, {...race, event:{id:"final"}}];
+  const races = season.rounds.map(({event}) => ({...race, event:{id:event}}));
   const bytes = await orr.writeSeason({season, races});
   const result = await orr.readSeason(bytes);
   assert.deepEqual(result.season, season);

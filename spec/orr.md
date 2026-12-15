@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.6 draft · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
+ORR 0.6 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -244,7 +244,7 @@ The [first race guide](guide.md#record-a-result) adds a finish order and its sou
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "race",
   "event": {
     "id": "dock-sprint"
@@ -609,6 +609,12 @@ qualifying and finish orders `field: "morning"` and the afternoon orders `field:
 Keep a separate classification ID for each order. A consumer must not pair orders from
 different fields or guess which of several unlabelled orders belong together.
 
+To correct an order, give the replacement its own ID and set `supersedes` to the
+earlier ID. Keep the same kind, class, field and scope. Omitted scope means
+`participant`. Each order may have one direct replacement. Keep both in the file.
+A ranking that combines classes can record a separate [interpretation](#interpretation-files)
+and preserve both class winners in the race.
+
 Orders built from the above, each saying what it is and how it was built.
 
 ```json
@@ -665,9 +671,9 @@ the classifications; the protest says why.
 
 ## Gear, teams and manufacturers
 
-Who built what each participant raced, and which teams, clubs, nations and makers they raced for, so a race can be
-scored for makers and teams as well as drivers (Formula 1's constructors, RC's manufacturer cups, drone teams' and
-nations' cups) and gear can be counted across races. Recorded only when a source publishes it.
+Record who built what each participant raced and which organizations they raced for when the source publishes
+that information. This supports constructors' championships, manufacturer cups and team or national standings.
+It also lets readers count equipment across races.
 
 An **organization** is an entity such as a club, maker or team. A **league** is a competition an
 organization operates. One club can operate a league and field a team in the same event.
@@ -733,9 +739,9 @@ team's maker), `aliases`, `as_published`, `source`, `note`. `name` is as the sou
 }
 ```
 
-Roles: `team` (the team they raced for), `entrant` (who entered them, when not the team: F1's entrant), `constructor`
-(who built the vehicle as a whole: F1 constructor, RC car maker, a spec drone's maker), `engine` (engine or power
-unit supplier), `club`, `nation` (a national team), `sponsor`, `school`. The printed `team` text stays.
+Roles include `team` (the team they raced for), `entrant` (who entered them, if distinct from the team),
+`constructor` (who built the vehicle as a whole), `engine` (engine or power unit supplier), `club`,
+`nation` (a national team), `sponsor` and `school`. The printed `team` text stays.
 
 **`equipment`**: what was raced, by part. Each part is the text as printed, or an object:
 
@@ -814,9 +820,9 @@ A season's `champions` entry may also name an `org` (constructors' champion).
 
 ## Teams, legs and stints
 
-A **stint** is one part of one entry's run: who raced it, which laps, on what. A relay leg is a stint; so is an
-endurance driver's turn at the wheel, and an F1 car's run on one set of tyres. One list holds them all, cut at every
-handover or pit stop.
+A **stint** records who raced one part of an entry's run, which laps they completed and what equipment they used.
+A relay leg, an endurance driver's turn at the wheel and a car's run on one set of tyres are all stints.
+One list holds them all, with a new stint at each handover or pit stop.
 
 One relay entry with three drivers
 
@@ -1099,7 +1105,7 @@ details, so publishing it can never leak them.
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "entries",
   "event": "example-valley-open-2026",
   "updated": "2026-05-14T18:00:00Z",
@@ -1549,7 +1555,7 @@ omit both fields.
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "season",
   "calendar": {
     "id": "valley",
@@ -1899,7 +1905,7 @@ racers is that tool's own rule, as with any use of the data.
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "racers",
   "by": "example-ranking",
   "date": "2026-12-13",
@@ -2000,7 +2006,7 @@ file, so it is also how old races with only a partial record get in. A ranking c
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "interpretation",
   "by": "Jonas Berg",
   "date": "2026-12-13",
@@ -2044,7 +2050,13 @@ file, so it is also how old races with only a partial record get in. A ranking c
   (how it was read or decided, in words), `complete` (false when only part of the field is known) and `entries`
   (`position`, and `racer` from a racers file or `participant` from the race file or just a `name`; `mark` and
   `points` when given).
-- `by` and `date` are required: an interpretation is always someone's. `sources` say what it was read from.
+- `by` identifies the author. `date` records when they made the interpretation.
+  `sources` can identify the documents behind the reading.
+- If the same class ran more than one contest, use the original `field` on each
+  applicable order. Each `participant` or `racer` ID may occur once per order. Names
+  can repeat. Use only one identity type per row, optionally alongside a display name.
+- When the exact revision matters, add its `revision` and `content` fingerprints to
+  `about`. An interpretation can never claim `published: true` as an organizer result.
 
 ## Rulings
 
@@ -2115,7 +2127,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "collection",
   "id": "valley-2021",
   "name": "Valley League 2021, all races",
@@ -2158,7 +2170,15 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
   instead of a path inside the folder.
 - `by`, `date`, `licence` (an SPDX id, or the terms in words), `url` (where the official copy of the collection is),
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
-- A single file is still a valid way to share one race; a collection is for more than one.
+- A single file is enough to share one race.
+- In a season ZIP, use a nonempty collection `id` and a format version at least as
+  recent as every current member. A collection with `missing_races` uses ORR 0.6.
+  Keep the original version markers on older members.
+- The [JavaScript season ZIP profile](javascript.md#season-zips) can preserve a gap
+  using `missing_races` in the manifest, an array of objects with the absent `event`
+  ID and a nonempty `reason`. Each declaration applies to one event, even if several
+  rounds or versions refer to it. Omit it once the file is included. A missing race
+  remains distinct from an included race whose lap or result evidence is partial.
 
 ## Optional revision bundles
 
@@ -2247,7 +2267,7 @@ This is a complete race file with one qualifying result and one final. See [more
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "race",
   "event": {
     "id": "example-valley-open-2026",
@@ -2370,8 +2390,10 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-010 | error | every organization named is in organizations |
 | ORR-011 | error | a classification supersedes one that is in the file |
 | ORR-012 | error | a protest that names a heat also names its session |
-| ORR-013 | warning | a participant has a name or callsign when known |
+| ORR-013 | warning | a participant has a name, callsign or reference when known |
 | ORR-014 | error | a classification cannot replace itself, directly or through other classifications |
+| ORR-015 | error | a classification has at most one direct replacement, in the same class, field, kind and scope |
+| ORR-016 | error | each participant or racer ID occurs at most once in an interpretation order |
 | ORR-020 | warning | a team entry lists its members |
 | ORR-021 | error | each stint's racer is a member of the team |
 | ORR-022 | error | a stint does not end before it starts |
@@ -2388,6 +2410,7 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-035 | warning | a racer appears once in a classification |
 | ORR-036 | warning | positions in an order never go backwards |
 | ORR-037 | warning | positions are whole numbers |
+| ORR-038 | warning | recorded laps and their numbers agree with the declared coverage |
 | ORR-040 | error | a season rating's after_round is a round of the season |
 | ORR-041 | error | a rating's class is in classes |
 | ORR-042 | error | a dimension's parent is another dimension of the same rating |

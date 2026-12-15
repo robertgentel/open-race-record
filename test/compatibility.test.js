@@ -39,7 +39,8 @@ test("old archives, mixed editions and reversible 0.5 upgrades keep original has
   assert.throws(()=>orr.upgrade(rule),/edition/);
   const season={...oldSeason,"x-orr-rule":await orr.ruleReference(rule)};
   delete season.scoring;
-  const original=await orr.readSeason(await orr.writeSeason({season,races:[],rules:[rule]}));
+  const races=[{orr:"0.4",event:{id:"one"},participants:[],sessions:[{id:"final",kind:"final"}]}];
+  const original=await orr.readSeason(await orr.writeSeason({season,races,rules:[rule]}));
   assert.equal(original.manifest.orr,"0.4");
   const base=await orr.startHistory(season);
   const next=await orr.appendRevision(base,orr.upgrade(season),{
@@ -47,7 +48,7 @@ test("old archives, mixed editions and reversible 0.5 upgrades keep original has
   const verified=await orr.readHistory(await orr.writeHistory(next),{expectedHead:next.head});
   assert.deepEqual(await orr.atRevision(verified,base.head),season);
   const id="club/winter";
-  const result=await orr.readSeason(await orr.writeSeason({season:next.record,races:[],rules:[rule],
+  const result=await orr.readSeason(await orr.writeSeason({season:next.record,races,rules:[rule],
     histories:[{kind:"season",id,head:next.head,history:next.history}]}));
   assert.equal(result.manifest.orr,"0.5");
   const selected=await orr.selectRevisions(result,[{kind:"season",id,revision:base.head}]);

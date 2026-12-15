@@ -52,7 +52,7 @@ its event ID later. The season can end when the club announces a final.
 
 ```json
 {
-  "orr": "0.5",
+  "orr": "0.6",
   "kind": "season",
   "calendar": {
     "id": "club-nights",
@@ -72,10 +72,10 @@ its event ID later. The season can end when the club announces a final.
 }
 ```
 
-Every 0.5 season file needs a **`calendar`** object to identify the recurring schedule. Its ID and
+Every 0.6 season file needs a **`calendar`** object to identify the recurring schedule. Its ID and
 `season.id` form the stable archive key, here `club-nights/autumn`. Keep them stable
 when the operator changes. **`series`** is an optional list of named series
-*inside* this season. The 0.5 reader can also open earlier files. A league with just one calendar
+*inside* this season. The current reader can also open earlier files. A league with just one calendar
 can use the same name for the league and calendar.
 
 | Situation | What to record |

@@ -32,7 +32,7 @@ lists the files inside one package and their checksums. Each works independently
 }
 ```
 
-Save the file as `valley.catalogue.orr.json`. This draft uses the 0.6 marker.
+Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.6"`.
 Readers released before catalogue support can still read the individual races.
 
 - Give each row a unique, stable `id` within this list and at least one of `name` or
@@ -63,8 +63,8 @@ never follow these locations. A link alone says nothing about whether the file w
 
 Use `evidence` on a catalogue entry. For evidence that should travel with a race, put
 `evidence` on the race, session, heat, heat entry or individual classification. A season
-can also carry evidence on each standings table. If the file declares extensions,
-include it in that declaration. Each assessment applies only where it appears.
+can also carry evidence on each standings table. The standard `evidence` field needs
+no extension declaration. Each assessment applies only where it appears.
 For example, one heat can have a complete finish order and only some lap times.
 
 ```json
@@ -143,6 +143,11 @@ Laps one and three do not. Use `lost` if all the times for that entry are known 
 be unrecoverable, or `missing` if they may still turn up. Leave other entries alone.
 A missing time says nothing about whether the entrant finished. Use `results` for
 coverage of independently recorded marks on the entry.
+
+`inspect` warns when recorded times contradict a claim of lost timing, a complete
+sequence has numbered gaps, or the recorded laps establish a faster consecutive run.
+A partial record can prove a faster run survived. It cannot rule out a faster missing run.
+When a stint spans a gap, its time cannot be checked from the surviving laps alone.
 
 ## When only part of a table survives
 

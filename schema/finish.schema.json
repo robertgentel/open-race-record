@@ -36,6 +36,9 @@
     "published": {
       "type": "boolean"
     },
+    "evidence": {
+      "$ref": "evidence.schema.json"
+    },
     "results": {
       "type": "array",
       "minItems": 1,

@@ -27,7 +27,20 @@ return module.exports;})();
   function require(name) {
     if (name==="fflate") return zipLib;
     if (name==="./zip.js") return zip;
-    if (name==="./records.js") return {read:v=>JSON.parse(typeof v==="string" ? v : new TextDecoder("utf-8",{fatal:true}).decode(v)),write:JSON.stringify};
+    if (name==="./records.js") {
+      const parse=function parse(input, warnings) {
+  const text = typeof input === "string" ? input : new TextDecoder("utf-8", {fatal:true}).decode(input);
+  // The numeric spelling of a position is only available at parse time.
+  return JSON.parse(text, function (key, value, context) {
+    if (typeof value === "number" && !Number.isFinite(value)) throw new TypeError("Expected finite numbers");
+    if (warnings && key === "position" && context.source?.includes(".")) {
+      warnings.push("ORR-037 Position written as a decimal: " + context.source);
+    }
+    return value;
+  });
+};
+      return {parse,read:parse,write:JSON.stringify};
+    }
     throw Error("Unknown viewer dependency");
   }
   const zip=(function(){const module={exports:{}},exports=module.exports;
@@ -97,7 +110,7 @@ return module.exports;})();
   const {reverse,readHistory}=(function(){const module={exports:{}},exports=module.exports;
 "use strict";
 
-const {read,write} = require("./records.js");
+const {read,write,parse} = require("./records.js");
 const {pack,unpack,manifestPath,encode,digest} = require("./zip.js");
 
 const check = (ok,msg) => { if (!ok) throw Error(msg); };
@@ -105,7 +118,6 @@ const text = v => typeof v === "string" && v.trim().length > 0;
 const natural = v => Number.isSafeInteger(v) && v>=0;
 const object = v => v!==null && typeof v==="object" && !Array.isArray(v);
 const head = log => log.revisions.at(-1)?.id ?? log.base;
-const decode = data => JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(data));
 
 // JSON data only. Sort keys by UTF-16 code units, including integer-like names.
 function canonical(v) {
@@ -212,18 +224,6 @@ async function revisionId(parent,record,entry) {
   return fingerprint({parent,content:await fingerprint(record),entry});
 }
 
-async function verifyCurrent(bundle) {
-  const {record,history,head:expected}=bundle;
-  check(["0.4","0.5","0.6"].includes(history.orr) && history.kind==="history" && history.version===1 &&
-    Array.isArray(history.revisions) && expected===head(history),"Invalid history head");
-  const rows=history.revisions;
-  if (!rows.length) check(await fingerprint(record)===history.base,"Base record changed");
-  else {
-    const {id,...entry}=rows.at(-1);
-    check(await revisionId(rows.at(-2)?.id ?? history.base,record,entry)===id,"Revision mismatch");
-  }
-}
-
 async function appendRevision(input,next,meta) {
   const bundle=structuredClone(input);
   const {record,history}=bundle;
@@ -239,16 +239,26 @@ async function appendRevision(input,next,meta) {
   if (entry.undo) check(history.revisions.some(r=>r.id===entry.undo),"Unknown undo target");
   check(same(entry,JSON.parse(JSON.stringify(entry))),"Expected portable revision metadata");
   check(history.revisions.length<4096,"History too large to verify");
-  await verifyCurrent(bundle);
+  check(bundle.head===head(history),"Invalid history head");
   const id=await revisionId(bundle.head,updated,entry);
   history.revisions.push({...entry,id});
-  return {record:updated,history,head:id};
+  // Replay the candidate, including the new inverse delta, before handing it
+  // back. This also checks old entries and the reader's path and size limits.
+  const result={record:updated,history,head:id};
+  await atRevision(result);
+  return result;
 }
 
 // Verify from the current snapshot back to the original, keeping only the
 // requested state and one working copy. Pin expectedHead outside the ZIP
 // to detect a different, internally consistent history.
 async function atRevision(input,wanted=input.head) {
+  return verifyHistory(input,wanted);
+}
+
+// The archive checker takes references from each verified snapshot before
+// the next delta mutates the working copy. Never expose this hook publicly.
+async function verifyHistory(input,wanted,visit) {
   const bundle=structuredClone(input);
   const {history,record}=bundle;
   const key=identity(record);
@@ -270,12 +280,14 @@ async function atRevision(input,wanted=input.head) {
     check(remaining>=0 && rows.length<=4096,"History too large to verify");
     const parent=rows[i-1]?.id ?? history.base;
     check(await fingerprint({parent,content:await digest(bytes),entry})===id,"Revision mismatch");
+    if (visit) visit(record);
     if (id===wanted) found=structuredClone(record);
     reverse(record,entry.changes);
     check(same(key,identity(record)),"Changed record identity");
   }
   check(await fingerprint(record)===history.base,"Base record changed");
   check(record.orr===history.orr,"History version does not match original record");
+  if (visit) visit(record);
   if (wanted===history.base) found=record;
   check(found,"Unknown revision");
   return read(write(found));
@@ -289,28 +301,29 @@ async function undoRevision(input,id,meta) {
   const i=rows.findIndex(r=>r.id===id);
   check(i>=0,"Unknown revision");
   const target=rows[i];
-  const overlaps=(a,b)=>a.slice(0,Math.min(a.length,b.length)).every((k,j)=>k===b[j]);
+  // If either edit reassigns an indexed row, all its descendants depend
+  // on that assignment. Apply this in both directions, including the parent
+  // session, classification, round or table that owns a nested entry.
+  const owner = new Set(["id","participant","org","racer","ref","member","class","field",
+    "kind","scope","session","heat","round","event","after_round","lap","key"]);
   for (const later of rows.slice(i+1)) {
-    check(!later.changes.some(b=>target.changes.some(a=>overlaps(a.path,b.path))),
-      "Later edits depend on this revision");
-  }
-  // A changed owner makes an index-based lap undo unsafe even when
-  // the correction and the reassignment touched different leaf values.
-  const entryChanges=target.changes.filter(({path}) =>
-    path[0]==="sessions" && path[2]==="heats" && path[4]==="entries" && path.length>5);
-  if (entryChanges.length) {
-    const prior=await atRevision(bundle,id);
-    for (const {path} of entryChanges) {
-      const session=prior.sessions[path[1]], heat=session.heats[path[3]];
-      const owner=heat.entries[path[5]].participant;
-      const current=bundle.record.sessions?.[path[1]], run=current?.heats?.[path[3]];
-      check(current?.id===session.id && run?.id===heat.id &&
-        run?.entries?.[path[5]]?.participant===owner,"Lap owner changed");
-      if (target.target) {
-        const t=target.target;
-        check(session.id===t.session && heat.id===t.heat &&
-          (owner===t.participant || owner===t.to),"Lap owner changed");
+    for (const {path:a} of target.changes) for (const {path:b} of later.changes) {
+      let j=0;
+      while (j<a.length && j<b.length && a[j]===b[j]) j++;
+      check(j<a.length && j<b.length,"Later edits depend on this revision");
+      if (natural(a[j-1]) && (owner.has(a[j]) || owner.has(b[j]))) {
+        throw Error("Row owner changed or later edits depend on this assignment");
       }
+    }
+  }
+  if (target.target) {
+    const t=target.target;
+    for (const {path} of target.changes) {
+      if (path[0]!=="sessions" || path[2]!=="heats" || path[4]!=="entries" || path.length<=5) continue;
+      const session=bundle.record.sessions?.[path[1]], heat=session?.heats?.[path[3]];
+      const person=heat?.entries?.[path[5]]?.participant;
+      check(session?.id===t.session && heat?.id===t.heat &&
+        (person===t.participant || person===t.to),"Lap owner changed");
     }
   }
   const record=structuredClone(bundle.record);
@@ -336,7 +349,7 @@ async function writeHistory(input) {
 async function readHistory(bytes,{expectedHead}={}) {
   const files=unpack(bytes);
   check(files.size===3 && files.has(manifestPath),"Expected a history collection");
-  const manifest=decode(files.get(manifestPath));
+  const manifest=parse(files.get(manifestPath));
   check(["0.4","0.5","0.6"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
   files.delete(manifestPath);
   const side=manifest.files.find(f=>f.kind==="history");
@@ -347,7 +360,7 @@ async function readHistory(bytes,{expectedHead}={}) {
     const data=files.get(path);
     check(data && path===kind+".orr.json" && id===manifest.id && await digest(data)===sha256,"Changed file: "+path);
     files.delete(path);
-    if (kind==="history") bundle.history=decode(data);
+    if (kind==="history") bundle.history=parse(data);
     else {
       bundle.record=read(data);
       const actual=identity(bundle.record);
@@ -359,7 +372,7 @@ async function readHistory(bytes,{expectedHead}={}) {
   return bundle;
 }
 
-module.exports={fingerprint,reverse,undoRevision,startHistory,appendRevision,atRevision,writeHistory,readHistory};
+module.exports={fingerprint,reverse,verifyHistory,undoRevision,startHistory,appendRevision,atRevision,writeHistory,readHistory};
 
 return module.exports;})();
   // Offline reader. Share the package's bounded ZIP reader and hash checks.
@@ -420,10 +433,9 @@ function showHistory(out,bundle,viewer) {
 "use strict";
 
 const {pack, unpack, manifestPath, encode, digest, limit, maxFiles} = require("./zip.js");
-const {read, write} = require("./records.js");
+const {read, write, parse} = require("./records.js");
 const sections = ["participants","classes","courses","sessions","progressions","brackets",
   "classifications","protests","rulings","ratings","organizations"];
-const decode = bytes => JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
 function need(ok, message) {
   if (!ok) throw Error(message);
 }
@@ -474,12 +486,13 @@ async function openMeet(input) {
     need(size <= limit, "Meet exceeds collection limits");
     return new Uint8Array(data);
   }
-  const manifest = decode(await bytes(manifestPath));
+  const manifest = parse(await bytes(manifestPath));
   need(manifest?.orr === "0.6" && manifest.kind === "collection" && manifest.layout === "meet" &&
-    typeof manifest.id === "string" && manifest.id && Array.isArray(manifest.files) &&
+    typeof manifest.id === "string" && manifest.id.trim() && Array.isArray(manifest.files) &&
     manifest.files.length < maxFiles, "Invalid meet manifest");
   const entries = new Map(), counts = new Map(), cache = new Map();
   for (const item of manifest.files) {
+    need(item && typeof item === "object", "Invalid meet part");
     const {section, path, kind, sha256} = item;
     const n = (counts.get(section) ?? 0) + 1;
     need(kind === "part" && (section === "event" || sections.includes(section)) &&
@@ -496,7 +509,7 @@ async function openMeet(input) {
     if (!cache.has(path)) cache.set(path, (async () => {
       const data = await bytes(path);
       need(await digest(data) === entries.get(path).sha256, "Changed meet part: " + path);
-      const value = decode(data);
+      const value = parse(data);
       if (entries.get(path).section === "event") {
         need(value?.orr === "0.6" && (value.kind ?? "race") === "race" && value.event?.id === manifest.id &&
           !sections.some(key => Object.hasOwn(value,key)), "Invalid meet header");

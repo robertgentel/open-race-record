@@ -84,7 +84,7 @@ test("viewer shows current classification before superseded result",()=>{
 });
 
 test("season bundles attach history only to edited races and reuse the current race file",async()=>{
-  const season=require("../examples/example-league-2026.season.orr.json");
+  const season={orr:"0.6",kind:"season",calendar:{id:"series",name:"Series"},season:{id:"cup"},rounds:[{id:"r1",event:"club",status:"run"}]};
   const base=await orr.startHistory(race);
   const {history,head}=await orr.appendRevision(base,split,meta(base));
   const histories=[{kind:"race",id:"club",history,head}];
@@ -146,7 +146,7 @@ test("history checks the original format and the individual parts of a season id
 });
 
 test("a season archive has one current race file per event ID", async () => {
-  const season = require("../examples/example-league-2026.season.orr.json");
+  const season = {orr:"0.6",kind:"season",calendar:{id:"series",name:"Series"},season:{id:"cup"},rounds:[{id:"r1",event:"club",status:"run"}]};
   await assert.rejects(orr.writeSeason({season, races:[race, split]}), /Repeated race ID/);
   const files = unzipSync(await orr.writeSeason({season, races:[race]}));
   const file = "collection.orr.json";

@@ -49,11 +49,19 @@
   },
   "ORR-013": {
     "kind": "warning",
-    "description": "a participant has a name or callsign when known"
+    "description": "a participant has a name, callsign or reference when known"
   },
   "ORR-014": {
     "kind": "error",
     "description": "a classification cannot replace itself, directly or through other classifications"
+  },
+  "ORR-015": {
+    "kind": "error",
+    "description": "a classification has at most one direct replacement, in the same class, field, kind and scope"
+  },
+  "ORR-016": {
+    "kind": "error",
+    "description": "each participant or racer ID occurs at most once in an interpretation order"
   },
   "ORR-020": {
     "kind": "warning",
@@ -118,6 +126,10 @@
   "ORR-037": {
     "kind": "warning",
     "description": "positions are whole numbers"
+  },
+  "ORR-038": {
+    "kind": "warning",
+    "description": "recorded laps and their numbers agree with the declared coverage"
   },
   "ORR-040": {
     "kind": "error",

@@ -2,10 +2,15 @@
 
 Open Race Record versions, newest first.
 
-## 0.6.0 draft
+## 0.6.0
 
 - Record one finish board without managing local IDs. Read it through the same API as a full race.
 - Pair qualifying, speed and finish orders using a contest key within an event and class.
+- Keep correction chains within a single contest. Protect reassigned entries during undo.
+- Verify historical rules and race dependencies in season archives. Record missing races with reasons.
+- Preserve collection IDs, attribution and licence when copying season archives. Recompute the file list and checksums.
+- Select revisions from compact and full season inputs using the same event IDs.
+- Keep partial results on compact boards and check numbered laps across timing gaps.
 - Load one session at a time from a [meet directory](spec/meet.md) and share the entire meet in a ZIP.
 - Import the data API separately through `open-race-record/data`.
 - [Race catalogues](spec/catalogue.md) can list missing races alongside local files,

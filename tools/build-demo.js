@@ -22,7 +22,10 @@ const ORRHistory = (function(){
   function require(name) {
     if (name==="fflate") return zipLib;
     if (name==="./zip.js") return zip;
-    if (name==="./records.js") return {read:v=>JSON.parse(typeof v==="string" ? v : new TextDecoder("utf-8",{fatal:true}).decode(v)),write:JSON.stringify};
+    if (name==="./records.js") {
+      const parse=${require("../lib/records.js").parse.toString()};
+      return {parse,read:parse,write:JSON.stringify};
+    }
     throw Error("Unknown viewer dependency");
   }
   const zip=${wrap("lib/zip.js")};

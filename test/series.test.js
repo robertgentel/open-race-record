@@ -71,7 +71,8 @@ test("a series-only rule pin travels through archives and selected revisions", a
   const season = copy(), [cup] = season["series"];
   delete cup.scoring;
   cup["rule_ref"] = await orr.ruleReference(rules);
-  const input = {season,races:[],rules:[rules]};
+  const input = {season,races:[],rules:[rules],
+    missingRaces:season.rounds.map(({event}) => ({event,reason:"Only the standings survive."}))};
   await assert.rejects(orr.writeSeason({...input,rules:[]}), /Missing rules edition/);
   const bundle = await orr.readSeason(await orr.writeSeason(input));
   assert.equal(bundle.manifest.files[0].id,"harbor-nights/winter-26");

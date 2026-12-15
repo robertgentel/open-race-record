@@ -47,7 +47,7 @@ try {
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});
   // Exercise the published instructions verbatim, including their relative paths.
-  for (const path of ["README.md", "spec/javascript.md"]) {
+  for (const path of ["README.md", "spec/javascript.md", "spec/meet.md"]) {
     const doc = fs.readFileSync(join(tmp, "node_modules/open-race-record", path), "utf8");
     const snippets = [...doc.matchAll(/```js\n([\s\S]*?)\n```/g)];
     assert(snippets.length, path);

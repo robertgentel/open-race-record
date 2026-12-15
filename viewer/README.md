@@ -25,6 +25,9 @@ visible even when the names match, because places, penalties or points can diffe
 derived from the record. The viewer displays both as supplied.
 
 A time trial may have only a time board. For a multi-class race, choose a class first.
+A morning finish and an evening speed board appear separately. The viewer pairs one finish
+and one speed order only when their class, field and scope match. Numbered laps keep their
+original labels across gaps, and a partial result keeps its recorded places.
 
 Work backwards from the result through the final, bracket or mains, then qualifying and practice.
 Expand a heat to see the source laps, times and recorded decisions. A qualifying order can be

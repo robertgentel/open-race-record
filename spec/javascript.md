@@ -1,6 +1,6 @@
 # Using ORR in JavaScript
 
-[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving from 0.4](migration.md)
+[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to 0.6](migration.md)
 
 Use Node.js 22.12 or newer. The examples use ES modules. CommonJS users can load the
 same functions with `require("open-race-record")`. Each example runs in its own `.mjs` file.
@@ -9,7 +9,8 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 | Task | Functions |
 |---|---|
 | Create a standalone results page | [renderHTML and the viewer stylesheet](#build-a-results-page) |
-| Check a record, preserve extensions or upgrade it | [read, write, validate, upgrade](#records-and-extensions) |
+| Check a record, expand a finish board or upgrade it | [read, write, normalize, validate, upgrade](#records-and-extensions) |
+| Load a single session or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
 | Check a batch or save a record | [inspect, checkFiles, writeFile](#check-files) |
 | Verify which rules apply | [ruleReference, resolveRules, validateRuleInput](#reusable-competition-rules) |
 | Correct a race or inspect an earlier version | [startHistory, appendRevision, atRevision, undoRevision](#optional-revision-history) |
@@ -39,7 +40,7 @@ See [meet files](meet.md) for lazy loading, assembly and ZIP export.
 - `measure("avg 3 best laps")` returns `"best_3_laps_avg"`. `describeMeasure(name)`
   returns the canonical name, value type and applicable lap count and aggregation.
   Unknown measures raise an error. Suggestions never change a record.
-- The schema files are available under `open-race-record/schema/` as `race.schema.json`,
+- The schema files are available under `open-race-record/schema/` as `finish.schema.json` (compact board), `race.schema.json` (full race),
   `racers.schema.json`, `catalogue.schema.json`, `evidence.schema.json`, `season.schema.json`, `entries.schema.json`, `interpretation.schema.json`, `rules.schema.json`, `competition.schema.json` and the measure list `measures.json`.
 
 ## Build a results page
@@ -133,7 +134,7 @@ import { read, ruleReference, resolveRules, writeSeason } from "open-race-record
 const root = import.meta.resolve("open-race-record/package.json");
 const rule = read(await readFile(new URL("examples/hillside.rules.orr.json", root)));
 const season = {
-  orr: "0.5", kind: "season", calendar: {id: "cup", name: "Cup"},
+  orr: "0.6", kind: "season", calendar: {id: "cup", name: "Cup"},
   season: {id: "2026"}, rounds: [], "rule_ref": await ruleReference(rule)
 };
 const [{path, rule: edition}] = await resolveRules([season], [rule]);
@@ -179,10 +180,12 @@ const reverted = await undoRevision(verified, edited.head, {
 
 The current file is available as `verified.record`. Check an external head when available.
 The application must compare and save the expected head atomically for concurrent writers.
-Undo rejects overlapping later edits. It also checks the session, heat and participant
-before restoring an entry, even when the edit has no lap target. A splice reserves the affected array. The reader limits
-each history to 4,096 revisions and 512 MiB of cumulative canonical revision data during
-verification. Use the history ZIP reader for individual race, season or racer registry histories.
+Undo rejects later edits that overlap an earlier change or reassign its row. If an
+entrant changed after a position correction, review the current result and append
+a new attributed correction. An array splice reserves the whole array.
+Appending verifies the entire history including the new edit. Each change path
+can have up to 128 components. Each history can have up to 4,096 revisions and
+512 MiB of cumulative canonical revision data during verification. Use the history ZIP reader for individual race, season or racer registry histories.
 
 To attach an edited race to a season ZIP, pass `histories: [{kind:"race", id:edited.record.event.id,
 history:edited.history, head:edited.head}]` and include the current race in `races`. Use kind
@@ -191,7 +194,9 @@ history:edited.history, head:edited.head}]` and include the current race in `rac
 Use `await selectRevisions(collection, selections)` to verify the stored histories and
 choose the inputs for a calculation. Each selection is a `{kind, id, revision}` object.
 Omitted records use the current version. The result contains season, races, the selected
-revision IDs in revisions, and a content fingerprint. It omits the history logs.
+revision IDs in `revisions`, and a content fingerprint. Any `missingRaces` relevant to
+the selected season travel with their exact reasons and contribute to the fingerprint.
+The result omits the history logs.
 A selected document can still contain personal information. Check it before sharing.
 Use `await fingerprint(record)` for the canonical digest of a single JSON document.
 Use `write(edited.record)` to export only the latest JSON.
@@ -204,18 +209,50 @@ For this example, put a self-contained season archive named `season.orr.zip` nex
 import { readFile, writeFile } from "node:fs/promises";
 import { readSeason, writeSeason } from "open-race-record";
 
-const { season, races, manifest, histories, rules } = await readSeason(await readFile("season.orr.zip"));
-console.log(manifest.name, races.length);
-await writeFile("copy.orr.zip", await writeSeason({ season, races, histories, rules }));
+const collection = await readSeason(await readFile("season.orr.zip"));
+console.log(collection.manifest.name, collection.races.length);
+await writeFile("copy.orr.zip", await writeSeason(collection));
 ```
 
-Pass an optional second argument `{collectionId: "league-2026"}` to `writeSeason` to set the collection ID. The default is the calendar and season IDs joined with a slash.
+For a new collection, the default ID is the calendar and season IDs joined with a slash.
+Pass `{collectionId: "league-2026"}` as the second argument to `writeSeason` to override it.
+A copy keeps the manifest's ID, name, attribution (`by`), date, licence, URL and note.
+Review these fields before sharing a copy. The writer regenerates the file list and checksums.
 
-These helpers handle self-contained collections with one season and its race files.
-Include each event ID once in the archive. Several rounds or series can refer to that race.
+These helpers handle one season with races, rules and optional histories. Keep separate
+interpretation files alongside the archive. The writer rejects unsupported members.
+
+Include each event ID once. Several rounds or series can refer to that race.
+Give a compact board an explicit `id` before using it in a season. Both
+`selectRevisions` and `readSeason` return its expanded form.
+A planned, cancelled or moved round requires no race file. For a completed
+round with a known gap, keep the event ID and explain why the file is absent.
+
+```js
+import { readSeason, writeSeason } from "open-race-record";
+
+const season = {
+  orr: "0.6",
+  kind: "season",
+  calendar: { id: "club", name: "Club Series" },
+  season: { id: "spring" },
+  rounds: [{ id: "r1", event: "sprint", status: "run" }]
+};
+const missingRaces = [{ event: "sprint", reason: "The timing export was lost." }];
+const archive = await writeSeason({ season, races: [], missingRaces });
+const restored = await readSeason(archive);
+console.log(restored.missingRaces[0].reason);
+```
+
+The manifest stores these declarations in `missing_races`. The reader returns them in
+`missingRaces`. A declaration cannot duplicate another or refer to an included race.
+The archive must account for events linked by earlier season revisions as well.
+When the race itself survives but some laps do not, include it and use
+[evidence](catalogue.md#when-one-entrant-loses-timing) on the affected entries.
+
 To preserve earlier versions of the same race, attach its revision history. Include each referenced rules edition once in `rules`. Keep prior editions needed by shared revisions.
 The reader verifies each listed path, kind, ID and SHA-256 digest and returns races in manifest
-order. The writer generates a new manifest and paths, so keep the original archive if you need
-custom manifest metadata. Both use Web Crypto and limit archives to 4,096 files and 64 MiB each
+order. Keep the original archive if you need custom paths or fields outside this profile.
+Both helpers use Web Crypto and limit archives to 4,096 files and 64 MiB each
 for the compressed and expanded totals. External references, directory entries, private entries
 and extra files are unsupported.

@@ -77,22 +77,34 @@
     return typeof x.id === "string" && x.id.slice(-(cid.length + 1)) === "-" + cid;
   }
 
-  function roles(cls) {
-    // Two orders can list the same people but disagree on ties, points or status.
-    // Preserve every classification and give the published overall result priority.
-    function first(kind, published) {
-      return cls.find(function (c) {
-        return c.kind === kind && (!published || c.published === true);
-      });
-    }
-    var finish = first("official", true) || first("finish", true) || first("finish") || first("official");
-    var speed = cls.find(function (c) { return c.kind === "speed" && /^speed(-|$)/.test(c.id || ""); }) ||
-      first("speed", true) || first("speed");
-    return {finish: finish, speed: speed, other: cls.filter(function (c) { return c !== finish && c !== speed; })};
+  function boards(rows) {
+    var groups = new Map(), result = [];
+    rows.forEach(function (c) {
+      var key = JSON.stringify([c.class, c.field, c.scope || "participant"]);
+      if (!groups.has(key)) groups.set(key, {finish: [], speed: []});
+      var group = groups.get(key);
+      if (c.kind === "finish" || c.kind === "official") group.finish.push(c);
+      else if (c.kind === "speed") group.speed.push(c);
+    });
+    groups.forEach(function (group) {
+      // A local ID, array order or publication flag cannot pair ambiguous orders.
+      if (group.finish.length <= 1 && group.speed.length <= 1) {
+        if (group.finish.length || group.speed.length) result.push({finish:group.finish[0], speed:group.speed[0]});
+      } else {
+        group.finish.sort(function (a,b) {
+          function priority(c) { return (c.published ? 2 : 0) + (c.kind === "official" ? 1 : 0); }
+          return priority(b) - priority(a);
+        });
+        group.finish.forEach(function (c,i) { result.push({finish:c, ambiguous:true, secondary:i>0}); });
+        group.speed.forEach(function (c) { result.push({speed:c, ambiguous:true}); });
+      }
+    });
+    return result;
   }
 
   function provenance(c) {
-    return c.published === true ? " · Published" : c.published === false ? " · Calculated" : "";
+    return (c.field ? " · " + esc(c.field) : "") +
+      (c.published === true ? " · Published" : c.published === false ? " · Calculated" : "");
   }
 
   function makeWho(doc, o) {
@@ -104,7 +116,7 @@
     var orgs = Object.create(null);
     (doc.organizations || []).forEach(function (g) { orgs[g.id] = g; });
     function label(p) {
-      return esc(p.callsign || p.name || ("Unknown participant (" + p.id + ")"));
+      return esc(p.callsign || p.name || p.ref || ("Unknown participant (" + p.id + ")"));
     }
     var who = function (pid) {
       var p = parts[pid] || {id: pid};
@@ -143,7 +155,7 @@
 
   function markOf(e, c) {
     if (num(e.mark) != null) return secs(e.mark);
-    if (e.marks) for (var k in e.marks) if (num(e.marks[k]) != null) return secs(e.marks[k]);
+    if (c.measure && e.marks && num(e.marks[c.measure]) != null) return secs(e.marks[c.measure]);
     if (e.result != null) return esc(e.result);
     return "";
   }
@@ -159,9 +171,14 @@
     var hasTime = !hasMark && c.entries.some(function (e) { return num(e.total_time) != null; });
     var head = [["#", 1], [SCOPE[c.scope] ? SCOPE[c.scope][0] : who.label(c.entries), 0]];
     if (hasLaps) head.push(["Laps", 1]);
-    if (hasMark) head.push([timeLabel || "Time", 1]);
+    if (hasMark) head.push([timeLabel || cap(measureLabel(c)) || "Time", 1]);
     if (hasTime) head.push(["Time", 1]);
     if (hasPoints) head.push(["Points", 1]);
+    var other = new Set();
+    if (!c.measure) c.entries.forEach(function (e) {
+      Object.keys(e.marks || {}).forEach(function (key) { if (num(e.marks[key]) != null) other.add(key); });
+    });
+    other.forEach(function (key) { head.push([cap(measureText(key) || key), 1]); });
     return evidenceHTML(c.evidence) + table(head, c.entries.map(function (e) {
       var name = e.org != null && who.org ? who.org(e.org) : who(e.participant);
       if (e.org != null && e.members && e.members.length) name += ' <span class="orr-sub">' + e.members.map(function (m) { return who(m); }).join(", ") + "</span>";
@@ -171,6 +188,7 @@
       if (hasMark) r.push(markOf(e, c));
       if (hasTime) r.push(secs(e.total_time));
       if (hasPoints) r.push(num(e.points) == null ? "" : esc(e.points));
+      other.forEach(function (key) { r.push(secs(e.marks && e.marks[key])); });
       return r;
     }));
   }
@@ -203,6 +221,8 @@
     var E = h.entries || [];
     var best = function (e) {
       if (e.marks && num(e.marks.best_lap) != null) return e.marks.best_lap;
+      var coverage = e.evidence && e.evidence.laps && e.evidence.laps.coverage;
+      if (["missing", "lost", "not-applicable"].includes(coverage)) return null;
       var l = (e.laps || []).map(function (x) { return x && typeof x === "object" ? (x.valid === false ? null : x.time) : x; })
         .filter(function (x) { return num(x) != null && x > 0; });
       return l.length ? l.reduce(function (a, b) { return Math.min(a, b); }) : null;
@@ -218,7 +238,7 @@
     }]);
     if (has(function (e) { return e.lap_count; })) cols.push(["Laps", 1, function (e) { return e.lap_count == null ? "" : esc(e.lap_count); }]);
     if (has(function (e) { return num(e.total_time); })) cols.push(["Time", 1, function (e) { return secs(e.total_time); }]);
-    if (has(best)) cols.push(["Best lap", 1, function (e) { return secs(best(e)); }]);
+    if (has(best)) cols.push(["Best recorded lap", 1, function (e) { return secs(best(e)); }]);
     if (has(function (e) { return e.points; })) cols.push(["Pts", 1, function (e) { return e.points == null ? "" : esc(e.points); }]);
     if (E.some(function (e) { return (e.pit_stops || []).length; })) cols.push(["Stops", 1, function (e) { return (e.pit_stops || []).length || ""; }]);
     if (E.some(function (e) { return (e.stints || []).length > 1 || (e.stints || []).some(function (st) { return st.member != null; }); }))
@@ -229,7 +249,13 @@
     if (E.some(function (e) { return (e.laps || []).length; })) cols.push(["Lap times (s)", 0, function (e) {
       var L = e.laps || [];
       if (!L.length) return "";
-      var txt = '<span class="orr-laps">' + L.map(function (x) { var v = typeof x === "object" && x ? x.time : x; return num(v) == null ? "–" : x.valid === false ? "<del>" + v.toFixed(3) + "</del> (invalid)" : v.toFixed(3); }).join(" · ") + "</span>";
+      var numbered = L.some(function (x) { return x && x.lap != null; }), last = 0;
+      var txt = '<span class="orr-laps">' + L.map(function (x) {
+        var v = typeof x === "object" && x ? x.time : x;
+        last = x && x.lap != null ? x.lap : last + 1;
+        return (numbered ? "#" + esc(last) + " " : "") +
+          (num(v) == null ? "–" : x.valid === false ? "<del>" + v.toFixed(3) + "</del> (invalid)" : v.toFixed(3));
+      }).join(" · ") + "</span>";
       return L.length > 20 ? '<details class="orr-lapx"><summary>' + L.length + " laps</summary>" + txt + "</details>" : txt; }]);
     return table(cols.map(function (c) { return [c[0], c[1]]; }), E.map(function (e) { return cols.map(function (c) { return c[2](e); }); }), "orr-heat");
   }
@@ -254,19 +280,26 @@
     var S = (doc.sessions || []).filter(function (s) { return inClass(s, cid, single) && (s.heats || []).length; });
     var superseded = new Set((doc.classifications || []).map(function (c) { return c.supersedes; }).filter(Boolean));
     var old = C.filter(function (c) { return superseded.has(c.id); });
-    var R = roles(C.filter(function (c) { return !superseded.has(c.id); })), h = "";
+    var current = C.filter(function (c) { return !superseded.has(c.id); }), h = "";
+    var other = current.filter(function (c) { return !["finish", "official", "speed"].includes(c.kind); });
     var showResults = !(o.omit || []).includes("results");
     if (showResults) {
       if (old.length && old.length === C.length) {
         h += '<p class="orr-m">No current result is available. Check the replacement links between classifications.</p>';
       }
-      var fin = R.finish, spd = R.speed;
-      var finishHTML = fin ? "<h3>Final result" + provenance(fin) + "</h3>" + classTable(fin, who) : "";
-      var speedHTML = spd ? "<h3>" + (fin ? "Fastest" : "Time board") + provenance(spd) + "</h3>" +
-        classTable(spd, who, measureLabel(spd) ? cap(measureLabel(spd)) : "Time") : "";
-      if (fin && spd) h += '<div class="orr-two"><div>' + finishHTML + "</div><div>" + speedHTML + "</div></div>";
-      else if (fin) h += finishHTML;
-      else if (spd) h += '<div class="orr-board">' + speedHTML + "</div>";
+      boards(current).forEach(function (group) {
+        var fin = group.finish, spd = group.speed;
+        function label(c, title) {
+          var name = c.name || (group.ambiguous ? c.id : "");
+          var cls = !doc.classes && c.class ? " · " + esc(c.class) : "";
+          return "<h3>" + title + provenance(c) + (name ? " · " + esc(name) : "") + cls + "</h3>";
+        }
+        var finishHTML = fin ? label(fin, group.secondary ? CLASS_LABEL[fin.kind] : "Final result") + classTable(fin, who) : "";
+        var speedHTML = spd ? label(spd, fin ? "Fastest" : "Time board") + classTable(spd, who) : "";
+        if (fin && spd) h += '<div class="orr-two"><div>' + finishHTML + "</div><div>" + speedHTML + "</div></div>";
+        else if (fin) h += finishHTML;
+        else if (spd) h += '<div class="orr-board">' + speedHTML + "</div>";
+      });
     }
     var decided = "";
     var sorted = S.map(function (s, i) { return [s, i]; }).sort(function (a, b) {
@@ -277,7 +310,7 @@
     var before = sorted.filter(function (s) { return (ORDER[s.kind] != null ? ORDER[s.kind] : 4) < 5; });
     var after = sorted.filter(function (s) { return (ORDER[s.kind] != null ? ORDER[s.kind] : 4) >= 5; });
     decided += before.map(function (s) { return sessionBlock(s, who, o); }).join("");
-    if (showResults) R.other.forEach(function (c) {
+    if (showResults) other.forEach(function (c) {
       var ml = measureLabel(c);
       var title = c.name || CLASS_LABEL[c.kind] || (SCOPE[c.scope] ? SCOPE[c.scope][1] : cap(c.kind));
       decided += '<div class="orr-q"><h4>' + esc(title) + provenance(c) +
@@ -560,10 +593,17 @@
     var title = about.name || about.race || (typeof season === "string" ? season : season.season);
     var h = '<div class="orr"><h2>Interpretation · ' + esc(title) + '</h2><p>' +
       esc(doc.by) + ' · ' + esc(doc.date) + '</p>';
+    if (about.race && about.name) h += detail("Race " + about.race);
+    if (about.revision) h += detail("Revision " + about.revision);
+    if (about.content) h += detail("Content " + about.content);
+    function sources(items) {
+      return (items || []).map(function (s) { return detail([s.title, s.url || s.file].filter(Boolean)); }).join("");
+    }
+    h += sources(doc.sources);
     (doc.orders || []).forEach(function (order) {
       h += '<h3>' + esc(order.kind) + (order.class ? ' · ' + esc(order.class) : '') +
-        (order.complete ? '' : ' · Partial') + '</h3><p>' + esc(order.method) + '</p>';
-      h += ruleLink(order, "Order rules");
+        (order.field ? ' · ' + esc(order.field) : '') + (order.complete ? '' : ' · Partial') + '</h3><p>' + esc(order.method) + '</p>';
+      h += ruleLink(order, "Order rules") + evidenceHTML(order.evidence) + sources(order.sources);
       h += table([["Place", true], ["Participant"], ["Mark", true], ["Points", true]],
         order.entries.map(function (e) {
           return [esc(e.position), esc(e.name || e.racer || e.participant), esc(e.mark), esc(e.points)];
@@ -658,9 +698,9 @@
         if (!allowed.includes(key)) throw Error(label + ": unexpected " + key);
       }
     }
-    keys(doc, ["orr","kind","id","date","name","sport","sources","published","results","note"], "compact race");
+    keys(doc, ["orr","kind","id","date","name","sport","sources","published","evidence","results","note"], "compact race");
     if (!Array.isArray(doc.results) || !doc.results.length) throw Error("Expected at least one result");
-    const {id = "local", date, name, sport, sources, note, published = false} = doc;
+    const {id = "local", date, name, sport, sources, note, evidence, published = false} = doc;
     const participants = [], refs = new Set();
     const entries = doc.results.map((row, index) => {
       const label = "Result " + (index + 1);
@@ -678,7 +718,7 @@
     const event = {id};
     for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
     return {orr:"0.6",kind:"race",event,participants,
-      classifications:[{id:"finish",kind:"finish",published,entries}], ...(note !== undefined && {note})};
+      classifications:[{id:"finish",kind:"finish",published,...(evidence !== undefined && {evidence}),entries}], ...(note !== undefined && {note})};
   }
   /* finish:end */
   function renderHTML(doc, options) {
@@ -714,7 +754,7 @@
          ev.sim && [ev.sim.title, ev.sim.version].filter(Boolean).join(" ") + (ev.sim.track ? ", " + ev.sim.track : "")]
           .filter(Boolean).map(esc).join(" · ") + "</p></header>";
     }
-    h += raceEvidence(doc, o.classId) + stagesHTML(doc) + rulingsHTML(doc, who, o);
+    h += detail(doc.note) + raceEvidence(doc, o.classId) + stagesHTML(doc) + rulingsHTML(doc, who, o);
     (doc.sessions || []).forEach(function (s) {
       if (!o.classId || !s.class || s.class === o.classId) h += ruleLink(s, "Rules for " + (s.name || s.id));
     });

@@ -73,3 +73,17 @@ test("contest IDs and partial evidence survive reversible revisions",async()=>{
   assert.deepEqual(await orr.atRevision(restored),changed);
   assert.equal(orr.validate({...race,orr:"0.5"}).valid,false);
 });
+
+test("a verified part cannot change an overflowing extension value to null",async()=>{
+  const files=await orr.splitMeet({...meet,"x-quantity":123});
+  const meta=manifest(files);
+  const path="event.orr.json";
+  const text=new TextDecoder().decode(files.get(path));
+  const changed=new TextEncoder().encode(text.replace('"x-quantity": 123','"x-quantity": 1e400'));
+  meta.files.find(f=>f.path===path).sha256=require("node:crypto").createHash("sha256").update(changed).digest("hex");
+  files.set(path,changed);
+  files.set("collection.orr.json",encode(meta));
+  const reader=await orr.openMeet(files);
+  await assert.rejects(reader.part(path),/finite numbers/);
+  await assert.rejects(reader.assemble(),/finite numbers/);
+});

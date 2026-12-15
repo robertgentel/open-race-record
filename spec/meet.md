@@ -27,8 +27,11 @@ A club has the order on the noticeboard and no lap data. Save this as
 ```
 
 The [compact schema](../schema/finish.schema.json) requires `orr` and a nonempty `results` array. Optional keys are `kind`
-(`race`), `id`, `name`, `date`, `sport`, `sources`, `note` and `published` (default false).
+(`race`), `id`, `name`, `date`, `sport`, `sources`, `note`, `evidence` and `published` (default false).
 Mark a result published only when you know an organizer issued it.
+If the only photo shows places three to five, retain those places and add
+`"evidence": {"results": {"coverage": "partial"}}` alongside `results`.
+This [coverage](catalogue.md#when-only-part-of-a-table-survives) travels with the finish classification.
 
 Each row needs a name, callsign or stable `ref`, and a `position` or `status`. It may also
 include `lap_count`, `total_time` in seconds, `points` and `note`. Equal places are ties.
@@ -72,16 +75,23 @@ Load the header from `event.orr.json`. A section uses `section/index.orr.json`.
 Members are fragments and can reference other parts of the same race.
 
 ```js
-import { splitMeet, openMeet, writeMeet } from "open-race-record/data";
+import { read, splitMeet, openMeet, writeMeet } from "open-race-record/data";
 import { readFile } from "node:fs/promises";
 
-const race = JSON.parse(await readFile("weekend.orr.json", "utf8"));
+const root = import.meta.resolve("open-race-record/package.json");
+const file = new URL("examples/drone-qualifying-double-elim.orr.json", root);
+const original = read(await readFile(file));
+const race = { ...original, orr: "0.6" };
 const files = await splitMeet(race);
 const meet = await openMeet(path => files.get(path));
-const firstSession = await meet.part("sessions/1.orr.json");
+const [firstSession] = await meet.part("sessions/1.orr.json");
+console.log(firstSession.id);
 const complete = await meet.assemble();
 const bytes = await writeMeet(complete, { chunkSize: 4 });
 ```
+
+The example makes a 0.6 copy of a bundled 0.5 race. It leaves the original file untouched.
+With a 0.6 file of your own, use the result of `read` directly.
 
 Pass a map of file bytes, a loader returning bytes, or ZIP bytes to `openMeet`.
 A loader reads just the manifest and requested parts. ZIP input expands in memory.
