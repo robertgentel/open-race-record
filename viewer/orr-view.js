@@ -773,6 +773,8 @@
 
   function enhance(el) {
     if (!el || !el.querySelectorAll) return;
+    // Expand once per record or revision, leaving readers free to close sections.
+    el.querySelectorAll("[data-orr-expand] details").forEach(function (section) { section.open = true; });
     el.querySelectorAll(".orr-filters").forEach(enableSearch);
     el.querySelectorAll(".orr").forEach(function (box) {
       var tabs = box.querySelectorAll(".orr-tabs a"), secs_ = box.querySelectorAll(".orr-class");

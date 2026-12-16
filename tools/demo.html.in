@@ -105,7 +105,7 @@
     </div>
   </div>
   <p id="learn" hidden></p>
-  <div id="out"></div>
+  <div id="out" data-orr-expand></div>
   <pre class="orr-json" id="json" tabindex="0" aria-label="Formatted JSON" hidden></pre>
 </main>
 <footer>Created by <a href="https://github.com/robertgentel">Robert Gentel</a> with the support of

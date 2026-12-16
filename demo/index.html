@@ -144,7 +144,7 @@
     </div>
   </div>
   <p id="learn" hidden></p>
-  <div id="out"></div>
+  <div id="out" data-orr-expand></div>
   <pre class="orr-json" id="json" tabindex="0" aria-label="Formatted JSON" hidden></pre>
 </main>
 <footer>Created by <a href="https://github.com/robertgentel">Robert Gentel</a> with the support of
@@ -925,6 +925,8 @@
 
   function enhance(el) {
     if (!el || !el.querySelectorAll) return;
+    // Expand once per record or revision, leaving readers free to close sections.
+    el.querySelectorAll("[data-orr-expand] details").forEach(function (section) { section.open = true; });
     el.querySelectorAll(".orr-filters").forEach(enableSearch);
     el.querySelectorAll(".orr").forEach(function (box) {
       var tabs = box.querySelectorAll(".orr-tabs a"), secs_ = box.querySelectorAll(".orr-class");
