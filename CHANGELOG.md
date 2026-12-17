@@ -2,6 +2,10 @@
 
 Open Race Record versions, newest first.
 
+## Unreleased
+
+- Added a [guide to viewing spreadsheet results](viewer/README.md#working-with-your-own-results) and removed the duplicate footer on the documentation homepage.
+
 ## 0.7.0
 
 - Use `"orr": "0.7"` for new records. To update an existing race, [migrate a copy](spec/migration.md)

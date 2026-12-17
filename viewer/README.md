@@ -553,3 +553,18 @@ season archives. Keep `orr-components.js`, `orr.css`, `orr-file.js` and
 script and the self-contained demo and gallery after changing the reader.
 For optional browser checks, make Playwright available to Node and run
 `npm run check:components` with `CHROMIUM_BIN` set to your Chromium executable.
+
+## Working with your own results
+
+Start with [CSV to ORR](https://robertgentel.github.io/csv-to-orr/) if you have a spreadsheet.
+Open a single race JSON file in the [demo](https://robertgentel.github.io/open-race-record/demo/)
+to check the finish order. To compare rating models across several dates, open the
+season ZIP in [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/).
+
+<!-- repository-footer -->
+
+---
+
+Created by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).
+
+**Related projects** · [CSV to ORR](https://robertgentel.github.io/csv-to-orr/) · [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/) · [RaceRank](https://github.com/MadLab/RaceRank)

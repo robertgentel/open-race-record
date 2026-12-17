@@ -34,7 +34,7 @@
       </details>
     </aside>
     <main id="document">
-      {{ content }}
+      {{ content | split: '<!-- repository-footer -->' | first }}
     </main>
   </div>
   <nav class="end-links" aria-label="More documentation">

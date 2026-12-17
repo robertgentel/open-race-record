@@ -194,6 +194,8 @@ validation messages. Remove private registration details and unpublished history
 The [Apache License 2.0](LICENSE) covers the specification, schemas, tools and viewer.
 Race files written in ORR belong to whoever writes them.
 
+<!-- repository-footer -->
+
 ---
 
 Created by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).
