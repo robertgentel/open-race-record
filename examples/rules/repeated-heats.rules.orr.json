@@ -1,0 +1,234 @@
+{
+  "orr": "0.7",
+  "kind": "rules",
+  "id": "marsh-final",
+  "version": "1",
+  "name": "Marsh Club final",
+  "source": {
+    "status": "proposal",
+    "reference": "Fictional Marsh Club handbook, section 6"
+  },
+  "profile": "repeated-heats-v1",
+  "parameters": {
+    "until": {
+      "wins": 2
+    },
+    "max_heats": 3,
+    "opening_win": true,
+    "rank": [
+      "position-sum"
+    ]
+  },
+  "tests": [
+    {
+      "name": "The unbeaten qualifier wins the opening heat",
+      "input": {
+        "legs": [
+          {
+            "id": "h1",
+            "order": [
+              "a",
+              "b",
+              "c"
+            ]
+          },
+          {
+            "id": "h2",
+            "order": [
+              "b",
+              "a",
+              "c"
+            ]
+          }
+        ],
+        "eligible": {
+          "participant": "a",
+          "reason": "The officials confirmed an unbeaten qualifying record."
+        }
+      },
+      "expected": {
+        "status": "complete",
+        "counted": [
+          "h1"
+        ],
+        "uncounted": [
+          "h2"
+        ],
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "position": 2
+          },
+          {
+            "participant": "c",
+            "position": 3
+          }
+        ]
+      }
+    },
+    {
+      "name": "An opening loss leaves two different heat winners",
+      "input": {
+        "legs": [
+          {
+            "id": "h1",
+            "order": [
+              "b",
+              "a",
+              "c"
+            ]
+          },
+          {
+            "id": "h2",
+            "order": [
+              "a",
+              "c",
+              "b"
+            ]
+          }
+        ],
+        "eligible": {
+          "participant": "a",
+          "reason": "The officials confirmed an unbeaten qualifying record."
+        }
+      },
+      "expected": {
+        "status": "pending",
+        "counted": [
+          "h1",
+          "h2"
+        ],
+        "uncounted": [],
+        "standings": []
+      }
+    },
+    {
+      "name": "Two wins take precedence over a lower position sum",
+      "input": {
+        "legs": [
+          {
+            "id": "h1",
+            "order": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "id": "h2",
+            "order": [
+              "b",
+              "c",
+              "d",
+              "a"
+            ]
+          },
+          {
+            "id": "h3",
+            "order": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          }
+        ],
+        "eligible": null
+      },
+      "expected": {
+        "status": "complete",
+        "counted": [
+          "h1",
+          "h2",
+          "h3"
+        ],
+        "uncounted": [],
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "position": 2
+          },
+          {
+            "participant": "c",
+            "position": 3
+          },
+          {
+            "participant": "d",
+            "position": 4
+          }
+        ]
+      }
+    },
+    {
+      "name": "Three racers share first place at the heat limit",
+      "input": {
+        "legs": [
+          {
+            "id": "h1",
+            "order": [
+              "a",
+              "b",
+              "c",
+              "d"
+            ]
+          },
+          {
+            "id": "h2",
+            "order": [
+              "b",
+              "c",
+              "a",
+              "d"
+            ]
+          },
+          {
+            "id": "h3",
+            "order": [
+              "c",
+              "a",
+              "b",
+              "d"
+            ]
+          }
+        ],
+        "eligible": null
+      },
+      "expected": {
+        "status": "complete",
+        "counted": [
+          "h1",
+          "h2",
+          "h3"
+        ],
+        "uncounted": [],
+        "standings": [
+          {
+            "participant": "a",
+            "position": 1
+          },
+          {
+            "participant": "b",
+            "position": 1
+          },
+          {
+            "participant": "c",
+            "position": 1
+          },
+          {
+            "participant": "d",
+            "position": 4
+          }
+        ]
+      }
+    }
+  ]
+}

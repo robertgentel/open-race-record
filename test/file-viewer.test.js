@@ -23,7 +23,7 @@ function viewer() {
     replaceChildren(content = "") { this.text = content.textContent ?? content; }
   };
   const screen = controls.attach(out, code, toggle);
-  return {screen, toggle, code, show:buttons["#source"].onclick};
+  return {screen, toggle, code, out, show:buttons["#source"].onclick};
 }
 
 test("the JSON view keeps number spellings, strings and empty containers", () => {
@@ -71,10 +71,18 @@ test("the viewer keeps similar class IDs separate and refuses an unknown filter"
   const {renderHTML} = require("open-race-record/viewer");
   const race = {orr:"0.5",event:{id:"club"},participants:[],
     classes:["A","a","a-2","甲","乙"].map(id => ({id,name:id}))};
-  const html = renderHTML(race);
-  const tabs = [...html.matchAll(/href="#([^"]+)"/g)].map(m => m[1]);
-  assert.equal(new Set(tabs).size, race.classes.length);
-  for (const id of tabs) assert.ok(html.includes('class="orr-class" id="' + id + '"'));
+  const {screen, out} = viewer();
+  screen.render(JSON.stringify(race));
+  const html = out.innerHTML;
+  const anchors = [...html.matchAll(/class="orr-cn"><a href="#([^"]+)"/g)].map(m => m[1]);
+  assert.equal(new Set(anchors).size, race.classes.length);
+  for (const id of anchors) assert.ok(html.includes('class="orr-class" id="' + id + '"'));
+  assert.doesNotMatch(html, /role="tab/);
+  assert.doesNotMatch(renderHTML(race), /href="#race-class-/);
+  race.classes.reverse();
+  screen.render(JSON.stringify(race));
+  const reversed = [...out.innerHTML.matchAll(/class="orr-cn"><a href="#([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(reversed, anchors.reverse());
   assert.match(renderHTML(race, {classId:"missing"}), /Unknown class/);
 });
 
@@ -92,6 +100,29 @@ test("lap times carry across minute boundaries and a single invalid lap remains 
 test("the file picker accepts a standalone catalogue", () => {
   const {screen} = viewer();
   assert.equal(screen.render(fs.readFileSync("examples/valley.catalogue.orr.json","utf8")).kind,"catalogue");
+});
+
+test("the file picker previews a leaderboard and preserves its JSON", () => {
+  const {screen, out, code, show, toggle} = viewer();
+  const source = fs.readFileSync("examples/league.leaderboard.orr.json","utf8");
+  const leaderboard = screen.render(source);
+  assert.equal(leaderboard.kind, "leaderboard");
+  assert.equal(toggle.hidden, false);
+  assert.match(out.innerHTML, /Riverside FPV League/);
+  show();
+  assert.deepEqual(JSON.parse(code.text), JSON.parse(source));
+});
+
+test("the file picker previews a profile and preserves its JSON", () => {
+  const {screen, out, code, show, toggle} = viewer();
+  const source = fs.readFileSync("examples/riverside.profile.orr.json","utf8");
+  const profile = screen.render(source);
+  assert.equal(profile.kind, "profile");
+  assert.equal(toggle.hidden, false);
+  assert.match(out.innerHTML, /Switch/);
+  assert.match(out.innerHTML, /Aadi Sen/);
+  show();
+  assert.deepEqual(JSON.parse(code.text), JSON.parse(source));
 });
 
 test("the README demo opens a bundled race without a file upload", () => {

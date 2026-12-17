@@ -4,19 +4,134 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Open Race Record · Viewer</title>
-<link rel="stylesheet" href="orr-view.css">
+<link rel="stylesheet" href="orr.css">
 <style>
-  body{margin:0 auto;max-width:1100px;padding:1em;color:#182434;font:16px/1.5 system-ui,sans-serif}
-  header.controls{display:flex;align-items:center;gap:.75em;flex-wrap:wrap;border-bottom:1px solid #d6dfe7;padding:.75em 0}
-  h1{margin:0 auto 0 0;font-size:1.25em;letter-spacing:-.035em}
-  button{font:inherit;cursor:pointer;color:#183d5b;background:#fff;border-radius:6px;border:1px solid #b8c4ce;padding:.45em .9em}
-  button[aria-pressed=true],#open{background:#173854;color:white;border-color:#173854}
+  :root{color-scheme:light dark}
+  body{margin:0 auto;max-width:1200px;padding:0 clamp(16px,4vw,46px);color:#182434;font:16px/1.5 system-ui,sans-serif}
+  header.controls{margin-top:1rem;display:flex;align-items:center;gap:.75em;flex-wrap:wrap;border-bottom:1px solid #d6dfe7;padding:.75em 0}
+  h1{margin:0 auto 0 0;font-size:1.65em;letter-spacing:-.035em}
+  .controls button{font:inherit;cursor:pointer;color:#183d5b;background:#fff;border-radius:6px;border:1px solid #b8c4ce;padding:.45em .9em}
+  .controls button[aria-pressed=true],#open{background:#173854;color:white;border-color:#173854}
   #file{overflow-wrap:anywhere;color:#516075;margin:1em 0}
+  .samples{margin-top:1.5rem;border-radius:10px;background:#f0f4f7;padding:1.25rem}
+  .samples h2{font-size:1rem;margin:0 0 .55rem}
+  .samples div{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem}
+  .samples a{color:#145981;font-size:.95rem;text-underline-offset:.2em}
+  @media(max-width:510px){
+    header.controls{justify-content:space-between;row-gap:.55em}
+    header.controls h1{width:100%}
+  }
+  @media(prefers-color-scheme:dark){
+    body{background:#121923;color:#edf3fa}
+    .controls button{background:#202c3b;color:#edf3fa;border-color:#526276}
+    .controls button[aria-pressed=true],#open{background:#edf3fa;color:#162437}
+    #file{color:#acbbcd}
+    .samples{background:#202c3b}.samples a{color:#a6d3f5}
+    header.controls{border-color:#35455a}
+  }
 </style>
+<style>/* Site navigation. Embedded components never load this stylesheet. */
+.orr-mast, .orr-mast a, .orr-main, .orr-footer, .orr-footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.orr-mast {
+  box-sizing: border-box;
+  position: relative;
+  isolation: isolate;
+  gap: 0 clamp(1.5rem,5vw,5rem);
+  color: white;
+  background: #11223a;
+  box-shadow: 0 0 0 100vmax #11223a;
+  clip-path: inset(0 -100vmax);
+  font: 600 15px/1.35 system-ui,sans-serif;
+  padding: 0;
+  margin: 0;
+  border: 0;
+  justify-content: flex-start;
+}
+.orr-mast a { color: inherit; text-decoration: none; }
+.orr-mast .orr-brand {
+  gap: .62em;
+  font-size: 1.3rem;
+  font-weight: 740;
+  letter-spacing: -.045em;
+}
+.orr-main { align-self: stretch; gap: clamp(1em,2.4vw,2.3em); }
+.orr-main a {
+  color: #c8d7e8;
+  min-height: 68px;
+  box-sizing: border-box;
+  position: relative;
+  letter-spacing: -.01em;
+}
+.orr-main a:is([aria-current],:hover),
+[data-orr-page=docs] .orr-main [data-page=docs] { color: white; }
+.orr-main a:is([aria-current],:hover)::after,
+[data-orr-page=docs] .orr-main [data-page=docs]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 3px;
+  background: #ff7954;
+}
+.orr-mast .orr-repo { margin-left: auto; gap: .38em; color: #c8d7e8; font-size: .91rem; }
+.orr-mast .orr-repo:hover { color: white; }
+.orr-mast a:focus-visible { outline: 2px solid #ffa185; outline-offset: -2px; }
+.orr-footer {
+  border-top: 1px solid #d4dee9;
+  margin: 3em auto 0;
+  padding: 1.65em 0 2em;
+  gap: 1em 2em;
+  font: 400 .875rem/1.75 system-ui,sans-serif;
+  color: #50637a;
+  justify-content: space-between;
+}
+.orr-footer nav { gap: .3em 1.25em; font: inherit; }
+.orr-footer a { color: #145981; font-weight: 560; text-decoration: none; }
+.orr-footer a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.orr-footer .orr-license { margin-left: .5em; color: inherit; font-weight: 450; }
+@media(max-width:850px) {
+  .orr-mast { padding-top: 14px; row-gap: .35rem; }
+  .orr-main { order: 2; width: 100%; column-gap: clamp(.9em,3vw,2em); }
+  .orr-main a { min-height: 43px; }
+  .orr-mast .orr-brand { font-size: 1.13rem; }
+  .orr-mast .orr-brand svg { width: 28px; height: 25px; }
+}
+@media(max-width:500px) {
+  .orr-mast { font-size: clamp(12px,3.65vw,14px); column-gap: 0; }
+  .orr-main { justify-content: space-between; column-gap: .3rem; }
+  .orr-mast .orr-repo { font-size: .8rem; }
+  .orr-footer nav { gap: .25em .9em; }
+  .orr-footer strong { width: 100%; }
+}
+@media(prefers-color-scheme:dark) {
+  .orr-auto .orr-footer { color: #acbbcd; border-color: #35455a; }
+  .orr-auto .orr-footer a { color: #a6d3f5; }
+}
+@media print { .orr-mast, .orr-footer { display: none; } }</style>
 </head>
-<body>
+<body class="orr-auto">
+<header class="orr-mast">
+  <a class="orr-brand" href="../viewer/components.html" aria-label="Open Race Record gallery">
+    <svg width="34" height="30" viewBox="0 0 34 30" fill="currentColor" aria-hidden="true">
+      <path d="M8 3h8l-2 8H6zm14 8h8l-2 8h-8zM4 19h8l-2 8H2z"/>
+      <path fill="#ff6847" d="M24 3h8l-2 8h-8zM14 11h8l-2 8h-8zm4 8h8l-2 8h-8z"/>
+    </svg>
+    Open Race Record
+  </a>
+  <nav class="orr-main" aria-label="Open Race Record">
+    <a data-page="gallery" href="../viewer/components.html">Viewer gallery</a>
+    <a data-page="docs" href="../spec/guide.html">Documentation</a>
+    <a data-page="demo" aria-current="page" href="../demo/index.html">File viewer</a>
+  </nav>
+  <a class="orr-repo" aria-label="GitHub repository" href="https://github.com/robertgentel/open-race-record">GitHub
+    <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg>
+  </a>
+</header>
 <header class="controls">
-  <h1>Open Race Record</h1>
+  <h1>File viewer</h1>
   <div id="switch" role="group" aria-label="View" hidden>
     <button id="preview" aria-pressed="true" aria-controls="out">Preview</button>
     <button id="source" aria-pressed="false" aria-controls="json">JSON</button>
@@ -25,11 +140,31 @@
   <input id="pick" type="file" accept=".json,.zip,application/json,application/zip" hidden>
 </header>
 <main>
-  <p id="file" role="status">Drop a JSON file, meet ZIP or single-record history ZIP here. Your files stay in your browser.</p>
+  <p id="file" role="status">Drop a JSON file, meet ZIP, racer registry ZIP or single-record history ZIP here. Your files stay in your browser.</p>
   <div id="out"></div>
   <pre class="orr-json" id="json" tabindex="0" aria-label="Formatted JSON" hidden></pre>
+  <section class="samples" id="samples">
+    <h2>Explore an example</h2>
+    <div>
+      <a href="components.html#race">FPV team relay</a>
+      <a href="components.html#standings">Season standings</a>
+      <a href="components.html#profile">Racer profile</a>
+      <a href="components.html#bracket">Elimination bracket</a>
+    </div>
+  </section>
 </main>
-<script src="orr-view.js"></script>
+<footer class="orr-footer">
+  <div>Created by <a href="https://madlab.com/is/robertgentel">Robert Gentel</a> with support from <a href="https://madlab.com">MadLab</a>
+    <a class="orr-license" href="https://github.com/robertgentel/open-race-record/blob/main/LICENSE">Apache 2.0</a>
+  </div>
+  <nav aria-label="Related projects">
+    <strong>Related projects</strong>
+    <a href="https://robertgentel.github.io/csv-to-orr/">CSV to ORR</a>
+    <a href="https://madlab.github.io/RaceRank-Lab/">RaceRank Lab</a>
+    <a href="https://github.com/MadLab/RaceRank">RaceRank</a>
+  </nav>
+</footer>
+<script src="orr-components.js"></script>
 <script src="orr-history.js"></script>
 <script src="orr-file.js"></script>
 <script>
@@ -38,8 +173,10 @@
   const screenView = ORRFile.attach(out, get("json"), get("switch"));
   let request = 0;
   async function load(file, src) {
+    if (file && location.hash) history.replaceState(null, "", location.href.split("#")[0]);
     const current = ++request;
     screenView.clear();
+    get("samples").hidden = true;
     info.textContent = "Loading…";
     document.title = "Open Race Record · Viewer";
     try {
@@ -52,8 +189,8 @@
         const bundle = await ORRHistory.openArchive(await file.arrayBuffer());
         if (current !== request) return;
         info.textContent = file.name;
-        if (bundle.meet) return screenView.render(JSON.stringify(bundle.meet));
-        return await ORRHistory.showHistory(out, bundle, ORRView);
+        if (bundle.meet || bundle.registry) return screenView.render(JSON.stringify(bundle.meet ?? bundle.registry));
+        return await ORRHistory.showHistory(out, bundle, ORRFile.preview);
       }
       const text = await file.text();
       if (current !== request) return;
@@ -61,6 +198,7 @@
       info.textContent = file.name + " · ORR " + doc.orr;
     } catch (e) {
       if (current === request) {
+        get("samples").hidden = false;
         screenView.clear();
         info.textContent = "Could not read that file. " + e.message;
       }
@@ -78,6 +216,12 @@
   });
   const src = new URLSearchParams(location.search).get("src");
   if (src) load(null, src);
+</script>
+<script>
+  if (location.protocol === "file:") {
+    for (const link of document.querySelectorAll('a[href^="../spec/"]'))
+      link.href = "https://robertgentel.github.io/open-race-record/" + link.getAttribute("href").slice(3);
+  }
 </script>
 </body>
 </html>

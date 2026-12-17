@@ -9,7 +9,7 @@ A club has the order on the noticeboard and no lap data. Save this as
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "name": "Dock Sprint",
   "date": "2026-12-12",
   "published": true,
@@ -62,17 +62,76 @@ sessions/2.orr.json
 classifications/1.orr.json
 ```
 
-The manifest declares `orr` 0.6, `kind` collection, `layout` meet and the event ID
+The manifest uses the race’s `orr` version (0.6 or 0.7), `kind` collection, `layout` meet and the event ID
 as `id`. Each member of `files` gives a `path`, `kind` part, `section` and lowercase
 `sha256` of the exact bytes. The two required sections are the event header
 and participants. The header contains the full race's remaining properties including
 `orr` and `event`. Array sections hold arrays, even for one item.
 
 Sections are participants, classes, courses, sessions, progressions, brackets,
-classifications, protests, rulings, ratings and organizations. Only sessions can
-span multiple parts. Files use contiguous indices starting at 1 in manifest order.
-Load the header from `event.orr.json`. A section uses `section/index.orr.json`.
-Members are fragments and can reference other parts of the same race.
+classifications, protests, rulings, ratings and organizations. The event header
+is `event.orr.json`. Each array section uses `section/1.orr.json`. Sessions can
+span multiple parts, numbered consecutively from 1 in manifest order. Members
+are fragments and can reference other parts of the same race.
+
+By default, each session contains its heats inline. The manifest can omit
+`partition` or set it to `"session"`. Use `chunkSize` to group several sessions
+in a file. The default is one session per file.
+
+## One file per heat
+
+Use `{ partition: "heat" }` when a reader needs one heat or a timekeeper
+regularly corrects individual laps. A correction to a single lap changes the
+bytes of just that heat and the manifest, provided all other data stays the
+same. A change to an official order also changes the part holding that order.
+
+For example, a qualifying session with two heats and a final with one heat
+could have these files.
+
+```text
+collection.orr.json
+event.orr.json
+participants/1.orr.json
+sessions/1.orr.json
+sessions/1/heats/1.orr.json
+sessions/1/heats/2.orr.json
+sessions/2.orr.json
+sessions/2/heats/1.orr.json
+```
+
+The manifest declares `"partition": "heat"`. A session fragment replaces
+`heats` with the heat IDs in their original order. For example, the first
+session file could contain this array.
+
+```json
+[
+  {
+    "id": "q",
+    "kind": "qualifying",
+    "heat_ids": [
+      "q-r1h1",
+      "q-r1h2"
+    ]
+  }
+]
+```
+
+- Omit `heat_ids` if the source session omitted `heats`. Preserve an empty
+  `heats` array as `"heat_ids": []`. Inline heats and separate heat files
+  cannot be mixed. An assembled race always uses the normal session format.
+- Each heat file holds **one heat object**. Its manifest entry has the usual
+  `path`, `kind: "part"` and `sha256`, plus `section: "heats"`, `session`
+  (session ID) and `heat` (heat ID). The pair uniquely identifies the heat.
+  Different sessions may each have a heat called `h1`.
+- Use `sessions/N/heats/H.orr.json`. Count `N` from 1 across **all sessions**,
+  including those without heats, regardless of `chunkSize`. Count `H` from 1
+  within the session. IDs never form part of the path. Reordering sessions
+  or heats can change their paths.
+- List heat parts in session order, then heat order. Every ID in `heat_ids`
+  must match exactly one listed heat in the same order, with the same ID
+  inside the file. Missing, duplicate or unreferenced heats are errors.
+
+## Read a heat or assemble the race
 
 ```js
 import { read, splitMeet, openMeet, writeMeet } from "open-race-record/data";
@@ -80,22 +139,32 @@ import { readFile } from "node:fs/promises";
 
 const root = import.meta.resolve("open-race-record/package.json");
 const file = new URL("examples/drone-qualifying-double-elim.orr.json", root);
-const original = read(await readFile(file));
-const race = { ...original, orr: "0.6" };
-const files = await splitMeet(race);
+const race = read(await readFile(file));
+const files = await splitMeet(race, { partition: "heat" });
 const meet = await openMeet(path => files.get(path));
-const [firstSession] = await meet.part("sessions/1.orr.json");
-console.log(firstSession.id);
+const heat = await meet.heat("q", "q-r1h1");
+console.log(heat.name, heat.entries.length);
 const complete = await meet.assemble();
-const bytes = await writeMeet(complete, { chunkSize: 4 });
+const bytes = await writeMeet(complete, { partition: "heat", chunkSize: 4 });
 ```
 
-The example makes a 0.6 copy of a bundled 0.5 race. It leaves the original file untouched.
-With a 0.6 file of your own, use the result of `read` directly.
+`meet.heat(sessionId, heatId)` works in both layouts. With separate heats,
+the loader reads just the manifest and the requested heat. With inline heats
+it searches the session files. An unknown pair rejects the request.
+`meet.part(path)` returns a copy of the stored fragment, so a session file
+can contain `heat_ids`. Call `meet.assemble()` for the complete record.
+
+For incremental storage, split the corrected record with the same options
+and compare the two manifests by path and digest. Store changed parts first,
+then switch to the new manifest together. Keep prior versions of parts needed
+by older manifests. The library returns bytes to the caller. It does not
+write to disk or synchronize them. Use a ZIP to transfer the whole meet.
 
 Pass a map of file bytes, a loader returning bytes, or ZIP bytes to `openMeet`.
 A loader reads just the manifest and requested parts. ZIP input expands in memory.
-Both forms limit the collection to 4,096 files and 64 MiB expanded. The loader
+All forms limit the collection to 4,096 files including the manifest and 64 MiB
+expanded. If the heat count would exceed the file limit, keep heats inline.
+The loader
 verifies each part before returning a copy. Assembly validates the complete race,
 including references across files. The offline viewer checks parts and displays the
 assembled record. Use the library for full validation. Checksums detect changes

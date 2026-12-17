@@ -1,14 +1,20 @@
 // Build a single offline page from the same viewer and files used in the tests.
+require("./build-components.js");
+require("./build-gallery.js");
 const fs = require("node:fs");
 const path = require("node:path");
 const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
-const template = read("tools/demo.html.in");
+const shell = require("./viewer-shell");
+const template = shell(read("tools/demo.html.in"),"demo");
+const viewer = shell(read("tools/viewer.html.in"),"demo");
 const examples = [];
 for (const [, src] of template.matchAll(/<option value="([^"]+)"/g)) {
   const text = read("demo/" + src);
   const doc = JSON.parse(text);
-  if (!doc.event && !doc.results && !["season","rules","catalogue"].includes(doc.kind)) throw Error("Expected a race, season, catalogue or rules file: " + src);
+  if (!doc.event && !doc.results && !["season","rules","catalogue","leaderboard","profile"].includes(doc.kind)) {
+    throw Error("Expected a race, season, leaderboard, profile, catalogue or rules file: " + src);
+  }
   examples.push(`<script type="application/json" data-example="${src}">${text.replaceAll("<", "\\u003c")}</script>`);
 }
 // Package the same modules for offline viewing, without a runtime CDN.
@@ -22,6 +28,7 @@ const ORRHistory = (function(){
   function require(name) {
     if (name==="fflate") return zipLib;
     if (name==="./zip.js") return zip;
+    if (name==="./parts.js") return parts;
     if (name==="./records.js") {
       const parse=${require("../lib/records.js").parse.toString()};
       return {parse,read:parse,write:JSON.stringify};
@@ -31,12 +38,21 @@ const ORRHistory = (function(){
   const zip=${wrap("lib/zip.js")};
   const {reverse,readHistory}=${wrap("lib/history.js")};
   ${read("tools/history-browser.js")}
+  const parts=${wrap("lib/parts.js")};
+  const {openRegistry}=${wrap("lib/registry.js")};
+  const {racerChecks}=${wrap("lib/racers.js")};
   const {openMeet}=${wrap("lib/meet.js")};
   async function openArchive(bytes) {
     const files=zip.unpack(bytes);
     const raw=files.get(zip.manifestPath);
     if (!raw) throw Error("Missing collection manifest");
-    if (JSON.parse(new TextDecoder().decode(raw)).layout==="meet") {
+    const {layout}=require("./records.js").parse(raw);
+    if (layout==="registry") {
+      const registry=await (await openRegistry(files)).assemble();
+      racerChecks(registry, (_,reason) => { throw Error(reason); });
+      return {registry};
+    }
+    if (layout==="meet") {
       return {meet:await (await openMeet(files)).assemble()};
     }
     return readHistory(bytes);
@@ -45,15 +61,17 @@ const ORRHistory = (function(){
 })();
 `;
 const html = template
-  .replace("/* viewer styles */", () => read("viewer/orr-view.css"))
+  .replace("/* viewer styles */", () => read("viewer/orr.css"))
   .replace("/* file controls */", () => read("viewer/orr-file.js").replace(/<\/script/gi, "<\\/script"))
-  .replace("/* viewer code */", () => read("viewer/orr-view.js").replace(/<\/script/gi, "<\\/script"))
+  .replace("/* viewer code */", () => read("viewer/orr-components.js").replace(/<\/script/gi, "<\\/script"))
   .replace("/* history code */", () => historyViewer.replace(/<\/script/gi, "<\\/script"))
   .replace("<!-- embedded examples -->", () => examples.join("\n"));
 if (process.argv.includes("--check")) {
+  if (viewer !== read("viewer/viewer.html")) throw Error("Refresh the file viewer with npm run demo");
   if (historyViewer !== read("viewer/orr-history.js")) throw Error("Refresh the history viewer with npm run demo");
   if (html !== read("demo/index.html")) throw Error("Refresh the demo with npm run demo");
 } else {
+  fs.writeFileSync(path.join(root, "viewer/viewer.html"), viewer);
   fs.writeFileSync(path.join(root, "viewer/orr-history.js"), historyViewer);
   fs.writeFileSync(path.join(root, "demo/index.html"), html);
 }

@@ -121,8 +121,22 @@ test("Pages navigation and interactive examples point to local build inputs", ()
   const links = [...layout.matchAll(/'\/([^']*)' \| relative_url/g)].map(m => m[1]);
   assert.ok(links.includes("spec/orr.html"));
   const repo = "https://github.com/robertgentel/open-race-record";
-  const nav = layout.match(/<nav aria-label="Documentation">([\s\S]*?)<\/nav>/);
-  assert.ok(nav?.[1].includes(`href="${repo}">GitHub repository</a>`));
+  const nav = fs.readFileSync("_includes/project-nav.html","utf8");
+  const footer = fs.readFileSync("_includes/project-footer.html","utf8");
+  assert.match(layout,/include project-nav.html/);
+  assert.match(layout,/include project-footer.html/);
+  assert.ok(nav.includes(`aria-label="GitHub repository" href="${repo}"`));
+  for (const [,path] of nav.matchAll(/href="\.\.\/([^"]+)"/g)) links.push(path);
+  assert.ok(nav.includes('href="../viewer/components.html"'));
+  assert.ok(nav.includes('href="../spec/guide.html"'));
+  for (const name of ["viewer/components.html","demo/index.html","viewer/viewer.html"]) {
+    const html = fs.readFileSync(name,"utf8");
+    assert.ok(html.includes('href="../spec/guide.html"'),name);
+    assert.ok(html.includes('href="../viewer/components.html"'),name);
+    assert.ok(html.includes(footer.trim()),name);
+    assert.ok(!/<!-- project (?:navigation|footer) -->/.test(html),name);
+  }
+  const gallery = fs.readFileSync("tools/gallery.html.in","utf8");
   assert.ok(fs.readFileSync("README.md","utf8").includes(`[GitHub repository](${repo})`));
   for (const file of ["README.md","viewer/README.md", ...fs.readdirSync("spec").map(name => "spec/"+name)]) {
     const text = fs.readFileSync(file,"utf8");
@@ -136,6 +150,8 @@ test("Pages navigation and interactive examples point to local build inputs", ()
     const file = target === "" ? "README.md" : target.endsWith("/") ? target+"index.html" :
       target.replace(/^spec\/(.+)\.html$/, "spec/$1.md");
     assert.ok(fs.existsSync(file), link);
+    if (target === "viewer/components.html" && url.hash)
+      assert.ok(gallery.includes('id: "' + url.hash.slice(1) + '"'),link);
     if (url.searchParams.has("src")) {
       const src = url.searchParams.get("src");
       assert.ok(demo.includes('value="' + src + '"'), link);

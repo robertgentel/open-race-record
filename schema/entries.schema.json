@@ -14,7 +14,8 @@
     "orr": {
       "enum": [
         "0.5",
-        "0.6"
+        "0.6",
+        "0.7"
       ]
     },
     "kind": {
@@ -173,6 +174,9 @@
         },
         "class": {
           "$ref": "#/$defs/id"
+        },
+        "divisions": {
+          "$ref": "race.schema.json#/$defs/divisions"
         },
         "note": {
           "$ref": "#/$defs/note"

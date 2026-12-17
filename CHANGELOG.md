@@ -2,6 +2,60 @@
 
 Open Race Record versions, newest first.
 
+## 0.7.0
+
+- Use `"orr": "0.7"` for new records. To update an existing race, [migrate a copy](spec/migration.md)
+  and validate it before saving a revision. The original record and its history stay intact.
+
+- [Split a racer registry](spec/orr.md#partitioned-racer-registries) into files by
+  ID or in stable groups. [Look up one racer](spec/javascript.md#read-one-racer),
+  verify the full registry or open its ZIP in the viewer.
+
+- Store [one file per heat](spec/meet.md#one-file-per-heat) in a meet directory or ZIP.
+  Read a single heat by session and heat ID, or assemble the complete race.
+
+- Embed [Web Components](viewer/README.md#web-components) for race views, leaderboards,
+  profiles and charts. Render them as static HTML or set a record in the browser.
+  Try the [viewer gallery](viewer/components.html) and [customize the theme](viewer/README.md#customize-the-design).
+
+- Share [standalone leaderboards](spec/leaderboards.md) or use the same entries
+  on a season and its series. Track round scores, drops, adjustments and movement.
+  The viewer supports search, column sorting, historical snapshots and racer summaries.
+
+- Share a [standalone racer or team profile](spec/profiles.md) with recorded results,
+  ratings and awards grouped by competition context. Open it in the viewer or embed it on a site.
+
+- [Embed an overview, class, division, heat or individual result](viewer/README.md#choose-a-race-view).
+  Use `renderTable` for custom columns and profile links. The standalone viewer
+  handles race navigation. Embedded views leave the page URL alone.
+
+- Use [divisions](spec/orr.md#divisions) for groups within a class. Racers can enter
+  different divisions in different classes. Keep shared heats, separate finals,
+  overall results and division titles in one record.
+
+- Read [Top Qualifier (TQ)](spec/orr.md#top-qualifier-tq) and official qualifying positions
+  by class and contest, including partial tables and shared first places.
+
+- Double elimination uses **Winners bracket** and **Elimination bracket** by default.
+  [Custom labels](spec/orr.md#brackets) let organizers use their own terms.
+
+- Record the seed order and [draw settings](spec/formats.md#record-a-draw) for elimination, mains, last chance,
+  multi-stage, round-robin, seeded heats, relay and team endurance sessions.
+
+- Start a session from a [standard or club format](spec/formats.md). Each race keeps its own copy of the settings.
+- Describe repeated finals with [explicit stopping rules and tie-breaks](spec/competition.md#repeated-heats-v1).
+  The viewer shows the rule and any recorded opening decision alongside the heats.
+
+- Use organizer-defined classes for all races. Remove the `sim` fields and the `virtual` course
+  environment from current records. [Upgrading an older race](spec/migration.md) preserves those
+  details in an extension.
+- Show the class name in the race header when the organizer names a single class.
+- Open a multi-class race on every class and division's final standings. Link directly to
+  a class, a division or a heat. A single class shows its full race on one page.
+- Search one public racer directory by name, class or division. Show matching qualifying,
+  speed and starting positions in the final results and show scoped decisions with the
+  applicable result or heat.
+
 ## 0.6.0
 
 - Record one finish board without managing local IDs. Read it through the same API as a full race.

@@ -39,7 +39,8 @@
         "draw-v1",
         "team-places-v1",
         "category-final-v1",
-        "timed-run-v1"
+        "timed-run-v1",
+        "repeated-heats-v1"
       ]
     }
   },
@@ -170,6 +171,143 @@
         }
       },
       "additionalProperties": false
+    },
+    "repeatedHeats": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "until",
+            "rank"
+          ],
+          "properties": {
+            "profile": {
+              "const": "repeated-heats-v1"
+            },
+            "rank": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "wins",
+                  "position-sum",
+                  "last"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "until": {
+              "type": "object",
+              "required": [
+                "wins"
+              ],
+              "properties": {
+                "wins": {
+                  "$ref": "#/$defs/pos"
+                }
+              },
+              "additionalProperties": false
+            },
+            "max_heats": {
+              "$ref": "#/$defs/pos"
+            },
+            "opening_win": {
+              "type": "boolean"
+            }
+          },
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "opening_win"
+            ],
+            "properties": {
+              "opening_win": {
+                "const": true
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "until": {
+                "properties": {
+                  "wins": {
+                    "minimum": 2
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": [
+            "count",
+            "rank"
+          ],
+          "properties": {
+            "profile": {
+              "const": "repeated-heats-v1"
+            },
+            "rank": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "wins",
+                  "position-sum",
+                  "last"
+                ]
+              },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "count": {
+              "$ref": "#/$defs/pos"
+            },
+            "best": {
+              "$ref": "#/$defs/pos"
+            }
+          },
+          "additionalProperties": false,
+          "if": {
+            "required": [
+              "best"
+            ]
+          },
+          "then": {
+            "properties": {
+              "rank": {
+                "contains": {
+                  "const": "position-sum"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "openingEligibility": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "participant",
+            "reason"
+          ],
+          "properties": {
+            "participant": {
+              "$ref": "#/$defs/id"
+            },
+            "reason": {
+              "type": "string",
+              "pattern": "\\S"
+            }
+          },
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
     }
   },
   "allOf": [
@@ -4009,6 +4147,159 @@
                     }
                   },
                   "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "repeated-heats-v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "$ref": "#/$defs/repeatedHeats",
+            "not": {
+              "required": [
+                "profile"
+              ]
+            }
+          },
+          "tests": {
+            "type": "array",
+            "items": {
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "legs"
+                  ],
+                  "properties": {
+                    "legs": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "order"
+                        ],
+                        "properties": {
+                          "id": {
+                            "$ref": "#/$defs/id"
+                          },
+                          "order": {
+                            "type": "array",
+                            "items": {
+                              "$ref": "#/$defs/id"
+                            },
+                            "minItems": 2,
+                            "uniqueItems": true
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "minItems": 1
+                    },
+                    "eligible": {
+                      "$ref": "#/$defs/openingEligibility"
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "expected": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "counted",
+                        "uncounted",
+                        "standings"
+                      ],
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "complete"
+                          ]
+                        },
+                        "counted": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/id"
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        },
+                        "uncounted": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/id"
+                          },
+                          "minItems": 0,
+                          "uniqueItems": true
+                        },
+                        "standings": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "participant",
+                              "position"
+                            ],
+                            "properties": {
+                              "participant": {
+                                "$ref": "#/$defs/id"
+                              },
+                              "position": {
+                                "$ref": "#/$defs/pos"
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "minItems": 2
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "status",
+                        "counted",
+                        "uncounted",
+                        "standings"
+                      ],
+                      "properties": {
+                        "status": {
+                          "enum": [
+                            "pending"
+                          ]
+                        },
+                        "counted": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/$defs/id"
+                          },
+                          "minItems": 1,
+                          "uniqueItems": true
+                        },
+                        "uncounted": {
+                          "const": []
+                        },
+                        "standings": {
+                          "const": []
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
                 }
               }
             }

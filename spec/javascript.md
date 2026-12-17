@@ -1,6 +1,6 @@
 # Using ORR in JavaScript
 
-[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to 0.6](migration.md)
+[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to 0.7](migration.md)
 
 Use Node.js 22.12 or newer. The examples use ES modules. CommonJS users can load the
 same functions with `require("open-race-record")`. Each example runs in its own `.mjs` file.
@@ -8,26 +8,85 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 
 | Task | Functions |
 |---|---|
+| Embed results, standings and profiles | [Web Components](../viewer/README.md#web-components) · [Live examples](https://robertgentel.github.io/open-race-record/viewer/components.html) |
 | Create a standalone results page | [renderHTML and the viewer stylesheet](#build-a-results-page) |
+| Show a points table, ratings or one racer’s history | [Leaderboard components](../viewer/README.md#leaderboards) |
+| Publish or embed a racer or team profile | [renderProfile, renderProfileSection, profileModel](#build-a-racer-profile) |
 | Check a record, expand a finish board or upgrade it | [read, write, normalize, validate, upgrade](#records-and-extensions) |
-| Load a single session or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
+| Load one heat or session, or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
+| Look up a racer by ID or share a registry | [splitRegistry, openRegistry, writeRegistry](#read-one-racer) |
 | Check a batch or save a record | [inspect, checkFiles, writeFile](#check-files) |
+| Start a session from a standard or custom format | [formatPresets, sessionFromFormat](#session-formats) |
+| Find qualifying positions and Top Qualifier (TQ) | [officialQualifying](#official-qualifying) |
 | Verify which rules apply | [ruleReference, resolveRules, validateRuleInput](#reusable-competition-rules) |
 | Correct a race or inspect an earlier version | [startHistory, appendRevision, atRevision, undoRevision](#optional-revision-history) |
 | Exchange a season and its races | [readSeason, writeSeason](#season-zips) |
 
 For a browser app, import the lightweight viewer from `open-race-record/viewer` and its
-stylesheet from `open-race-record/viewer/orr-view.css`. See the [viewer guide](../viewer/README.md)
-for plain script tags, rendering options and class tabs.
+stylesheet from `open-race-record/viewer/orr.css`. See the [viewer guide](../viewer/README.md)
+for plain script tags, scoped race views and custom tables.
+
+## Official qualifying
+
+`officialQualifying(race)` returns one summary per current published qualifying order for
+participants, including teams. A race with no such order returns an empty array.
+
+```js
+import {readFileSync} from "node:fs";
+import {read, officialQualifying} from "open-race-record/data";
+
+const race = read(readFileSync("node_modules/open-race-record/examples/fpv-team-relay.orr.json"));
+for (const result of officialQualifying(race)) {
+  console.log(result.classification, result.topQualifiers); // qualifying [ 't1' ]
+}
+```
+
+Each summary identifies its `classification`, `class` and `field`. A sole declared class
+applies when omitted. Missing class and field values are `null`. A division-specific
+order also returns `division`. An overall order omits it. Each division can have its own
+Top Qualifier even when the heats are shared. For `status: "recorded"`, `positions`
+contains the confirmed participant IDs and places in source order. `topQualifiers` contains
+the IDs at first place and can be empty. A partial order never fills in missing places.
+
+An `ambiguous` summary has competing orders. An `invalid` summary has repeated or mismatched
+entrants. An `unavailable` summary has no usable positions or the table’s evidence says the
+results were lost, missing, inapplicable or reconstructed. All three return empty lists.
+The [TQ rule](orr.md#top-qualifier-tq) uses only the organizer’s qualifying positions.
+
+## Session formats
+
+`formatPresets()` returns fresh copies of the [standard session formats](formats.md).
+`sessionFromFormat(preset, id)` returns a checked session with a local ID. Change its settings before
+adding it to the race. The template tells readers where the settings came from.
+
+```js
+import {formatPresets, sessionFromFormat, write} from "open-race-record/data";
+
+const ace = formatPresets().find(row => row.id === "chase-the-ace");
+const final = sessionFromFormat(ace, "f");
+final.rules.repeat.max_heats = 5;
+final.rules.repeat.rank = ["position-sum", "last"];
+
+const race = {orr:"0.7", event:{id:"summer"}, participants:[], sessions:[final]};
+console.log(write(race));
+```
+
+For a [draw](formats.md#record-a-draw), assign `session.seeds` from the starting field after creating a session. Keep that list with the race.
+
+For reuse, pass an object with a `name` and a `session` containing the portable settings.
+For example, `sessionFromFormat({name:"Friday final", session:{kind:final.kind, format:final.format,
+rules:final.rules}}, "f2")` makes a new copy. Choose an ID that is unique in the destination race.
 
 ## Records and extensions
 
 Use `open-race-record/data` for the data library alone. The main entry also loads the viewer.
 `normalize(doc)` validates a parsed object and expands a compact finish board. The returned
 object can share the input when it already has the full shape. Treat it as read-only.
-See [meet files](meet.md) for lazy loading, assembly and ZIP export.
+Use [meet files](meet.md) for lazy loading, assembly and ZIP export. For direct heat access,
+pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
+[`meet.heat(sessionId, heatId)`](meet.md#read-a-heat-or-assemble-the-race) on an opened meet.
 
-- `validate(doc)` returns `{valid, errors}` for a parsed ORR race, season, catalogue, racers, rules, interpretation or private entries
+- `validate(doc)` returns `{valid, errors}` for a parsed ORR race, season, leaderboard, profile, catalogue, racers, rules, interpretation or private entries
   document. Errors are strings. A missing kind means race. Keep entries files private.
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
@@ -41,7 +100,49 @@ See [meet files](meet.md) for lazy loading, assembly and ZIP export.
   returns the canonical name, value type and applicable lap count and aggregation.
   Unknown measures raise an error. Suggestions never change a record.
 - The schema files are available under `open-race-record/schema/` as `finish.schema.json` (compact board), `race.schema.json` (full race),
-  `racers.schema.json`, `catalogue.schema.json`, `evidence.schema.json`, `season.schema.json`, `entries.schema.json`, `interpretation.schema.json`, `rules.schema.json`, `competition.schema.json` and the measure list `measures.json`.
+  `leaderboard.schema.json`, `profile.schema.json`, `racers.schema.json`, `catalogue.schema.json`, `evidence.schema.json`, `season.schema.json`, `entries.schema.json`, `interpretation.schema.json`, `rules.schema.json`, `competition.schema.json` and the measure list `measures.json`.
+
+## Read one racer
+
+`splitRegistry` takes a complete ORR 0.7 [racers record](orr.md#racers-files) and
+returns a `Map` of relative paths to `Uint8Array` values. Open that map directly,
+provide a loader for a directory, or use `writeRegistry` to share a ZIP.
+
+```js
+import { splitRegistry, openRegistry, writeRegistry } from "open-race-record/data";
+
+const record = {
+  orr: "0.7",
+  kind: "racers",
+  racers: [
+    { id: "club:1", callsigns: [{ callsign: "Kite" }] },
+    { id: "club:2", callsigns: [{ callsign: "Finch" }] }
+  ]
+};
+const files = await splitRegistry(record);
+const registry = await openRegistry(path => files.get(path));
+const racer = await registry.racer("club:2");
+console.log(racer.callsigns[0].callsign); // Finch
+
+const bytes = await writeRegistry(record, { partition: "bucket" });
+const copy = await openRegistry(bytes);
+console.log((await copy.assemble()).racers.length); // 2
+```
+
+A loader returns bytes or a promise for bytes. Opening reads only the manifest.
+`racer(id)` reads one part and returns the exact stored racer. It rejects unknown
+IDs, including aliases that appear only in `merges`. Use `assemble()` for the complete
+record and its identity decisions. `part(path)` reads any listed part. Successful
+reads are cached and results are independent copies. Open a new reader for each
+manifest revision. A ZIP is unpacked in memory when opened.
+
+By default, up to 256 racers get one file each. Larger registries use at most 256
+[stable buckets](orr.md#partitioned-racer-registries). Pass `{partition:"bucket"}`
+from the start if you expect to cross that threshold and want paths to stay stable.
+Use `{partition:"racer"}` to keep one file per racer within the 4,096-file limit,
+which includes the manifest, header and optional arrays. The library allows up to
+64 MiB of expanded data. Compare the `sha256` values in consecutive manifests to
+find the parts to transfer. Splitting still checks the entire source record.
 
 ## Build a results page
 
@@ -55,7 +156,7 @@ import { read, write, renderHTML } from "open-race-record";
 
 const root = import.meta.resolve("open-race-record/package.json");
 const race = read(await readFile(new URL("examples/valley-open.orr.json", root)));
-const css = await readFile(new URL("viewer/orr-view.css", root), "utf8");
+const css = await readFile(new URL("viewer/orr.css", root), "utf8");
 const page = `<!doctype html>
 <html lang="en">
 <meta charset="utf-8">
@@ -70,8 +171,33 @@ await writeFile("copy.orr.json", write(race));
 ```
 
 To use your own race, replace `new URL("examples/valley-open.orr.json", root)` with
-`"my-race.orr.json"`. For interactive class tabs and expandable heats,
-see [embedding the viewer](../viewer/README.md#embed-a-race).
+`"my-race.orr.json"`. For just one finish, class, division or heat, [choose a race view](../viewer/README.md#choose-a-race-view).
+To add columns and profile links to rows your site has already selected,
+[render a single table](../viewer/README.md#render-a-single-table).
+
+## Build a racer profile
+
+Read a [profile file](profiles.md) with the data library. Render the full profile or
+just the section your site needs. Use `profileModel` if your application draws its
+own interface.
+
+```js
+import {readFile} from "node:fs/promises";
+import {read} from "open-race-record/data";
+import {profileModel, renderProfile, renderProfileSection} from "open-race-record/viewer";
+
+const root = import.meta.resolve("open-race-record/package.json");
+const profile = read(await readFile(new URL("examples/riverside.profile.orr.json", root)));
+const page = renderProfile(profile, {interactive: false});
+const results = renderProfileSection(profile, "results");
+const model = profileModel(profile);
+```
+
+`renderHTML(profile)` also renders the full profile. Pass `contextId` to select an
+exact context for any of these profile functions. A single section or model uses
+the root data by default, or the first context if the root has no sections.
+The [viewer guide](../viewer/README.md#racer-profiles) covers the browser scripts,
+section order and rating selectors.
 
 ## Check files
 
@@ -134,7 +260,7 @@ import { read, ruleReference, resolveRules, writeSeason } from "open-race-record
 const root = import.meta.resolve("open-race-record/package.json");
 const rule = read(await readFile(new URL("examples/hillside.rules.orr.json", root)));
 const season = {
-  orr: "0.6", kind: "season", calendar: {id: "cup", name: "Cup"},
+  orr: "0.7", kind: "season", calendar: {id: "cup", name: "Cup"},
   season: {id: "2026"}, rounds: [], "rule_ref": await ruleReference(rule)
 };
 const [{path, rule: edition}] = await resolveRules([season], [rule]);
@@ -232,7 +358,7 @@ round with a known gap, keep the event ID and explain why the file is absent.
 import { readSeason, writeSeason } from "open-race-record";
 
 const season = {
-  orr: "0.6",
+  orr: "0.7",
   kind: "season",
   calendar: { id: "club", name: "Club Series" },
   season: { id: "spring" },

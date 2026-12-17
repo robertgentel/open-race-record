@@ -1,6 +1,6 @@
 # Competition profiles
 
-ORR 0.6 · [Rules files and stages](rules.md) · [Input and result schemas](../schema/competition.schema.json)
+ORR 0.7 · [Rules files and stages](rules.md) · [Input and result schemas](../schema/competition.schema.json)
 
 A rule edition answers one question. In a two-track series, first calculate each track's board independently.
 Then merge places. A club using one track can stop after the first board. If it changes formats next year,
@@ -18,7 +18,7 @@ For example, a track time, a position on a combined board and an invitation are 
 | Combine tracks or issue invitations | [Layout board](#layout-board-v1), [rank merge](#rank-merge-v1), [attendance](#attendance-points-v1), [invitations](#invitation-v1) |
 | Build or resolve a bracket | [Draw](#draw-v1), [double elimination](#double-elimination-16-v1), [match series](#match-series-v1) |
 | Decide a heat, final or class | [Heat order](#heat-order-v1), [race clock](#race-clock-v1), [category final](#category-final-v1), [final series](#final-series-v1) |
-| Combine multiple races or legs | [Round sum](#round-sum-v1), [wins](#win-series-v1), [carried win](#carried-win-v1), [leg points](#leg-points-v1), [round points](#round-points-v1), [group points](#group-points-v1) |
+| Combine multiple races or legs | [Repeated heats](#repeated-heats-v1), [round sum](#round-sum-v1), [wins](#win-series-v1), [carried win](#carried-win-v1), [leg points](#leg-points-v1), [round points](#round-points-v1), [group points](#group-points-v1) |
 | Score teams | [Team average](#team-average-v1), [team places](#team-places-v1) |
 | Award points and decide a season | [Fixed points](rules.md#season-points-v1), [field points](#field-points-v1), [cup awards](#cup-awards-v1), [cup standings](#cup-standings-v1) |
 
@@ -33,7 +33,7 @@ Use the [rules file](rules.md) for authorship, source status, settings and tests
 [fixed points](rules.md#season-points-v1) and [timed qualifying attempts](rules.md#qualifying-attempts-v1).
 Each link below opens a complete fictional edition with inputs and expected answers.
 
-- Select the event, class, tier, course, current heats and revisions explicitly. Only combine compatible evidence.
+- Select the event, class, division, course, current heats and revisions explicitly. Only combine compatible evidence.
   Record which result or ruling supplied each input. A rerun choice can differ per participant. Keep both runs and
   document exclusions. Use neither arrival order nor the faster time to decide which attempt stands.
 - An ID is local to its collection. Use distinct IDs for events, rounds, runs, calls, legs, boards and entrants.
@@ -172,6 +172,71 @@ shared rounds each won on weighted points. Finally compare discarded scores high
 values as zero. Preserve remaining ties.
 
 ## Finals
+
+### repeated-heats-v1
+
+[Worked final](../examples/rules/repeated-heats.rules.orr.json). Use this profile when the same field races
+several times and each heat already has a confirmed finish order. Resolve voids and replacements first.
+Supply at least one leg in `input.legs`, in running order. Each leg has a distinct heat `id` and an `order`
+listing every participant once from first to last. Require the same two or more participants throughout,
+including any extra legs after the decision.
+
+Choose one stopping rule. All counts are positive integers.
+
+- With `until.wins`, the first participant to reach that many wins takes first place. An optional
+  `max_heats` must be at least the win target. If nobody reaches the target by that limit, rank everyone.
+  A win that reaches the target on the last permitted heat still decides first place.
+- With `count`, run exactly that many heats and rank everyone. The optional `best` applies only to
+  `position-sum` and cannot exceed `count`.
+
+With a target of at least two wins, `opening_win` may be true. In that case supply `input.eligible` as
+either a participant in the field with a nonblank `reason` or `null` confirming nobody qualifies.
+If that participant wins the first counted heat, they win the contest immediately. An opening loss
+ends the privilege. Omit `eligible` when `opening_win` is false or absent.
+
+For every place still to decide, compare the nonempty `rank` list in order, using each criterion at
+most once. Apply the next criterion only within ties.
+
+| Criterion | Better result |
+|---|---|
+| `wins` | More counted heat wins |
+| `position-sum` | Lower sum of counted places. With `best`, sum that many lowest places per participant. |
+| `last` | Lower place in the last counted heat, even when that place falls outside `best` |
+
+Keep unresolved ties as shared places. A tie for second consumes places 2 and 3 if two racers share it.
+Return `counted` heat IDs through the decision and `uncounted` IDs for all later legs, each in input order.
+With `status` set to `complete`, return `standings` as one `participant` and `position` per racer.
+If the supplied legs end before a decision, return `pending`, count all supplied legs and leave
+`uncounted` and `standings` empty.
+
+A main, final or bracket-round session can declare this profile inline instead of using a `rule_ref`.
+Put the profile name and parameters together in `session.rules.repeat`. For example, this final counts
+the two best places out of three heats, breaking ties with the last finish.
+
+```json
+{
+  "id": "f",
+  "kind": "final",
+  "rules": {
+    "repeat": {
+      "profile": "repeated-heats-v1",
+      "count": 3,
+      "best": 2,
+      "rank": [
+        "position-sum",
+        "last"
+      ]
+    }
+  }
+}
+```
+
+Only an inline rule with `opening_win` true can use `session.opening_eligibility` to supply `input.eligible`.
+Use `null` or an object with the race participant ID in `participant` and the decision in `reason`.
+If the decision is missing, preserve the session and wait for evidence before calculating.
+When a race ID contains whitespace, map it to a distinct token in the calculation input.
+Map the eligibility decision the same way and use the original IDs when recording the result.
+Existing descriptive repeats and free-text `rules.rank` lists never select this profile.
 
 ### round-sum-v1
 

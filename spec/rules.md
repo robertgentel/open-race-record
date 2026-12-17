@@ -1,6 +1,6 @@
 # Reusable competition rules
 
-Open Race Record 0.6 · [Main specification](orr.md) · [Schema](../schema/rules.schema.json)
+Open Race Record 0.7 · [Main specification](orr.md) · [Schema](../schema/rules.schema.json)
 
 A club can publish one points table for a whole series. Each season supplies its own calendar and round weights.
 A qualifying rule can be shared by several sessions. The sessions supply the attempts and timing evidence.
@@ -82,7 +82,7 @@ All fields above are required. The three versions have independent meanings.
 
 | Field | Meaning |
 |---|---|
-| `orr` | File format version. New files use `"0.6"`. The worked edition above retains its original `"0.5"` marker. |
+| `orr` | File format version. New files use `"0.7"`. The worked edition above retains its original `"0.5"` marker. |
 | `id` and `version` | A stable family ID and an exact edition chosen by its author. Both are case-sensitive strings without whitespace. Compare by equality only. |
 | `profile` | The calculation and its input and output contracts, including the version of those contracts. |
 | `name` | Human-readable title. |
@@ -128,7 +128,7 @@ The table gives the allowed standard profile families. Each currently ends in `-
 | Season root | Each class scored independently | season-points, field-points, attendance-points, cup-standings |
 | [Series within a season](seasons.md#series-within-the-season) | Only that series and its selected rounds | Same as season root |
 | Race qualifying session | That session | qualifying-attempts, lap-window, qualifying-cut, round-points |
-| Race main, final or bracket-round session | That session | round-sum, win-series, carried-win, leg-points, double-elimination-16, heat-order, final-series, round-points, group-points, race-clock, team-average, team-places |
+| Race main, final or bracket-round session | That session | [repeated-heats](competition.md#repeated-heats-v1), round-sum, win-series, carried-win, leg-points, double-elimination-16, heat-order, final-series, round-points, group-points, race-clock, team-average, team-places |
 | Interpretation standings order | That order | Same as season root |
 | Interpretation qualifying or speed order | That order | Same as a qualifying session, plus layout-board and rank-merge |
 | Interpretation finish order | That order | Same as a final session |

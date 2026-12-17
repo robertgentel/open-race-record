@@ -7,23 +7,31 @@
 <style>/* viewer styles */</style>
 <style>
   *{box-sizing:border-box}
-  body{margin:0 auto;max-width:1140px;padding:0 clamp(16px,4vw,42px);font:16px/1.5 system-ui,sans-serif;color:#182434}
+  :root{color-scheme:light dark}
+  body{margin:0 auto;max-width:1280px;padding:0 clamp(16px,4vw,42px);font:16px/1.5 system-ui,sans-serif;color:#182434}
   a{color:#145981;text-underline-offset:.18em}
   a:hover{text-decoration-thickness:2px}
-  .mast,.tools,.bar,nav,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:1em}
-  .mast{justify-content:space-between;padding:1.6em 0}
-  h1{margin:0;font-size:1.28em;letter-spacing:-.04em;display:flex;align-items:center;gap:.6em}
-  h1::before{content:"";background:repeating-conic-gradient(#bb4028 0 25%,transparent 0 50%) 0 0/14px 14px;width:28px;height:21px;transform:skewX(-12deg)}
-  nav,.bar,footer{font-size:.9em}
-  .tools{background:#f0f4f7;border-radius:10px;padding:1em 1.2em}
-  label{font-weight:650;font-size:.94em}
-  button,select{cursor:pointer;font:inherit;padding:.55em .85em;border-radius:6px;border:1px solid #b8c4ce;color:inherit;background:white;max-width:100%}
-  select{flex:1;min-width:0}
-  button:hover,select:hover{border-color:#254b66}
+  .tools,.bar,.switch{display:flex;align-items:center;flex-wrap:wrap;gap:1em}
+  .bar{font-size:.9em}
+  .file-title{display:flex;align-items:center;justify-content:space-between;gap:.5rem 1rem;flex-wrap:wrap;margin:1.55rem 0 1.1rem}
+  .file-title h1{margin:0;font-size:clamp(1.55rem,3vw,2.1rem);line-height:1.16;letter-spacing:-.045em}
+  .file-title a{font-weight:600;font-size:.93rem}
+  .tools{background:#f0f4f7;border:1px solid #dce3ea;border-radius:10px;padding:1em 1.2em}
+  .bar a{font-weight:600}
+  #learn{border-inline-start:3px solid #dd5634;padding-inline-start:.85em}
+  @media(max-width:500px){
+    .file-title{margin:1rem 0}
+    .file-title a{font-size:.82rem}
+    .tools label{font-size:.85em}
+  }
+  .tools label{font-weight:650;font-size:.94em}
+  .tools :is(button,select),.switch button{cursor:pointer;font:inherit;padding:.55em .85em;border-radius:6px;border:1px solid #b8c4ce;color:inherit;background:white;max-width:100%}
+  .tools select{flex:1;min-width:0}
+  .tools button:hover,.switch button:hover,.tools select:hover{border-color:#254b66}
   :focus-visible{outline:3px solid #2387bb;outline-offset:3px}
   #open{background:#173854;color:white;border-color:#173854;font-weight:600}
   #open:hover{background:#20557c}
-  #hint,.bar,footer{color:#516075}
+  #hint,.bar{color:#516075}
   #hint{font-size:.86em;margin:.65em 0 0;flex-basis:100%}
   .tools{row-gap:0}
   .bar{padding:1em 0;border-bottom:1px solid #d6dfe7;gap:.75em}
@@ -31,43 +39,49 @@
   .switch button{border-radius:0;padding:.35em 1em;font-weight:600}
   .switch button:first-child{border-radius:6px 0 0 6px}
   .switch button:last-child{border-radius:0 6px 6px 0;margin-left:-1px}
-  button[aria-pressed=true]{background:#e6eef5;color:#183d5b;border-color:#7797ae;z-index:1}
+  .switch button[aria-pressed=true]{background:#e6eef5;color:#183d5b;border-color:#7797ae;z-index:1}
   #file{overflow-wrap:anywhere}
   #learn{margin:1em 0;font-size:.95em}
-  #out .orr{--orr-fg:#182434;--orr-head:#f0f4f7;--orr-muted:#526276;--orr-line:#dce3ea;--orr-accent:#b63821}
-  #out .orr-head h2{font-size:1.75em;letter-spacing:-.03em;margin:.9em 0 .1em;line-height:1.2}
-  #out .orr h3{font-size:1.12em}
-  #out .orr-t td,#out .orr-t th{padding:.55em .7em}
-  footer{margin:3em 0 1em;padding-top:1em;border-top:1px solid #d6dfe7}
   [hidden]{display:none!important}
+  @media(prefers-color-scheme:dark){
+    body{background:#121923;color:#edf3fa}
+    a{color:#95d8ff}
+    .tools,.tools :is(button,select),.switch button{background:#202c3b;color:#edf3fa;border-color:#526276}
+    .switch button[aria-pressed=true],#open{background:#edf3fa;color:#162437}
+    #open:hover{background:#dce7f6}
+    #hint,.bar{color:#acbbcd;border-color:#35455a}
+  }
   @media(max-width:650px){
-    .mast{padding:1em 0;gap:.5em}
     .tools{padding:.85em;gap:.6em}
     .tools label{width:100%}
     #hint{margin:0}
     #file{width:100%}
-    #out .orr-head h2{font-size:1.45em}
   }
-  @media(max-width:420px){select{flex-basis:100%}#open{width:100%}}
+  @media(max-width:520px){
+    .tools label{position:absolute;clip-path:inset(50%);width:1px;height:1px}
+    .tools select{font-size:.92rem}
+    #open{font-size:.85rem;padding-inline:.65em}
+    #hint{font-size:.82em}
+  }
 </style>
+<style>/* project styles */</style>
 </head>
-<body>
-<header class="mast">
-  <h1>Open Race Record</h1>
-  <nav aria-label="Documentation">
-    <a href="../spec/guide.html">Getting started</a>
-    <a href="../spec/orr.html">Format reference</a>
-  </nav>
-</header>
+<body class="orr-auto">
+<!-- project navigation -->
 <main>
+  <div class="file-title">
+    <h1>File viewer</h1>
+    <a href="../spec/orr.html">Format reference</a>
+  </div>
   <div class="tools">
-    <label for="examples">Explore an example</label>
+    <label for="examples">Example</label>
     <select id="examples">
       <option value="" disabled hidden>Choose an example</option>
         <optgroup label="Races">
           <option value="../examples/club-sprint.orr.json">Simple finish board</option>
+          <option value="../examples/class-divisions.orr.json">Classes and divisions · Shared and separate finals</option>
           <option value="../examples/f1-grand-prix.orr.json">F1 Grand Prix</option>
-          <option value="../examples/sim-endurance.orr.json">Sim endurance</option>
+          <option value="../examples/sim-endurance.orr.json">Endurance · Sim GT3</option>
           <option value="../examples/drone-qualifying-double-elim.orr.json">FPV bracket</option>
           <option value="../examples/fpv-team-relay.orr.json">FPV team relay</option>
           <option value="../examples/rc-mains-bump-ups.orr.json">RC mains</option>
@@ -78,6 +92,12 @@
           <option value="../examples/example-league-2026.season.orr.json">League season</option>
           <option value="../examples/harbor.season.orr.json">Overlapping series</option>
           <option value="../examples/rules/valley.season.orr.json">Regional plan</option>
+        </optgroup>
+        <optgroup label="Leaderboards">
+          <option value="../examples/league.leaderboard.orr.json">Riverside points and ratings</option>
+        </optgroup>
+        <optgroup label="Profiles">
+          <option value="../examples/riverside.profile.orr.json">Switch · Riverside pilot profile</option>
         </optgroup>
         <optgroup label="Archives">
           <option value="../examples/valley.catalogue.orr.json">Race catalogue</option>
@@ -94,7 +114,7 @@
     </select>
     <button id="open">Open file</button>
     <input id="pick" type="file" accept=".json,.zip,application/json,application/zip" hidden>
-    <p id="hint">Drop an ORR JSON file or a single-record history ZIP anywhere on this page. Your files stay in your browser.</p>
+    <p id="hint">Drop an ORR file or ZIP here. Your files stay in your browser.</p>
   </div>
   <div class="bar">
     <span id="file" role="status"></span>
@@ -108,9 +128,7 @@
   <div id="out" data-orr-expand></div>
   <pre class="orr-json" id="json" tabindex="0" aria-label="Formatted JSON" hidden></pre>
 </main>
-<footer>Created by <a href="https://github.com/robertgentel">Robert Gentel</a> with the support of
- <a href="https://madlab.com">MadLab</a>. Open Race Record is licensed under
- <a href="https://github.com/robertgentel/open-race-record/blob/main/LICENSE">Apache 2.0</a>.</footer>
+<!-- project footer -->
 <script>/* viewer code */</script>
 <script>/* history code */</script>
 <script>/* file controls */</script>
@@ -123,9 +141,6 @@
   const examples = new Map([...document.querySelectorAll("script[data-example]")]
     .map(node => [node.dataset.example, node.textContent]));
   const offline = location.protocol === "file:";
-  if (offline) {
-    document.querySelectorAll('a[href^="../spec/"]').forEach(a => a.href = a.href.replace(/\.html$/, ".md"));
-  }
 
   const screenView = ORRFile.attach(out, code, toggle);
   let request = 0;
@@ -137,7 +152,7 @@
     if (!catalogue && !harbor && !valley && doc.kind !== "rules") return;
     const link = document.createElement("a");
     const page = catalogue ? "catalogue" : harbor ? "seasons" : valley ? "guide" : "rules";
-    link.href = "../spec/" + page + (offline ? ".md" : ".html") + (valley ? "#follow-a-racer" : "");
+    link.href = (offline ? "https://robertgentel.github.io/open-race-record/spec/" : "../spec/") + page + ".html" + (valley ? "#follow-a-racer" : "");
     link.textContent = catalogue ? "Read about catalogues" : harbor ? "Compare the two tables" : valley ? "Follow River’s attempts" : "How to read a rules file";
     learn.textContent = catalogue ? "The club knows about two races but has results for only one. " : harbor ? "Kite earns 3 season points and 20 cup points for the same win. " :
       valley ? "A timing fault led to a refund. The original laps remain in the record. " :
@@ -160,9 +175,9 @@
         const bundle = await ORRHistory.openArchive(await file.arrayBuffer());
         if (current !== request) return;
         info.textContent = file.name;
-        if (bundle.meet) return screenView.render(JSON.stringify(bundle.meet));
+        if (bundle.meet || bundle.registry) return screenView.render(JSON.stringify(bundle.meet ?? bundle.registry));
         document.title = "Revision history · Open Race Record";
-        return await ORRHistory.showHistory(out, bundle, ORRView);
+        return await ORRHistory.showHistory(out, bundle, ORRFile.preview);
       }
       let text;
       if (file) text = await file.text();
@@ -192,6 +207,7 @@
 
   function openRecord(src, file) {
     if (!offline) history.replaceState(null, "", location.pathname + (src ? "?src=" + encodeURIComponent(src) : ""));
+    else if (location.hash) history.replaceState(null, "", location.href.split("#")[0]);
     load(src, file);
   }
   select.onchange = () => openRecord(select.value);
@@ -205,7 +221,8 @@
     e.preventDefault();
     if (e.dataTransfer.files[0]) openRecord(null, e.dataTransfer.files[0]);
   });
-  load(new URLSearchParams(location.search).get("src") || select.options[1].value);
+  load(new URLSearchParams(location.search).get("src") || "../examples/fpv-team-relay.orr.json");
 </script>
+<!-- local links -->
 </body>
 </html>

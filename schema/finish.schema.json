@@ -10,7 +10,10 @@
   ],
   "properties": {
     "orr": {
-      "const": "0.6"
+      "enum": [
+        "0.6",
+        "0.7"
+      ]
     },
     "kind": {
       "const": "race"

@@ -6,6 +6,15 @@ const archives = require("./lib/archives.js");
 
 // Keep the original viewer entry points and support named ESM imports.
 exports.renderHTML = viewer.renderHTML;
+exports.renderTable = viewer.renderTable;
+exports.renderLeaderboard = viewer.renderLeaderboard;
+exports.leaderboardRows = viewer.leaderboardRows;
+exports.renderRacerSummary = viewer.renderRacerSummary;
+exports.renderRatingHistory = viewer.renderRatingHistory;
+exports.profileModel = viewer.profileModel;
+exports.renderProfileParts = viewer.renderProfileParts;
+exports.renderProfileSection = viewer.renderProfileSection;
+exports.renderProfile = viewer.renderProfile;
 exports.enhance = viewer.enhance;
 exports.measureText = viewer.measureText;
 exports.version = viewer.version;
@@ -42,3 +51,13 @@ const meet = require("./lib/meet.js");
 exports.splitMeet = meet.splitMeet;
 exports.openMeet = meet.openMeet;
 exports.writeMeet = meet.writeMeet;
+
+const registry = require("./lib/registry.js");
+exports.splitRegistry = registry.splitRegistry;
+exports.openRegistry = registry.openRegistry;
+exports.writeRegistry = registry.writeRegistry;
+
+const formats = require("./lib/formats.js");
+exports.formatPresets = formats.formatPresets;
+exports.sessionFromFormat = formats.sessionFromFormat;
+exports.officialQualifying = require("./lib/qualifying.js").officialQualifying;

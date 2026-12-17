@@ -1,17 +1,26 @@
 # A guide to Open Race Record
 
-[Format reference](orr.md) · [Leagues and series](seasons.md) · [Scoring rules](rules.md) · [Viewer](../viewer/README.md)
+**[Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html)** · [Format reference](orr.md) · [JavaScript API](javascript.md)
 
 A club has a photo of a finish board. A timekeeper has every lap. A league has a points table
 that covers six weekends. Each can make a useful Open Race Record (ORR) file with the evidence
 they have. Start with the smallest record that answers your question.
 
+See how those records look in the [team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
+[season standings](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
+and [racer profile](https://robertgentel.github.io/open-race-record/viewer/components.html#profile).
+Select **View code** in the gallery to inspect the JSON or copy an example.
+
 | What do you have? | Start here | What you can show |
 |---|---|---|
 | A finish board, including one from years ago | [A race](#record-a-result) | The published order |
+| A familiar race format or a local variation | [Session formats](formats.md) | The exact settings that applied that day |
 | Timing and advancement data | [Sessions and heats](#follow-a-racer) | How each entrant reached the final |
+| A large race with many laps | [One file per heat](meet.md#one-file-per-heat) | How to load a single heat and preserve the rest of the race |
 | A calendar, a points table or several cups | [A season](seasons.md) | Which races count for each title |
 | An archive with gaps | [A race catalogue](catalogue.md) | Which races have records and what is missing |
+| A racer or team with results to share | [A public profile](profiles.md) | Their recorded results, ratings and awards across competitions |
+| A large racer directory | [Read one racer](javascript.md#read-one-racer) | How to load one identity or share the whole registry |
 | One racer using several accounts | [A racer registry](orr.md#racers-files) | How race entries and identity corrections are linked |
 | A handbook | [A rules edition](rules.md) | The calculation, its source and worked tests |
 | A disagreement or a correction | [Decisions and history](#when-the-record-changes) | What was published, who changed it and why |
@@ -28,7 +37,7 @@ but the timing computer fails. Save this as `dock.orr.json` and open it in the
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "race",
   "event": {
     "id": "harbor-jan",
@@ -90,7 +99,12 @@ when available. Hold uncertain matches for review.
 
 ## Follow a racer
 
-A **class** groups entrants who compete together. A **session** describes a part of the
+A **class** identifies a competition, such as Open or Stock. A **division** groups racers
+within a class. In [Riverside](../examples/class-divisions.orr.json), Finch enters Pro in
+Open and Sport in Stock. Open runs one final and awards both overall and division places.
+Stock runs two finals and awards a winner in each division.
+
+A **session** describes a part of the
 event, such as qualifying. A **heat** is one run in that session. An **entry** in the heat
 records what one participant did on that run. A **classification** records an order, such as
 the finish or fastest times. The fastest qualifier can still lose the final.
@@ -112,6 +126,10 @@ laps would make it impossible to audit that call.
 
 A **round** needs context. Qualifying round two is part of one race. Round two of a season
 is a calendar entry that may point to that entire race. Keep heat details in the race file.
+
+To share one racer’s results across races, put them in a [standalone profile](profiles.md).
+The Riverside example pairs Switch’s season record with a separate context for
+Slipstream Works. [Example profile](../examples/riverside.profile.orr.json)
 
 ## When the record changes
 
@@ -146,5 +164,5 @@ can correct a spelling error without changing a single result.
    by default. A removed value can still be recovered from a log. Inspect notes, source links
    and the current file for personal information before publishing.
 
-New files use `"orr": "0.6"`. For older records, see the [migration guide](migration.md). For a list of supported file kinds and tools, see the
+New files use `"orr": "0.7"`. For older records, see the [migration guide](migration.md). For a list of supported file kinds and tools, see the
 [project guide](../README.md#kinds-of-file).

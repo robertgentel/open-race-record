@@ -25,6 +25,9 @@ A **championship** awards a title. A practice series or a set of qualifiers may 
 award one. Add a champion only when the title is established. A **class** describes
 who competes together. Two series can use the same Open class and score it differently.
 
+To share just the standings, use a [standalone leaderboard](leaderboards.md).
+The same entries preserve dropped scores, point adjustments and ties.
+
 ## Follow one finish
 
 In the [Dock Sprint race](guide.md#record-a-result), Kite finished first. Find
@@ -52,7 +55,7 @@ its event ID later. The season can end when the club announces a final.
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "season",
   "calendar": {
     "id": "club-nights",
@@ -72,7 +75,7 @@ its event ID later. The season can end when the club announces a final.
 }
 ```
 
-Every 0.6 season file needs a **`calendar`** object to identify the recurring schedule. Its ID and
+Every 0.7 season file needs a **`calendar`** object to identify the recurring schedule. Its ID and
 `season.id` form the stable archive key, here `club-nights/autumn`. Keep them stable
 when the operator changes. **`series`** is an optional list of named series
 *inside* this season. The current reader can also open earlier files. A league with just one calendar
@@ -86,7 +89,7 @@ can use the same name for the league and calendar.
 | Two overlapping seasons | Separate files with distinct identities. Both can point to the same race. |
 | Two clubs with one public name | Preserve the printed name. Use distinct organization IDs only when you know they are different entities. |
 | Two leagues sharing an event | Reference its event ID from each league's season file. Each keeps its own scoring. |
-| A trophy for one division | Use a class and its standings. Add a series when the grouping of rounds or rules has independent meaning. |
+| A trophy for one division | Set `class` and `division` on the standings and champion. A season can also have an overall table for that class. |
 
 Dates describe the period. There is no January reset, required duration or rating decay
 implied by a season boundary. An undated operator has unknown dates. An omitted operator

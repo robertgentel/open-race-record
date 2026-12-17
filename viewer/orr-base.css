@@ -1,0 +1,147 @@
+/* ORR layout and interaction. Use this alone with a site's own design. */
+@layer orr.base, orr.theme;
+
+@layer orr.base {
+  :where(orr-race, orr-results, orr-leaderboard, orr-profile, orr-rating-history,
+    orr-racer-summary, orr-racers, orr-heats, orr-heat, orr-laps, orr-bracket) {
+    display: block;
+    min-inline-size: 0;
+  }
+  .orr, .orr-tw, .orr-json { min-width: 0; max-width: 100%; }
+  .orr { container: orr-view / inline-size; overflow-wrap: anywhere; }
+  :where(.orr, .orr-tw, .orr-json, .orr *, .orr-tw *) { box-sizing: border-box; }
+  .orr :is(select, input, button) { max-width: 100%; min-width: 0; }
+  .orr :is(button, select, summary) { cursor: pointer; }
+  .orr [data-orr-target] { scroll-margin-top: 1em; }
+  .orr-note { display: block; }
+  .orr-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
+  @container orr-view (max-width: 48rem) {
+    .orr-two { grid-template-columns: minmax(0,1fr); }
+  }
+  .orr-race-nav, .orr-p-nav, .orr-history label, .orr-filters,
+  .orr-board-tools, .orr-ph-header, .orr-ph-tools, .orr-ph-tools label, .orr-p-section-head {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .orr-history label, .orr-board-tools label, .orr-ph-tools label, .orr-ph-tools {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .orr-rule pre, pre.orr-rule { white-space: pre-wrap; }
+  .orr-json { overflow: auto; tab-size: 2; }
+
+  /* Preserve column widths and keep scrolling inside the table. */
+  .orr-tw { overflow-x: auto; }
+  .orr-t { border-collapse: collapse; width: 100%; overflow-wrap: normal; }
+  .orr-t [data-orr-column="racer"] { min-width: 8.5em; overflow-wrap: anywhere; }
+  .orr-t :is(.orr-adjust, .orr-note, .orr-sub) { overflow-wrap: anywhere; }
+  .orr-t .orr-identity { overflow-wrap: anywhere; }
+  .orr-t :is(th,td) { text-align: left; vertical-align: top; }
+  .orr-t .orr-n { text-align: right; white-space: nowrap; }
+  .orr-tq, .orr-series th { white-space: nowrap; }
+  .orr-catalogue .orr-t { min-width: 42em; }
+  .orr-catalogue .orr-t th:is(:nth-child(2),:nth-child(3)) { width: 27%; }
+  .orr-board { min-width: 0; }
+  .orr-board-tools label { display: flex; align-items: center; white-space: nowrap; }
+  .orr-board .orr-t :is(th,td) { vertical-align: middle; }
+  .orr-board .orr-sub, .orr-board .orr-drop, .orr-rating-history td .orr-sub {
+    display: block;
+    white-space: normal;
+  }
+  .orr-board .orr-sub .orr-sub { display: inline; }
+  .orr-board .orr-t th button { white-space: nowrap; text-align: inherit; }
+  .orr-board .orr-identity { min-width: 9em; }
+  .orr-board .orr-adjust { min-width: 10em; }
+  .orr-rating-history .orr-t td:nth-child(2) { min-width: 6em; }
+  .orr-rating-history svg { display: block; width: 100%; max-width: 44em; }
+  @container orr-view (min-width: 34rem) {
+    .orr-board .orr-identity:has(.orr-sub br) { min-width: 10.5em; }
+  }
+  @container orr-view (max-width: 34rem) {
+    .orr-board .orr-t .orr-identity { min-width: 7.5em; max-width: 10em; }
+  }
+
+  /* The plot geometry, keyboard slider and pointer target share one grid. */
+  .orr-ph-history, .orr-ph-plot, .orr-ph-range { min-width: 0; }
+  .orr-ph-header, .orr-p-section-head { justify-content: space-between; }
+  .orr-ph-history [data-orr-ph-content] { display: grid; grid-template-columns: minmax(0,1fr); }
+  .orr-ph-graph {
+    display: grid;
+    grid-template: "axis plot" auto ". dates" auto / max-content minmax(0,1fr);
+    gap: .35em .55em;
+    min-width: 0;
+  }
+  .orr-ph-plot { grid-area: plot; position: relative; }
+  .orr-ph-plot svg { display: block; width: 100%; height: clamp(9em,25cqi,14em); overflow: visible; }
+  .orr-ph-grid, .orr-ph-line, .orr-ph-dot { fill: none; stroke: currentColor; vector-effect: non-scaling-stroke; }
+  .orr-ph-grid { stroke-width: 1; stroke-opacity: .2; }
+  .orr-ph-line, .orr-ph-dot { stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .orr-ph-dot { stroke-width: 4; }
+  .orr-ph-axis { grid-area: axis; position: relative; min-width: 1em; }
+  .orr-ph-axis span { position: absolute; right: 0; transform: translateY(-50%); }
+  .orr-ph-axis .orr-ph-axis-width { position: relative; visibility: hidden; transform: none; }
+  .orr-ph-axis, .orr-ph-dates { white-space: nowrap; }
+  .orr-ph-dates { grid-area: dates; display: flex; justify-content: space-between; }
+  .orr-ph-dates span:only-child { margin-inline: auto; }
+  .orr-ph-crosshair, .orr-ph-marker { position: absolute; pointer-events: none; }
+  .orr-ph-crosshair { inset-block: 0; border-left: 1px dashed; }
+  .orr-ph-marker { width: 9px; height: 9px; transform: translate(-50%,-50%); border-radius: 50%; background: currentColor; }
+  .orr-ph-selection {
+    display: grid;
+    gap: .2em .8em;
+    grid-template-columns: minmax(0,1fr) minmax(8em,13em);
+    grid-template-areas: "observation range" "value range";
+    align-items: center;
+  }
+  .orr-ph-observation { display: flex; align-items: baseline; flex-wrap: wrap; gap: .18em .65em; grid-area: observation; }
+  .orr-ph-value { grid-area: value; }
+  .orr-ph-range { grid-area: range; display: grid; }
+  .orr-ph-range input { width: 100%; margin-inline: 0; }
+  .orr-ph-table { max-block-size: 20em; overflow: auto; }
+  .orr-ph-table table { width: 100%; border-collapse: separate; border-spacing: 0; text-align: left; }
+  .orr-ph-table :is(th,td) { vertical-align: top; }
+  .orr-ph-table :is(th,td):first-child { white-space: nowrap; }
+  @container orr-view (max-width: 32rem) {
+    .orr-ph-header { align-items: flex-start; }
+    .orr-ph-graph { gap: .25em .35em; }
+    .orr-ph-selection { grid-template-columns: minmax(0,1fr); grid-template-areas: "observation" "value" "range"; }
+  }
+
+  /* Profile and individual sections use the space the host gives them. */
+  .orr-p-header { display: flex; align-items: center; }
+  .orr-p-avatar { display: grid; place-items: center; flex: none; overflow: hidden; width: 2.8em; height: 2.8em; }
+  .orr-p-avatar img { width: 100%; height: 2.8em; object-fit: cover; }
+  .orr-p-date { margin-left: auto; flex: none; }
+  .orr-p-bio { max-width: 80ch; white-space: pre-line; }
+  .orr-p-stats, .orr-p-metrics, .orr-p-awards, .orr-metrics { display: grid; }
+  .orr-p-stats { grid-template-columns: repeat(auto-fit,minmax(min(8.6em,100%),1fr)); }
+  .orr-p-stats div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+  .orr-p-metrics, .orr-metrics { grid-template-columns: repeat(auto-fit,minmax(min(13em,100%),1fr)); }
+  .orr-p-metrics div, .orr-p-metrics dd { display: flex; flex-direction: column; }
+  .orr-p-metrics dd { flex: auto; }
+  .orr-p-percentile { margin-top: auto; }
+  .orr-p-metrics meter, .orr-metrics meter { width: 100%; display: block; }
+  .orr-p-awards { grid-template-columns: repeat(auto-fit,minmax(min(16em,100%),1fr)); }
+  .orr-p-awards li { display: grid; align-content: start; }
+  .orr-p-grid .orr-t :is(td,th):not(:first-child) { text-align: right; white-space: nowrap; }
+  .orr-p-grid .orr-t td:first-child { min-width: 11em; }
+  @container orr-view (max-width: 42em) {
+    .orr-p-header { display: grid; grid-template-columns: auto minmax(0,1fr); }
+    .orr-p-header .orr-p-date { grid-column: 2; margin: 0; }
+    .orr-p-stats { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .orr-p-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+    .orr-p-metrics div:last-child:nth-child(odd) { grid-column: 1/-1; }
+    .orr-p-grid .orr-t :is(th,td):first-child { min-width: 8.5em; max-width: 11.5em; }
+    .orr-ph-table :is(th,td):first-child { white-space: normal; }
+    .orr-ph-table :is(th,td):nth-child(2) { min-width: 7em; }
+    .orr-ph-table :is(th,td):last-child { min-width: 6em; }
+  }
+  @container orr-view (max-width: 17em) {
+    .orr-p-stats, .orr-p-metrics { grid-template-columns: 1fr; }
+  }
+
+  /* Controls are only revealed once their interaction has been installed. */
+  :where(.orr, .orr-json, .orr *)[hidden] { display: none; }
+  .orr :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+}

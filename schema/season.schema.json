@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/season.schema.json",
-  "title": "Open Race Record (ORR) 0.6: season file",
+  "title": "Open Race Record (ORR) 0.7: season file",
   "description": "A series season: calendar, scoring rule, standings and champions. See spec/orr.md, Seasons.",
   "type": "object",
   "properties": {
@@ -161,7 +161,8 @@
     "orr": {
       "enum": [
         "0.5",
-        "0.6"
+        "0.6",
+        "0.7"
       ]
     },
     "kind": {
@@ -294,6 +295,9 @@
               "properties": {
                 "class": {
                   "$ref": "#/$defs/id"
+                },
+                "division": {
+                  "$ref": "race.schema.json#/$defs/division"
                 },
                 "source_class": {
                   "$ref": "#/$defs/id"
@@ -625,11 +629,17 @@
       "items": {
         "type": "object",
         "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
           "evidence": {
             "$ref": "evidence.schema.json"
           },
           "class": {
             "$ref": "#/$defs/id"
+          },
+          "division": {
+            "$ref": "race.schema.json#/$defs/division"
           },
           "after_round": {
             "$ref": "#/$defs/id"
@@ -655,8 +665,39 @@
                   "type": "integer",
                   "minimum": 1
                 },
+                "previous_position": {
+                  "type": "integer",
+                  "minimum": 1
+                },
                 "points": {
                   "type": "number"
+                },
+                "adjustments": {
+                  "type": "array",
+                  "description": "Signed point adjustments already reflected in points.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "points",
+                      "reason"
+                    ],
+                    "properties": {
+                      "points": {
+                        "type": "number"
+                      },
+                      "reason": {
+                        "$ref": "#/$defs/text",
+                        "pattern": "\\S"
+                      },
+                      "round": {
+                        "$ref": "#/$defs/id"
+                      }
+                    },
+                    "patternProperties": {
+                      "^x-": true
+                    },
+                    "additionalProperties": false
+                  }
                 },
                 "by_round": {
                   "type": "object",
@@ -758,6 +799,9 @@
         "properties": {
           "class": {
             "$ref": "#/$defs/id"
+          },
+          "division": {
+            "$ref": "race.schema.json#/$defs/division"
           },
           "participant": {
             "$ref": "#/$defs/participant_key"
@@ -937,6 +981,9 @@
         "class": {
           "type": "string"
         },
+        "division": {
+          "$ref": "race.schema.json#/$defs/division"
+        },
         "scope": {
           "type": "object",
           "description": "the pool the ratings are drawn from (region, discipline, class ...)",
@@ -1086,67 +1133,7 @@
       "additionalProperties": false
     },
     "rating_value": {
-      "description": "A number, or the value with its detail.",
-      "oneOf": [
-        {
-          "type": "number"
-        },
-        {
-          "type": "string"
-        },
-        {
-          "type": "object",
-          "properties": {
-            "value": {
-              "type": [
-                "number",
-                "string"
-              ]
-            },
-            "rank": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "of": {
-              "type": "integer",
-              "minimum": 1
-            },
-            "percentile": {
-              "type": "number",
-              "minimum": 0,
-              "maximum": 100
-            },
-            "uncertainty": {
-              "type": "number",
-              "minimum": 0
-            },
-            "change": {
-              "type": "number"
-            },
-            "grade": {
-              "type": "string"
-            },
-            "provisional": {
-              "type": "boolean"
-            },
-            "count": {
-              "type": "integer",
-              "minimum": 0,
-              "description": "races or results the value rests on"
-            },
-            "as_published": {
-              "type": "string"
-            },
-            "note": {
-              "type": "string"
-            }
-          },
-          "patternProperties": {
-            "^x-": true
-          },
-          "additionalProperties": false
-        }
-      ]
+      "$ref": "race.schema.json#/$defs/rating_value"
     },
     "source": {
       "type": "object",

@@ -27,7 +27,8 @@ if (contents.childElementCount) {
   addEventListener("hashchange", markSection);
 }
 
-for (const link of document.querySelectorAll("header nav a")) {
+document.querySelector('[data-page="docs"]')?.setAttribute("aria-current", "page");
+for (const link of document.querySelectorAll(".manual nav a")) {
   if (link.pathname === location.pathname) link.setAttribute("aria-current", "page");
 }
 

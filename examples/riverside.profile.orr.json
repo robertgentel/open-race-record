@@ -1,0 +1,489 @@
+{
+  "orr": "0.7",
+  "kind": "profile",
+  "participant": {
+    "id": "aadi",
+    "name": "Aadi Sen",
+    "callsign": "Switch",
+    "number": 52,
+    "team": "Slipstream Works",
+    "country": "US",
+    "hometown": "Port Alder",
+    "club": "Riverside FPV Club",
+    "aliases": [
+      {
+        "callsign": "Aadi52"
+      }
+    ]
+  },
+  "as_of": "2026-04-25",
+  "bio": "Switch races Open 5-inch for Slipstream Works. Aadi started the spring season in fourth at the Rooftop Opener and won the last two rounds to take the Riverside title. At the club, Aadi helps newcomers practice starts and get comfortable flying in traffic.",
+  "links": [
+    {
+      "label": "Slipstream Works team page",
+      "url": "https://example.org/slipstream-works"
+    }
+  ],
+  "stats": [
+    {
+      "label": "League starts",
+      "value": 4
+    },
+    {
+      "label": "Wins",
+      "value": 2
+    },
+    {
+      "label": "Podiums",
+      "value": 3
+    },
+    {
+      "label": "Finish rate",
+      "value": 100,
+      "unit": "%"
+    },
+    {
+      "label": "Average finish",
+      "value": 2
+    },
+    {
+      "label": "Best recorded lap",
+      "value": 11.482,
+      "unit": "s"
+    }
+  ],
+  "ratings": [
+    {
+      "system": "Riverside pace ratings",
+      "primary": "pace",
+      "as_of": "2026-04-25",
+      "dimensions": [
+        {
+          "key": "pace",
+          "name": "Pace rating",
+          "higher_is_better": true
+        },
+        {
+          "key": "consistency",
+          "name": "Lap consistency",
+          "unit": "%",
+          "higher_is_better": true
+        }
+      ],
+      "values": {
+        "pace": {
+          "value": 1719,
+          "rank": 1,
+          "of": 8,
+          "percentile": 100,
+          "uncertainty": 20,
+          "count": 4,
+          "previous_rank": 1,
+          "change": 39
+        },
+        "consistency": {
+          "value": 94,
+          "rank": 2,
+          "of": 8
+        }
+      },
+      "history": [
+        {
+          "date": "2026-03-04",
+          "event": "Indoor baseline",
+          "values": {
+            "pace": 1546,
+            "consistency": 83
+          }
+        },
+        {
+          "date": "2026-03-07",
+          "event": "East Field practice",
+          "values": {
+            "pace": 1559,
+            "consistency": 84
+          }
+        },
+        {
+          "date": "2026-03-10",
+          "event": "Switchback drills",
+          "values": {
+            "pace": 1568,
+            "consistency": 85
+          }
+        },
+        {
+          "date": "2026-03-13",
+          "event": "Foundry practice",
+          "values": {
+            "pace": 1579,
+            "consistency": 83
+          }
+        },
+        {
+          "date": "2026-03-16",
+          "event": "Practice starts",
+          "values": {
+            "pace": 1594,
+            "consistency": 85
+          }
+        },
+        {
+          "date": "2026-03-20",
+          "event": "Split-S drills",
+          "values": {
+            "pace": 1602,
+            "consistency": 88
+          }
+        },
+        {
+          "date": "2026-03-23",
+          "event": "Crosswind practice",
+          "values": {
+            "pace": 1617,
+            "consistency": 86
+          }
+        },
+        {
+          "date": "2026-03-27",
+          "event": "Flight line time trial",
+          "values": {
+            "pace": 1625,
+            "consistency": 87
+          }
+        },
+        {
+          "date": "2026-03-30",
+          "event": "Rooftop shakedown",
+          "values": {
+            "pace": 1634,
+            "consistency": 89
+          }
+        },
+        {
+          "date": "2026-04-02",
+          "event": "Rooftop practice",
+          "values": {
+            "pace": 1638,
+            "consistency": 90
+          }
+        },
+        {
+          "date": "2026-04-04",
+          "event": "Rooftop Opener",
+          "values": {
+            "pace": 1634,
+            "consistency": 89
+          }
+        },
+        {
+          "date": "2026-04-11",
+          "event": "Foundry Sprint",
+          "values": {
+            "pace": 1653,
+            "consistency": 90
+          }
+        },
+        {
+          "date": "2026-04-18",
+          "event": "Canal Circuit",
+          "values": {
+            "pace": {
+              "value": 1680,
+              "rank": 1,
+              "of": 8,
+              "percentile": 100,
+              "uncertainty": 22,
+              "count": 3
+            },
+            "consistency": {
+              "value": 91,
+              "rank": 2,
+              "of": 8
+            }
+          }
+        },
+        {
+          "date": "2026-04-25",
+          "event": "Night Final",
+          "values": {
+            "pace": {
+              "value": 1719,
+              "rank": 1,
+              "of": 8,
+              "percentile": 100,
+              "uncertainty": 20,
+              "count": 4,
+              "previous_rank": 1,
+              "change": 39
+            },
+            "consistency": {
+              "value": 94,
+              "rank": 2,
+              "of": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "system": "Riverside skills assessment",
+      "primary": "gate_accuracy",
+      "as_of": "2026-04-21",
+      "dimensions": [
+        {
+          "key": "gate_accuracy",
+          "name": "Gate accuracy",
+          "unit": "%",
+          "higher_is_better": true
+        },
+        {
+          "key": "launch",
+          "name": "Start reaction",
+          "unit": "s",
+          "higher_is_better": false
+        },
+        {
+          "key": "traffic",
+          "name": "Clean passes in traffic",
+          "unit": "%",
+          "higher_is_better": true
+        },
+        {
+          "key": "fade",
+          "name": "Late-race lap slowdown",
+          "unit": "s",
+          "higher_is_better": false
+        }
+      ],
+      "values": {
+        "gate_accuracy": {
+          "value": 99.2,
+          "rank": 2,
+          "of": 24,
+          "percentile": 96
+        },
+        "launch": {
+          "value": 0.238,
+          "rank": 3,
+          "of": 24,
+          "percentile": 91
+        },
+        "traffic": {
+          "value": 91,
+          "rank": 4,
+          "of": 24,
+          "percentile": 87
+        },
+        "fade": {
+          "value": 0.41,
+          "rank": 6,
+          "of": 24,
+          "percentile": 78
+        }
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": "night",
+      "event": "Night Final",
+      "date": "2026-04-25",
+      "position": 1,
+      "qualifying": 1,
+      "of": 8,
+      "speed": 11.482,
+      "status": "finished",
+      "points": 25,
+      "rating": 1719,
+      "change": 39,
+      "note": "Fastest recorded lap of the final.",
+      "speed_position": 1,
+      "speed_of": 8,
+      "qualifying_of": 8
+    },
+    {
+      "id": "canal",
+      "event": "Canal Circuit",
+      "date": "2026-04-18",
+      "position": 1,
+      "qualifying": 2,
+      "of": 8,
+      "speed": 11.668,
+      "status": "finished",
+      "points": 25,
+      "rating": 1680,
+      "change": 27,
+      "qualifying_of": 8
+    },
+    {
+      "id": "foundry",
+      "event": "Foundry Sprint",
+      "date": "2026-04-11",
+      "position": 2,
+      "qualifying": 3,
+      "of": 8,
+      "speed": 11.972,
+      "status": "finished",
+      "points": 20,
+      "rating": 1653,
+      "change": 19,
+      "qualifying_of": 8
+    },
+    {
+      "id": "opener",
+      "event": "Rooftop Opener",
+      "date": "2026-04-04",
+      "position": 4,
+      "qualifying": 6,
+      "of": 8,
+      "speed": 12.388,
+      "status": "finished",
+      "points": 13,
+      "rating": 1634,
+      "change": -4,
+      "note": "Dropped from the championship total under the best-three-rounds rule.",
+      "qualifying_of": 8
+    },
+    {
+      "id": "rooftop-practice",
+      "date": "2026-04-02",
+      "event": "Rooftop practice",
+      "practice": true,
+      "speed": 12.622,
+      "rating": 1638,
+      "change": 4,
+      "note": "Timed practice. No championship points awarded."
+    }
+  ],
+  "standings": [
+    {
+      "series": "Riverside Pilot Championship",
+      "season": "Spring 2026",
+      "position": 1,
+      "of": 8,
+      "points": 70,
+      "rounds": 4,
+      "wins": 2
+    },
+    {
+      "series": "Riverside Team Championship",
+      "season": "Spring 2026",
+      "position": 1,
+      "of": 2,
+      "points": 183,
+      "rounds": 4
+    }
+  ],
+  "awards": [
+    {
+      "name": "Riverside Pilot Champion",
+      "year": 2026,
+      "event": "Riverside FPV League",
+      "position": 1,
+      "note": "Won two rounds and finished the season with 70 counting points."
+    },
+    {
+      "name": "Night Final Fastest Lap",
+      "year": 2026,
+      "event": "Night Final",
+      "position": 1,
+      "note": "Set an 11.482-second lap in the final."
+    },
+    {
+      "name": "Riverside Team Champion",
+      "year": 2026,
+      "event": "Riverside FPV League",
+      "position": 1,
+      "note": "Slipstream Works finished with 183 points."
+    }
+  ],
+  "head_to_head": [
+    {
+      "opponent": {
+        "id": "ivy",
+        "name": "Ivy Mercer",
+        "callsign": "Rook",
+        "team": "Breakwater Air",
+        "number": 27
+      },
+      "wins": 3,
+      "losses": 1,
+      "ties": 0
+    },
+    {
+      "opponent": {
+        "id": "nico",
+        "name": "Nico Park",
+        "callsign": "Vesper",
+        "team": "Slipstream Works",
+        "number": 14
+      },
+      "wins": 2,
+      "losses": 2,
+      "ties": 0
+    },
+    {
+      "opponent": {
+        "id": "zed",
+        "name": "Zed Cruz",
+        "callsign": "Sparks",
+        "team": "Breakwater Air",
+        "number": 81
+      },
+      "wins": 4,
+      "losses": 0,
+      "ties": 0
+    }
+  ],
+  "contexts": [
+    {
+      "id": "slipstream",
+      "name": "Slipstream Works",
+      "class": "Open 5-inch",
+      "season": "Spring 2026",
+      "series": "Riverside FPV League",
+      "stats": [
+        {
+          "label": "Pilots",
+          "value": 4
+        },
+        {
+          "label": "Team points",
+          "value": 183
+        },
+        {
+          "label": "Switch’s counting points",
+          "value": 70
+        }
+      ],
+      "standings": [
+        {
+          "series": "Riverside Team Championship",
+          "season": "Spring 2026",
+          "position": 1,
+          "of": 2,
+          "points": 183,
+          "rounds": 4
+        },
+        {
+          "series": "Team standings after Canal Circuit",
+          "season": "Spring 2026",
+          "position": 1,
+          "of": 2,
+          "points": 166,
+          "rounds": 3
+        }
+      ],
+      "awards": [
+        {
+          "name": "Riverside Team Champion",
+          "year": 2026,
+          "event": "Riverside FPV League",
+          "position": 1,
+          "note": "Slipstream Works finished with 183 points."
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.6 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
+ORR 0.7 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -8,10 +8,11 @@ For an importer, start with the [JavaScript guide](javascript.md).
 | Task | Relevant fields and checks |
 |---|---|
 | Identify a file | [Required keys](#versions-required-keys-and-extensions), [extensions](#versions-required-keys-and-extensions), [validation codes](#checks-beyond-the-schema) |
-| Record an event | [Event](#event), [participants](#participants), [classes](#classes-and-courses), [registration](#entering-and-registration) |
+| Record an event | [Event](#event), [participants](#participants), [classes](#classes-and-courses), [divisions](#divisions), [registration](#entering-and-registration) |
 | Follow a run | [Sessions](#sessions), [heat entries](#entries), [measures](#measures), [timer readings](#transponders-and-timing-readings) |
 | Explain the result | [Progressions](#progressions), [brackets](#brackets), [classifications](#classifications), [protests](#protests), [rulings](#rulings) |
-| Track a competition | [Organizations](#gear-teams-and-manufacturers), [seasons](#seasons), [ratings](#ratings), [racer identities](#racers-files) |
+| Track a competition | [Organizations](#gear-teams-and-manufacturers), [seasons](#seasons), [leaderboards](leaderboards.md), [ratings](#ratings), [racer identities](#racers-files) |
+| Share one racer or team’s record | [Public profiles](profiles.md) |
 | Preserve evidence | [Printed values](#keeping-the-source-as-published), [interpretations](#interpretation-files), [revision bundles](#optional-revision-bundles) |
 
 A race records the event and its outcomes. A season references races. A rule describes a calculation.
@@ -39,18 +40,20 @@ Keep private registration information in a separate entries file.
 - **Unknown means absent.** Keep every known fact even when other details are lost. Omit unknown values.
   Keep recorded zeroes and `false`. Never substitute an empty string, `null` or an invented label for missing data.
   For example, keep the finish order even if the event date and all lap times are lost.
-- **Spelling:** keys are `snake_case`; enumerated values are `kebab-case` (`bracket-double`, `drop-to-losers`),
+- **Spelling:** keys are `snake_case`; enumerated values are `kebab-case` (`bracket-double`, `to-elimination-bracket`),
   except measure names, which are `snake_case` because they are also keys in `marks` (see Measures).
 - **Notes:** A supported `note` field is plain English for a human: a string, or a list of strings. Facts a program
   should read go in fields, not notes.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.6"` and one of the following values for `kind`.
+Use `"orr": "0.7"` and one of the following values for `kind`.
 
 | Kind | Record |
 |---|---|
 | `race` | [One event](#the-race-file), including its plan or results |
+| `leaderboard` | [Standalone standings, orders and ratings](leaderboards.md) |
+| `profile` | [A standalone record](profiles.md) for one racer or team |
 | `season` | [Rounds and series](#seasons) on one calendar |
 | `rules` | [A specific edition of a rule](#reusable-rules-files) |
 | `interpretation` | [An attributed reading](#interpretation-files) of the evidence |
@@ -141,17 +144,17 @@ goes in an extension like these.
 ```json
 {
   "extensions": {
-    "x-acme-skill": {
-      "about": "The racer's league skill level at the time of the race",
+    "x-acme-paddock": {
+      "about": "The paddock area assigned to this entry",
       "by": "acme-league",
       "on": [
         "participant"
       ],
       "schema": {
         "enum": [
-          "pro",
-          "sport",
-          "novice"
+          "north",
+          "south",
+          "annex"
         ]
       }
     },
@@ -205,7 +208,7 @@ goes in an extension like these.
     {
       "id": "p1",
       "callsign": "JBerg",
-      "x-acme-skill": "pro"
+      "x-acme-paddock": "north"
     }
   ],
   "classes": [
@@ -244,7 +247,7 @@ The [first race guide](guide.md#record-a-result) adds a finish order and its sou
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "race",
   "event": {
     "id": "dock-sprint"
@@ -378,8 +381,8 @@ Who took part, once each.
   can be matched across races without guessing. The writer names each system: lower-case, with `_` between words
   (`valley_league`, `acme_timing`), the same name every time. Public registries use their own name (`wikidata`).
   `ref` stays the one identity a ranking uses.
-- `divisions`: the age or gender divisions the source puts the racer in, as printed (`"Junior"`, `"Women"`,
-  `"Masters"`). Divisions are not tiers.
+- `divisions` lists the participant's event-wide memberships. `class_divisions` adds memberships
+  specific to a class. Use the organizer's [division names](#divisions) as printed.
 - `gender`: `f`, `m` or `x` (another category the source prints), as the source publishes it: a gender or sex
   column, or the racer's entry in a women's class. Never inferred from a name or a photo. When the printed cell is not
   exactly the code (`"Male"`, `"Fem"`, `"W"`), keep it in `as_published`. ORR records it because organizers run
@@ -406,15 +409,75 @@ Who took part, once each.
 
 ### classes and courses
 
-`classes`: `id`, `name`, `tiers` (skill tiers best first, e.g. `["Pro", "Sport"]`), `divisions` (age or gender
-divisions, not tiers), `rules`. A spec class's limits (frame size, motor, battery, VTX power) go in its
+Each **class** is a competition such as Open or Stock. Give it an `id` and, when known, a
+`name`. It can also have `divisions`, `division_order`, `rules` and a `note`.
+A spec class's limits (frame size, motor, battery, VTX power) go in its
 `rules.vehicle`, as text or an object by part (`{"battery": "6S, max 1300 mAh", "vtx_power_mw": 25}`).
 
-`courses`: `id`, `name`, `length_m`, `note`, and optionally `environment` (`indoor`, `outdoor` or `virtual`: a
-simulator, with `sim`; see "Sim racing"), `surface` (the
-track's material: "grass", "carpet", "clay"), `gates` (number of gates), `layout_url` (a map or image of the
-layout), `record` (`{"measure": "best_lap", "value": 12.84, "participant": "p3"}`, when the source names a track
-record). Two layouts are two courses.
+Use the organizer's class names. In the [endurance example](../examples/sim-endurance.orr.json),
+both qualifying and the race belong to the “Sim GT3” class. A class name carries no scoring or
+eligibility rule. If the organizer ran a single field without a class, omit `classes` and the
+`class` references.
+
+Each entry in `courses` has an `id` and can include a `name`, `length_m` and `note`. Optional
+details include `environment` (`indoor` or `outdoor`), `surface` (such as grass, carpet or clay),
+`gates` (number of gates) and `layout_url` (a map or image of the layout). If the source names a
+track record, use `record` (for example, `{"measure": "best_lap", "value": 12.84, "participant": "p3"}`).
+Two layouts are two courses.
+
+### Divisions
+
+A **division** is an optional group within a class. Organizers can group racers by
+experience (Pro, Sport), age (Junior, Masters) or another eligibility rule. A racer
+or team can belong to several divisions. A Main and B Main are stages reached through
+race progression. Record them as sessions.
+
+In the [Riverside race](../examples/class-divisions.orr.json), Finch competes in two
+classes. The same participant ID appears in both.
+
+```json
+{
+  "id": "a",
+  "callsign": "Finch",
+  "class_divisions": {
+    "open": [
+      "Pro"
+    ],
+    "stock": [
+      "Sport"
+    ]
+  }
+}
+```
+
+| What the organizer runs | What to record |
+|---|---|
+| A single field without divisions | Omit the division fields. |
+| Shared heats and one overall result | Record the heats and result once. Put division memberships on participants. |
+| Shared heats with separate awards | Add one classification per awarded division. Keep the overall order if issued. |
+| Separate finals or brackets | Set `division` on each separate session, bracket and classification. Both winners keep first place. |
+| A different combined order for a ranking | Record a separate [interpretation](#interpretation-files) with its method. Keep the organizer's places. |
+
+**Membership.** Use `participants[].divisions` for labels that apply across the event.
+Add `class_divisions` for the named classes only. Each key must be a declared class ID.
+Take the union of both lists without duplicates. A race-wide label alone says nothing
+about which classes the racer entered. Leave unknown memberships out. Do not infer them
+from age, speed, seeding, mains or the names of sessions.
+
+**Names and ordering.** The optional `classes[].divisions` directory lists the division
+names used in that class. When present, class-specific references must match it exactly.
+Use unique, nonblank names without leading or trailing spaces. A partial record can omit
+the directory. Its order has no sporting meaning. Use `division_order` only when the
+organizer explicitly ranks divisions, highest first. It may list a subset of the declared
+names. Unlisted divisions have no priority. This field alone never creates a combined result.
+
+**Results.** A single `division` names the group covered by a session, bracket, result,
+rating, ruling or season table. With several classes, give the class ID too. Omit
+`division` for shared racing and overall results. When `classification.session` points
+directly at a division-specific session, include that same division on the classification.
+Use `sessions` for a result based on several sessions. A shared session can support several
+division tables. Keep a separate `field` for each independent contest within the same
+class and division.
 
 ### sessions
 
@@ -426,7 +489,7 @@ One block of racing: practice, a qualifying round, an elimination round, a main,
   "name": "Round of 16",
   "kind": "bracket-round",
   "class": "open",
-  "tier": "Pro",
+  "division": "Pro",
   "course": "c1",
   "date": "2026-06-13",
   "bracket": "main",
@@ -445,6 +508,9 @@ One block of racing: practice, a qualifying round, an elimination round, a main,
   the event: a Grand Prix, a feature race, an endurance race), `stage` (a timed stage added up with others).
 - `group`: sessions that belong together, as printed: "Qualifying" for Q1, Q2 and Q3; "Leg 1" for a rally day of
   stages; "Round 3".
+- `seeds` lists the starting participant IDs in order, highest seed first. Keep it separate from the results.
+- `rules.draw` describes a [standard draw or team race](formats.md#record-a-draw). Store actual advancement as progressions.
+- `template` identifies an optional [starting format](formats.md). Readers use the settings stored on the session.
 - `format.type`: `timed` (best time counts), `heats` (heats ranked by place or points), `bracket-single`,
   `bracket-double`, `ladder` (racers enter at a round set by their seed; winners move up), `mains` (A, B, C… mains
   with bump-ups), `points`, `chase-the-ace`, `knockout` (a qualifying part that cuts the slowest), `stages` (times
@@ -458,7 +524,7 @@ One block of racing: practice, a qualifying round, an elimination round, a main,
 - `bracket`: the bracket, ladder or mains ladder the session belongs to (see brackets).
 - Optional: `start_time` (ISO date-time with offset, `2026-06-13T14:05:00+02:00`), `conditions`, `videos`.
 
-**heats**: `id`, `name` (as published, e.g. "Heat 3", "Race 12"), `side` (`winners` or `losers` in double
+**heats**: `id`, `name` (as published, e.g. "Heat 3", "Race 12"), `side` (`winners` or `elimination` in double
 elimination; `final` for the grand final where both sides meet), `bracket` (when one session holds heats of two
 brackets or ladders), `run` (1, 2, 3… when the same heat is run again: a final raced three times, Chase the Ace),
 `status` (also `void`: run, but replaced and not counted), `replaces` (the heat ID this one was run instead of),
@@ -544,8 +610,40 @@ ranking): a list of entries, best first. A table we built ourselves is a classif
 
 ### brackets
 
-A named set of sessions that make one bracket, ladder or mains ladder. Needed when an event has more than one
-(a main bracket and a bracket for places 17–32; ladders A and B; a mains ladder) and to say how they connect.
+A bracket groups sessions that decide a set of places. An event might have a main bracket
+and a second bracket for places 17–32, two independent ladders, or a series of mains.
+
+**Double elimination** uses three standard sides.
+
+| Heat `side` | Default label | Meaning |
+|---|---|---|
+| `winners` | Winners bracket | Racers on this side have yet to lose a heat. |
+| `elimination` | Elimination bracket | Racers can still reach the final. Another loss ends their run. |
+| `final` | Final | The two sides meet here. |
+
+Moving to the elimination bracket is a progression with reason `to-elimination-bracket`.
+Use `eliminated` when the racer is out. For example, a racer who places third in a
+four-racer winners heat can move to the elimination bracket and still win the race.
+
+Use the default labels unless the organizer chooses different wording. A bracket or
+session may supply a `side_labels` object containing one or more nonblank labels keyed
+by the standard sides. This example changes just one label.
+
+```json
+{
+  "side_labels": {
+    "elimination": "Second chance"
+  }
+}
+```
+
+Resolve each label independently. Use the session's label first, then the bracket's,
+then the standard label. Use the heat's bracket reference before the session's reference.
+If neither is given, use a bracket only when it uniquely contains the session.
+Keep explicit session and heat names as written. Labels never change seeds, movement
+or scoring. Use `side` and [progression reasons](#progressions) for those decisions.
+
+Here is a bracket that decides places 17–32.
 
 ```json
 {
@@ -597,20 +695,20 @@ Who moved from where to where, and why. This is what makes brackets, mains ladde
 ```
 
 `reason`: `advance` (made the cut), `bump-up` (from a lower main into a higher one), `lcq` (won a last-chance
-qualifier), `repechage`, `wildcard`, `bye`, `seed` (placed by qualifying or ranking), `reseed`, `drop-to-losers`
-(double elimination), `eliminated`, `withdrew`. `from` may be a session's standings (`{"session": "q", "position":
+qualifier), `repechage`, `wildcard`, `bye`, `seed` (placed by qualifying or ranking), `reseed`, `to-elimination-bracket`
+(continues in the elimination bracket), `time-qualifier` (advances on time across heats), `eliminated`, `withdrew`. `from` may be a session's standings (`{"session": "q", "position":
 12}`) or left out (a wildcard). `to` can carry the `seed`, `start` or `channel` the racer got there.
 
 ### classifications
 
-In 0.6 the optional `field` is a nonempty string that identifies a single contest within an
+The optional `field` is a nonempty string that identifies a single contest within an
 event and class. A class may run two independent races on the same day. Give the morning
 qualifying and finish orders `field: "morning"` and the afternoon orders `field: "afternoon"`.
 Keep a separate classification ID for each order. A consumer must not pair orders from
 different fields or guess which of several unlabelled orders belong together.
 
 To correct an order, give the replacement its own ID and set `supersedes` to the
-earlier ID. Keep the same kind, class, field and scope. Omitted scope means
+earlier ID. Keep the same kind, class, division, field and scope. Omitted scope means
 `participant`. Each order may have one direct replacement. Keep both in the file.
 A ranking that combines classes can record a separate [interpretation](#interpretation-files)
 and preserve both class winners in the race.
@@ -645,6 +743,49 @@ use the `finish` and `speed` classifications as the race's finish order and spee
 Publication and completeness are independent. If only some rows survive, mark
 `evidence.results.coverage` as `partial` on that classification. Keep the
 original places. See [partial tables](catalogue.md#when-only-part-of-a-table-survives).
+
+#### Top Qualifier (TQ)
+
+The **Top Qualifier** is the racer or team placed first in the organizer’s final qualifying
+classification for that contest. Use `kind: "qualifying"`, `published: true` and the original
+`position`. A correction to that order also corrects TQ. There is no second flag to keep in sync.
+
+A racer can qualify first, start third after a grid penalty and finish sixth. Another racer
+can set the fastest time in the final. Only the first racer earned TQ. A speed order, seed,
+starting grid, individual heat, round or reconstructed order cannot establish TQ.
+
+If a results sheet names only the Top Qualifier, this is enough to record it.
+
+```json
+{
+  "id": "qualifying-open",
+  "class": "open",
+  "kind": "qualifying",
+  "published": true,
+  "evidence": {
+    "results": {
+      "coverage": "partial",
+      "note": "The results sheet lists only the Top Qualifier."
+    }
+  },
+  "entries": [
+    {
+      "participant": "p7",
+      "position": 1
+    }
+  ]
+}
+```
+
+Use the current participant classification for the same event, class, division and `field`.
+Overall qualifying and division qualifying award separate titles. A team racing
+as one entry earns TQ as a team. If the organizer publishes a shared first place, keep every
+first-place entry. If first place is missing, withheld or ineligible, leave TQ unknown.
+Never promote the first surviving row. If multiple current published qualifying orders compete
+for the same contest, resolve their scope or revision history before assigning TQ.
+
+For examples, see the [team relay](../examples/fpv-team-relay.orr.json) and the
+[JavaScript API](javascript.md#official-qualifying).
 
 ### protests
 
@@ -814,7 +955,7 @@ A season's `champions` entry may also name an `org` (constructors' champion).
   classification's ID in `supersedes` on its replacement. Use `as_of` for the date or timestamp
   and `note` for the reason. The referenced table must exist in the file. A table cannot
   replace itself, even through other tables. Array order does not determine which table is current.
-- **Advancing on time across heats** ("fastest losers"): progression reason `fastest-loser`.
+- **Advancing on time across heats** uses the progression reason `time-qualifier`.
 - **The organizer's name for a measure:** `measure_label` on a session's `format` or a classification, as printed
   ("Best 3 Consecutive", "Q-Time"). The measure itself is still a vocabulary name.
 
@@ -1036,31 +1177,6 @@ On the heat:
 staggered start), `laps` (laps given). The result after it is the measure `corrected_time`. Discards within an event
 (the worst races of a regatta dropped) use `by_heat` and `dropped`, as in standings.
 
-## Sim racing
-
-A race in a simulator is a race like any other, on a course with `environment: "virtual"` and a `sim`:
-
-```json
-{
-  "sim": {
-    "title": "Example Sim",
-    "version": "1.14.2",
-    "track": "Example Ring, GP layout",
-    "track_version": "2026.1",
-    "settings": {
-      "damage": "realistic",
-      "tyre_wear": "2x",
-      "assists": "off"
-    },
-    "server": "League server 3"
-  }
-}
-```
-
-`sim` may sit on the event (all of it), a session or a course. `settings` are as the organizer prints them. A
-racer's sim account is in `ids` (`{"example_sim": "user-1042"}`), the virtual car in `equipment`, and a replay in
-`videos`. Laps the sim invalidated (track limits) are lap objects with `"valid": false`.
-
 ## Entering and registration
 
 Entry terms are public and go in the race file, on the event (and on a class, for class-specific terms):
@@ -1105,7 +1221,7 @@ details, so publishing it can never leak them.
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "entries",
   "event": "example-valley-open-2026",
   "updated": "2026-05-14T18:00:00Z",
@@ -1138,6 +1254,8 @@ details, so publishing it can never leak them.
 ```
 
 - `event`: the race file's event `id`. `participant`: the participant `id` in that race file.
+- A participant can register once per class. Set `class` on each registration and
+  list any `divisions` entered in that class. Keep one participant ID across all classes.
 - `status`: `registered`, `waitlist`, `confirmed`, `withdrawn`, `cancelled`. `paid` is yes or no only (with
   `paid_at`): never amounts, payment details or card data. `checks`: what was checked, whether it `passed`, `by`
   whom, `at` what time.
@@ -1147,12 +1265,18 @@ details, so publishing it can never leak them.
 ## Ratings
 
 What a named rating system said about the racers, at a date. ORR never computes a rating: it records one, like a
-published result. The same `ratings` block goes in three places:
+published result. The same `ratings` block can appear in several records.
+
+- A [leaderboard](leaderboards.md) can hold a rating table on its own or alongside standings.
+  Each dimension may record a `previous_rank` for comparison with its current `rank`.
 
 - a **race file**: the ratings as the racers entered (`when: "before"`, for seeding and strength of field), or once
   the race was counted (`when: "after"`);
 - a **season file**: rating tables over the season, each at a date or `after_round` (next to the `standings`);
 - a **racers file**: a racer's rating history, from many blocks at different dates.
+
+A [profile](profiles.md) carries one racer’s recorded rating observations in a form
+that can be shared on its own.
 
 A file can hold several systems, the same system at several dates, and one block per class, region or discipline
 (`scope`), so a racer's record can show each rating apart.
@@ -1234,7 +1358,7 @@ A file can hold several systems, the same system at several dates, and one block
   key that orders racers.
 - `entries`: one per racer, `participant` and `values`, keyed by dimension. A value is a number (or text), or an
   object with `value` and any of: `rank` and `of` (place in the pool and its size), `percentile`, `uncertainty`,
-  `change` (since the last rating), `grade` (a licence or tier), `provisional`, `count` (results it rests on),
+  `change` (since the last rating), `grade` (a licence or rating grade), `provisional`, `count` (results it rests on),
   `as_published`.
 - `field`: the system's own figures for the whole field (strength of field), each with its `dimension`, `value`
   and `method`.
@@ -1372,7 +1496,7 @@ A planned session has `status: "planned"` (later `"run"`, `"cancelled"`, `"chang
           4
         ],
         "to": "lb-r1",
-        "reason": "drop-to-losers"
+        "reason": "to-elimination-bracket"
       }
     ],
     "tie_break": [
@@ -1402,35 +1526,37 @@ and `dropped` when it is scored). `repeat` says when it stops and `rank` how rac
   "class": "open",
   "kind": "final",
   "name": "Final (Chase the Ace)",
+  "format": {
+    "type": "chase-the-ace",
+    "measure": "first_to_laps",
+    "laps": 3
+  },
   "rules": {
     "heat_size": 4,
-    "win": {
-      "type": "first_to_laps",
-      "laps": 3
-    },
     "repeat": {
+      "profile": "repeated-heats-v1",
       "until": {
         "wins": 2
       },
       "max_heats": 5,
-      "same_racers": true,
-      "if_max_reached": "most wins, then the last heat's order"
-    },
-    "rank": [
-      "the racer who reached 2 wins first",
-      "heat wins",
-      "position in the last heat"
-    ]
+      "rank": [
+        "wins",
+        "last"
+      ]
+    }
   }
 }
 ```
 
-Best of 3 is `"until": {"wins": 2}, "max_heats": 3`; one-off final is no `repeat` at all; sudden death is
-`"until": {"wins": 1}` after a tie; a fixed number of scored runs is `"count": 3, "score": {...}`.
+Here the first racer to win twice wins the final. After five heats without a winner, compare wins, then the
+last heat. See [repeated heats](competition.md#repeated-heats-v1) for fixed counts, dropped results, opening
+eligibility and shared places. Omit `repeat` for a single final. A descriptive repeat without a named profile
+can still document a local points rule or a historical result whose exact rule is unknown.
 
-**Mains and bump-ups** (a ladder of A, B, C… mains seeded from qualifying). Each main is a session; the ladder is a
-`bracket` of type `mains` whose `rules` say how the mains are filled and run, and each main's `advance` says who moves
-up:
+**Mains and bump-ups.** Use a [mains draw](formats.md#record-a-draw) for a ladder with one heat per main in a
+single session. If the organizer runs separate sessions, for example a lower main followed by a triple A-Main,
+put those sessions in a `bracket` of type `mains`. Its `rules` describe how the mains are filled. Each main's
+`advance` identifies the places that move up.
 
 ```json
 {
@@ -1535,9 +1661,13 @@ In the record, a racer's bump-up is a `progression` (`from` the C-main position,
 "bump-up"`), so their path through the ladder can always be read back.
 
 Common formats can be named and reused as templates (`"template": "double-elim-32"` on a bracket, session or
-`rules`), so an organizer can start from a known format and change only what differs.
+`rules`). Save the full settings used for the race. A template name alone never selects scoring rules.
+See [session formats](formats.md) for standard starting values and club variations.
 
 ## Seasons
+
+For the meaning of `previous_position`, round scores, dropped rounds and point
+adjustments, see [how to read a standing](leaderboards.md#how-to-read-a-standing).
 
 A season file (`SERIES-SEASON.season.orr.json`) links events to a calendar. Each race file
 keeps its own result. The season file can start with planned dates and acquire standings as
@@ -1555,7 +1685,7 @@ omit both fields.
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "season",
   "calendar": {
     "id": "valley",
@@ -1718,16 +1848,15 @@ These optional fields describe scoring within a season or series.
 A reader can always display the published table. A calculator that cannot apply a scoring option
 should report that limitation before presenting a recalculation as equivalent.
 
-A round can select specific results for each championship class. This lets a race publish one combined
-finish while two divisions award championship points separately.
+A round can score an overall class result and a division result independently. Here the
+Open standings use the overall order and the Sport standings use their own final.
 
 ```json
 {
   "id": "r1",
   "event": "spring",
   "classes": [
-    "open",
-    "sport"
+    "open"
   ],
   "results": [
     {
@@ -1735,8 +1864,8 @@ finish while two divisions award championship points separately.
       "classification": "overall-open"
     },
     {
-      "class": "sport",
-      "source_class": "open",
+      "class": "open",
+      "division": "Sport",
       "session": "sport-final"
     }
   ]
@@ -1746,7 +1875,9 @@ finish while two divisions award championship points separately.
 Each selector gives the destination season class and exactly one source ID in that race. Use a current
 participant `finish` or `official` classification, or the standings of a named session. The race class
 must match the destination unless `source_class` names it explicitly. These selections replace
-`points.from` for the whole round. A selected round needs one source per listed class. Do not count
+`points.from` for the whole round. Give each listed class at least one source, with at most
+one selection per class and division, plus one overall. The source must match the selected
+division. Keep the same `division` on related standings, champions and ratings. Do not count
 the same source twice. One event can serve multiple rounds when their explicit class lists are disjoint.
 Use the ordinary `from: "session:ID"` form when the same session supplies every round.
 
@@ -1905,7 +2036,7 @@ racers is that tool's own rule, as with any use of the data.
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "racers",
   "by": "example-ranking",
   "date": "2026-12-13",
@@ -1998,6 +2129,47 @@ a split, record a new registry revision and recalculate the relevant standings. 
 race and earlier registry remain available for comparison. Keep identity evidence and history
 private unless explicitly cleared for sharing.
 
+### Partitioned racer registries
+
+A single racers file works for most clubs. When a registry grows, a directory or ZIP
+can hold the same ORR 0.7 record in parts. A reader can look up a racer by ID without
+loading every name and race entry. Correcting a callsign changes one data file and
+the manifest. [Try a lookup in JavaScript](javascript.md#read-one-racer).
+
+The root `collection.orr.json` has `orr` set to `"0.7"`, `kind` to `"collection"`,
+`layout` to `"registry"` and `partition` to `"racer"` or `"bucket"`. Copy the registry
+`id` if present. Its `files` array lists each part once with `kind` set to `"part"`,
+its `section`, its exact relative `path` and the lowercase hexadecimal `sha256` of
+its stored bytes. Use UTF-8 JSON. Omit unlisted files.
+
+| Section | Path | Contents |
+|---|---|---|
+| `registry` | `registry.orr.json` | Registry metadata, ordered `racer_ids` and a `sections` list |
+| `racers` | `racers/<hash>.orr.json` | One racer object in the `racer` layout |
+| `racers` | `racers/<prefix>.orr.json` | One nonempty array in the `bucket` layout |
+| `merges`, `splits`, `ratings` | `merges.orr.json`, `splits.orr.json`, `ratings.orr.json` | Original array for each present section |
+
+The header keeps all original root fields except `racers`, `merges`, `splits` and
+`ratings`. Replace `racers` with its IDs in the same order under `racer_ids`. List
+each present optional array once in `sections`, including empty arrays. Use `[]`
+when none are present. An empty registry has no racer parts.
+
+To locate a racer, take the SHA-256 of the UTF-8 bytes of the JSON string for its
+exact ID, including the quotes, using ECMAScript `JSON.stringify(id)` with no
+trailing newline. Use all 64 lowercase hex digits for `hash` or the first two for
+`prefix`. For example, `club:1` and `club:341` both go in `racers/00.orr.json` in
+the bucket layout. Sort each bucket by ascending ID in UTF-16 code unit order.
+The path stays the same across name changes, insertions and reordering within a
+layout. These hashes provide stable paths. Anyone with a bucket can read every
+identity in it.
+
+Verify a part's checksum and address before using it. To assemble the registry, check
+the header ID against the manifest, require exactly the listed sections, and match
+every racer once to `racer_ids`. Restore the original array order and remove the two
+header lists. Validate the entire racers record, including links, redirects, splits,
+ratings and extensions, before accepting a revision. The [history](#optional-revision-bundles)
+fingerprint covers the assembled record. Changing only the layout preserves that fingerprint.
+
 ## Interpretation files
 
 Someone's own reading of a race or a season, done their way: a finish order rebuilt by hand, a podium remembered from
@@ -2006,7 +2178,7 @@ file, so it is also how old races with only a partial record get in. A ranking c
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "interpretation",
   "by": "Jonas Berg",
   "date": "2026-12-13",
@@ -2052,6 +2224,7 @@ file, so it is also how old races with only a partial record get in. A ranking c
   `points` when given).
 - `by` identifies the author. `date` records when they made the interpretation.
   `sources` can identify the documents behind the reading.
+- For a division order, include the original `division` as well as the class.
 - If the same class ran more than one contest, use the original `field` on each
   applicable order. Each `participant` or `racer` ID may occur once per order. Names
   can repeat. Use only one identity type per row, optionally alongside a display name.
@@ -2094,9 +2267,9 @@ A race or season can have a top-level `rulings` array. This entry from the
 | `supersedes` | ID of an earlier ruling in this array that this one replaces. Each earlier ruling may be replaced once. Keep it in the record. |
 
 Use `{"whole":true}` alone for a decision applying to the entire record. Otherwise give
-one or more local references. A race allows `class`, `participant`, `session`, `heat` and
+one or more local references. A race allows `class`, `division`, `participant`, `session`, `heat` and
 `classification`. A heat requires its session. A named participant must have an entry in
-that heat. A season allows `class`, `participant`, `series` and `round`. The participant may
+that heat. A season allows `class`, `division`, `participant`, `series` and `round`. The participant may
 also be an external reference. When both series and round are specified, the round must
 belong to that series. A specified class must be eligible for the series and round. The class must agree with any named session or classification that identifies a class.
 
@@ -2118,8 +2291,10 @@ describes the file and reference.
 
 ## Collections: many files as one
 
-See the [meet layout](meet.md) for a single competition split across files.
-
+See the [meet layout](meet.md#a-meet-directory-or-zip) for a single competition split
+across files, optionally with [one file per heat](meet.md#one-file-per-heat).
+A [partitioned racer registry](#partitioned-racer-registries) uses the same collection
+structure to store identities by ID or in groups.
 
 Race, season, racers, interpretation and rules files are separate files that point at each other by id. A collection
 hands a set of them over as one: a season with its races, a whole archive, a benchmark dataset. It is a folder (or the
@@ -2127,7 +2302,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "collection",
   "id": "valley-2021",
   "name": "Valley League 2021, all races",
@@ -2172,7 +2347,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
 - A single file is enough to share one race.
 - In a season ZIP, use a nonempty collection `id` and a format version at least as
-  recent as every current member. A collection with `missing_races` uses ORR 0.6.
+  recent as every current member. A collection with `missing_races` requires ORR 0.6 or later.
   Keep the original version markers on older members.
 - The [JavaScript season ZIP profile](javascript.md#season-zips) can preserve a gap
   using `missing_races` in the manifest, an array of objects with the absent `event`
@@ -2196,7 +2371,7 @@ the race into its history. Unedited records need no history. Private registratio
 
 ### History version 1
 
-A history is a JSON object with `orr` set to the original record version (`"0.4"`, `"0.5"` or `"0.6"`), `kind: "history"`, `version: 1`, `base` (original
+A history is a JSON object with `orr` set to the original record version (`"0.4"`, `"0.5"`, `"0.6"` or `"0.7"`), `kind: "history"`, `version: 1`, `base` (original
 record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
 preceding revision ID, or `base` for the first change. The head of an empty history is its base.
 Order comes from the array, even if the clocks of two operators disagree.
@@ -2267,7 +2442,7 @@ This is a complete race file with one qualifying result and one final. See [more
 
 ```json
 {
-  "orr": "0.6",
+  "orr": "0.7",
   "kind": "race",
   "event": {
     "id": "example-valley-open-2026",
@@ -2392,7 +2567,7 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-012 | error | a protest that names a heat also names its session |
 | ORR-013 | warning | a participant has a name, callsign or reference when known |
 | ORR-014 | error | a classification cannot replace itself, directly or through other classifications |
-| ORR-015 | error | a classification has at most one direct replacement, in the same class, field, kind and scope |
+| ORR-015 | error | a classification has at most one direct replacement, in the same class, division, field, kind and scope |
 | ORR-016 | error | each participant or racer ID occurs at most once in an interpretation order |
 | ORR-020 | warning | a team entry lists its members |
 | ORR-021 | error | each stint's racer is a member of the team |
@@ -2411,7 +2586,7 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-036 | warning | positions in an order never go backwards |
 | ORR-037 | warning | positions are whole numbers |
 | ORR-038 | warning | recorded laps and their numbers agree with the declared coverage |
-| ORR-040 | error | a season rating's after_round is a round of the season |
+| ORR-040 | error | a season or leaderboard rating's after_round is a round in scope |
 | ORR-041 | error | a rating's class is in classes |
 | ORR-042 | error | a dimension's parent is another dimension of the same rating |
 | ORR-043 | error | a rating's primary is one of its dimensions |
@@ -2419,12 +2594,12 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-045 | error | each value is for a dimension the rating declares |
 | ORR-046 | error | a rank is not larger than the pool it is out of |
 | ORR-047 | warning | a racer appears once in a rating table |
-| ORR-050 | error | every round named in standings is a round of the season |
-| ORR-051 | warning | season points add up from by_round, less dropped rounds |
+| ORR-050 | error | every round named in standings is a round in scope |
+| ORR-051 | warning | standings points add up from by_round, less dropped rounds, plus signed adjustments |
 | ORR-052 | error | a fractional drop is less than one |
-| ORR-053 | error | round selections cover each listed class once and do not reuse a result |
+| ORR-053 | error | round selections cover every listed class and do not repeat a class and division pair or reuse a result |
 | ORR-054 | error | season and operator dates are ordered, operators are known and each series selects calendar rounds, classes and earlier series |
-| ORR-060 | error | a racer has one entry in an entries file |
+| ORR-060 | error | a racer has at most one registration per class in an entries file |
 | ORR-061 | error | with its race file: each entry is one of the race's participants |
 | ORR-062 | warning | paid_at only on a paid entry |
 | ORR-070 | warning | an x- key a file declares extensions for is declared |
@@ -2436,6 +2611,9 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-082 | error | a rules file identifies its edition, source, profile and tests |
 | ORR-083 | error | catalogue keys and record locations are unique, and each audit matches the indexed content and revision |
 | ORR-084 | error | racer IDs and entry links are unambiguous, redirects terminate and split decisions identify specific entries |
+| ORR-085 | error | a division belongs to the specified class and agrees with its declared divisions and direct session references |
+| ORR-086 | error | standalone leaderboard entries are unique in each table and match its participant or organization scope |
+| ORR-087 | error | profile links are usable absolute web URLs without credentials, and profile photos use HTTPS |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them
@@ -2454,11 +2632,12 @@ Check the actual rule edition before calculating a result from the record.
 | Rally, slalom and downhill | Individual stage results and the combined time | [Stages](#stages-added-up) |
 | Drag racing and duels | Opponent, reaction time, dial-in and breakout | [Head to head](#head-to-head-and-reaction-times) |
 | Track cycling | Sprints, eliminations and points within a race | [Elimination and points races](#elimination-and-points-races) |
-| Teams, relay and endurance | Team result, individual legs, driver changes, pit stops and penalties | [Stints](#teams-legs-and-stints), [race control](#race-control) and [sim racing](#sim-racing) |
+| Teams, relay and endurance | Team result, individual legs, driver changes, pit stops and penalties | [Stints](#teams-legs-and-stints) and [race control](#race-control) |
 | Season or cup | Calendar, recorded awards, counted rounds and any published title | [Seasons](#seasons) and [overlapping series](seasons.md) |
 
-**Remaining gap.** The draw profile describes how entrants advance through a known bracket.
-A general method for deriving the initial seeds, including partly reversed grids, remains open.
+[Session draws](formats.md#draw-settings) start from a recorded seed order. The separate draw profile
+describes routing through a known bracket. Record a partly reversed grid in its actual order.
+The general rule for deriving that order remains open.
 
 ## Open questions
 

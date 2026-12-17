@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Viewer gallery · Open Race Record</title>
+<style id="orr-css">/* viewer styles */</style>
+<style id="club-css">.river-club {
+  --orr-font: system-ui, sans-serif;
+  --orr-accent: #006d62;
+  --orr-background: #fcfffd;
+  --orr-text: #113e39;
+  --orr-muted: #39645e;
+  --orr-surface: #e5f4ed;
+  --orr-border: #c2e1d5;
+  --orr-radius: 3px;
+  --orr-chart-line: #006d62;
+  --orr-chart-grid: #c2e1d5;
+}
+.river-club .orr-row[data-position="1"] {
+  background: #fff4cf;
+}
+.river-club [data-orr-column="racer"] {
+  font-weight: 650;
+}</style>
+<style>
+  body{margin:0;font:16px/1.5 system-ui,sans-serif;color:#182434;background:#f8fafc}
+  .wrap{max-width:1300px;padding-inline:clamp(16px,3.6vw,50px);margin:auto}
+  .intro,.controls,.links,.tabs,.assets,.source-bar,.chooser,.density,.mode{
+    display:flex;align-items:center;gap:.65rem 1.1rem;flex-wrap:wrap}
+  .intro,.controls,.source-bar{justify-content:space-between}
+  .links,.assets,.chooser,.mode,.density,.source-note{font-size:.9rem}
+  .links a,.assets a,.intro a{color:#145981;text-underline-offset:.2em}
+  .links a:hover,.assets a:hover,.intro a:hover{text-decoration-thickness:2px}
+  .menu :focus-visible,.intro :focus-visible,.controls :focus-visible,.sources :focus-visible{
+    outline:3px solid #2387bb;outline-offset:3px}
+  .stage{display:grid;grid-template-columns:12.5rem minmax(0,1fr);gap:clamp(1rem,3vw,3rem);align-items:start;padding-top:1.65rem}
+  .menu{position:sticky;top:1rem;max-height:calc(100vh - 2rem);overflow:auto;padding:5px;margin:-5px}
+  .menu h1{margin:0 0 1.1rem;font-size:1.3rem;letter-spacing:-.035em}
+  .menu h2{margin:1.3rem 0 .4rem .75rem;color:#53667c;font-size:.73rem;letter-spacing:.08em;text-transform:uppercase}
+  .menu svg{flex:none;opacity:.82}
+  .menu a{display:flex;gap:.63rem;align-items:center;padding:.54rem .75rem;color:#283c52;border-radius:6px;font-size:.94rem;text-decoration:none}
+  .menu a:hover{background:#edf3f7}
+  .menu a[aria-current]{color:#9a371e;background:#ffebe2;font-weight:690}
+  .chooser{display:none}
+  .menu .guide{margin-top:1rem;border-top:1px solid #dce3ea;border-radius:0;padding-top:1rem;color:#145981;font-size:.89rem}
+  @media(max-width:900px){.menu .guide{display:none}}
+  .intro{align-items:flex-start;gap:.75rem}
+  .intro>div:first-child{flex:1 1 22rem}
+  .intro h2{margin:0;font-size:clamp(1.7rem,3vw,2.3rem);line-height:1.16;letter-spacing:-.045em}
+  .intro p{margin:.35em 0 0;color:#4b5d72;max-width:68ch;font-size:.96rem}
+  .intro .links{align-self:center;gap:.55rem}
+  .intro .links a{display:inline-flex;gap:.48rem;align-items:center;font-weight:630;padding:.6rem .85rem;border-radius:7px;text-decoration:none;white-space:nowrap}
+  #view-code{background:white;color:#1e3958;box-shadow:inset 0 0 0 1px #c8d5e3}
+  #view-code:hover{background:#edf3f7}
+  .intro .action{color:white;background:#173854;border-radius:6px;padding:.56rem .85rem;font-weight:640;text-decoration:none}
+  .intro .action:hover{background:#20557c;text-decoration:none}
+  .panel{background:white;box-shadow:0 3px 8px #14243a08,0 1px 2px #14243a06;border:1px solid #d2dce8;border-radius:12px;margin:1.3rem 0 1.65rem}
+  .controls,.source-bar{background:#edf2f7;border-bottom:1px solid #dce3ea;border-radius:10px 10px 0 0;padding:.65rem 1.1rem;gap:.6rem}
+  #tag{font:600 .9rem/1.4 ui-monospace,monospace;color:#285278}
+  .mode{gap:.9rem}
+  .density{gap:.38rem;cursor:pointer}
+  .density input{margin:0;accent-color:#173854;width:1rem;height:1rem}
+  .tabs{gap:0}
+  .tabs button,.source-bar button,.chooser select{cursor:pointer;font:inherit;color:#254360;background:white;border:1px solid #b8c4ce;padding:.39rem .75rem;border-radius:6px}
+  .tabs button{border-radius:0;padding:.35rem .7rem}
+  .tabs button:first-child{border-radius:6px 0 0 6px}
+  .tabs button:last-child{border-radius:0 6px 6px 0}
+  .tabs button+button{margin-left:-1px}
+  .tabs button[aria-pressed=true]{font-weight:630;color:#fff;background:#234463;border-color:#234463;z-index:1}
+  .tabs button:hover,.tabs button:focus-visible,.source-bar button:hover{border-color:#254b66;z-index:2}
+  #preview{padding:clamp(.85rem,1.75vw,1.45rem);border-radius:0 0 10px 10px;display:flow-root}
+  #preview.dark{background:#121923}
+  #preview.club{background:#fcfffd}
+  #preview-error{color:#9c2e19;margin:1rem}
+  .sources{scroll-margin-top:1rem}
+  .source-bar{padding:.5rem .85rem;gap:.5rem .8rem;font-size:.88rem}
+  .source-bar .tabs{gap:.25rem .8rem}
+  .source-bar .tabs button{background:none;border:0;border-bottom:2px solid transparent;border-radius:0;padding:.35rem .12rem;margin:0}
+  .source-bar .tabs button[aria-pressed=true]{background:none;color:#182434;border-bottom-color:#b63821}
+  .source-bar .tabs button:hover{color:#a0321e}
+  .copy-tools{display:flex;align-items:center;gap:.75rem}
+  #copy-info{color:#395866;font-size:.85rem}
+  #code{margin:0;white-space:pre;overflow:auto;max-height:32rem;border-radius:0 0 10px 10px;padding:1.1rem;background:#162534;color:#e9f4fb;font: .9rem/1.65 ui-monospace,monospace}
+  .source-note{margin:0;padding:.8rem 1.1rem;color:#516075;overflow-wrap:anywhere}
+  .assets{margin:-.6rem 0 1rem;gap:.5rem 1rem;overflow-wrap:anywhere}
+  .assets strong{font-weight:600}
+  @media (max-width:900px){
+    .stage{display:block;padding-top:1rem}
+    .menu{position:static;max-height:none;margin:0 0 1rem;padding:0;overflow:visible}
+    .menu h1,.menu nav{display:none}
+    .chooser{display:flex;gap:.6rem;font-weight:620}
+    .chooser select{min-width:0;flex:1;padding:.55rem}
+    .intro .links{justify-content:flex-start}
+    .controls{padding:.6rem .8rem}
+  }
+  @media (max-width:540px){
+    .links{gap:.65rem .9rem}
+    .intro .links a{font-size:.83rem;padding:.55rem .68rem}
+    .controls{display:block}
+    .mode{justify-content:space-between;margin-top:.5rem;gap:.5rem}
+    .mode,.source-bar{font-size:.82rem}
+    .tabs button{padding:.45rem .46rem}
+    .source-bar .tabs{gap:.25rem .55rem}
+    .density{font-size:.83rem}
+    .menu{margin-bottom:.75rem}
+    .panel{margin:.9rem 0 1.35rem}
+    .source-bar,.source-note{padding:.7rem}
+    #code{font-size:.81rem;padding:.8rem}
+  }
+</style>
+<style>/* project styles */</style>
+</head>
+<body>
+<div class="wrap">
+  <!-- project navigation -->
+  <main class="stage">
+    <aside class="menu">
+      <h1>Examples</h1>
+      <nav id="menu" aria-label="Examples"></nav>
+      <a class="guide" href="../spec/javascript.html">Integration guide</a>
+      <label class="chooser">Example
+        <select id="chooser"></select>
+      </label>
+    </aside>
+    <section aria-labelledby="title">
+      <div class="intro">
+        <div>
+          <h2 id="title" aria-live="polite"></h2>
+          <p id="hint"></p>
+        </div>
+        <div class="links">
+          <a href="#source" id="view-code"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg> View code</a>
+          <a class="action" id="download" download><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" fill="none" stroke-width="1.65" aria-hidden="true"><path d="M10 1v11m-5-5 5 5 5-5M2 12v5h16v-5"/></svg> Download HTML</a>
+        </div>
+      </div>
+      <section class="panel" aria-label="Live example">
+        <div class="controls">
+          <code id="tag"></code>
+          <div class="mode">
+            <div class="tabs" id="themes" role="group" aria-label="Preview theme">
+              <button value="light" aria-pressed="true">Light</button>
+              <button value="dark" aria-pressed="false">Dark</button>
+              <button value="club" aria-pressed="false">Club</button>
+            </div>
+            <label class="density"><input type="checkbox" id="compact"> Compact</label>
+          </div>
+        </div>
+        <div id="preview"></div>
+      </section>
+      <section id="source" class="sources panel" aria-label="Example code" tabindex="-1">
+        <div class="source-bar">
+          <div class="tabs" id="languages" role="group" aria-label="Example code">
+            <button value="html" aria-pressed="true">HTML</button>
+            <button value="javascript" aria-pressed="false">JavaScript</button>
+            <button value="react" aria-pressed="false">React</button>
+            <button value="node" aria-pressed="false">Node.js</button>
+            <button value="css" aria-pressed="false">Club CSS</button>
+            <button value="json" aria-pressed="false">JSON</button>
+          </div>
+          <div class="copy-tools">
+            <span role="status" id="copy-info"></span>
+            <button id="copy">Copy code</button>
+          </div>
+        </div>
+        <p class="source-note" id="source-note"></p>
+        <pre id="code" tabindex="0" aria-label="Source code"></pre>
+      </section>
+      <div class="assets">
+        <strong>Example files</strong>
+        <a id="data" download></a>
+        <a id="styles" download>orr.css</a>
+        <a id="script" download>orr-components.js</a>
+      </div>
+      <div class="links"><a id="back" href="#title">Back to preview</a></div>
+      <noscript>Enable JavaScript to explore the examples.</noscript>
+    </section>
+  </main>
+  <!-- project footer -->
+</div>
+<script id="orr-js">/* component code */</script>
+<!-- public records -->
+<script>
+(() => {
+  "use strict";
+  // Each example names one public record. Preview and download use the same options.
+  const examples = [
+    {group: "Leaderboards", id: "standings", title: "Season standings", tag: "orr-leaderboard",
+      file: "league.leaderboard.orr.json", options: {type: "standings",
+        columns: ["position","racer","movement","points","round.opener","round.foundry","round.canal","round.night"]},
+      hint: "Jump to a round, sort by points or find a racer."},
+    {id: "ratings", title: "Ratings", tag: "orr-leaderboard",
+      file: "league.leaderboard.orr.json", options: {type: "ratings"},
+      hint: "Compare pace and consistency before and after the night final."},
+    {group: "Racers", id: "profile", title: "Racer profile", tag: "orr-profile",
+      file: "riverside.profile.orr.json",
+      hint: "See how Switch’s individual results contributed to the team season."},
+    {id: "history", title: "Rating history", tag: "orr-rating-history",
+      file: "riverside.profile.orr.json",
+      hint: "Switch between rating and rank. Move along the chart to inspect a race."},
+    {id: "summary", title: "Racer summary", tag: "orr-racer-summary",
+      file: "league.leaderboard.orr.json", options: {participantId: "aadi", system: "Riverside pace ratings"},
+      hint: "See one racer’s rating, pace and consistency in a compact view."},
+    {group: "Race day", id: "race", title: "Full race", tag: "orr-race",
+      file: "fpv-team-relay.orr.json",
+      hint: "Follow a team relay from the published results back through the finals and qualifying."},
+    {id: "results", title: "Final results", tag: "orr-results",
+      file: "kart-sprint-ratings.orr.json", options: {ratingId: "rating-after", columns: ["position","racer","time","rating","ratingChange"]},
+      hint: "Show the finishing order, elapsed time and change in rating after a kart sprint."},
+    {id: "column", title: "Custom column", tag: "orr-results",
+      file: "kart-sprint-ratings.orr.json", custom: true,
+      hint: "Add a mean lap time column using the recorded total time and lap count."},
+    {id: "roster", title: "Race roster", tag: "orr-racers",
+      file: "class-divisions.orr.json",
+      hint: "Find a racer across classes and see each division they entered."},
+    {id: "heats", title: "Qualifying heats", tag: "orr-heats",
+      file: "drone-qualifying-double-elim.orr.json", options: {sessionId: "q"},
+      hint: "Use the qualifying session ID to show both rounds together."},
+    {id: "heat", title: "Single heat", tag: "orr-heat",
+      file: "drone-qualifying-double-elim.orr.json", options: {sessionId: "q", heatId: "q-r1h1"},
+      hint: "Select the first heat by session and heat ID."},
+    {id: "laps", title: "Lap times", tag: "orr-laps",
+      file: "drone-qualifying-double-elim.orr.json", options: {sessionId: "q", heatId: "q-r1h1"},
+      hint: "Read each racer’s laps from the same heat."},
+    {id: "bracket", title: "Bracket", tag: "orr-bracket",
+      file: "drone-qualifying-double-elim.orr.json",
+      hint: "Trace the double elimination rounds and each run of the final."}
+  ];
+
+  function lapOptions() {
+    return {
+      columns: ["position", "racer", "count", "time", "mean"],
+      extraColumns: [{
+        key: "mean", label: "Mean lap (s)", numeric: true,
+        value: row => row.lap_count > 0 && Number.isFinite(row.total_time)
+          ? (row.total_time / row.lap_count).toFixed(3) : "—"
+      }]
+    };
+  }
+
+  const get = id => document.getElementById(id);
+  const asset = id => get(id).textContent;
+  const menu = get("menu"), chooser = get("chooser"), preview = get("preview");
+  // Monochrome icons share the text color of their navigation item.
+  const paths = {
+    standings:"M2 18v-7h5v7zm5 0V3h6v15zm6 0V8h5v10z",
+    ratings:"M3 5h9m-9 5h13M3 15h7m5-10h2m-4 10h4",
+    profile:"M13.5 6A3.5 3.5 0 1 1 6.5 6a3.5 3.5 0 0 1 7 0ZM3 18a7 6 0 0 1 14 0",
+    history:"M2 3v14h16M5 12l4-4 3 2 6-7",
+    summary:"M2 4h16v12H2zm3 9a2.5 2 0 0 1 5 0M9 8a1.5 1.5 0 1 1-3 0 1.5 1.5 0 0 1 3 0Zm4 1h2m-2 3h2",
+    race:"M6 3h8v5a4 4 0 0 1-8 0zm0 2H2v2a4 4 0 0 0 5 4m7-6h4v2a4 4 0 0 1-5 4m-3 2v4m-4 0h8",
+    results:"M2 5l1.5 1.5L6.5 3M9 5h9M2 10l1.5 1.5L6.5 8M9 10h9M2 15l1.5 1.5L6.5 13M9 15h9",
+    column:"M2 3h16v14H2zM2 7h16m-9 0v10m4.5-7v4m-2-2h4",
+    roster:"M11 6a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM2 17a6 5 0 0 1 12 0M14 4a3 3 0 0 1 0 6m1 2a5 5 0 0 1 3 5",
+    heats:"M2 5l8-3 8 3-8 3zM2 10l8 3 8-3M2 15l8 3 8-3",
+    heat:"M7 2h6m-3 0v3m5 2 2-2m0 7a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-7 0 3-3",
+    laps:"M8 4h5a6 6 0 1 1 0 12H7A6 6 0 0 1 7 4h1m0 4h5a2 2 0 1 1 0 4H7a2 2 0 0 1 0-4h1",
+    bracket:"M2 3h5v5H2m0 4h5v5H2M7 5.5h6v9H7m6-4.5h5"
+  };
+  const links = new Map();
+  let group;
+  for (const example of examples) {
+    if (example.group) {
+      group = document.createElement("optgroup");
+      group.label = example.group;
+      chooser.append(group);
+      const heading = document.createElement("h2");
+      heading.textContent = example.group;
+      menu.append(heading);
+    }
+    group.append(new Option(example.title, example.id));
+    const link = document.createElement("a");
+    link.innerHTML = '<svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="' + paths[example.id] + '"/></svg>';
+    link.append(example.title);
+    link.href = "#" + example.id;
+    links.set(example.id, link);
+    menu.append(link);
+  }
+
+  function provide(id, filename, type, body) {
+    const link = get(id);
+    if (link.hasAttribute("href")) URL.revokeObjectURL(link.href);
+    link.href = URL.createObjectURL(new Blob([body], {type}));
+    link.download = filename;
+  }
+
+  provide("styles", "orr.css", "text/css", asset("orr-css"));
+  provide("script", "orr-components.js", "text/javascript", asset("orr-js"));
+
+
+  let current, widget, language = "html", theme = "light";
+  const compact = get("compact");
+  const toAttr = key => key.replace(/[A-Z]/g, c => "-" + c.toLowerCase());
+  const script = text => "<script>\n" + text + "\n<\/script>";
+  const style = text => "<style>\n" + text + "\n</style>";
+  const customOptions = () => current.custom ? lapOptions.toString() + "\n\n" : "";
+  const options = () => current.custom ? "lapOptions()" : JSON.stringify(current.options || {}, null, 2);
+  const attributes = () => [
+    'data-orr-theme="' + (theme === "dark" ? "dark" : "light") + '"',
+    ...(theme === "club" ? ['class="river-club"'] : []),
+    ...(compact.checked ? ['data-orr-density="compact"'] : [])
+  ].join(" ");
+
+  function snippets() {
+    const {tag, file, custom} = current;
+    const header = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
+      '<title>' + current.title + '</title>\n';
+    const css = theme === "club" ? style(asset("club-css")) + "\n" : "";
+    const attrs = attributes();
+    const imports = '<link rel="stylesheet" href="orr.css">\n' + css + '<script src="orr-components.js"><\/script>\n';
+    const props = Object.entries(current.options || {}).map(([key, value]) =>
+      '  ' + toAttr(key) + '="' + (Array.isArray(value) ? value.join(" ") : value) + '"\n').join("");
+    const html = header + imports + "\n<" + tag + '\n  ' + attrs + '\n' + props +
+      '  src="' + file + '"' + (custom ? ' id="results"' : "") + '>\n</' + tag + '>' +
+      (custom ? '\n' + script(customOptions() + 'document.querySelector("#results").options = lapOptions();') : "");
+    const js = customOptions() + 'const view = document.createElement("' + tag + '");\n' +
+      (theme === "club" ? 'view.className = "river-club";\n' : "") +
+      'view.dataset.orrTheme = "' + (theme === "dark" ? "dark" : "light") + '";\n' +
+      (compact.checked ? 'view.dataset.orrDensity = "compact";\n' : "") +
+      (custom || current.options ? "view.options = " + options() + ";\n" : "") +
+      'view.src = "' + file + '";\ndocument.body.append(view);';
+    const react = customOptions() +
+      (custom || current.options ? "const options = " + options() + ";\n\n" : "") +
+      'export default function Results({ record }) {\n  return (\n    <' + tag +
+      '\n      ' + attrs.replace('class="', 'className="') + '\n      record={record}' +
+      (custom || current.options ? "\n      options={options}" : "") +
+      '\n    />\n  );\n}';
+    const node = 'const { renderComponent } = require("open-race-record/components");\n' +
+      'const record = require("./' + file + '");\n\n' + customOptions() +
+      'const view = renderComponent("' + tag + '", record, ' + options() + ');\n' +
+      "const page = `" + header + imports + '\n<div ' + attrs + '>${view}</div>`;\n' +
+      'require("node:fs").writeFileSync("example.html", page);';
+    const club = theme === "club" ? " Include the Club CSS after orr.css." : "";
+    return {
+      html: [html, "Serve this markup and the three example files from the same folder. Download HTML above for one file that works offline."],
+      javascript: [js, "Load orr.css and orr-components.js first. Run this after the page body exists." + club],
+      react: [react, "React 19. Load orr.css and orr-components.js before mounting, then pass the parsed JSON as record." + club],
+      node: [node, "Render with the open-race-record package in Node.js. Save the two viewer assets beside example.html to enable styling and interactions."],
+      css: [asset("club-css"), 'Choose Club above to preview. Add class="river-club" and data-orr-theme="light" to the component.'],
+      json: [asset(file).trimEnd(), "This public example contains the complete source record. Every field in a file you serve is accessible to visitors."]
+    };
+  }
+
+  // The offline download includes only the selected public example and the runtime.
+  function offlinePage() {
+    const {title, file, tag} = current;
+    const json = '<script type="application/json" id="record">' + asset(file) + '<\/script>';
+    const setup = customOptions() + 'const view = document.querySelector("' + tag + '");\n' +
+      "view.options = " + options() + ";\n" +
+      'view.record = JSON.parse(document.getElementById("record").textContent);';
+    return [
+      '<!doctype html>', '<html lang="en">', '<meta charset="utf-8">',
+      '<meta name="viewport" content="width=device-width, initial-scale=1">',
+      '<title>' + title + ' · Open Race Record</title>',
+      style(asset("orr-css")), theme === "club" ? style(asset("club-css")) : "",
+      style("body { max-width: 66rem; margin: 2rem auto; padding-inline: 1rem; background: " +
+        (theme === "dark" ? "#121923" : theme === "club" ? "#fcfffd" : "#fff") + "; }"),
+      "<body>", '<' + tag + ' ' + attributes() + '></' + tag + '>',
+      json, script(asset("orr-js")), script(setup), "</body>", "</html>"
+    ].join("\n");
+  }
+
+  function press(group, value) {
+    for (const button of group.querySelectorAll("button"))
+      button.setAttribute("aria-pressed", String(button.value === value));
+  }
+
+  function showCode() {
+    const [code, note] = snippets()[language];
+    get("code").textContent = code;
+    get("source-note").textContent = note;
+    get("copy-info").textContent = "";
+    press(get("languages"), language);
+  }
+
+  function restyle() {
+    // Keep the current chart selection, filters and sort order across theme changes.
+    preview.className = theme;
+    widget.classList.toggle("river-club", theme === "club");
+    widget.dataset.orrTheme = theme === "dark" ? "dark" : "light";
+    if (compact.checked) widget.dataset.orrDensity = "compact";
+    else delete widget.dataset.orrDensity;
+    press(get("themes"), theme);
+    provide("download", "orr-" + current.id + ".html", "text/html", offlinePage());
+    showCode();
+  }
+
+  function load() {
+    current = examples.find(e => "#" + e.id === location.hash) || examples[0];
+    for (const [id, link] of links) {
+      if (id === current.id) link.setAttribute("aria-current", "page");
+      else link.removeAttribute("aria-current");
+    }
+    chooser.value = current.id;
+    document.title = current.title + " · ORR viewer gallery";
+    get("title").textContent = current.title;
+    get("hint").textContent = current.hint;
+    get("tag").textContent = "<" + current.tag + ">";
+    get("data").textContent = current.file;
+    provide("data", current.file, "application/json", asset(current.file));
+    widget = document.createElement(current.tag);
+    widget.options = current.custom ? lapOptions() : current.options || {};
+    widget.record = JSON.parse(asset(current.file));
+    preview.replaceChildren(widget);
+    restyle();
+    window.scrollTo(0, 0);
+  }
+
+  get("languages").onclick = event => {
+    if (event.target.tagName !== "BUTTON") return;
+    language = event.target.value;
+    showCode();
+  };
+  get("themes").onclick = event => {
+    if (event.target.tagName !== "BUTTON") return;
+    theme = event.target.value;
+    restyle();
+  };
+  get("copy").onclick = async () => {
+    const code = get("code");
+    const text = code.textContent;
+    const status = get("copy-info");
+    try {
+      await navigator.clipboard.writeText(text);
+      if (code.textContent === text) status.textContent = "Copied";
+    } catch {
+      if (code.textContent !== text) return;
+      code.focus();
+      window.getSelection().selectAllChildren(code);
+      status.textContent = "Selected. Use your device’s Copy command.";
+    }
+  };
+  compact.onchange = restyle;
+  chooser.onchange = () => { location.hash = chooser.value; };
+  for (const link of [get("view-code"), get("back")]) {
+    link.onclick = event => {
+      event.preventDefault();
+      const section = get(link.hash.slice(1));
+      section.tabIndex = -1;
+      section.focus({preventScroll:true});
+      section.scrollIntoView();
+    };
+  }
+  window.addEventListener("hashchange", load);
+  load();
+})();
+</script>
+<!-- local links -->
+</body>
+</html>

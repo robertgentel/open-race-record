@@ -142,6 +142,19 @@ profile("category-final",obj({min_origins:pos,places:pos,max_overlap:nat}),
 profile("timed-run",obj({start:one("first-lap","holeshot","staggered"),duration:time,
     finish:one("hard-stop","finish-lap"),grace:duration},["start","duration","finish"]),
   obj({crossings:list(time,1)}),obj({lap_count,elapsed:duration,laps:list(time)}));
+// Only the inline form includes the profile name alongside the parameters.
+const repeat={profile:{const:"repeated-heats-v1"},rank:ids(1,one("wins","position-sum","last"))};
+defs.repeatedHeats=any(
+  {...obj({...repeat,until:obj({wins:pos}),max_heats:pos,opening_win:bool},["until","rank"]),
+    if:{required:["opening_win"],properties:{opening_win:{const:true}}},
+    then:{properties:{until:{properties:{wins:{minimum:2}}}}}},
+  {...obj({...repeat,count:pos,best:pos},["count","rank"]),
+    if:{required:["best"]},then:{properties:{rank:{contains:{const:"position-sum"}}}}});
+defs.openingEligibility=any(obj({participant,reason:text}),{type:"null"});
+profile("repeated-heats",{...ref("repeatedHeats"),not:{required:["profile"]}},
+  obj({legs:list(obj({id,order:ids(2)}),1),eligible:ref("openingEligibility")},["legs"]),
+  any(obj({status:one("complete"),counted:ids(),uncounted:ids(0),standings:list(rankedPerson,2)}),
+      obj({status:one("pending"),counted:ids(),uncounted:{const:[]},standings:{const:[]}})));
 const schema={
   $schema:"https://json-schema.org/draft/2020-12/schema",
   $id:"https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/competition.schema.json",

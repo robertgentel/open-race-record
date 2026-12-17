@@ -1,0 +1,363 @@
+[
+  {
+    "id": "chase-the-ace",
+    "version": "1",
+    "name": "Chase the Ace",
+    "description": "First to two wins. Place the remaining racers by wins, then by the last heat.",
+    "session": {
+      "kind": "final",
+      "format": {
+        "type": "chase-the-ace"
+      },
+      "rules": {
+        "repeat": {
+          "profile": "repeated-heats-v1",
+          "until": {
+            "wins": 2
+          },
+          "rank": [
+            "wins",
+            "last"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "triple-a-main",
+    "version": "1",
+    "name": "Triple A-Main",
+    "description": "Run three mains. Lowest sum of the best two places wins. Break ties by the last main.",
+    "session": {
+      "kind": "main",
+      "format": {
+        "type": "mains"
+      },
+      "rules": {
+        "repeat": {
+          "profile": "repeated-heats-v1",
+          "count": 3,
+          "best": 2,
+          "rank": [
+            "position-sum",
+            "last"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "three-heat-final",
+    "version": "1",
+    "name": "Three-heat final",
+    "description": "Add finishing places across all three heats. Lowest total wins. Tied racers share the place.",
+    "session": {
+      "kind": "final",
+      "format": {
+        "type": "heats"
+      },
+      "rules": {
+        "repeat": {
+          "profile": "repeated-heats-v1",
+          "count": 3,
+          "rank": [
+            "position-sum"
+          ]
+        }
+      }
+    }
+  },
+  {
+    "id": "fastest-lap",
+    "version": "1",
+    "name": "Fastest lap",
+    "description": "Rank each racer by their fastest valid lap.",
+    "session": {
+      "kind": "qualifying",
+      "format": {
+        "type": "timed",
+        "measure": "best_lap"
+      }
+    }
+  },
+  {
+    "id": "best-three-consecutive",
+    "version": "1",
+    "name": "Best three consecutive laps",
+    "description": "Use the shortest time for three consecutive valid laps in one run.",
+    "session": {
+      "kind": "qualifying",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive"
+      }
+    }
+  },
+  {
+    "id": "best-three-laps",
+    "version": "1",
+    "name": "Best three laps",
+    "description": "Add the three fastest valid laps from one run. They can be anywhere in that run.",
+    "session": {
+      "kind": "qualifying",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_laps"
+      }
+    }
+  },
+  {
+    "id": "two-run-average",
+    "version": "1",
+    "name": "Two-run average",
+    "description": "Take each run’s fastest lap and average the best two runs.",
+    "session": {
+      "kind": "qualifying",
+      "format": {
+        "type": "timed",
+        "measure": "best_lap",
+        "combine": {
+          "how": "avg",
+          "count": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "knockout-qualifying",
+    "version": "1",
+    "name": "Knockout qualifying",
+    "description": "Rank by fastest lap. The top eight advance. Choose the next session to connect the cut.",
+    "session": {
+      "kind": "qualifying",
+      "format": {
+        "type": "knockout",
+        "measure": "best_lap",
+        "cut": {
+          "advance": 8
+        }
+      }
+    }
+  },
+  {
+    "id": "first-to-laps",
+    "version": "1",
+    "name": "First to three laps",
+    "description": "The first racer to complete three laps wins. Each other racer finishes on their next crossing.",
+    "session": {
+      "kind": "race",
+      "format": {
+        "type": "heats",
+        "measure": "first_to_laps",
+        "laps": 3
+      }
+    }
+  },
+  {
+    "id": "laps-then-time",
+    "version": "1",
+    "name": "Most laps, then time",
+    "description": "Most laps wins. Faster elapsed time breaks a tie in lap count.",
+    "session": {
+      "kind": "race",
+      "format": {
+        "type": "heats",
+        "measure": "laps_then_time"
+      }
+    }
+  },
+  {
+    "id": "relay",
+    "version": "1",
+    "name": "Team relay",
+    "description": "Each team runs three legs of three laps. Record each handover and compare the teams by elapsed time.",
+    "session": {
+      "kind": "race",
+      "format": {
+        "type": "heats",
+        "legs": 3,
+        "laps_per_leg": 3
+      },
+      "rules": {
+        "draw": {
+          "type": "relay"
+        }
+      }
+    }
+  },
+  {
+    "id": "single-elimination",
+    "version": "1",
+    "name": "Single elimination",
+    "description": "Race head to head. The winner advances and the other racer is eliminated.",
+    "session": {
+      "kind": "bracket-round",
+      "format": {
+        "type": "bracket-single"
+      },
+      "rules": {
+        "draw": {
+          "type": "single-elimination",
+          "size": 2,
+          "advance": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "double-elimination",
+    "version": "1",
+    "name": "Double elimination",
+    "description": "A second loss eliminates a racer. If the unbeaten finalist loses the first final, run a deciding heat.",
+    "session": {
+      "kind": "bracket-round",
+      "format": {
+        "type": "bracket-double"
+      },
+      "rules": {
+        "draw": {
+          "type": "double-elimination",
+          "reset": true
+        }
+      }
+    }
+  },
+  {
+    "id": "four-up-double-elimination",
+    "version": "1",
+    "name": "Four-racer double elimination",
+    "description": "The top two advance from each four-racer heat. One four-racer final decides the winner, with no reset.",
+    "session": {
+      "kind": "bracket-round",
+      "format": {
+        "type": "bracket-double"
+      },
+      "rules": {
+        "draw": {
+          "type": "double-elimination",
+          "size": 4,
+          "advance": 2,
+          "reset": false
+        }
+      }
+    }
+  },
+  {
+    "id": "ladder-mains",
+    "version": "1",
+    "name": "Ladder mains",
+    "description": "Each main holds up to eight racers. The top two in each lower main advance to the next one.",
+    "session": {
+      "kind": "main",
+      "format": {
+        "type": "mains"
+      },
+      "rules": {
+        "draw": {
+          "type": "mains",
+          "size": 8,
+          "advance": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "last-chance",
+    "version": "1",
+    "name": "Last chance qualifier",
+    "description": "The top six seeds qualify directly. The remaining racers compete for the last two seats in the eight-racer final.",
+    "session": {
+      "kind": "final",
+      "format": {
+        "type": "heats"
+      },
+      "rules": {
+        "draw": {
+          "type": "last-chance",
+          "size": 8,
+          "advance": 2
+        }
+      }
+    }
+  },
+  {
+    "id": "multi-stage",
+    "version": "1",
+    "name": "Multi-stage elimination",
+    "description": "Seed groups of up to four. The top two in each group advance to a final of up to four racers.",
+    "session": {
+      "kind": "bracket-round",
+      "format": {
+        "type": "stages"
+      },
+      "rules": {
+        "draw": {
+          "type": "stages",
+          "stages": [
+            {
+              "size": 4,
+              "advance": 2
+            }
+          ],
+          "final_size": 4
+        }
+      }
+    }
+  },
+  {
+    "id": "round-robin",
+    "version": "1",
+    "name": "Round robin",
+    "description": "Each racer meets every other racer once in a head-to-head heat.",
+    "session": {
+      "kind": "heat-round",
+      "format": {
+        "type": "heats"
+      },
+      "rules": {
+        "draw": {
+          "type": "round-robin",
+          "cycles": 1
+        }
+      }
+    }
+  },
+  {
+    "id": "seeded-heats",
+    "version": "1",
+    "name": "Seeded heats",
+    "description": "Run one round in groups of up to four. Reverse the seeding direction on each pass to balance the heats.",
+    "session": {
+      "kind": "heat-round",
+      "format": {
+        "type": "heats"
+      },
+      "rules": {
+        "draw": {
+          "type": "heats",
+          "size": 4,
+          "rounds": 1,
+          "seeding": "snake"
+        }
+      }
+    }
+  },
+  {
+    "id": "team-endurance",
+    "version": "1",
+    "name": "Team endurance",
+    "description": "Record each team’s stints. Most laps wins, with shorter elapsed time breaking ties.",
+    "session": {
+      "kind": "race",
+      "format": {
+        "type": "heats",
+        "measure": "laps_then_time"
+      },
+      "rules": {
+        "draw": {
+          "type": "endurance"
+        }
+      }
+    }
+  }
+]

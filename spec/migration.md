@@ -1,15 +1,55 @@
-# Moving to ORR 0.6
+# Moving to ORR 0.7
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.6"`** for new files. The current reader also accepts 0.4 and 0.5.
-Keep earlier files in their original format until a change is needed.
+Use **`"orr": "0.7"`** for new files. The reader accepts 0.4 through 0.7 and
+preserves legacy contents when reading and writing. This includes
+previously valid 0.6 `tiers`, `sim` fields, `virtual` courses and `losers` bracket values.
+Keep an existing file's marker unless you deliberately migrate its syntax.
 
-## From 0.5 to 0.6
+## From 0.6 to 0.7
 
-- For a full race, retain the existing fields. To distinguish contests in the same class,
+The 0.7 vocabulary removes deprecated fields from current records. Call `upgrade(doc)`
+to map that syntax in an independent copy. The helper does not change a 0.5 or 0.6
+marker; an ORR 0.4 record still upgrades to 0.5. To adopt the 0.7 vocabulary, opt in
+explicitly, then validate the copy:
+
+```js
+const next = {...upgrade(doc), orr: "0.7"};
+```
+
+The copy can also keep its original marker if you only need the mapped fields. Upgrade
+does not rewrite referenced rules or embedded source documents. Keep each rule edition
+and embedded reference byte-for-byte intact.
+
+For races, `upgrade` maps `classes[].tiers` and `sessions[].tier` to divisions,
+`losers` bracket sides to `elimination`, and `drop-to-losers` and `fastest-loser`
+advancement reasons to `to-elimination-bracket` and `time-qualifier`. It moves `sim`
+settings and `environment: "virtual"` into `x-orr-legacy-setup` on the same object
+(using a numeric suffix if needed). Review the result before saving it as a new record.
+The conversion does not recalculate results or issue rulings.
+
+## Historical: from 0.5 to 0.6
+
+- Use [divisions](orr.md#divisions) for all groups within a class. `upgrade` merges
+  `classes[].tiers` with the existing `divisions`, keeps the old ranked list in
+  `division_order` and moves `sessions[].tier` to `division`. Results that directly
+  reference one of these sessions inherit its division. Other divisions keep their
+  original names and have no implied priority. Before changing the version, review
+  results from several sessions and any overall orders.
+
+- For an older bracket, call `upgrade` before changing the version marker. It maps the
+  heat side `losers` to `elimination` and the reasons `drop-to-losers` and `fastest-loser`
+  to `to-elimination-bracket` and `time-qualifier`. Existing names stay intact. Organizers
+  can [set their own bracket labels](orr.md#brackets).
+
+- To distinguish contests in the same class,
   set the 0.6 marker and give related orders a shared [field](orr.md#classifications).
   Leave unknown relationships unassigned.
+- If an older race has `sim` on an event, course or session, or `environment: "virtual"`
+  on a course, call `upgrade` before setting the 0.6 marker. It moves those values into
+  `x-orr-legacy-setup` on the same object, adding a numeric suffix if that key is taken.
+  The original file remains readable. Use the class names the organizer supplied.
 - A [compact finish board](meet.md#one-finish-board) works for a single result.
   Keep the full race when it contains timing data, local IDs or other classifications.
 - For a [season archive](javascript.md#season-zips), include each race or identify the gap
@@ -21,7 +61,8 @@ Keep earlier files in their original format until a change is needed.
 
 The JavaScript `read` and `write` functions preserve the input version, keys and values.
 Whitespace can change when saving. The validator checks an equivalent in-memory
-view of legacy fields. The full-record schemas cover 0.5 and 0.6. The compact form requires 0.6.
+view of legacy fields. The full-record schemas cover that view of 0.5 and 0.6 files and
+current 0.7 files. Compact finishes are supported from 0.6 onward.
 Check legacy files through a reader that understands their format version.
 
 ```js
@@ -57,7 +98,7 @@ Unknown extensions retain their own keys and values. See the [field map](../sche
 
 - The season archive key remains the same string. Its components are now `calendar.id` and
   `season.id`. The manifest uses the newest record version in the bundle,
-  or 0.6 when it declares a missing race. Mixed records retain their individual markers.
+  with a minimum of 0.6 when it declares a missing race. Mixed records retain their individual markers.
 - For a record with history, use [appendRevision](javascript.md#optional-revision-history)
   with the upgraded record and a reason. Save the verified result as a new bundle. Changing a
   file in place breaks its digest. Preserve the old head and keep revision logs private.

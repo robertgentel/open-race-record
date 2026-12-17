@@ -1,5 +1,5 @@
 {
-  "orr": "0.5",
+  "orr": "0.7",
   "kind": "race",
   "extensions": {
     "x-example-timer": {
@@ -208,7 +208,7 @@
     }
   ],
   "rules": {
-    "classification": "final order, then losers final 3rd-4th, then losers round 1 3rd-4th",
+    "classification": "final order, then elimination final 3rd-4th, then elimination round 1 3rd-4th",
     "speed": "best 3 consecutive laps in one run, any session",
     "timing": "Acme Timer, minimum lap 8 s"
   },
@@ -739,7 +739,7 @@
               4
             ],
             "to": "lb1",
-            "reason": "drop-to-losers"
+            "reason": "to-elimination-bracket"
           }
         ]
       },
@@ -906,7 +906,7 @@
     },
     {
       "id": "lb1",
-      "name": "Losers round 1",
+      "name": "Elimination round 1",
       "kind": "bracket-round",
       "class": "open",
       "course": "c1",
@@ -1009,7 +1009,7 @@
               "note": "crashed on lap 2"
             }
           ],
-          "side": "losers"
+          "side": "elimination"
         }
       ]
     },
@@ -1043,7 +1043,7 @@
               4
             ],
             "to": "lb2",
-            "reason": "drop-to-losers"
+            "reason": "to-elimination-bracket"
           }
         ]
       },
@@ -1136,7 +1136,7 @@
     },
     {
       "id": "lb2",
-      "name": "Losers final",
+      "name": "Elimination final",
       "kind": "bracket-round",
       "class": "open",
       "course": "c1",
@@ -1238,7 +1238,7 @@
               }
             }
           ],
-          "side": "losers"
+          "side": "elimination"
         }
       ]
     },
@@ -1695,7 +1695,7 @@
         "session": "lb1",
         "heat": "lb1h1"
       },
-      "reason": "drop-to-losers"
+      "reason": "to-elimination-bracket"
     },
     {
       "participant": "p8",
@@ -1708,7 +1708,7 @@
         "session": "lb1",
         "heat": "lb1h1"
       },
-      "reason": "drop-to-losers"
+      "reason": "to-elimination-bracket"
     },
     {
       "participant": "p2",
@@ -1747,7 +1747,7 @@
         "session": "lb1",
         "heat": "lb1h1"
       },
-      "reason": "drop-to-losers"
+      "reason": "to-elimination-bracket"
     },
     {
       "participant": "p6",
@@ -1760,7 +1760,7 @@
         "session": "lb1",
         "heat": "lb1h1"
       },
-      "reason": "drop-to-losers"
+      "reason": "to-elimination-bracket"
     },
     {
       "participant": "p7",
@@ -1843,7 +1843,7 @@
         "session": "lb2",
         "heat": "lb2h1"
       },
-      "reason": "drop-to-losers"
+      "reason": "to-elimination-bracket"
     },
     {
       "participant": "p5",
@@ -1856,7 +1856,7 @@
         "session": "lb2",
         "heat": "lb2h1"
       },
-      "reason": "drop-to-losers"
+      "reason": "to-elimination-bracket"
     },
     {
       "participant": "p2",

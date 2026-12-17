@@ -1,0 +1,1010 @@
+{
+  "orr": "0.7",
+  "kind": "leaderboard",
+  "name": "Riverside FPV League",
+  "organizations": [
+    {
+      "id": "breakwater",
+      "kind": "team",
+      "name": "Breakwater Air"
+    },
+    {
+      "id": "slipstream",
+      "kind": "team",
+      "name": "Slipstream Works"
+    }
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open 5-inch"
+    }
+  ],
+  "participants": [
+    {
+      "id": "ivy",
+      "name": "Ivy Mercer",
+      "callsign": "Rook",
+      "number": 27,
+      "team": "Breakwater Air"
+    },
+    {
+      "id": "nico",
+      "name": "Nico Park",
+      "callsign": "Vesper",
+      "number": 14,
+      "team": "Slipstream Works"
+    },
+    {
+      "id": "aadi",
+      "name": "Aadi Sen",
+      "callsign": "Switch",
+      "number": 52,
+      "team": "Slipstream Works"
+    },
+    {
+      "id": "dev",
+      "name": "Dev Sato",
+      "callsign": "Mono",
+      "number": 37,
+      "team": "Breakwater Air"
+    },
+    {
+      "id": "zed",
+      "name": "Zed Cruz",
+      "callsign": "Sparks",
+      "number": 81,
+      "team": "Breakwater Air"
+    },
+    {
+      "id": "june",
+      "name": "June Wood",
+      "callsign": "Midge",
+      "number": 63,
+      "team": "Slipstream Works"
+    },
+    {
+      "id": "mar",
+      "name": "Mar Vega",
+      "callsign": "Bramble",
+      "number": 10,
+      "team": "Breakwater Air"
+    },
+    {
+      "id": "elsie",
+      "name": "Elsie Lane",
+      "callsign": "Wren",
+      "number": 44,
+      "team": "Slipstream Works"
+    }
+  ],
+  "rounds": [
+    {
+      "id": "opener",
+      "name": "Rooftop Opener",
+      "date": "2026-04-04"
+    },
+    {
+      "id": "foundry",
+      "name": "Foundry Sprint",
+      "date": "2026-04-11"
+    },
+    {
+      "id": "canal",
+      "name": "Canal Circuit",
+      "date": "2026-04-18"
+    },
+    {
+      "id": "night",
+      "name": "Night Final",
+      "date": "2026-04-25"
+    }
+  ],
+  "standings": [
+    {
+      "name": "Pilot championship",
+      "class": "open",
+      "after_round": "opener",
+      "published": true,
+      "entries": [
+        {
+          "participant": "ivy",
+          "position": 1,
+          "points": 25,
+          "by_round": {
+            "opener": 25
+          }
+        },
+        {
+          "participant": "nico",
+          "position": 2,
+          "points": 20,
+          "by_round": {
+            "opener": 20
+          }
+        },
+        {
+          "participant": "dev",
+          "position": 3,
+          "points": 16,
+          "by_round": {
+            "opener": 16
+          }
+        },
+        {
+          "participant": "aadi",
+          "position": 4,
+          "points": 13,
+          "by_round": {
+            "opener": 13
+          }
+        },
+        {
+          "participant": "june",
+          "position": 5,
+          "points": 11,
+          "by_round": {
+            "opener": 11
+          }
+        },
+        {
+          "participant": "zed",
+          "position": 6,
+          "points": 9,
+          "by_round": {
+            "opener": 9
+          }
+        },
+        {
+          "participant": "mar",
+          "position": 7,
+          "points": 7,
+          "by_round": {
+            "opener": 7
+          }
+        },
+        {
+          "participant": "elsie",
+          "position": 8,
+          "points": 5,
+          "by_round": {
+            "opener": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pilot championship",
+      "class": "open",
+      "after_round": "foundry",
+      "published": true,
+      "entries": [
+        {
+          "participant": "nico",
+          "position": 1,
+          "previous_position": 2,
+          "points": 45,
+          "by_round": {
+            "opener": 20,
+            "foundry": 25
+          }
+        },
+        {
+          "participant": "ivy",
+          "position": 2,
+          "previous_position": 1,
+          "points": 41,
+          "by_round": {
+            "opener": 25,
+            "foundry": 16
+          }
+        },
+        {
+          "participant": "aadi",
+          "position": 3,
+          "previous_position": 4,
+          "points": 33,
+          "by_round": {
+            "opener": 13,
+            "foundry": 20
+          }
+        },
+        {
+          "participant": "dev",
+          "position": 4,
+          "previous_position": 3,
+          "points": 25,
+          "by_round": {
+            "opener": 16,
+            "foundry": 9
+          }
+        },
+        {
+          "participant": "zed",
+          "position": 5,
+          "previous_position": 6,
+          "points": 22,
+          "by_round": {
+            "opener": 9,
+            "foundry": 13
+          }
+        },
+        {
+          "participant": "june",
+          "position": 5,
+          "previous_position": 5,
+          "points": 22,
+          "by_round": {
+            "opener": 11,
+            "foundry": 11
+          }
+        },
+        {
+          "participant": "mar",
+          "position": 7,
+          "previous_position": 7,
+          "points": 12,
+          "by_round": {
+            "opener": 7,
+            "foundry": 5
+          }
+        },
+        {
+          "participant": "elsie",
+          "position": 7,
+          "previous_position": 8,
+          "points": 12,
+          "by_round": {
+            "opener": 5,
+            "foundry": 7
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pilot championship",
+      "class": "open",
+      "after_round": "canal",
+      "published": true,
+      "entries": [
+        {
+          "participant": "ivy",
+          "position": 1,
+          "previous_position": 2,
+          "points": 61,
+          "by_round": {
+            "opener": 25,
+            "foundry": 16,
+            "canal": 20
+          }
+        },
+        {
+          "participant": "nico",
+          "position": 2,
+          "previous_position": 1,
+          "points": 58,
+          "by_round": {
+            "opener": 20,
+            "foundry": 25,
+            "canal": 13
+          }
+        },
+        {
+          "participant": "aadi",
+          "position": 2,
+          "previous_position": 3,
+          "points": 58,
+          "by_round": {
+            "opener": 13,
+            "foundry": 20,
+            "canal": 25
+          }
+        },
+        {
+          "participant": "dev",
+          "position": 4,
+          "previous_position": 4,
+          "points": 41,
+          "by_round": {
+            "opener": 16,
+            "foundry": 9,
+            "canal": 16
+          }
+        },
+        {
+          "participant": "june",
+          "position": 5,
+          "previous_position": 5,
+          "points": 33,
+          "by_round": {
+            "opener": 11,
+            "foundry": 11,
+            "canal": 11
+          }
+        },
+        {
+          "participant": "zed",
+          "position": 6,
+          "previous_position": 5,
+          "points": 31,
+          "by_round": {
+            "opener": 9,
+            "foundry": 13,
+            "canal": 9
+          }
+        },
+        {
+          "participant": "mar",
+          "position": 7,
+          "previous_position": 7,
+          "points": 19,
+          "by_round": {
+            "opener": 7,
+            "foundry": 5,
+            "canal": 7
+          }
+        },
+        {
+          "participant": "elsie",
+          "position": 8,
+          "previous_position": 7,
+          "points": 17,
+          "by_round": {
+            "opener": 5,
+            "foundry": 7,
+            "canal": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Team championship",
+      "class": "open",
+      "scope": "team",
+      "after_round": "canal",
+      "published": true,
+      "method": "Sum of each team’s pilots’ counting scores and published adjustments.",
+      "entries": [
+        {
+          "org": "slipstream",
+          "position": 1,
+          "points": 166,
+          "members": [
+            "nico",
+            "aadi",
+            "june",
+            "elsie"
+          ],
+          "by_round": {
+            "opener": 49,
+            "foundry": 63,
+            "canal": 54
+          }
+        },
+        {
+          "org": "breakwater",
+          "position": 2,
+          "points": 152,
+          "members": [
+            "ivy",
+            "dev",
+            "zed",
+            "mar"
+          ],
+          "by_round": {
+            "opener": 57,
+            "foundry": 43,
+            "canal": 52
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pilot championship",
+      "class": "open",
+      "after_round": "night",
+      "published": true,
+      "method": "Best three of four race scores, with any published adjustments added. Equal totals share a place.",
+      "entries": [
+        {
+          "participant": "aadi",
+          "position": 1,
+          "previous_position": 2,
+          "points": 70,
+          "by_round": {
+            "opener": 13,
+            "foundry": 20,
+            "canal": 25,
+            "night": 25
+          },
+          "dropped": [
+            "opener"
+          ]
+        },
+        {
+          "participant": "ivy",
+          "position": 2,
+          "previous_position": 1,
+          "points": 61,
+          "by_round": {
+            "opener": 25,
+            "foundry": 16,
+            "canal": 20,
+            "night": 16
+          },
+          "dropped": [
+            "foundry"
+          ]
+        },
+        {
+          "participant": "nico",
+          "position": 2,
+          "previous_position": 2,
+          "points": 61,
+          "by_round": {
+            "opener": 20,
+            "foundry": 25,
+            "canal": 13,
+            "night": 11
+          },
+          "dropped": [
+            "night"
+          ],
+          "adjustments": [
+            {
+              "points": 3,
+              "reason": "Make-up flight credit after a confirmed timing outage",
+              "round": "night"
+            }
+          ]
+        },
+        {
+          "participant": "dev",
+          "position": 4,
+          "previous_position": 4,
+          "points": 45,
+          "by_round": {
+            "opener": 16,
+            "foundry": 9,
+            "canal": 16,
+            "night": 13
+          },
+          "dropped": [
+            "foundry"
+          ]
+        },
+        {
+          "participant": "zed",
+          "position": 5,
+          "previous_position": 6,
+          "points": 42,
+          "by_round": {
+            "opener": 9,
+            "foundry": 13,
+            "canal": 9,
+            "night": 20
+          },
+          "dropped": [
+            "opener"
+          ]
+        },
+        {
+          "participant": "june",
+          "position": 6,
+          "previous_position": 5,
+          "points": 31,
+          "by_round": {
+            "opener": 11,
+            "foundry": 11,
+            "canal": 11,
+            "night": 5
+          },
+          "dropped": [
+            "night"
+          ],
+          "adjustments": [
+            {
+              "points": -2,
+              "reason": "Course-cut deduction from the Canal Circuit review",
+              "round": "canal"
+            }
+          ]
+        },
+        {
+          "participant": "mar",
+          "position": 7,
+          "previous_position": 7,
+          "points": 21,
+          "by_round": {
+            "opener": 7,
+            "foundry": 5,
+            "canal": 7,
+            "night": 7
+          },
+          "dropped": [
+            "foundry"
+          ]
+        },
+        {
+          "participant": "elsie",
+          "position": 7,
+          "previous_position": 8,
+          "points": 21,
+          "by_round": {
+            "opener": 5,
+            "foundry": 7,
+            "canal": 5,
+            "night": 9
+          },
+          "dropped": [
+            "opener"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Team championship",
+      "class": "open",
+      "scope": "team",
+      "after_round": "night",
+      "published": true,
+      "method": "Sum of each team’s pilots’ counting scores and published adjustments.",
+      "entries": [
+        {
+          "org": "slipstream",
+          "position": 1,
+          "points": 183,
+          "members": [
+            "nico",
+            "aadi",
+            "june",
+            "elsie"
+          ],
+          "previous_position": 1,
+          "by_round": {
+            "opener": 31,
+            "foundry": 63,
+            "canal": 54,
+            "night": 34
+          },
+          "adjustments": [
+            {
+              "points": -2,
+              "reason": "Midge’s course-cut deduction",
+              "round": "canal"
+            },
+            {
+              "points": 3,
+              "reason": "Vesper’s make-up flight credit",
+              "round": "night"
+            }
+          ]
+        },
+        {
+          "org": "breakwater",
+          "position": 2,
+          "points": 169,
+          "members": [
+            "ivy",
+            "dev",
+            "zed",
+            "mar"
+          ],
+          "previous_position": 2,
+          "by_round": {
+            "opener": 48,
+            "foundry": 13,
+            "canal": 52,
+            "night": 56
+          }
+        }
+      ]
+    }
+  ],
+  "ratings": [
+    {
+      "id": "pace-canal",
+      "system": "Riverside pace ratings",
+      "version": "2026.1",
+      "class": "open",
+      "after_round": "canal",
+      "as_of": "2026-04-18",
+      "primary": "pace",
+      "dimensions": [
+        {
+          "key": "pace",
+          "name": "Pace rating",
+          "higher_is_better": true
+        },
+        {
+          "key": "consistency",
+          "name": "Lap consistency",
+          "unit": "%",
+          "higher_is_better": true
+        }
+      ],
+      "entries": [
+        {
+          "participant": "aadi",
+          "values": {
+            "pace": {
+              "value": 1680,
+              "rank": 1,
+              "of": 8,
+              "percentile": 100,
+              "uncertainty": 22,
+              "count": 3
+            },
+            "consistency": {
+              "value": 91,
+              "rank": 2,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "ivy",
+          "values": {
+            "pace": {
+              "value": 1661,
+              "rank": 2,
+              "of": 8,
+              "percentile": 86,
+              "uncertainty": 25,
+              "count": 3
+            },
+            "consistency": {
+              "value": 93,
+              "rank": 1,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "nico",
+          "values": {
+            "pace": {
+              "value": 1640,
+              "rank": 3,
+              "of": 8,
+              "percentile": 71,
+              "uncertainty": 28,
+              "count": 3
+            },
+            "consistency": {
+              "value": 88,
+              "rank": 4,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "dev",
+          "values": {
+            "pace": {
+              "value": 1583,
+              "rank": 4,
+              "of": 8,
+              "percentile": 57,
+              "uncertainty": 31,
+              "count": 3
+            },
+            "consistency": {
+              "value": 90,
+              "rank": 3,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "zed",
+          "values": {
+            "pace": {
+              "value": 1559,
+              "rank": 5,
+              "of": 8,
+              "percentile": 43,
+              "uncertainty": 34,
+              "count": 3
+            },
+            "consistency": {
+              "value": 83,
+              "rank": 6,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "june",
+          "values": {
+            "pace": {
+              "value": 1530,
+              "rank": 6,
+              "of": 8,
+              "percentile": 29,
+              "uncertainty": 37,
+              "count": 3
+            },
+            "consistency": {
+              "value": 86,
+              "rank": 5,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "mar",
+          "values": {
+            "pace": {
+              "value": 1485,
+              "rank": 7,
+              "of": 8,
+              "percentile": 14,
+              "uncertainty": 40,
+              "count": 3
+            },
+            "consistency": {
+              "value": 78,
+              "rank": 7,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "elsie",
+          "values": {
+            "pace": {
+              "value": 1478,
+              "rank": 8,
+              "of": 8,
+              "percentile": 0,
+              "uncertainty": 43,
+              "count": 3
+            },
+            "consistency": {
+              "value": 75,
+              "rank": 8,
+              "of": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "pace-night",
+      "system": "Riverside pace ratings",
+      "version": "2026.1",
+      "class": "open",
+      "after_round": "night",
+      "as_of": "2026-04-25",
+      "primary": "pace",
+      "dimensions": [
+        {
+          "key": "pace",
+          "name": "Pace rating",
+          "higher_is_better": true
+        },
+        {
+          "key": "consistency",
+          "name": "Lap consistency",
+          "unit": "%",
+          "higher_is_better": true
+        }
+      ],
+      "entries": [
+        {
+          "participant": "aadi",
+          "values": {
+            "pace": {
+              "value": 1719,
+              "rank": 1,
+              "of": 8,
+              "percentile": 100,
+              "uncertainty": 20,
+              "count": 4,
+              "previous_rank": 1,
+              "change": 39
+            },
+            "consistency": {
+              "value": 94,
+              "rank": 2,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "ivy",
+          "values": {
+            "pace": {
+              "value": 1670,
+              "rank": 2,
+              "of": 8,
+              "percentile": 86,
+              "uncertainty": 23,
+              "count": 4,
+              "previous_rank": 2,
+              "change": 9
+            },
+            "consistency": {
+              "value": 95,
+              "rank": 1,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "nico",
+          "values": {
+            "pace": {
+              "value": 1648,
+              "rank": 3,
+              "of": 8,
+              "percentile": 71,
+              "uncertainty": 26,
+              "count": 4,
+              "previous_rank": 3,
+              "change": 8
+            },
+            "consistency": {
+              "value": 90,
+              "rank": 4,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "zed",
+          "values": {
+            "pace": {
+              "value": 1599,
+              "rank": 4,
+              "of": 8,
+              "percentile": 57,
+              "uncertainty": 29,
+              "count": 4,
+              "previous_rank": 5,
+              "change": 40
+            },
+            "consistency": {
+              "value": 88,
+              "rank": 5,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "dev",
+          "values": {
+            "pace": {
+              "value": 1591,
+              "rank": 5,
+              "of": 8,
+              "percentile": 43,
+              "uncertainty": 32,
+              "count": 4,
+              "previous_rank": 4,
+              "change": 8
+            },
+            "consistency": {
+              "value": 92,
+              "rank": 3,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "june",
+          "values": {
+            "pace": {
+              "value": 1526,
+              "rank": 6,
+              "of": 8,
+              "percentile": 29,
+              "uncertainty": 35,
+              "count": 4,
+              "previous_rank": 6,
+              "change": -4
+            },
+            "consistency": {
+              "value": 84,
+              "rank": 6,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "elsie",
+          "values": {
+            "pace": {
+              "value": 1507,
+              "rank": 7,
+              "of": 8,
+              "percentile": 14,
+              "uncertainty": 38,
+              "count": 4,
+              "previous_rank": 8,
+              "change": 29
+            },
+            "consistency": {
+              "value": 80,
+              "rank": 8,
+              "of": 8
+            }
+          }
+        },
+        {
+          "participant": "mar",
+          "values": {
+            "pace": {
+              "value": 1491,
+              "rank": 8,
+              "of": 8,
+              "percentile": 0,
+              "uncertainty": 41,
+              "count": 4,
+              "previous_rank": 7,
+              "change": 6
+            },
+            "consistency": {
+              "value": 82,
+              "rank": 7,
+              "of": 8
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "night-speed",
+      "name": "Night Final fastest laps",
+      "class": "open",
+      "kind": "speed",
+      "published": true,
+      "measure": "best_lap",
+      "entries": [
+        {
+          "participant": "aadi",
+          "position": 1,
+          "mark": 11.482
+        },
+        {
+          "participant": "zed",
+          "position": 2,
+          "mark": 11.639
+        },
+        {
+          "participant": "ivy",
+          "position": 3,
+          "mark": 11.94
+        },
+        {
+          "participant": "dev",
+          "position": 4,
+          "mark": 12.107
+        },
+        {
+          "participant": "nico",
+          "position": 5,
+          "mark": 12.308
+        },
+        {
+          "participant": "elsie",
+          "position": 6,
+          "mark": 12.477
+        },
+        {
+          "participant": "mar",
+          "position": 7,
+          "mark": 12.774
+        },
+        {
+          "participant": "june",
+          "position": 8,
+          "mark": 12.921
+        }
+      ]
+    }
+  ]
+}

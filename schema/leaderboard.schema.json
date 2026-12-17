@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/leaderboard.schema.json",
+  "title": "Open Race Record (ORR) 0.7: leaderboard file",
+  "description": "Published standings, ratings or other recorded orders with their local directory and optional round references.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "name",
+    "participants"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.6",
+        "0.7"
+      ]
+    },
+    "kind": {
+      "const": "leaderboard"
+    },
+    "id": {
+      "$ref": "#/$defs/local_id"
+    },
+    "name": {
+      "$ref": "race.schema.json#/$defs/text",
+      "pattern": "\\S"
+    },
+    "participants": {
+      "$ref": "race.schema.json#/properties/participants",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "organizations": {
+      "$ref": "race.schema.json#/properties/organizations",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "classes": {
+      "$ref": "race.schema.json#/properties/classes",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/round"
+      }
+    },
+    "standings": {
+      "$ref": "season.schema.json#/properties/standings"
+    },
+    "ratings": {
+      "$ref": "season.schema.json#/properties/ratings",
+      "items": {
+        "$ref": "#/$defs/identified",
+        "properties": {
+          "class": {
+            "$ref": "#/$defs/local_id"
+          },
+          "after_round": {
+            "$ref": "#/$defs/local_id"
+          }
+        }
+      }
+    },
+    "classifications": {
+      "$ref": "race.schema.json#/properties/classifications",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions"
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "standings"
+      ],
+      "properties": {
+        "standings": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "ratings"
+      ],
+      "properties": {
+        "ratings": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "classifications"
+      ],
+      "properties": {
+        "classifications": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "local_id": {
+      "$ref": "race.schema.json#/$defs/id",
+      "pattern": "^\\S+$"
+    },
+    "identified": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id"
+        }
+      }
+    },
+    "round": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id"
+        },
+        "name": {
+          "$ref": "race.schema.json#/$defs/text"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/date"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -14,7 +14,10 @@ try {
   const [pkg] = JSON.parse(npm(["pack","--json","--pack-destination",tmp]));
   const paths = pkg.files.map(f=>f.path);
   assert(!paths.some(p=>/\.(entries|history)\.orr\.json$|\.zip$/.test(p)));
-  for (const p of ["schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
+  for (const p of ["schema/format-presets.json","lib/formats.js","spec/formats.md","schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
+    "schema/leaderboard.schema.json","spec/leaderboards.md","examples/league.leaderboard.orr.json",
+    "viewer/orr-base.css","viewer/orr-theme.css","viewer/orr.css","viewer/orr-components.js","viewer/components.html","viewer/orr-elements.js","demo/index.html",
+    "viewer/orr-profile.js","schema/profile.schema.json","spec/profiles.md","examples/riverside.profile.orr.json",
     "tools/validate.js","schema/checks.json","schema/legacy-fields.json","examples/harbor.season.orr.json"]) assert(paths.includes(p),p);
   fs.writeFileSync(join(tmp,"package.json"),JSON.stringify({private:true}));
   npm(["install","--ignore-scripts","--no-audit","--no-fund",join(tmp,pkg.filename)],tmp);
@@ -31,6 +34,10 @@ try {
     const viewer = require("open-race-record/viewer");
     assert.equal(version, require("open-race-record/package.json").version);
     assert.equal(api.upgrade, upgrade);
+    assert.equal(api.renderTable, viewer.renderTable);
+    assert.equal((await import("open-race-record/viewer")).renderTable, viewer.renderTable);
+    assert.match(viewer.renderTable({kind:"racers",entries:[{id:"a",name:"Kite"}]}), /Kite/);
+    assert.equal((await import("open-race-record")).renderTable, viewer.renderTable);
     const season = upgrade({orr:"0.4",kind:"season",series:{id:"cup",name:"Cup"},season:{id:"a"},rounds:[]});
     const copy = await readSeason(await writeSeason({season,races:[]}));
     assert.equal(copy.season.calendar.id,"cup");
@@ -38,11 +45,31 @@ try {
     assert.ok(require("open-race-record/schema/season.schema.json").properties.orr.enum.includes(season.orr));
     const data=await import("open-race-record/data");
     assert.equal(data.renderHTML,undefined);
-    const sample=data.normalize({orr:"0.6",results:[{name:"Example",position:1}]});
+    assert.equal(data.officialQualifying,api.officialQualifying);
+    const relay=api.read(require("node:fs").readFileSync("node_modules/open-race-record/examples/fpv-team-relay.orr.json"));
+    assert.deepEqual(data.officialQualifying(relay)[0].topQualifiers,["t1"]);
+    const league=api.read(require("node:fs").readFileSync("node_modules/open-race-record/examples/league.leaderboard.orr.json"));
+    const components=await import("open-race-record/viewer");
+    const elements=await import("open-race-record/components");
+    assert.match(elements.renderComponent("orr-leaderboard",league),/^<orr-leaderboard>.*Pilot championship/s);
+    assert.equal(require("open-race-record/components").renderComponent,elements.renderComponent);
+    for (const sheet of ["orr-base.css","orr-theme.css","orr.css"])
+      assert.match(require("node:fs").readFileSync(require.resolve("open-race-record/"+sheet),"utf8"),/@layer orr/);
+    for(const name of ["renderLeaderboard","renderRacerSummary","renderRatingHistory","leaderboardRows"])
+      assert.equal(components[name],api[name]);
+    assert.match(components.renderLeaderboard(league),/Pilot championship/);
+    assert.match(components.renderRatingHistory(league,{participantId:"aadi"}),/<svg/);
+    const profile=api.read(require("node:fs").readFileSync("node_modules/open-race-record/examples/riverside.profile.orr.json"));
+    for(const name of ["profileModel","renderProfileParts","renderProfile","renderProfileSection"])
+      assert.equal(components[name],api[name]);
+    assert.match(components.renderProfile(profile),/Switch/);
+    assert.match(components.renderProfileSection(profile,"results"),/Night Final/);
+    for (const p of data.formatPresets()) assert.deepEqual(data.sessionFromFormat(p,"s"),api.sessionFromFormat(p,"s"));
+    const sample=data.normalize({orr:"0.7",results:[{name:"Example",position:1}]});
     assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.ok(["0.5","0.6"].includes(doc.orr),file);
+      assert.ok(["0.5","0.6","0.7"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});
@@ -57,7 +84,8 @@ try {
     }
   }
   const page = fs.readFileSync(join(tmp,"results.html"), "utf8");
-  assert.match(page, /<style>[\s\S]*?\.orr\{/);
+  assert.match(page, /<style>[\s\S]*?@layer orr\.base[\s\S]*?\.orr\s*\{/);
+  assert.match(page, /@layer orr\.theme\s*\{/);
   assert.match(page, /Valley Open/);
   assert(fs.existsSync(join(tmp,"copy.orr.zip")));
   console.log("Checked "+pkg.filename+" with "+paths.length+" files");

@@ -1,0 +1,288 @@
+{
+  "orr": "0.7",
+  "kind": "race",
+  "event": {
+    "id": "riverside",
+    "name": "Riverside Club Race",
+    "date": "2026-05-10"
+  },
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open",
+      "divisions": [
+        "Pro",
+        "Sport"
+      ]
+    },
+    {
+      "id": "stock",
+      "name": "Stock",
+      "divisions": [
+        "Pro",
+        "Sport"
+      ]
+    }
+  ],
+  "participants": [
+    {
+      "id": "a",
+      "callsign": "Finch",
+      "class_divisions": {
+        "open": [
+          "Pro"
+        ],
+        "stock": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "b",
+      "callsign": "Kite",
+      "class_divisions": {
+        "open": [
+          "Sport"
+        ],
+        "stock": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "c",
+      "callsign": "Ember",
+      "class_divisions": {
+        "open": [
+          "Sport"
+        ],
+        "stock": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "d",
+      "callsign": "Orbit",
+      "class_divisions": {
+        "open": [
+          "Pro"
+        ],
+        "stock": [
+          "Pro"
+        ]
+      }
+    }
+  ],
+  "sessions": [
+    {
+      "id": "open-main",
+      "class": "open",
+      "kind": "final",
+      "name": "A Main",
+      "heats": [
+        {
+          "id": "h1",
+          "status": "run",
+          "entries": [
+            {
+              "participant": "b",
+              "position": 1
+            },
+            {
+              "participant": "a",
+              "position": 2
+            },
+            {
+              "participant": "d",
+              "position": 3
+            },
+            {
+              "participant": "c",
+              "position": 4
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stock-pro",
+      "class": "stock",
+      "division": "Pro",
+      "kind": "final",
+      "name": "Final",
+      "heats": [
+        {
+          "id": "h1",
+          "status": "run",
+          "entries": [
+            {
+              "participant": "d",
+              "position": 1
+            },
+            {
+              "participant": "b",
+              "position": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stock-sport",
+      "class": "stock",
+      "division": "Sport",
+      "kind": "final",
+      "name": "Final",
+      "heats": [
+        {
+          "id": "h1",
+          "status": "run",
+          "entries": [
+            {
+              "participant": "a",
+              "position": 1
+            },
+            {
+              "participant": "c",
+              "position": 2
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "open-finish",
+      "class": "open",
+      "kind": "official",
+      "published": true,
+      "session": "open-main",
+      "entries": [
+        {
+          "participant": "b",
+          "position": 1
+        },
+        {
+          "participant": "a",
+          "position": 2
+        },
+        {
+          "participant": "d",
+          "position": 3
+        },
+        {
+          "participant": "c",
+          "position": 4
+        }
+      ]
+    },
+    {
+      "id": "open-pro",
+      "class": "open",
+      "division": "Pro",
+      "kind": "official",
+      "published": true,
+      "session": "open-main",
+      "entries": [
+        {
+          "participant": "a",
+          "position": 1
+        },
+        {
+          "participant": "d",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "open-sport",
+      "class": "open",
+      "division": "Sport",
+      "kind": "official",
+      "published": true,
+      "session": "open-main",
+      "entries": [
+        {
+          "participant": "b",
+          "position": 1
+        },
+        {
+          "participant": "c",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "pro-qualifying",
+      "class": "stock",
+      "division": "Pro",
+      "kind": "qualifying",
+      "published": true,
+      "entries": [
+        {
+          "participant": "b",
+          "position": 1
+        },
+        {
+          "participant": "d",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "sport-qualifying",
+      "class": "stock",
+      "division": "Sport",
+      "kind": "qualifying",
+      "published": true,
+      "entries": [
+        {
+          "participant": "c",
+          "position": 1
+        },
+        {
+          "participant": "a",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "pro-finish",
+      "class": "stock",
+      "division": "Pro",
+      "kind": "official",
+      "published": true,
+      "session": "stock-pro",
+      "entries": [
+        {
+          "participant": "d",
+          "position": 1
+        },
+        {
+          "participant": "b",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "sport-finish",
+      "class": "stock",
+      "division": "Sport",
+      "kind": "official",
+      "published": true,
+      "session": "stock-sport",
+      "entries": [
+        {
+          "participant": "a",
+          "position": 1
+        },
+        {
+          "participant": "c",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

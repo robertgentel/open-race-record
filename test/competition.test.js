@@ -22,7 +22,7 @@ test("one typed fixture per competition profile, including normalized inputs",()
     doc.parameters.unknown=true;
     invalid(doc);
   }
-  assert.equal(profiles.size,29);
+  assert.deepEqual(profiles,new Set(require("../schema/competition.schema.json").properties.profile.enum));
   assert.equal(o.validateRuleInput("x-other-v1",{}).valid,false);
 });
 test("stage pins survive a bundle and resolve on races and seasons",async()=>{

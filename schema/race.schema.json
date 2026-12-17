@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/race.schema.json",
-  "title": "Open Race Record (ORR) 0.6: race file",
+  "title": "Open Race Record (ORR) 0.7: race file",
   "description": "One event: plan and results. See spec/orr.md. Keys starting with x- are extensions and allowed on every object.",
   "type": "object",
   "properties": {
@@ -18,7 +18,8 @@
     "orr": {
       "enum": [
         "0.5",
-        "0.6"
+        "0.6",
+        "0.7"
       ]
     },
     "kind": {
@@ -46,7 +47,10 @@
       }
     },
     "rules": {
-      "$ref": "#/$defs/rules"
+      "$ref": "#/$defs/rules",
+      "properties": {
+        "draw": false
+      }
     },
     "brackets": {
       "type": "array",
@@ -199,6 +203,9 @@
             "class": {
               "$ref": "#/$defs/id"
             },
+            "division": {
+              "$ref": "#/$defs/division"
+            },
             "session": {
               "$ref": "#/$defs/id"
             },
@@ -243,6 +250,18 @@
     "text": {
       "type": "string",
       "minLength": 1
+    },
+    "division": {
+      "type": "string",
+      "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
+      "description": "Organizer’s name for a division within a class."
+    },
+    "divisions": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/division"
+      }
     },
     "note": {
       "oneOf": [
@@ -476,9 +495,6 @@
           "type": "string",
           "description": "where this thing's own official copy is published"
         },
-        "sim": {
-          "$ref": "#/$defs/sim"
-        },
         "entry": {
           "$ref": "#/$defs/entry_info"
         }
@@ -618,9 +634,17 @@
           }
         },
         "divisions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/text"
+          "$ref": "#/$defs/divisions",
+          "description": "Divisions that apply across this event."
+        },
+        "class_divisions": {
+          "type": "object",
+          "description": "Additional divisions keyed by class ID.",
+          "propertyNames": {
+            "$ref": "#/$defs/id"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/divisions"
           }
         },
         "gender": {
@@ -771,20 +795,20 @@
         "name": {
           "$ref": "#/$defs/text"
         },
-        "tiers": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/text"
-          }
-        },
         "divisions": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/text"
-          }
+          "$ref": "#/$defs/divisions",
+          "description": "Optional division names. List order carries no priority."
+        },
+        "division_order": {
+          "$ref": "#/$defs/divisions",
+          "minItems": 1,
+          "description": "Only when the organizer specifies priority, highest first. Unlisted divisions are unordered."
         },
         "rules": {
-          "$ref": "#/$defs/rules"
+          "$ref": "#/$defs/rules",
+          "properties": {
+            "draw": false
+          }
         },
         "note": {
           "$ref": "#/$defs/note"
@@ -803,7 +827,12 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "division_order": [
+          "divisions"
+        ]
+      }
     },
     "course": {
       "type": "object",
@@ -821,8 +850,7 @@
         "environment": {
           "enum": [
             "indoor",
-            "outdoor",
-            "virtual"
+            "outdoor"
           ]
         },
         "surface": {
@@ -873,9 +901,6 @@
         "url": {
           "type": "string",
           "description": "where this thing's own official copy is published"
-        },
-        "sim": {
-          "$ref": "#/$defs/sim"
         }
       },
       "required": [
@@ -987,6 +1012,270 @@
       },
       "additionalProperties": false
     },
+    "drawCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "drawSize": {
+      "type": "integer",
+      "minimum": 2,
+      "maximum": 9007199254740991
+    },
+    "draw": {
+      "description": "How to form and resolve heats. Each type is a complete, explicit set of settings. Participant IDs belong in session.seeds.",
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "single-elimination",
+            "last-chance",
+            "double-elimination",
+            "mains",
+            "stages",
+            "round-robin",
+            "heats",
+            "relay",
+            "endurance"
+          ]
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "dependentSchemas": {
+        "type": {
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "single-elimination",
+                      "last-chance"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "type": {},
+                  "size": {
+                    "$ref": "#/$defs/drawSize"
+                  },
+                  "advance": {
+                    "$ref": "#/$defs/drawCount"
+                  }
+                },
+                "required": [
+                  "size",
+                  "advance"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "double-elimination"
+                  }
+                }
+              },
+              "then": {
+                "if": {
+                  "anyOf": [
+                    {
+                      "required": [
+                        "size"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "advance"
+                      ]
+                    }
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "type": {},
+                    "size": {
+                      "const": 4
+                    },
+                    "advance": {
+                      "const": 2
+                    },
+                    "reset": {
+                      "const": false
+                    }
+                  },
+                  "required": [
+                    "size",
+                    "advance",
+                    "reset"
+                  ],
+                  "additionalProperties": false
+                },
+                "else": {
+                  "properties": {
+                    "type": {},
+                    "reset": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "reset"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "mains"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "type": {},
+                  "size": {
+                    "$ref": "#/$defs/drawSize"
+                  },
+                  "advance": {
+                    "$ref": "#/$defs/drawCount"
+                  },
+                  "lower_size": {
+                    "$ref": "#/$defs/drawSize"
+                  }
+                },
+                "required": [
+                  "size",
+                  "advance"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "stages"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "type": {},
+                  "stages": {
+                    "type": "array",
+                    "minItems": 1,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "size": {
+                          "$ref": "#/$defs/drawSize"
+                        },
+                        "advance": {
+                          "$ref": "#/$defs/drawCount"
+                        }
+                      },
+                      "required": [
+                        "size",
+                        "advance"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "final_size": {
+                    "$ref": "#/$defs/drawSize"
+                  }
+                },
+                "required": [
+                  "stages",
+                  "final_size"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "round-robin"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "type": {},
+                  "cycles": {
+                    "$ref": "#/$defs/drawCount"
+                  }
+                },
+                "required": [
+                  "cycles"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "const": "heats"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "type": {},
+                  "size": {
+                    "$ref": "#/$defs/drawSize"
+                  },
+                  "rounds": {
+                    "$ref": "#/$defs/drawCount"
+                  },
+                  "seeding": {
+                    "enum": [
+                      "snake",
+                      "groups"
+                    ]
+                  }
+                },
+                "required": [
+                  "size",
+                  "rounds",
+                  "seeding"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "if": {
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "relay",
+                      "endurance"
+                    ]
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "type": {}
+                },
+                "additionalProperties": false
+              }
+            }
+          ]
+        }
+      }
+    },
     "rules": {
       "type": "object",
       "description": "Plan or record of how something is run. Nested rule objects are open for now (the plan part is young).",
@@ -1078,8 +1367,24 @@
         "dnf": {
           "$ref": "#/$defs/text"
         },
+        "draw": {
+          "$ref": "#/$defs/draw"
+        },
         "repeat": {
-          "type": "object"
+          "type": "object",
+          "if": {
+            "required": [
+              "profile"
+            ],
+            "properties": {
+              "profile": {
+                "const": "repeated-heats-v1"
+              }
+            }
+          },
+          "then": {
+            "$ref": "competition.schema.json#/$defs/repeatedHeats"
+          }
         },
         "rank": {
           "type": "array",
@@ -1126,7 +1431,14 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentSchemas": {
+        "draw": {
+          "properties": {
+            "repeat": false
+          }
+        }
+      }
     },
     "seeding": {
       "type": "object",
@@ -1157,6 +1469,26 @@
       },
       "additionalProperties": false
     },
+    "sideLabels": {
+      "type": "object",
+      "description": "Optional display names for bracket sides. An explicit session label takes precedence over a bracket label for that side.",
+      "minProperties": 1,
+      "properties": {
+        "winners": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "elimination": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "final": {
+          "type": "string",
+          "pattern": "\\S"
+        }
+      },
+      "additionalProperties": false
+    },
     "bracket": {
       "type": "object",
       "properties": {
@@ -1168,6 +1500,9 @@
         },
         "class": {
           "$ref": "#/$defs/id"
+        },
+        "division": {
+          "$ref": "#/$defs/division"
         },
         "type": {
           "enum": [
@@ -1194,8 +1529,14 @@
         "seeding": {
           "$ref": "#/$defs/seeding"
         },
+        "side_labels": {
+          "$ref": "#/$defs/sideLabels"
+        },
         "rules": {
-          "$ref": "#/$defs/rules"
+          "$ref": "#/$defs/rules",
+          "properties": {
+            "draw": false
+          }
         },
         "template": {
           "$ref": "#/$defs/text"
@@ -1226,6 +1567,30 @@
         "rule_ref": {
           "$ref": "rules.schema.json#/$defs/reference"
         },
+        "opening_eligibility": {
+          "oneOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "$ref": "#/$defs/id"
+                },
+                "reason": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "participant",
+                "reason"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
         "id": {
           "$ref": "#/$defs/id"
         },
@@ -1247,8 +1612,8 @@
         "class": {
           "$ref": "#/$defs/id"
         },
-        "tier": {
-          "$ref": "#/$defs/text"
+        "division": {
+          "$ref": "#/$defs/division"
         },
         "course": {
           "$ref": "#/$defs/id"
@@ -1270,11 +1635,23 @@
         "format": {
           "$ref": "#/$defs/format"
         },
+        "side_labels": {
+          "$ref": "#/$defs/sideLabels"
+        },
         "rules": {
           "$ref": "#/$defs/rules"
         },
         "template": {
           "$ref": "#/$defs/text"
+        },
+        "seeds": {
+          "type": "array",
+          "description": "The ordered starting field for this session, highest seed first. Record participant IDs from this race only.",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
         },
         "heats": {
           "type": "array",
@@ -1310,9 +1687,6 @@
           "type": "string",
           "description": "where this thing's own official copy is published"
         },
-        "sim": {
-          "$ref": "#/$defs/sim"
-        },
         "group": {
           "$ref": "#/$defs/text",
           "description": "sessions that belong together, as printed: Qualifying (Q1, Q2, Q3), Leg 1 (a rally day of stages), Round 3"
@@ -1328,7 +1702,64 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentSchemas": {
+        "rule_ref": {
+          "properties": {
+            "rules": {
+              "properties": {
+                "draw": false
+              }
+            }
+          }
+        }
+      },
+      "if": {
+        "required": [
+          "rules"
+        ],
+        "properties": {
+          "rules": {
+            "required": [
+              "draw"
+            ],
+            "properties": {
+              "draw": {
+                "properties": {
+                  "type": {
+                    "const": "relay"
+                  }
+                },
+                "type": "object",
+                "required": [
+                  "type"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "format"
+        ],
+        "properties": {
+          "format": {
+            "required": [
+              "legs",
+              "laps_per_leg"
+            ],
+            "properties": {
+              "legs": {
+                "$ref": "#/$defs/drawCount"
+              },
+              "laps_per_leg": {
+                "$ref": "#/$defs/drawCount"
+              }
+            }
+          }
+        }
+      }
     },
     "heat": {
       "type": "object",
@@ -1342,7 +1773,7 @@
         "side": {
           "enum": [
             "winners",
-            "losers",
+            "elimination",
             "final"
           ]
         },
@@ -1959,10 +2390,10 @@
         "bye",
         "seed",
         "reseed",
-        "drop-to-losers",
+        "to-elimination-bracket",
         "eliminated",
         "withdrew",
-        "fastest-loser"
+        "time-qualifier"
       ]
     },
     "point": {
@@ -2157,6 +2588,9 @@
         },
         "class": {
           "$ref": "#/$defs/id"
+        },
+        "division": {
+          "$ref": "#/$defs/division"
         },
         "kind": {
           "enum": [
@@ -2597,48 +3031,6 @@
       ],
       "description": "a race control moment: a safety car period, a red flag, a restart, a heat run again"
     },
-    "sim": {
-      "type": "object",
-      "properties": {
-        "title": {
-          "$ref": "#/$defs/text"
-        },
-        "version": {
-          "$ref": "#/$defs/text"
-        },
-        "track": {
-          "$ref": "#/$defs/text"
-        },
-        "track_version": {
-          "$ref": "#/$defs/text"
-        },
-        "settings": {
-          "type": "object",
-          "additionalProperties": {
-            "type": [
-              "string",
-              "number",
-              "boolean"
-            ]
-          }
-        },
-        "server": {
-          "$ref": "#/$defs/text"
-        },
-        "note": {
-          "$ref": "#/$defs/note"
-        },
-        "url": {
-          "type": "string",
-          "description": "where this thing's own official copy is published"
-        }
-      },
-      "patternProperties": {
-        "^x-": true
-      },
-      "additionalProperties": false,
-      "description": "the simulator a race ran in"
-    },
     "entry_info": {
       "type": "object",
       "properties": {
@@ -2807,6 +3199,10 @@
               "type": "integer",
               "minimum": 1
             },
+            "previous_rank": {
+              "type": "integer",
+              "minimum": 1
+            },
             "of": {
               "type": "integer",
               "minimum": 1
@@ -2879,6 +3275,9 @@
         },
         "class": {
           "type": "string"
+        },
+        "division": {
+          "$ref": "#/$defs/division"
         },
         "scope": {
           "type": "object",

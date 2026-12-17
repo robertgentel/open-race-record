@@ -119,17 +119,19 @@ test("viewer pairs exactly one field, never guessing from order or mark insertio
     entries:[{participant:"b",position:1,marks:{best_lap:9,best_3_consecutive:30}}]};
   const view=(...classifications)=>orr.renderHTML(orr.normalize({...race,classifications}));
   const paired=view(finish,speed);
-  assert.match(paired,/class="orr-two"/);
+  const [standings,details]=paired.split("How the result was decided");
+  assert.match(standings,/Final result.*Speed rank.*Best 3 consecutive laps.*Gull.*30\.000/);
+  assert.match(details,/Speed order.*Gull.*30\.000/);
   assert.match(paired,/Best 3 consecutive laps/);
   assert.match(paired,/30\.000/);
   assert.doesNotMatch(paired,/9\.000/);
   const separate=view(finish,{...speed,field:"evening"});
-  assert.doesNotMatch(separate,/class="orr-two"/);
+  assert.doesNotMatch(separate,/Speed rank/);
   assert.match(separate,/morning/);
   assert.match(separate,/evening/);
-  assert.doesNotMatch(view({...finish,field:"morning"},{...finish,id:"another"},speed),/class="orr-two"/);
+  assert.doesNotMatch(view({...finish,field:"morning"},{...finish,id:"another"},speed),/Speed rank/);
   const without=board=>{const {field,...result}=board;return result;};
-  assert.doesNotMatch(view(without(finish),without({...finish,id:"another"}),without(speed)),/class="orr-two"/);
+  assert.doesNotMatch(view(without(finish),without({...finish,id:"another"}),without(speed)),/Speed rank/);
 });
 
 test("a compact partial result keeps its original position, reference and coverage",()=>{

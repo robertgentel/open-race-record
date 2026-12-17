@@ -1,14 +1,19 @@
 # Open Race Record (ORR)
 
-Open Race Record is an open JSON format for sharing and archiving race results. A single file
-can hold just the published finish order or every heat, lap and decision behind it. A season
-can link those races and show how they count toward different competitions.
+Open Race Record is an open JSON format for sharing and archiving races. A record can
+hold a finish order or every heat, lap and ruling from a race weekend. The viewer
+turns that same file into a page you can explore, embed or save offline.
 
-You can read and write ORR in any language. This repository includes the specification,
-JSON schemas, a browser viewer and a JavaScript library with a command-line validator.
+## [Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html) · [Read the documentation](https://robertgentel.github.io/open-race-record/spec/guide.html)
 
-**[Read the guide](https://robertgentel.github.io/open-race-record/spec/guide.html)** ·
-**[Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json)** ·
+[![Open the interactive ORR viewer gallery. Riverside FPV League standings show four rounds, a dropped score and a tie for second.](https://raw.githubusercontent.com/robertgentel/open-race-record/main/assets/viewer-gallery.png)](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
+
+Follow an [FPV team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
+explore a [racer profile](https://robertgentel.github.io/open-race-record/viewer/components.html#profile)
+or trace a [rating over time](https://robertgentel.github.io/open-race-record/viewer/components.html#history).
+Each example includes the data, code and a working HTML download.
+
+**[Open your own file](https://robertgentel.github.io/open-race-record/demo/)** ·
 [Format reference](https://robertgentel.github.io/open-race-record/spec/orr.html) ·
 [JavaScript API](https://robertgentel.github.io/open-race-record/spec/javascript.html) ·
 [JSON schemas](https://github.com/robertgentel/open-race-record/tree/main/schema) ·
@@ -16,10 +21,10 @@ JSON schemas, a browser viewer and a JavaScript library with a command-line vali
 
 ## Try a race
 
-In the Valley Open demo, River flew three qualifying runs. The [rules](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley.rules.orr.json)
+[Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json) and follow River through qualifying at the Valley Open. River flew three runs. The [rules](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley.rules.orr.json)
 allow two attempts. Why was there a third run?
 
-1. Expand **Timed qualifying**. In heat `h1`, the timer recorded three nine-second laps for River.
+1. Find **Timed qualifying**. In heat `h1`, the timer recorded three nine-second laps for River.
 2. Choose **JSON** and find `"status": "refunded"`. After a timing fault, the director ruled
    that the first run would not count toward the limit. The file preserves both the laps and the ruling.
 3. Choose **Download JSON**, change River’s callsign and drop the file back into the viewer.
@@ -46,7 +51,6 @@ the start signal to the first crossing, recorded separately from the laps.
 }
 ```
 
-You can also [open your own file](https://robertgentel.github.io/open-race-record/viewer/viewer.html).
 Local files stay in your browser. For offline use, open `demo/index.html` from a checkout
 and follow the [local guide](spec/guide.md).
 
@@ -54,7 +58,7 @@ and follow the [local guide](spec/guide.md).
 
 A [simple finish board](https://robertgentel.github.io/open-race-record/demo/?src=../examples/club-sprint.orr.json)
 needs just the results and the information you have about the event. Keep a large meeting
-in [separate files](spec/meet.md) if you want to load sessions individually. Both forms
+in [separate files](spec/meet.md#one-file-per-heat) to load one session or heat at a time. Both forms
 produce the same race structure for analysis.
 
 ## What can I record?
@@ -62,9 +66,12 @@ produce the same race structure for analysis.
 | Starting point | Example |
 |---|---|
 | Only the finish board survived | [Record two finishers](spec/guide.md#record-a-result) and leave the lost lap times out. |
+| Pro and Sport share a final in Open and race separately in Stock | [See both formats in one race](https://robertgentel.github.io/open-race-record/demo/?src=../examples/class-divisions.orr.json) and [record divisions](spec/orr.md#divisions). |
+| Your club runs its own version of Chase the Ace | [Start from a standard format](spec/formats.md) and record your own win target and tie-breaks. |
 | A race has several stages | Follow a racer through [qualifying and elimination](https://robertgentel.github.io/open-race-record/demo/?src=../examples/drone-qualifying-double-elim.orr.json) or [a promotion to a higher main](https://robertgentel.github.io/open-race-record/demo/?src=../examples/rc-mains-bump-ups.orr.json). |
 | Teammates take turns | Track [relay legs](https://robertgentel.github.io/open-race-record/demo/?src=../examples/fpv-team-relay.orr.json) or [driver changes and pit stops](https://robertgentel.github.io/open-race-record/demo/?src=../examples/sim-endurance.orr.json). |
 | Two tracks feed one leaderboard | See [how to merge results when the same racer wins on both tracks](https://robertgentel.github.io/open-race-record/demo/?src=../examples/rules/rank-merge.rules.orr.json). |
+| A racer or team wants to share their results | Open [the Riverside profile](https://robertgentel.github.io/open-race-record/demo/?src=../examples/riverside.profile.orr.json) or [write a profile](spec/profiles.md). |
 | A calculation disagrees with the official result | [Keep both orders](spec/guide.md#when-the-record-changes) and identify who produced each one. |
 | Someone corrects a transcription error | [Save the original and the correction](spec/javascript.md#optional-revision-history) in a private revision history. |
 
@@ -90,9 +97,12 @@ and score it differently. A standalone race needs none of this structure.
 
 ## JavaScript quick start
 
-Package 0.6.0 supports [compact finish boards](examples/club-sprint.orr.json) and
-[modular meet files](spec/meet.md). Use `"orr": "0.6"` for new records.
-Older records and rule editions keep their original version markers.
+Package 0.7.0 supports [compact finish boards](examples/club-sprint.orr.json),
+[modular meet files](spec/meet.md), [leaderboards](spec/leaderboards.md) and
+[racer profiles](spec/profiles.md). Use `"orr": "0.7"` for new records.
+The reader preserves existing 0.4, 0.5 and 0.6 records, including 0.6 tiers,
+simulation fields and loser-bracket values. Older records and rule editions keep
+their original version markers.
 
 With Node.js 22.12 or newer, install the package in your project.
 
@@ -133,6 +143,8 @@ Check your own files with `npx orr-validate --warnings my-race.orr.json` in a pr
 the package installed. In a checkout use `npm run validate -- --warnings my-race.orr.json`.
 
 [Build a results page](spec/javascript.md#build-a-results-page) ·
+[Embed a leaderboard](viewer/README.md#leaderboards) ·
+[Embed a racer profile](viewer/README.md#racer-profiles) ·
 [Embed the viewer](viewer/README.md#embed-a-race) ·
 [Validate a batch](spec/javascript.md#check-files) ·
 [Read and write season ZIPs](spec/javascript.md#season-zips)
@@ -142,6 +154,8 @@ the package installed. In a checkout use `npm run validate -- --warnings my-race
 | Kind | What it holds | Tool support |
 |---|---|---|
 | [race](spec/orr.md#the-race-file) | One event, from the plan to the results | Schema, readers and viewer |
+| [leaderboard](spec/leaderboards.md) | Points standings, qualifying orders and skill ratings | Schema, readers and viewer |
+| [profile](spec/profiles.md) | A publishable snapshot of one racer or team | Schema, readers and viewer |
 | [season](spec/seasons.md) | Rounds, series and their standings | Schema, readers and viewer |
 | [catalogue](spec/catalogue.md) | A race index with sources, evidence and gaps | Schema, readers and viewer |
 | [rules](spec/rules.md) | A rule edition with sources and worked tests | Schema, readers and viewer |
@@ -159,7 +173,7 @@ validation messages. Remove private registration details and unpublished history
 ### Working on ORR
 
 - Run `npm ci` and `npm test`. Use `npm run check:package` to test the installed package, CLI and documentation examples.
-- Edit [the demo template](https://github.com/robertgentel/open-race-record/blob/main/tools/demo.html.in) and run `npm run demo` after changes to examples, viewer assets or history support.
+- Edit the templates in `tools/` or the component sources in `viewer/`. Run `npm run demo` to refresh the gallery, file viewer and browser assets.
 - After changing [measures](schema/measures.json) or [validation checks](schema/checks.json), run `npm run sync` followed by `npm run demo`.
 - Edit [the profile definitions](https://github.com/robertgentel/open-race-record/blob/main/tools/build-profiles.js) and run `node tools/build-profiles.js` to rebuild the competition schema.
 - See the [changelog](CHANGELOG.md) for release details.
@@ -169,6 +183,9 @@ validation messages. Remove private registration details and unpublished history
 - Add schema validation for standalone collection manifests.
 - Test the [rules specification](spec/rules.md) against more formats and independent implementations.
 - Let races and seasons reference shared class definitions.
+- Provide an optional reference schema for SQLite and PostgreSQL, with JavaScript tools for schema
+  migrations, import and export. Test that ORR records survive a database round trip with IDs,
+  ordering, extensions and revision history intact.
 - Build converters for timing systems and results pages in separate repositories.
 - Cover every supported format with an example, including files from independent organizers or timing systems.
 
@@ -179,5 +196,6 @@ Race files written in ORR belong to whoever writes them.
 
 ---
 
-<sub>Created by [Robert Gentel](https://github.com/robertgentel) with the support of [MadLab](https://madlab.com),
-for [RaceRank](https://github.com/MadLab/RaceRank) and [RaceRank Lab](https://github.com/MadLab/RaceRank-Lab).</sub>
+Created by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).
+
+**Related projects** · [CSV to ORR](https://robertgentel.github.io/csv-to-orr/) · [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/) · [RaceRank](https://github.com/MadLab/RaceRank)

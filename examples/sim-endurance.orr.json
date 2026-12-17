@@ -1,27 +1,14 @@
 {
-  "orr": "0.5",
+  "orr": "0.7",
   "kind": "race",
   "event": {
     "id": "example-sim-endurance-2026",
-    "name": "Example Sim Endurance 2 Hours 2026",
+    "name": "Example Endurance 2 Hours 2026",
     "date": "2026-09-12",
-    "sport": "sim-racing",
+    "sport": "motor-racing",
     "series": "Example Sim League",
-    "sim": {
-      "title": "Example Sim",
-      "version": "1.14.2",
-      "track": "Example Ring, GP layout",
-      "track_version": "2026.1",
-      "settings": {
-        "damage": "realistic",
-        "tyre_wear": "2x",
-        "fuel_use": "2x",
-        "weather": "dynamic, dry"
-      },
-      "server": "Example Sim League server 3"
-    },
     "url": "https://results.example.org/sim-endurance-2026",
-    "note": "fictional event, written to show ORR: a simulator race with shared cars, driver changes, pit stops and a full-course yellow"
+    "note": "Five teams race for two hours with driver changes, pit stops and a full-course yellow."
   },
   "participants": [
     {
@@ -212,25 +199,18 @@
       }
     }
   ],
+  "classes": [
+    {
+      "id": "sim",
+      "name": "Sim GT3"
+    }
+  ],
   "courses": [
     {
       "id": "c1",
       "name": "Example Ring, GP layout",
       "length_m": 5148,
-      "environment": "virtual",
-      "sim": {
-        "title": "Example Sim",
-        "version": "1.14.2",
-        "track": "Example Ring, GP layout",
-        "track_version": "2026.1",
-        "settings": {
-          "damage": "realistic",
-          "tyre_wear": "2x",
-          "fuel_use": "2x",
-          "weather": "dynamic, dry"
-        },
-        "server": "Example Sim League server 3"
-      }
+      "note": "Example Sim 1.14.2 ran track version 2026.1 on Example Sim League server 3. Damage was realistic. Tyre wear and fuel use were doubled. Weather was dynamic and dry."
     }
   ],
   "sessions": [
@@ -238,6 +218,7 @@
       "id": "q",
       "name": "Qualifying",
       "kind": "qualifying",
+      "class": "sim",
       "course": "c1",
       "format": {
         "type": "timed",
@@ -331,6 +312,7 @@
       "id": "race",
       "name": "Race, 2 hours",
       "kind": "race",
+      "class": "sim",
       "course": "c1",
       "format": {
         "type": "heats",
@@ -1163,6 +1145,7 @@
     {
       "id": "official",
       "kind": "official",
+      "class": "sim",
       "published": true,
       "measure": "laps_then_time",
       "method": "most laps in 2 hours, then time",
@@ -1202,6 +1185,7 @@
     {
       "id": "speed",
       "kind": "speed",
+      "class": "sim",
       "published": false,
       "measure": "best_lap",
       "method": "each driver's fastest lap in the race, from the stints",

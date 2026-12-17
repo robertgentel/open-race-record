@@ -57,7 +57,7 @@
   },
   "ORR-015": {
     "kind": "error",
-    "description": "a classification has at most one direct replacement, in the same class, field, kind and scope"
+    "description": "a classification has at most one direct replacement, in the same class, division, field, kind and scope"
   },
   "ORR-016": {
     "kind": "error",
@@ -133,7 +133,7 @@
   },
   "ORR-040": {
     "kind": "error",
-    "description": "a season rating's after_round is a round of the season"
+    "description": "a season or leaderboard rating's after_round is a round in scope"
   },
   "ORR-041": {
     "kind": "error",
@@ -165,11 +165,11 @@
   },
   "ORR-050": {
     "kind": "error",
-    "description": "every round named in standings is a round of the season"
+    "description": "every round named in standings is a round in scope"
   },
   "ORR-051": {
     "kind": "warning",
-    "description": "season points add up from by_round, less dropped rounds"
+    "description": "standings points add up from by_round, less dropped rounds, plus signed adjustments"
   },
   "ORR-052": {
     "kind": "error",
@@ -177,7 +177,7 @@
   },
   "ORR-053": {
     "kind": "error",
-    "description": "round selections cover each listed class once and do not reuse a result"
+    "description": "round selections cover every listed class and do not repeat a class and division pair or reuse a result"
   },
   "ORR-054": {
     "kind": "error",
@@ -185,7 +185,7 @@
   },
   "ORR-060": {
     "kind": "error",
-    "description": "a racer has one entry in an entries file"
+    "description": "a racer has at most one registration per class in an entries file"
   },
   "ORR-061": {
     "kind": "error",
@@ -230,5 +230,17 @@
   "ORR-084": {
     "kind": "error",
     "description": "racer IDs and entry links are unambiguous, redirects terminate and split decisions identify specific entries"
+  },
+  "ORR-085": {
+    "kind": "error",
+    "description": "a division belongs to the specified class and agrees with its declared divisions and direct session references"
+  },
+  "ORR-086": {
+    "kind": "error",
+    "description": "standalone leaderboard entries are unique in each table and match its participant or organization scope"
+  },
+  "ORR-087": {
+    "kind": "error",
+    "description": "profile links are usable absolute web URLs without credentials, and profile photos use HTTPS"
   }
 }
