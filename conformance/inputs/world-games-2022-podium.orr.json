@@ -1,0 +1,20 @@
+{
+  "orr": "0.7",
+  "kind": "race",
+  "event": {
+    "id": "the-world-games-drone-racing-2022",
+    "name": "The World Games – Drone Racing",
+    "date": "2022-07-10",
+    "sources": [ { "url": "https://www-2025.fai.org/sites/default/files/twg_2022_drone_racing_classification_results.pdf" } ]
+  },
+  "participants": [
+    { "id": "p1", "name": "Killian ROUSSEAU" },
+    { "id": "p2", "name": "Pawel LASZCZAK" },
+    { "id": "p3", "name": "Alejandro ZAMORA CABANAS" }
+  ],
+  "classifications": [ {
+    "id": "podium", "kind": "official", "published": true,
+    "evidence": { "results": { "coverage": "partial", "note": "The fixture includes only the public podium." } },
+    "entries": [ { "participant": "p1", "position": 1 }, { "participant": "p2", "position": 2 }, { "participant": "p3", "position": 3 } ]
+  } ]
+}

@@ -1,0 +1,7 @@
+{
+  "orr": "0.2",
+  "kind": "season",
+  "series": { "id": "fictional-cup", "name": "Fictional Cup" },
+  "season": { "id": "2021" },
+  "rounds": [ { "id": "opener", "event": "fictional-early-race" } ]
+}

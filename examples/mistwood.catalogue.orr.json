@@ -1,0 +1,75 @@
+{
+  "orr": "0.8",
+  "kind": "catalogue",
+  "id": "mistwood-2026",
+  "name": "Mistwood archive review",
+  "note": "Fictional catalogue. The two spring entries deliberately share a timing ID.",
+  "races": [
+    {
+      "id": "spring-archive",
+      "record": {
+        "path": "mistwood-archive.orr.json"
+      },
+      "snapshot": {
+        "event": "mistwood-open-2026",
+        "ids": {
+          "livefpv": "001234",
+          "mistwood": "spring-2026"
+        },
+        "name": "Mistwood Spring Open",
+        "date": "2026-04-11",
+        "fingerprint": "9afbe19e987dbbc30c2335416905391efde5a4620f60565e1259d5e31065ceb0",
+        "participants": 2,
+        "sessions": 4,
+        "heats": 1,
+        "lap_times": 1,
+        "classifications": 2,
+        "evidence": {
+          "participants": {
+            "coverage": "partial",
+            "origin": "transcribed",
+            "source": "https://results.example.org/mistwood/spring-2026",
+            "note": "The organizer reported 14 starters and published two places."
+          }
+        }
+      }
+    },
+    {
+      "id": "spring-import",
+      "record": {
+        "path": "mistwood-review.orr.json"
+      },
+      "snapshot": {
+        "event": "mistwood-import-review-2026",
+        "ids": {
+          "livefpv": "001234"
+        },
+        "name": "Mistwood Spring Open timing import",
+        "date": "2026-04-11",
+        "fingerprint": "74b07a801d12a25676ca59445ab78366ef3886ea606ff97907c0d7a94bcd998c",
+        "participants": 1,
+        "sessions": 1,
+        "heats": 0,
+        "lap_times": 0,
+        "classifications": 2
+      }
+    },
+    {
+      "id": "summer-postponed",
+      "record": {
+        "path": "mistwood-postponed.orr.json"
+      },
+      "snapshot": {
+        "event": "mistwood-summer-2026",
+        "name": "Mistwood Summer Sprint",
+        "date": "2026-07-11",
+        "fingerprint": "faf8d73e25c0397c1257a97e1de92063454ba2748e9478bf4bdb738960ce8744",
+        "participants": 0,
+        "sessions": 0,
+        "heats": 0,
+        "lap_times": 0,
+        "classifications": 0
+      }
+    }
+  ]
+}

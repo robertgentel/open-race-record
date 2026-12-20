@@ -1,0 +1,65 @@
+{
+  "orr": "0.8",
+  "kind": "race",
+  "event": {
+    "id": "mistwood-import-review-2026",
+    "name": "Mistwood Spring Open timing import",
+    "date": "2026-04-11",
+    "ids": {
+      "livefpv": "001234"
+    }
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "callsign": "Clock-Tern"
+    }
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    },
+    {
+      "id": "micro",
+      "name": "Micro"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "open-final",
+      "class": "open",
+      "kind": "final",
+      "status": "run",
+      "seeds": [
+        "p1"
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "open-finish",
+      "class": "open",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "micro-finish",
+      "class": "micro",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        }
+      ]
+    }
+  ]
+}

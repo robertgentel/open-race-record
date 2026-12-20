@@ -1,0 +1,129 @@
+{
+  "orr": "0.8",
+  "kind": "race",
+  "event": {
+    "id": "mistwood-open-2026",
+    "name": "Mistwood Spring Open",
+    "date": "2026-04-11",
+    "timezone": "Europe/Madrid",
+    "sport": "fpv-drone",
+    "ids": {
+      "livefpv": "001234",
+      "mistwood": "spring-2026"
+    },
+    "sources": [
+      {
+        "url": "https://results.example.org/mistwood/spring-2026",
+        "archive": "https://archive.example.org/20260412/mistwood/spring-2026",
+        "archived_at": "2026-04-12T09:30:00Z",
+        "title": "Mistwood Spring Open finish sheet",
+        "visibility": "public",
+        "licence": "CC BY 4.0"
+      },
+      {
+        "url": "https://example.org/mistwood/restricted-timing-note",
+        "title": "Fictional restricted timing note",
+        "visibility": "private"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "callsign": "Clock-Tern",
+      "ref": "mistwood:racer:clock-tern"
+    },
+    {
+      "id": "p2",
+      "ref": "mistwood:racer:private-example"
+    }
+  ],
+  "field_size": 14,
+  "evidence": {
+    "participants": {
+      "coverage": "partial",
+      "origin": "transcribed",
+      "source": "https://results.example.org/mistwood/spring-2026",
+      "note": "The organizer reported 14 starters and published two places."
+    }
+  },
+  "sessions": [
+    {
+      "id": "practice",
+      "kind": "practice",
+      "status": "practice",
+      "start_time": "2026-04-11T10:05:00+02:00",
+      "heats": [
+        {
+          "id": "p1h1",
+          "entries": [
+            {
+              "participant": "p1",
+              "laps": [
+                23.5
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "exhibition",
+      "kind": "race",
+      "status": "exhibition",
+      "standings": [
+        {
+          "participant": "p1",
+          "position": 1
+        }
+      ]
+    },
+    {
+      "id": "wet-track",
+      "kind": "qualifying",
+      "status": "cancelled",
+      "date": "2026-04-11"
+    },
+    {
+      "id": "night-laps",
+      "kind": "race",
+      "status": "postponed",
+      "date": "2026-04-11",
+      "postponed_to": "2026-04-18"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p2",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "speed",
+      "kind": "speed",
+      "published": true,
+      "measure": "best_lap",
+      "comparable": false,
+      "reason": "The timing loop moved between qualifying groups.",
+      "by": "Mistwood timing committee",
+      "date": "2026-04-11",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1,
+          "mark": 20.62
+        }
+      ]
+    }
+  ]
+}

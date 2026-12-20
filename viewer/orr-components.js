@@ -547,7 +547,7 @@
 (function (root) {
   "use strict";
   const profiles = typeof module === "object" && module.exports ? require("./orr-profile.js") : root.ORRProfile;
-  var VERSION = "0.7.0";
+  var VERSION = "0.8.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -2084,7 +2084,8 @@
     if (about.revision) h += detail("Revision " + about.revision);
     if (about.content) h += detail("Content " + about.content);
     function sources(items) {
-      return (items || []).map(function (s) { return detail([s.title, s.url || s.file].filter(Boolean)); }).join("");
+      return (items || []).filter(s => s.visibility !== "private")
+        .map(s => detail([s.title, s.url || s.archive || s.file].filter(Boolean))).join("");
     }
     h += sources(doc.sources);
     (doc.orders || []).forEach(function (order) {
@@ -2164,7 +2165,7 @@
 
   /* finish:begin */
   function expandFinish(doc) {
-    if (!["0.6","0.7"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
+    if (!["0.6","0.7","0.8"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
     function keys(row, allowed, label) {
       if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
       for (const key of Object.keys(row)) {
@@ -2323,8 +2324,8 @@
     if (options?.view != null && doc.kind && doc.kind !== "race")
       throw new RangeError("Race views require a race record");
     if (doc.kind === "racers") return '<div class="orr"><header class="orr-head"><h2>Racer registry</h2></header><p>' +
-      esc(doc.racers.length) + " racers · " + esc((doc.merges || []).length) + " merges · " +
-      esc((doc.splits || []).length) + " splits</p></div>";
+      esc(doc.racers.filter(racer => racer.private !== true).length) + " racers · " +
+      esc((doc.merges || []).length) + " merges · " + esc((doc.splits || []).length) + " splits</p></div>";
     if (doc.kind === "catalogue") return catalogueHTML(doc);
     if (doc.kind === "rules") return rulesHTML(doc);
     if (doc.kind === "interpretation") return interpretationHTML(doc);
@@ -2479,7 +2480,7 @@
   function content(tag, doc, options) {
     if (!componentTags.includes(tag)) throw new RangeError("Unknown ORR element");
     checkRecord(doc);
-    const race = (doc.kind ?? "race") === "race" && (doc.event || (["0.6", "0.7"].includes(doc.orr) && doc.results));
+    const race = (doc.kind ?? "race") === "race" && (doc.event || (["0.6", "0.7", "0.8"].includes(doc.orr) && doc.results));
     if (Object.hasOwn(views,tag)) {
       if (!race) throw new TypeError("Expected a race record");
       return viewer.renderHTML(doc,{view:views[tag],...options});

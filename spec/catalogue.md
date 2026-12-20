@@ -14,7 +14,7 @@ lists the files inside one package and their checksums. Each works independently
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.8",
   "kind": "catalogue",
   "races": [
     {
@@ -32,7 +32,7 @@ lists the files inside one package and their checksums. Each works independently
 }
 ```
 
-Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.7"`.
+Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.8"` for new catalogues.
 Readers released before catalogue support can still read the individual races.
 
 - Give each row a unique, stable `id` within this list and at least one of `name` or
@@ -176,15 +176,22 @@ Coverage on a race describes the race as a whole. It does not override individua
 ## Refresh the index
 
 An optional `snapshot` summarizes one linked record. It holds the `event` ID, available
-`name` and `date`, the [canonical content fingerprint](orr.md#collections-many-files-as-one)
-and, when supplied, the verified history head in `revision`. Count `participants`, `sessions`,
-`heats`, `lap_times` (every timed lap entry, including invalid laps) and `classifications`.
-Copy explicit race-level evidence to `snapshot.evidence`. Leave session, heat and classification claims at their
-original scope. Keep the catalogue author's evidence separate even when the two accounts differ.
+`name` and `date`, the canonical content fingerprint and, when supplied, the
+verified history head in `revision`. An ORR 0.8 snapshot also copies known
+`event.ids` into `snapshot.ids`. Count `participants`, `sessions`, `heats`,
+`lap_times` (every timed lap entry, including invalid laps) and
+`classifications`. The participant count reflects stored records. A sourced
+`field_size` stays on the race record. Copy explicit race-level evidence to
+`snapshot.evidence`. Leave session, heat and classification claims at their
+original scope. Keep the catalogue author's evidence separate even when the
+two accounts differ. [Format reference](orr.md#collections-many-files-as-one)
 
 A full refresh replaces generated snapshots and removes those without a supplied record.
 A partial refresh changes only the rows supplied. Both preserve research, links and local keys.
 A reader can inspect a snapshot offline. To verify it against a file, read the file and recompute it.
+ORR-088 warns when two snapshots share a fingerprint or an ID in the same
+timing or organizer system. The check compares system IDs as text. Use the
+warning to review the records before linking them. [Catalogue with a deliberate duplicate warning](../examples/mistwood.catalogue.orr.json)
 
 A separate audit may attach a summary in `snapshot.audit`. Give it a `run` ID, `policy`
 identifier or version, counts of checks `checked` and `unavailable`, and a count of `findings`.
@@ -213,3 +220,6 @@ Omit `partial` to refresh the entire catalogue. Each key must identify one
 linked entry. A verified history head can accompany a record as `revision`.
 The fingerprint covers the supplied record, including its original version.
 Counts come from its normalized form. The input catalogue is left intact.
+
+Use `orr catalogue refresh INPUT OUTPUT` to refresh local linked records from
+the command line. [Reference tools](javascript.md#reference-tools)

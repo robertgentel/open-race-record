@@ -1,0 +1,161 @@
+"use strict";
+
+const {isDeepStrictEqual} = require("node:util");
+const tools = require("../lib/reference-tools.js");
+const {validateRuleInput} = require("../lib/data.js");
+const {calculateStandings} = require("./standings.js");
+const expected = require("./expected.json");
+const earlyRace = require("./inputs/early-race.orr.json");
+const earlySeason = require("./inputs/early-season.orr.json");
+const compactRace = require("./inputs/compact-race.orr.json");
+const archive = require("./inputs/archive.orr.json");
+const registry = require("./inputs/registry.orr.json");
+const points = require("./inputs/season-points.json");
+const podiums = [require("./inputs/world-games-2022-podium.orr.json"), require("./inputs/world-games-2025-podium.orr.json")];
+
+const codes = messages => messages.map(message => /^ORR-\d{3}/.exec(message)?.[0] ?? "schema").sort();
+
+async function inspect(api, fixture, edit = () => {}) {
+  const copy = structuredClone(fixture);
+  edit(copy);
+  const {valid, errors, warnings} = await api.inspect(copy);
+  return {valid, errors:codes(errors), warnings:codes(warnings)};
+}
+
+async function standings(api, key) {
+  const {profile, parameters, [key]:input} = structuredClone(points);
+  const validation = await api.validateRuleInput(profile, input);
+  if (!validation.valid) throw Error(validation.errors.join("\n"));
+  const result = await api.calculateStandings(profile, parameters, input);
+  if (result.standings.some((row, i) => i > 0 && row.position < result.standings[i - 1].position)) {
+    throw Error("Expected standings in position order");
+  }
+  return {...result, standings:[...result.standings].sort((a, b) => a.position - b.position ||
+    (a.participant < b.participant ? -1 : a.participant > b.participant ? 1 : 0))};
+}
+
+const cases = {
+  "upgrade-02-season": api => api.upgrade(structuredClone(earlySeason)),
+  "upgrade-03-race": api => api.upgrade(structuredClone(earlyRace)),
+  "upgrade-07-compact": api => api.upgrade(structuredClone(compactRace)),
+  "archive-08": api => inspect(api, archive),
+  "public-podiums-07-to-08": api => Promise.all(podiums.map(async input => {
+    const race = await api.upgrade(structuredClone(input));
+    const people = new Map(race.participants.map(({id, name}) => [id, name]));
+    const table = race.classifications[0];
+    return {id:race.event.id, orr:race.orr, coverage:table.evidence.results.coverage,
+      results:table.entries.map(({position, participant}) => [position, people.get(participant)])};
+  })),
+  "system-id-key": api => inspect(api, archive, race => { race.event.ids = { LiveFPV:"fictional-31" }; }),
+  "system-id-repeat": async api => {
+    const race = structuredClone(archive), duplicate = structuredClone(archive);
+    duplicate.event.id = "fictional-alternate-id";
+    duplicate.event.ids = {livefpv:"fictional-31"};
+    return codes((await api.inspectRaces([["original", race], ["alternate", duplicate]])).warnings);
+  },
+  "race-fingerprint-repeat": async api => {
+    const race = structuredClone(archive);
+    delete race.event.ids;
+    return codes((await api.inspectRaces([["first", race], ["second", structuredClone(race)]])).warnings);
+  },
+  "catalogue-system-id-repeat": async api => {
+    const first = structuredClone(archive), second = structuredClone(archive);
+    second.event.id = "fictional-alternate-id";
+    second.event.ids = {livefpv:"fictional-31"};
+    const catalogue = {orr:"0.8", kind:"catalogue", races:[
+      {id:"first", record:{path:"first.orr.json"}}, {id:"second", record:{path:"second.orr.json"}}
+    ]};
+    const refreshed = await api.refreshCatalogue(catalogue, [["first", {record:first}], ["second", {record:second}]]);
+    return codes((await api.inspect(refreshed)).warnings);
+  },
+  "field-size-without-evidence": api => inspect(api, archive, race => { delete race.evidence; }),
+  "held-speed-without-reason": api => inspect(api, archive, race => { delete race.classifications[1].reason; }),
+  "held-speed-keeps-entries": async api => {
+    const race = await api.upgrade(structuredClone(archive));
+    const speed = race.classifications.find(row => row.id === "speed");
+    return {published:speed.published, comparable:speed.comparable, participants:race.participants.length,
+      fieldSize:race.field_size, marks:speed.entries.map(row => row.mark)};
+  },
+  "registry-08": api => inspect(api, registry),
+  "registry-reversed-country": api => inspect(api, registry, doc => { doc.racers[0].countries[0].to = "2023-12-31"; }),
+  "registry-unknown-title-form": api => inspect(api, registry, doc => { doc.racers[0].title_form = "unknown"; }),
+  "invalid-archive-url": api => inspect(api, archive, race => { race.event.sources[0].archive = "https://reader@example.org/invalid"; }),
+  "archived-at-needs-url": api => inspect(api, archive, race => { delete race.event.sources[0].archive; }),
+  "unknown-source-visibility": api => inspect(api, archive, race => { race.event.sources[0].visibility = "internal"; }),
+  "cancelled-with-results": api => inspect(api, archive, race => { race.event.status = "cancelled"; }),
+  "postponed-with-date": api => inspect(api, archive, race => {
+    race.event.status = "postponed";
+    race.event.postponed_to = "2026-03-10";
+    race.classifications = [];
+  }),
+  "postponed-session-with-results": api => inspect(api, archive, race => { race.classifications[0].session = "postponed"; }),
+  "exhibition-with-evidence": api => inspect(api, archive, race => { race.event.status = "exhibition"; }),
+  "copied-classification": api => inspect(api, archive, race => {
+    race.classes = [{id:"open", name:"Open"}, {id:"spec", name:"Spec"}];
+    for (const session of race.sessions) session.class = "open";
+    for (const order of race.classifications) order.class = "open";
+    race.classifications.push({...race.classifications[0], id:"spec-finish", class:"spec"});
+  }),
+  "empty-race-and-session": api => inspect(api, archive, race => {
+    race.classifications = [];
+    race.sessions = [{id:"empty", kind:"final", standings:[{participant:"p1"}]}];
+  }),
+  "timezone-iana-name": api => inspect(api, archive, race => { race.event.timezone = "Mars/Base"; }),
+  "timezone-preserves-local-date": async api => {
+    const {event:{date, timezone}} = await api.upgrade(structuredClone(archive));
+    return {date, timezone};
+  },
+  "public-copy-race": async api => {
+    const race = await api.publicCopy(structuredClone(archive), {registry:structuredClone(registry)});
+    return {people:race.participants.map(racer => racer.id),
+      positions:race.classifications[0].entries.map(row => row.position),
+      sources:race.event.sources.map(source => source.url), publicLicence:race.event.sources[0].licence,
+      archive:race.event.sources[0].archive, archivedAt:race.event.sources[0].archived_at,
+      hasWithheldCitation:JSON.stringify(race).includes("fictional-withheld-source.html")};
+  },
+  "public-copy-racers": async api => (await api.publicCopy(structuredClone(registry))).racers.map(
+    ({id, name, callsign, countries, title_form}) => ({id, name, callsign, countries, title_form})),
+  "racers-merge-and-split": async api => {
+    const merged = await api.mergeRacers(structuredClone(registry), {
+      from:"fictional:old", into:"fictional:one", reason:"Same fictional account"
+    });
+    const split = await api.splitRacers(merged, {
+      from:"fictional:one", into:"fictional:two", reason:"Corrected fictional identity",
+      entries:[{race:"fictional-hill-sprint", participant:"p1"}]
+    });
+    return {redirects:split.merges, reassigned:split.splits[0].entries};
+  },
+  "collection-pack-verify": async api => {
+    const files = new Map([["race.orr.json", Buffer.from(JSON.stringify(archive))],
+      ["registry.orr.json", Buffer.from(JSON.stringify(registry))]]);
+    const archiveBytes = await api.packCollection(files, {id:"fictional-collection"});
+    const {manifest, records, warnings} = await api.verifyCollection(archiveBytes);
+    return {id:manifest.id, recordPaths:[...records.keys()], warnings:codes(warnings)};
+  },
+  "standings-weighted": api => standings(api, "weighted"),
+  "standings-shared-with-zero-weight": api => standings(api, "shared"),
+};
+
+async function runConformance(overrides = {}) {
+  const api = {...tools, validateRuleInput, calculateStandings, ...overrides};
+  if (Object.keys(expected).length !== Object.keys(cases).length ||
+      Object.keys(cases).some(name => !Object.hasOwn(expected, name))) throw Error("Conformance cases and expected outputs differ");
+  const results = [];
+  for (const [name, check] of Object.entries(cases)) {
+    try {
+      const actual = await check(api);
+      const ok = isDeepStrictEqual(actual, expected[name]);
+      results.push(ok ? {name, ok} : {name, ok, actual, expected:structuredClone(expected[name])});
+    } catch (error) { results.push({name, ok:false, error:error.message}); }
+  }
+  return results;
+}
+
+exports.runConformance = runConformance;
+
+if (require.main === module) runConformance().then(results => {
+  const failures = results.filter(result => !result.ok);
+  for (const failure of failures) console.error(JSON.stringify(failure));
+  console.log(`${results.length - failures.length} of ${results.length} ORR conformance cases passed`);
+  if (failures.length) process.exitCode = 1;
+}).catch(error => { console.error(error.message); process.exitCode = 1; });

@@ -13,7 +13,8 @@
       "enum": [
         "0.5",
         "0.6",
-        "0.7"
+        "0.7",
+        "0.8"
       ]
     },
     "kind": {
@@ -376,12 +377,35 @@
               "minItems": 1
             }
           ]
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "callsign": {
+          "$ref": "#/$defs/text"
+        },
+        "private": {
+          "type": "boolean"
+        },
+        "title_form": {
+          "enum": [
+            "feminine",
+            "masculine"
+          ]
+        },
+        "title_form_source": {
+          "$ref": "#/$defs/text"
         }
       },
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "title_form_source": [
+          "title_form"
+        ]
+      }
     },
     "entry": {
       "type": "object",

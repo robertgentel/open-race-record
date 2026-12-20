@@ -1,0 +1,31 @@
+# ORR conformance
+
+Run `npm run conformance` from the ORR checkout or run
+`node node_modules/open-race-record/conformance/run.js` from a project with ORR installed.
+`inputs/` contains fictional archives and normalized calculation inputs, plus two public
+World Games podiums from the FPVRank archive. The podium files retain only public names,
+places, event details and the organizer’s source URLs. `expected.json`
+records complete upgrades, error and warning codes, preserved values, public copies,
+collection checks, and recalculated standings. A structural schema error is `schema`.
+Repeated check codes are preserved when one record has multiple issues of that kind.
+
+To run the same cases through an application’s import, validation or scoring adapter,
+pass overrides for the functions the application implements. Other cases use the ORR
+reference tools. The runner returns each case result and includes the expected and actual
+output on a mismatch, or the error when a function throws.
+
+```js
+import { runConformance } from "open-race-record/conformance";
+
+const results = await runConformance({
+  upgrade: record => app.importOrrRecord(record),
+  calculateStandings: (profile, parameters, input) => app.calculate(profile, parameters, input)
+});
+const failures = results.filter(result => !result.ok);
+if (failures.length) throw Error(JSON.stringify(failures, null, 2));
+```
+
+The standings cases exercise the normalized `season-points-v1` calculation with a weighted
+round, points beyond the table, a missing appearance, a zero-weight round and shared
+positions. The bundled calculation is a fixture runner. A consuming application supplies
+its own calculation to check its standings against the same expected outputs.

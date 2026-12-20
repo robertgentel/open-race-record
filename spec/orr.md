@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.7 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
+ORR 0.8 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -47,7 +47,8 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.7"` and one of the following values for `kind`.
+Use `"orr": "0.8"` and one of the following values for `kind` in new records.
+See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
 |---|---|
@@ -242,12 +243,12 @@ Use the declared timer extension on an entry inside a heat.
 
 ## The race file
 
-This complete race identifies one entrant when no results have survived.
-The [first race guide](guide.md#record-a-result) adds a finish order and its source.
+This complete race records one published finish place. The [first race guide](guide.md#record-a-result)
+shows how to cite the result and record more racers.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.8",
   "kind": "race",
   "event": {
     "id": "dock-sprint"
@@ -256,6 +257,19 @@ The [first race guide](guide.md#record-a-result) adds a finish order and its sou
     {
       "id": "car12",
       "callsign": "Finch"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "car12",
+          "position": 1
+        }
+      ]
     }
   ]
 }
@@ -272,8 +286,7 @@ A complete file includes `orr` at the top level.
 
 `id`, `name`, `date` (first day), `date_end`, `sport` (`fpv-drone`, `rc-car`, `karting`, `athletics`, …),
 `organizer`, `series`, `venue`, `city`, `country` (ISO 3166 alpha-2; the printed form, if different, in
-`as_published.country`), `sources`: a list of `{url, file, sha256, retrieved, title, note}` (each with `url` or
-`file`). Optional, when the source gives them:
+`as_published.country`) and [`sources`](#source-citations). Optional, when the source gives them:
 
 ```json
 {
@@ -315,9 +328,74 @@ A complete file includes `orr` at the top level.
 - `videos` (also on a session or heat): `{url, title, participant, note}`; `participant` marks a racer's own onboard
   or DVR video.
 
+#### External event IDs
+
+`event.ids` maps each known timing or organizer system to its identifier. Use the
+same syntax as participant IDs by system. Keep strings when the source uses leading
+zeroes or an alphanumeric code. The local `event.id` still identifies the race within
+its file and in references to that race.
+
+```json
+{
+  "ids": {
+    "livefpv": "001234",
+    "multigp": 4321
+  }
+}
+```
+
+The collection and catalogue checks warn when two records share a system ID or a
+content fingerprint. IDs in the same system are compared as text, so the number
+`12` and the string `"12"` match. An ORR 0.8 catalogue snapshot carries known IDs
+in `races[].snapshot.ids` so the check works offline. Review the records before
+linking them. Each warning leaves the records intact.
+
+#### Dates and status
+
+`event.date`, `event.date_end`, session dates and replacement dates are local
+calendar dates. Omit a date when it is unknown. Set `event.timezone` to a known
+IANA name such as `Europe/Madrid`. It supplies the event's local time zone for
+interpreting and displaying timestamps. Timestamp fields such as `start_time`
+still carry an explicit UTC offset or `Z`.
+
+Set `status` on an event or a session when the source identifies one of these
+activities. A session can also use its existing `planned`, `run` and `changed`
+statuses. Omit a status when none was supplied.
+
+| Status | Results and calendar |
+|---|---|
+| `practice` | Preserve recorded runs for reference. Exclude the activity from ratings and standings. |
+| `exhibition` | Preserve display results or runs. Exclude the activity from ratings and standings. |
+| `cancelled` | Keep the calendar entry. It has no results. |
+| `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no results. |
+
+For a postponed session, put `postponed_to` on that session. A replacement date
+belongs to a postponement and cannot precede the original date. Use the completed
+activity's actual date and results when recording the run that eventually takes place.
+See the [postponed event](../examples/mistwood-postponed.orr.json).
+
 ### participants
 
 Who took part, once each.
+
+When a source states how many raced, put the nonnegative whole number in
+`field_size` at the race root and include an `evidence.participants` assessment.
+Use the number who competed, with its source. Keep only the participant records
+supported by the evidence. Readers must preserve the gap without inventing racers
+or assigning them finishing places.
+
+```json
+{
+  "field_size": 14,
+  "evidence": {
+    "participants": {
+      "coverage": "partial",
+      "source": "Example club newsletter",
+      "note": "The newsletter gives the total field and names the first two racers."
+    }
+  }
+}
+```
 
 ```json
 {
@@ -520,7 +598,8 @@ One block of racing: practice, a qualifying round, an elimination round, a main,
 - `format.combine`: how a racer's runs in the session make one mark: `{"how": "best"}` (default: best single run),
   `{"how": "sum", "count": 5}` (sum of the best 5 runs), `{"how": "avg", "count": 2}`.
 - `format.cut` (knockout), `format.legs` and `format.laps_per_leg` (relays): see the sections below.
-- `status`: `planned`, `run`, `cancelled`, `changed` (see the plan).
+- `status`: `planned`, `run`, `changed`, `practice`, `exhibition`, `cancelled`, `postponed`.
+  See [dates and status](#dates-and-status) for `postponed_to` and inclusion in standings.
 - `bracket`: the bracket, ladder or mains ladder the session belongs to (see brackets).
 - Optional: `start_time` (ISO date-time with offset, `2026-06-13T14:05:00+02:00`), `conditions`, `videos`.
 
@@ -743,6 +822,22 @@ use the `finish` and `speed` classifications as the race's finish order and spee
 Publication and completeness are independent. If only some rows survive, mark
 `evidence.results.coverage` as `partial` on that classification. Keep the
 original places. See [partial tables](catalogue.md#when-only-part-of-a-table-survives).
+
+Set `comparable: false` and give a `reason` when a published or derived
+classification should be kept and excluded from comparisons. Add `by` and
+`date` if the decision maker and decision date are known. Preserve the printed
+positions, marks and publication status. Use this for a speed order affected by
+timing, format or course differences. A reader can show the order and its reason
+while leaving it out of ratings and other comparisons.
+
+```json
+{
+  "comparable": false,
+  "reason": "The timing loop moved between qualifying groups.",
+  "by": "Example timing committee",
+  "date": "2026-04-11"
+}
+```
 
 #### Top Qualifier (TQ)
 
@@ -1402,6 +1497,23 @@ session and by `method` for a classification.
 
 ## Keeping the source as published
 
+### Source citations
+
+A source object carries at least one of `url` or `file`. It may also carry
+`sha256`, `retrieved`, `title` and `note`. Use `archive` for the HTTP or HTTPS
+URL of an archived copy and `archived_at` for its capture date or date-time if
+known. Preserve the original `url`. Readers can offer `archive` as a fallback
+when the original is unavailable. `retrieved` records when the source was read.
+
+Use `visibility: "public"` or `visibility: "private"` when the status is known.
+Public views omit sources marked `private`. Use `licence` for the terms shown
+by the source, such as `CC BY 4.0`, and omit it if the terms are unknown. Accessibility
+and permission to reuse are separate decisions.
+
+Read a [race with archived citations and incomplete results](../examples/mistwood-archive.orr.json).
+
+### Printed values
+
 - `as_published`: an object on the event or any participant, entry, heat or session, keyed by the source's column label (or a
   short plain label such as `cell`, `flag`, `status`), with the text exactly as printed. Use it whenever the clean
   value differs from the cell: a time printed as `1:09.670` or as a fraction of a day, a place printed `=5` or `5*`,
@@ -2036,22 +2148,24 @@ racers is that tool's own rule, as with any use of the data.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.8",
   "kind": "racers",
   "by": "example-ranking",
   "date": "2026-12-13",
   "racers": [
     {
       "id": "example:racer:p-0001",
+      "name": "Rook Vale",
+      "callsign": "Clock-Tern",
       "names": [
         {
-          "name": "Marta Gil",
+          "name": "Rook Vale",
           "from": "2017-10-13"
         }
       ],
       "callsigns": [
         {
-          "callsign": "MGil",
+          "callsign": "CLOCKTERN",
           "from": "2017-10-13"
         }
       ],
@@ -2059,11 +2173,11 @@ racers is that tool's own rule, as with any use of the data.
         {
           "country": "ES",
           "from": "2017-10-13",
-          "basis": "national championship entry"
+          "source": "Example club results archive, autumn 2017"
         }
       ],
       "ids": {
-        "valley_league": "mgil"
+        "valley_league": "clock-tern"
       },
       "transponders": [
         {
@@ -2084,7 +2198,7 @@ racers is that tool's own rule, as with any use of the data.
   "merges": [
     {
       "into": "example:racer:p-0001",
-      "from": "timer:ES:MGIL",
+      "from": "timer:ES:CLOCKTERN",
       "date": "2026-12-13",
       "reason": "the same racer under a timing handle"
     }
@@ -2093,9 +2207,18 @@ racers is that tool's own rule, as with any use of the data.
 }
 ```
 
-- `racers[].id`: stable, never reused. `names`, `callsigns`, `countries`: over time, each with `from` (and `to` when
-  it ended) and, for countries, the `basis`. `ids` as on a participant.
+- `racers[].id`: stable, never reused. `name` and `callsign` give the preferred
+  real name and callsign spelling. Preserve earlier spellings and when they were
+  used in `names` and `callsigns`. Use `countries` for dated country records.
+  Each country record may carry `from`, `to`, `source` and `basis`. Keep an
+  open boundary absent when the source leaves it unknown. `ids` uses the same
+  syntax as on a participant.
   `transponders`: identifiers the racer used over time, with `from` and `to`.
+- `private: true` tells public readers to withhold the racer record. A shared
+  copy should also withhold linked results as needed to keep the racer private.
+- Set `title_form` to `feminine` or `masculine` only when the racer supplies
+  that choice. Use `title_form_source` to cite the racer's statement when it
+  can be cited. Leave it absent when no statement is available.
 - `ratings`: rating tables, the same blocks as in a race file (see Ratings), with `participant` set to a racer `id`.
   A racer's history in one system is every block of that system, by `as_of`.
 - `entries`: which race participants are this racer: the race file's event `id` and the participant `id`, with the
@@ -2104,7 +2227,7 @@ racers is that tool's own rule, as with any use of the data.
 
 ### Merging accounts and splitting results
 
-[Example registry](../examples/valley.racers.orr.json) · [Registry schema](../schema/racers.schema.json)
+[Example registry](../examples/valley.racers.orr.json) · [Preferred and private records](../examples/mistwood.racers.orr.json) · [Registry schema](../schema/racers.schema.json)
 
 Save the file as `club.racers.orr.json`. Only `orr`, `kind` and `racers` are required at
 the root. Give the registry a stable `id` to use [revision history](#collections-many-files-as-one).
@@ -2132,11 +2255,11 @@ private unless explicitly cleared for sharing.
 ### Partitioned racer registries
 
 A single racers file works for most clubs. When a registry grows, a directory or ZIP
-can hold the same ORR 0.7 record in parts. A reader can look up a racer by ID without
+can hold the same record in parts. A reader can look up a racer by ID without
 loading every name and race entry. Correcting a callsign changes one data file and
 the manifest. [Try a lookup in JavaScript](javascript.md#read-one-racer).
 
-The root `collection.orr.json` has `orr` set to `"0.7"`, `kind` to `"collection"`,
+The root `collection.orr.json` uses the registry's `orr` version, `kind` set to `"collection"`,
 `layout` to `"registry"` and `partition` to `"racer"` or `"bucket"`. Copy the registry
 `id` if present. Its `files` array lists each part once with `kind` set to `"part"`,
 its `section`, its exact relative `path` and the lowercase hexadecimal `sha256` of
@@ -2371,7 +2494,7 @@ the race into its history. Unedited records need no history. Private registratio
 
 ### History version 1
 
-A history is a JSON object with `orr` set to the original record version (`"0.4"`, `"0.5"`, `"0.6"` or `"0.7"`), `kind: "history"`, `version: 1`, `base` (original
+A history is a JSON object with `orr` set to the original record version (`"0.4"` through `"0.8"`), `kind: "history"`, `version: 1`, `base` (original
 record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
 preceding revision ID, or `base` for the first change. The head of an empty history is its base.
 Order comes from the array, even if the clocks of two operators disagree.
@@ -2550,6 +2673,12 @@ JSON Schema checks the structure of each file. The [validator](javascript.md#che
 also checks relationships such as which participant a result names. Errors fail validation.
 Warnings flag a possible discrepancy for review. They leave the supplied evidence intact.
 
+Review ORR-088 when records may represent the same event. ORR-089 flags identical
+result rows in classifications in different classes with the same kind, measure
+and scope. ORR-090 flags an event or session with listed participants and no
+recorded results. Planned, cancelled and postponed activities are excluded from
+the no-results warning. See the [race archive review examples](../examples/mistwood.catalogue.orr.json).
+
 <!-- checks:begin (made by tools/sync.js from schema/checks.json) -->
 | Code | Kind | Check |
 |---|---|---|
@@ -2614,6 +2743,13 @@ Warnings flag a possible discrepancy for review. They leave the supplied evidenc
 | ORR-085 | error | a division belongs to the specified class and agrees with its declared divisions and direct session references |
 | ORR-086 | error | standalone leaderboard entries are unique in each table and match its participant or organization scope |
 | ORR-087 | error | profile links are usable absolute web URLs without credentials, and profile photos use HTTPS |
+| ORR-088 | warning | race system IDs or canonical content fingerprints repeat within the supplied races |
+| ORR-089 | warning | a classification's result rows are identical to a classification in a different class |
+| ORR-090 | warning | a race or session lists participants but no recorded results |
+| ORR-091 | error | a stated field size has a participant evidence assessment |
+| ORR-092 | error | a replacement date belongs to a postponement, and a cancelled or postponed activity has no results |
+| ORR-094 | error | an archived source URL uses HTTP or HTTPS without credentials |
+| ORR-095 | error | an event timezone is an IANA name |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

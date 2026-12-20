@@ -19,7 +19,8 @@
       "enum": [
         "0.5",
         "0.6",
-        "0.7"
+        "0.7",
+        "0.8"
       ]
     },
     "kind": {
@@ -147,6 +148,11 @@
     },
     "evidence": {
       "$ref": "evidence.schema.json"
+    },
+    "field_size": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
     }
   },
   "required": [
@@ -497,6 +503,18 @@
         },
         "entry": {
           "$ref": "#/$defs/entry_info"
+        },
+        "ids": {
+          "$ref": "#/$defs/system_ids"
+        },
+        "timezone": {
+          "$ref": "#/$defs/text"
+        },
+        "status": {
+          "$ref": "#/$defs/activity_status"
+        },
+        "postponed_to": {
+          "$ref": "#/$defs/date"
         }
       },
       "required": [
@@ -528,6 +546,31 @@
         },
         "note": {
           "$ref": "#/$defs/note"
+        },
+        "archive": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "archived_at": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "string",
+              "format": "date-time"
+            }
+          ]
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private"
+          ]
+        },
+        "licence": {
+          "$ref": "#/$defs/text"
         }
       },
       "anyOf": [
@@ -545,7 +588,12 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "archived_at": [
+          "archive"
+        ]
+      }
     },
     "participant": {
       "type": "object",
@@ -622,16 +670,7 @@
           "$ref": "#/$defs/text"
         },
         "ids": {
-          "type": "object",
-          "propertyNames": {
-            "pattern": "^[a-z0-9_]+$"
-          },
-          "additionalProperties": {
-            "type": [
-              "string",
-              "integer"
-            ]
-          }
+          "$ref": "#/$defs/system_ids"
         },
         "divisions": {
           "$ref": "#/$defs/divisions",
@@ -1629,7 +1668,10 @@
             "planned",
             "run",
             "cancelled",
-            "changed"
+            "changed",
+            "practice",
+            "exhibition",
+            "postponed"
           ]
         },
         "format": {
@@ -1693,6 +1735,9 @@
         },
         "evidence": {
           "$ref": "evidence.schema.json"
+        },
+        "postponed_to": {
+          "$ref": "#/$defs/date"
         }
       },
       "required": [
@@ -2661,6 +2706,18 @@
             "$ref": "#/$defs/id"
           },
           "description": "the sessions whose results this order adds up"
+        },
+        "comparable": {
+          "const": false
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "by": {
+          "$ref": "#/$defs/text"
+        },
+        "date": {
+          "$ref": "#/$defs/date"
         }
       },
       "required": [
@@ -2672,7 +2729,21 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "comparable": [
+          "reason"
+        ],
+        "reason": [
+          "comparable"
+        ],
+        "by": [
+          "comparable"
+        ],
+        "date": [
+          "comparable"
+        ]
+      }
     },
     "part": {
       "description": "One part of what a participant raced: the text as printed, or brand/model/spec.",
@@ -3382,6 +3453,26 @@
         "^x-": true
       },
       "additionalProperties": false
+    },
+    "system_ids": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "type": [
+          "string",
+          "integer"
+        ]
+      }
+    },
+    "activity_status": {
+      "enum": [
+        "practice",
+        "exhibition",
+        "cancelled",
+        "postponed"
+      ]
     }
   }
 }

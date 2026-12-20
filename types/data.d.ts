@@ -1,0 +1,181 @@
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8";
+export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
+export type SystemIds = Record<string, string | number>;
+export type Note = string | string[];
+
+export interface EvidenceClaim {
+  coverage: "complete" | "partial" | "missing" | "lost" | "unknown" | "not-applicable";
+  origin?: "recorded" | "transcribed" | "corrected" | "reconstructed" | "mixed";
+  source?: string;
+  note?: Note;
+}
+
+export type Evidence = Partial<Record<
+  "participants" | "qualifying" | "finish" | "results" | "laps" | "standings" | "original", EvidenceClaim>>;
+
+export interface Source {
+  url?: string;
+  file?: string;
+  retrieved?: string;
+  sha256?: string;
+  title?: string;
+  note?: Note;
+  archive?: string;
+  archived_at?: string;
+  visibility?: "public" | "private";
+  licence?: string;
+}
+
+export interface RaceEvent {
+  id: string;
+  name?: string;
+  date?: string;
+  date_end?: string;
+  ids?: SystemIds;
+  timezone?: string;
+  status?: ActivityStatus;
+  postponed_to?: string;
+  sources?: Source[];
+  [member: string]: unknown;
+}
+
+export interface Session {
+  id: string;
+  kind: string;
+  status?: ActivityStatus | "planned" | "run" | "changed";
+  postponed_to?: string;
+  [member: string]: unknown;
+}
+
+export type Classification = {
+  id: string;
+  kind: string;
+  published: boolean;
+  entries: Array<Record<string, unknown>>;
+  [member: string]: unknown;
+} & ({ comparable?: never } | { comparable: false; reason: string; by?: string; date?: string });
+
+export interface DocumentRecord {
+  orr: Version;
+  kind?: string;
+  [member: string]: unknown;
+}
+
+export interface Race extends DocumentRecord {
+  kind?: "race";
+  event: RaceEvent;
+  participants: Array<{ id: string; [member: string]: unknown }>;
+  sessions?: Session[];
+  classifications?: Classification[];
+  field_size?: number;
+  evidence?: Evidence;
+}
+
+export interface Racer {
+  id: string;
+  name?: string;
+  callsign?: string;
+  private?: boolean;
+  title_form?: "feminine" | "masculine";
+  title_form_source?: string;
+  countries?: Array<{ country: string; from?: string; to?: string; source?: string; basis?: string; note?: Note }>;
+  [member: string]: unknown;
+}
+
+export interface Racers extends DocumentRecord {
+  kind: "racers";
+  racers: Racer[];
+}
+
+export interface CatalogueSnapshot {
+  event: string;
+  ids?: SystemIds;
+  name?: string;
+  date?: string;
+  fingerprint: string;
+  revision?: string;
+  participants: number;
+  sessions: number;
+  heats: number;
+  lap_times: number;
+  classifications: number;
+  evidence?: Evidence;
+  audit?: Record<string, unknown>;
+}
+
+export interface Catalogue extends DocumentRecord {
+  kind: "catalogue";
+  races: Array<{
+    id: string;
+    record?: ({ path: string } | { url: string }) & { member?: string };
+    snapshot?: CatalogueSnapshot;
+    [member: string]: unknown;
+  }>;
+}
+
+export interface Validation { valid: boolean; errors: string[] }
+export interface Inspection extends Validation { warnings: string[] }
+export type Supplied<T> = Iterable<readonly [string, T]> | AsyncIterable<readonly [string, T]>;
+
+export function validate(document: unknown): Validation;
+export function inspect(document: unknown): Inspection;
+export function normalize(document: unknown): DocumentRecord;
+export function read(input: string | Uint8Array): DocumentRecord;
+export function upgrade(document: unknown): DocumentRecord;
+export function write(document: unknown): string;
+export function fingerprint(value: unknown): Promise<string>;
+export function inspectRaces(records: Supplied<unknown>): Promise<{ warnings: string[] }>;
+export function catalogueSnapshot(record: unknown, options?: { revision?: string }): Promise<CatalogueSnapshot>;
+export function refreshCatalogue(catalogue: Catalogue, records: Supplied<{record: unknown; revision?: string}>,
+  options?: { partial?: boolean }): Promise<Catalogue>;
+
+export function measure(label: string): string;
+export function describeMeasure(label: string): Record<string, unknown>;
+export function declareExtension<T extends DocumentRecord>(doc: T, key: string, declaration: {about: string; [member: string]: unknown}): T;
+export function getExtension(object: object, key: string): unknown;
+export function readSeason(input: Uint8Array): Promise<Record<string, unknown>>;
+export function writeSeason(input: object, options?: object): Promise<Uint8Array>;
+export function startHistory(record: unknown): Promise<Record<string, unknown>>;
+export function appendRevision(bundle: object, record: unknown, entry: object): Promise<Record<string, unknown>>;
+export function atRevision(bundle: object, revision: string): Promise<DocumentRecord>;
+export function undoRevision(bundle: object, revision: string, entry: object): Promise<Record<string, unknown>>;
+export function readHistory(bytes: Uint8Array, options?: object): Promise<Record<string, unknown>>;
+export function writeHistory(bundle: object): Promise<Uint8Array>;
+export function selectRevisions(collection: object, selections: readonly object[]): Promise<Record<string, unknown>>;
+export function ruleReference(input: object): Promise<Record<string, unknown>>;
+export function resolveRules(records: readonly unknown[], editions: readonly unknown[]): Promise<unknown>;
+export function validateRuleInput(profile: string, input: unknown): Validation;
+export function splitMeet(input: Race, options?: object): Promise<Map<string, Uint8Array>>;
+export function openMeet(input: unknown): Promise<{
+  manifest: Record<string, unknown>;
+  part(path: string): Promise<unknown>;
+  heat(sessionId: string, heatId: string): Promise<unknown>;
+  assemble(): Promise<Race>;
+}>;
+export function writeMeet(input: Race, options?: object): Promise<Uint8Array>;
+export function splitRegistry(input: Racers, options?: object): Promise<Map<string, Uint8Array>>;
+export function openRegistry(input: unknown): Promise<{
+  manifest: Record<string, unknown>;
+  part(path: string): Promise<unknown>;
+  racer(id: string): Promise<Racer>;
+  assemble(): Promise<Racers>;
+}>;
+export function writeRegistry(input: Racers, options?: object): Promise<Uint8Array>;
+export interface FormatPreset {
+  name: string;
+  session: {kind: string; format?: object; rules?: object; template?: string};
+  id?: string;
+  version?: string;
+  description?: string;
+}
+export function formatPresets(): FormatPreset[];
+export function sessionFromFormat(preset: FormatPreset, id: string): Session;
+export function officialQualifying(record: unknown): Array<{
+  classification: string;
+  class: string | null;
+  division?: string;
+  field: string | null;
+  status: "recorded" | "ambiguous" | "unavailable" | "invalid";
+  positions: Array<{participant: string; position: number}>;
+  topQualifiers: string[];
+}>;

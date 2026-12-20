@@ -54,7 +54,7 @@ test("standalone profiles preserve independent contexts, same-day rows and spars
   const before = structuredClone(doc);
   assert.deepEqual(inspect(doc), {valid:true, errors:[], warnings:[]});
   assert.deepEqual(read(write(doc)), before);
-  assert.deepEqual(upgrade(doc), before);
+  assert.deepEqual(upgrade(doc), {...before,orr:"0.8"});
   assert.deepEqual(doc, before);
   const team = {orr:"0.6", kind:"profile", participant:{name:"River Relay", type:"team", members:["Aadi Sen", "River"]}};
   assert.deepEqual(read(write(team)), team);

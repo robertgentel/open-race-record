@@ -1,0 +1,89 @@
+{
+  "upgrade-02-season": {
+    "orr": "0.8",
+    "kind": "season",
+    "calendar": { "id": "fictional-cup", "name": "Fictional Cup" },
+    "season": { "id": "2021" },
+    "rounds": [ { "id": "opener", "event": "fictional-early-race" } ]
+  },
+  "upgrade-03-race": {
+    "orr": "0.8",
+    "kind": "race",
+    "event": { "id": "fictional-early-race", "date": "2021-02-07" },
+    "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
+    "classifications": [ {
+      "id": "finish", "kind": "official", "published": true,
+      "entries": [ { "participant": "p1", "position": 1 }, { "participant": "p2", "position": 1 } ]
+    } ]
+  },
+  "upgrade-07-compact": {
+    "orr": "0.8",
+    "kind": "race",
+    "event": { "id": "fictional-compact-race" },
+    "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
+    "classifications": [ {
+      "id": "finish", "kind": "finish", "published": true,
+      "entries": [ { "participant": "p1", "position": 1 }, { "participant": "p2", "position": 3 } ]
+    } ]
+  },
+  "archive-08": { "valid": true, "errors": [], "warnings": [] },
+  "public-podiums-07-to-08": [
+    {
+      "id": "the-world-games-drone-racing-2022", "orr": "0.8", "coverage": "partial",
+      "results": [[1, "Killian ROUSSEAU"], [2, "Pawel LASZCZAK"], [3, "Alejandro ZAMORA CABANAS"]]
+    },
+    {
+      "id": "the-world-games-drone-racing-2025", "orr": "0.8", "coverage": "partial",
+      "results": [[1, "HASHIMOTO Yuki"], [2, "KWAN Chun Yan"], [3, "KIM MinJae"]]
+    }
+  ],
+  "system-id-key": { "valid": false, "errors": ["schema", "schema"], "warnings": [] },
+  "system-id-repeat": ["ORR-088"],
+  "race-fingerprint-repeat": ["ORR-088"],
+  "catalogue-system-id-repeat": ["ORR-088"],
+  "field-size-without-evidence": { "valid": false, "errors": ["ORR-091"], "warnings": [] },
+  "held-speed-without-reason": { "valid": false, "errors": ["schema"], "warnings": [] },
+  "held-speed-keeps-entries": { "published": true, "comparable": false, "participants": 2, "fieldSize": 12, "marks": [17.25, 18.31] },
+  "registry-08": { "valid": true, "errors": [], "warnings": [] },
+  "registry-reversed-country": { "valid": false, "errors": ["ORR-084"], "warnings": [] },
+  "registry-unknown-title-form": { "valid": false, "errors": ["schema"], "warnings": [] },
+  "invalid-archive-url": { "valid": false, "errors": ["ORR-094"], "warnings": [] },
+  "archived-at-needs-url": { "valid": false, "errors": ["schema"], "warnings": [] },
+  "unknown-source-visibility": { "valid": false, "errors": ["schema"], "warnings": [] },
+  "cancelled-with-results": { "valid": false, "errors": ["ORR-092"], "warnings": [] },
+  "postponed-with-date": { "valid": true, "errors": [], "warnings": [] },
+  "postponed-session-with-results": { "valid": false, "errors": ["ORR-092"], "warnings": [] },
+  "exhibition-with-evidence": { "valid": true, "errors": [], "warnings": [] },
+  "copied-classification": { "valid": true, "errors": [], "warnings": ["ORR-089"] },
+  "empty-race-and-session": { "valid": true, "errors": [], "warnings": ["ORR-090", "ORR-090"] },
+  "timezone-iana-name": { "valid": false, "errors": ["ORR-095"], "warnings": [] },
+  "timezone-preserves-local-date": { "date": "2026-03-08", "timezone": "America/Los_Angeles" },
+  "public-copy-race": {
+    "people": ["p1"], "positions": [1], "sources": ["https://example.org/sprint/results"],
+    "archive": "https://example.org/archive/sprint", "archivedAt": "2026-03-09T00:30:00Z",
+    "publicLicence": "CC-BY-4.0", "hasWithheldCitation": false
+  },
+  "public-copy-racers": [ {
+    "id": "fictional:one", "name": "Fictional Pilot One", "callsign": "Kite", "title_form": "feminine",
+    "countries": [
+      { "country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register" },
+      { "country": "CA", "from": "2026-01-01", "source": "Fictional register" }
+    ]
+  } ],
+  "racers-merge-and-split": {
+    "redirects": [ { "from": "fictional:old", "into": "fictional:one", "reason": "Same fictional account" } ],
+    "reassigned": [ { "race": "fictional-hill-sprint", "participant": "p1" } ]
+  },
+  "collection-pack-verify": { "id": "fictional-collection", "recordPaths": ["race.orr.json", "registry.orr.json"], "warnings": [] },
+  "standings-weighted": { "standings": [
+    { "participant": "finch", "position": 1, "points": 26 },
+    { "participant": "kite", "position": 2, "points": 18 },
+    { "participant": "swift", "position": 3, "points": 16 },
+    { "participant": "loon", "position": 4, "points": 1 }
+  ] },
+  "standings-shared-with-zero-weight": { "standings": [
+    { "participant": "finch", "position": 1, "points": 16 },
+    { "participant": "kite", "position": 1, "points": 16 },
+    { "participant": "swift", "position": 3, "points": 0 }
+  ] }
+}

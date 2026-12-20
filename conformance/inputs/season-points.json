@@ -1,0 +1,10 @@
+{
+  "profile": "season-points-v1",
+  "parameters": { "points": { "from": "official", "by_position": [10, 6, 4], "beyond": 1 } },
+  "weighted": {
+    "rounds": [ { "order": ["kite", "finch", "swift", "loon"] }, { "weight": 2, "order": ["finch", "swift", "kite"] } ]
+  },
+  "shared": {
+    "rounds": [ { "order": ["kite", "finch"] }, { "order": ["finch", "kite"] }, { "weight": 0, "order": ["swift", "kite"] } ]
+  }
+}
