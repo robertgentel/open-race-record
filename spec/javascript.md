@@ -90,7 +90,9 @@ pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
   document. Errors are strings. A missing kind means race. Keep entries files private.
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
-- `upgrade(doc)` moves 0.4 fields to the 0.5 vocabulary and preserves newer markers. Keep immutable 0.4 rule editions intact.
+- `upgrade(doc)` converts [0.2 and 0.3 races and seasons](migration.md#import-a-02-or-03-archive)
+  directly to 0.7. Pass the parsed JSON object. For 0.4 it moves fields to the
+  0.5 vocabulary and preserves newer markers. Keep immutable 0.4 rule editions intact.
 - `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.
   `getExtension(object, "x-club")` reads the value on a record or nested object. Unknown
   extensions survive a JSON round trip.

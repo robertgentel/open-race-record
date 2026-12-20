@@ -1,0 +1,58 @@
+{
+  "orr": "0.3",
+  "kind": "race",
+  "event": {
+    "id": "early-points-tie",
+    "name": "Points heat",
+    "date": "2000-01-01",
+    "sport": "fpv-drone"
+  },
+  "participants": [
+    {"id": "p1", "callsign": "Pilot 1"},
+    {"id": "p2", "callsign": "Pilot 2"},
+    {"id": "p3", "callsign": "Pilot 3"},
+    {"id": "p4", "callsign": "Pilot 4"}
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Spec"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s1",
+      "kind": "heat-round",
+      "format": {
+        "type": "heats",
+        "measure": "points"
+      },
+      "class": "open",
+      "heats": [
+        {
+          "id": "h1",
+          "entries": [
+            {"participant": "p3", "status": "dnf"},
+            {"participant": "p2", "status": "finished", "total_time": 84.7},
+            {"participant": "p4", "status": "dnf"},
+            {"participant": "p1", "status": "finished", "total_time": 84.2}
+          ]
+        }
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "official",
+      "kind": "official",
+      "published": true,
+      "class": "open",
+      "entries": [
+        {"participant": "p1", "position": 1, "points": 2},
+        {"participant": "p2", "position": 2, "points": 1},
+        {"participant": "p3", "position": 3, "points": 0},
+        {"participant": "p4", "position": 3, "points": 0}
+      ]
+    }
+  ]
+}

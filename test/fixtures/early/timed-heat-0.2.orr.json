@@ -1,0 +1,54 @@
+{
+  "orr": "0.2",
+  "kind": "race",
+  "event": {
+    "id": "early-timed-heat",
+    "name": "Timed heat",
+    "date": "2000-01-01",
+    "sport": "fpv-drone"
+  },
+  "participants": [
+    {"id": "p1", "callsign": "Pilot 1"},
+    {"id": "p2", "callsign": "Pilot 2"},
+    {"id": "p3", "callsign": "Pilot 3"},
+    {"id": "p4", "callsign": "Pilot 4"}
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s1",
+      "kind": "bracket-round",
+      "class": "open",
+      "heats": [
+        {
+          "id": "h1",
+          "entries": [
+            {"participant": "p1", "position": 1, "laps": [10.777, 11.497, 10.65, 11.01], "lap_count": 4, "total_time": 45.054, "as_published": {"Laps/Time": "4/45.054"}},
+            {"participant": "p2", "position": 2, "laps": [11.813, 11.829, 11.186, 12.1], "lap_count": 4, "total_time": 48.389, "as_published": {"Laps/Time": "4/48.389"}},
+            {"participant": "p3", "position": 3, "laps": [10.899, 13.296, 15.225, 11.878], "lap_count": 4, "total_time": 53.771, "as_published": {"Laps/Time": "4/53.771"}},
+            {"participant": "p4", "position": 4, "laps": [10.912], "lap_count": 1, "total_time": 16.309, "as_published": {"Laps/Time": "1/16.309"}}
+          ]
+        }
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "official",
+      "kind": "official",
+      "published": true,
+      "class": "open",
+      "entries": [
+        {"participant": "p1", "position": 1, "as_published": {"Result": "[1] [1]", "Race": "Bracket (Winners) 4-1"}},
+        {"participant": "p2", "position": 2, "as_published": {"Result": "[2] [2]", "Race": "Bracket (Winners) 4-1"}},
+        {"participant": "p3", "position": 3, "as_published": {"Result": "[3] [3]", "Race": "Bracket (Winners) 4-1"}},
+        {"participant": "p4", "position": 4, "as_published": {"Result": "[4] [4]", "Race": "Bracket (Winners) 4-1"}}
+      ]
+    }
+  ]
+}

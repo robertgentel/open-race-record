@@ -4,6 +4,8 @@ Open Race Record versions, newest first.
 
 ## Unreleased
 
+- [Import 0.2 and 0.3 races and seasons](spec/migration.md#import-a-02-or-03-archive)
+  with `upgrade()` and save a validated 0.7 copy.
 - Added a [guide to viewing spreadsheet results](viewer/README.md#working-with-your-own-results) and removed the duplicate footer on the documentation homepage.
 
 ## 0.7.0
