@@ -195,3 +195,21 @@ changes. Zero findings tells you only about the checks that ran. Keep full audit
 so a new run never requires editing a race or discarding earlier reports.
 
 Review notes, private locations and source references before sharing a catalogue.
+
+### Refresh from JavaScript
+
+Pass the catalogue and an iterable of keyed records to the data library. Your
+application opens each source. The library never fetches a URL.
+
+```js
+const {catalogueSnapshot, refreshCatalogue} = require("open-race-record/data");
+const snapshot = await catalogueSnapshot(springRace);
+const updated = await refreshCatalogue(catalogue, [
+  ["spring", {record: springRace}]
+], {partial: true});
+```
+
+Omit `partial` to refresh the entire catalogue. Each key must identify one
+linked entry. A verified history head can accompany a record as `revision`.
+The fingerprint covers the supplied record, including its original version.
+Counts come from its normalized form. The input catalogue is left intact.
