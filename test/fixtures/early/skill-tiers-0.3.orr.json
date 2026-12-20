@@ -1,0 +1,77 @@
+{
+  "orr": "0.3",
+  "kind": "race",
+  "event": {
+    "id": "early-skill-tiers",
+    "name": "Skill-tier finals",
+    "date": "2000-01-01",
+    "sport": "fpv-drone"
+  },
+  "participants": [
+    {"id": "p1", "callsign": "Pilot 1"},
+    {"id": "p2", "callsign": "Pilot 2"},
+    {"id": "p3", "callsign": "Pilot 3"},
+    {"id": "p4", "callsign": "Pilot 4"},
+    {"id": "p5", "callsign": "Pilot 5"},
+    {"id": "p6", "callsign": "Pilot 6"}
+  ],
+  "classes": [
+    {
+      "tiers": ["Pro", "Expert", "Open"],
+      "id": "open",
+      "name": "FPV"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "s1",
+      "kind": "final",
+      "tier": "Pro",
+      "status": "run",
+      "class": "open",
+      "standings": [
+        {"participant": "p1", "position": 1, "points": 20},
+        {"participant": "p2", "position": 2, "points": 18}
+      ]
+    },
+    {
+      "id": "s2",
+      "kind": "final",
+      "tier": "Expert",
+      "status": "run",
+      "class": "open",
+      "standings": [
+        {"participant": "p3", "position": 1, "points": 15},
+        {"participant": "p4", "position": 2, "points": 13}
+      ]
+    },
+    {
+      "id": "s3",
+      "kind": "final",
+      "tier": "Open",
+      "status": "run",
+      "class": "open",
+      "standings": [
+        {"participant": "p5", "position": 1, "points": 10},
+        {"participant": "p6", "position": 2, "points": 8}
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "measure": "points",
+      "published": false,
+      "class": "open",
+      "entries": [
+        {"participant": "p1", "position": 1},
+        {"participant": "p2", "position": 2},
+        {"participant": "p3", "position": 10},
+        {"participant": "p4", "position": 11},
+        {"participant": "p5", "position": 19},
+        {"participant": "p6", "position": 20}
+      ]
+    }
+  ]
+}

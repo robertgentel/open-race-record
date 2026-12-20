@@ -7,6 +7,34 @@ preserves legacy contents when reading and writing. This includes
 previously valid 0.6 `tiers`, `sim` fields, `virtual` courses and `losers` bracket values.
 Keep an existing file's marker unless you deliberately migrate its syntax.
 
+## Import a 0.2 or 0.3 archive
+
+Use `upgrade` directly on a parsed full race or season. The ordinary reader
+and validator still require 0.4 or later. Keep the original bytes with their
+original checksum and save the converted copy separately.
+
+```js
+import {upgrade, write} from "open-race-record/data";
+
+const original = JSON.parse(archivedText);
+const converted = upgrade(original);
+const newText = write(converted);
+```
+
+For these two drafts, the result is a validated 0.7 record. An ordered
+`tiers` list becomes `division_order` and joins the class's `divisions`.
+An existing age or category label gains no priority. The same session and
+elimination bracket changes described below apply. A season's `series`
+object becomes its `calendar`. The printed series name on a race stays intact.
+
+An empty participant callsign is preserved as `"x-orr-legacy": {"callsign": ""}`
+on that participant. A numbered suffix avoids overwriting an existing key.
+The participant keeps the same local ID. No name is inferred.
+
+Check the source if conversion throws. An unresolved reference or a
+conflicting division order needs a decision. The converter leaves published
+cells, orders, marks, and ties in place and never runs a scoring policy.
+
 ## From 0.6 to 0.7
 
 The 0.7 vocabulary removes deprecated fields from current records. Call `upgrade(doc)`
