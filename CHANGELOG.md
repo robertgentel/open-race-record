@@ -4,6 +4,9 @@ Open Race Record versions, newest first.
 
 ## 0.9.0
 
+- The [viewer](viewer/README.md#reading-a-race) shows reported field sizes, links
+  evidence and highlights the affected records in warnings. Unnamed places
+  stay in the result order and have no profile link or leaderboard row.
 - [Cite a published field total](spec/orr.md#reported-field-size) as starters or
   entrants. Preserve [published places without names](spec/orr.md#unnamed-places)
   when the source shows a position.

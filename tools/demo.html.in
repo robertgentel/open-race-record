@@ -100,6 +100,9 @@
           <option value="../examples/riverside.profile.orr.json">Switch · Riverside pilot profile</option>
         </optgroup>
         <optgroup label="Archives">
+          <option value="../examples/field-report.orr.json">Reported field size</option>
+          <option value="../examples/unnamed-place.orr.json">A missing name on the podium</option>
+          <option value="../examples/session-warning.orr.json">An unassigned warm-up</option>
           <option value="../examples/valley.catalogue.orr.json">Race catalogue</option>
         </optgroup>
         <optgroup label="Rules">

@@ -128,6 +128,7 @@
         <div>
           <h2 id="title" aria-live="polite"></h2>
           <p id="hint"></p>
+          <p><strong><a href="https://fpvrank.com/">See ORR in action on FPVRank →</a></strong></p>
         </div>
         <div class="links">
           <a href="#source" id="view-code"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="m6 5-5 5 5 5m8-10 5 5-5 5M12 2 8 18"/></svg> View code</a>

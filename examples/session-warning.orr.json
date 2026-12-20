@@ -1,0 +1,84 @@
+{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "cedar-ridge-cup",
+    "name": "Cedar Ridge Drone Cup",
+    "date": "2026-09-12",
+    "sport": "fpv-drone"
+  },
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open 5-inch"
+    },
+    {
+      "id": "micro",
+      "name": "Micro Whoop"
+    }
+  ],
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Rey Navarro",
+      "callsign": "Kestrel"
+    },
+    {
+      "id": "p2",
+      "name": "Anya Bell",
+      "callsign": "Cedarwing"
+    },
+    {
+      "id": "p3",
+      "name": "Milo Voss",
+      "callsign": "Cricket"
+    },
+    {
+      "id": "p4",
+      "name": "Lena Rowan",
+      "callsign": "Firefly"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "morning-warmup",
+      "name": "Morning Warm-up",
+      "kind": "practice",
+      "heats": []
+    }
+  ],
+  "classifications": [
+    {
+      "id": "open-finish",
+      "kind": "finish",
+      "published": true,
+      "class": "open",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p2",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "id": "micro-finish",
+      "kind": "finish",
+      "published": true,
+      "class": "micro",
+      "entries": [
+        {
+          "participant": "p3",
+          "position": 1
+        },
+        {
+          "participant": "p4",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

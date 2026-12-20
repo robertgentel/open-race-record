@@ -188,6 +188,14 @@
     font-weight: var(--_orr-heading);
   }
   .orr h2 { font-size: clamp(1.45em, 3.5cqi, 1.8em); }
+  .orr-field { font-weight: 580; }
+  .orr-warning {
+    background-color: var(--_orr-panel);
+    border-inline-start: 3px solid var(--_orr-brand);
+    padding: .6em .85em;
+    border-radius: 0 var(--_orr-radius) var(--_orr-radius) 0;
+  }
+  .orr-warning strong { color: var(--_orr-brand); margin-inline-end: .35em; }
   .orr-head h2:first-child { margin-block-start: .45em; }
   .orr h3 { font-size: 1.15em; }
   .orr h4 { font-size: 1em; }
