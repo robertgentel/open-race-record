@@ -63,6 +63,22 @@ test("verify a nested collection against its own manifest", async () => {
   assert.deepEqual(records.get("inner/race.orr.json"), race);
 });
 
+test("0.9 collection manifests accept nested 0.9 records and enforce version boundaries", async () => {
+  const record = {...race, orr:"0.9"};
+  const inner = await tools.packCollection(new Map([["race.orr.json", encoded(record)]]), {id:"inner"});
+  const contents = unzipSync(inner);
+  const outer = await tools.packCollection(new Map(Object.entries(contents).map(([path, bytes]) =>
+    ["inner/" + path, bytes])), {id:"outer"});
+  const {manifest, records} = await tools.verifyCollection(outer);
+  assert.equal(manifest.orr, "0.9");
+  assert.deepEqual(records.get("inner/race.orr.json"), record);
+  const original = JSON.parse(Buffer.from(contents["collection.orr.json"]));
+  for (const [orr, reason] of [["0.8", /predates/], ["0.10", /Invalid collection manifest/]]) {
+    contents["collection.orr.json"] = encoded({...original, orr});
+    await assert.rejects(tools.verifyCollection(zipSync(contents)), reason);
+  }
+});
+
 test("use only explicit merge and split decisions", () => {
   const merged = tools.mergeRacers(registry, {from:"fiction:old", into:"fiction:public", reason:"Same fictional account"});
   assert.equal(merged.merges[0].from, "fiction:old");
