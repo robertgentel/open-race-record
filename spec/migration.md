@@ -1,11 +1,48 @@
-# Moving to ORR 0.7
+# Moving to ORR 0.8
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.7"`** for new files. The reader accepts 0.4 through 0.7 and
-preserves legacy contents when reading and writing. This includes
-previously valid 0.6 `tiers`, `sim` fields, `virtual` courses and `losers` bracket values.
-Keep an existing file's marker unless you deliberately migrate its syntax.
+Use **`"orr": "0.8"`** for new files. The ordinary reader accepts 0.4 through
+0.8 and preserves legacy contents when reading and writing. Keep an existing
+file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
+validated 0.8 copy. Issued rules keep their original version and exact edition.
+
+## From supported records to 0.8
+
+```js
+import {read, upgrade, write} from "open-race-record/data";
+
+const original = read(archivedText);
+const converted = upgrade(original);
+const newText = write(converted);
+```
+
+[The reference command](javascript.md) can write the same conversion to a new file.
+Upgrade preserves the available evidence and existing results. Use the new fields
+as the sources provide the facts:
+
+- Put timing and organizer IDs in [`event.ids`](orr.md#external-event-ids). Review
+  duplicate warnings before linking records. Refresh a 0.8 catalogue to add these
+  IDs to its snapshots.
+- Put a sourced count of actual racers in [`field_size`](orr.md#participants)
+  with `evidence.participants`. Keep only the racer records supported by the
+  evidence.
+- Preserve a held [classification](orr.md#classifications) with
+  `comparable: false` and a `reason`. Copy the published order and marks as issued.
+- Use the [racer registry](orr.md#racers-files) for preferred names and callsigns,
+  dated countries, `private` and a racer's own stated `title_form`.
+- Add the [source citation](orr.md#source-citations) fields `archive` and
+  `archived_at` when known. Record `visibility` and `licence` where the source
+  establishes them. Use the public-copy workflow when preparing a shareable file.
+- Add [the activity's status and timezone](orr.md#dates-and-status) when they
+  are known. Keep local dates and supply an explicit offset on timestamps. A
+  postponement can carry `postponed_to` when the replacement date is known.
+- Review [the archive warnings](orr.md#checks-beyond-the-schema) for possible
+  duplicates, copied tables and activities lacking results. These warnings
+  preserve the records and leave any link or correction to the maintainer.
+
+New information can change the record's fingerprint. Keep original hashes for
+the original files and refresh any snapshots or manifests for the new files.
 
 ## Import a 0.2 or 0.3 archive
 
@@ -21,7 +58,7 @@ const converted = upgrade(original);
 const newText = write(converted);
 ```
 
-For these two drafts, the result is a validated 0.7 record. An ordered
+For these two drafts, the result is a validated 0.8 record. An ordered
 `tiers` list becomes `division_order` and joins the class's `divisions`.
 An existing age or category label gains no priority. The same session and
 elimination bracket changes described below apply. A season's `series`
@@ -37,18 +74,9 @@ cells, orders, marks, and ties in place and never runs a scoring policy.
 
 ## From 0.6 to 0.7
 
-The 0.7 vocabulary removes deprecated fields from current records. Call `upgrade(doc)`
-to map that syntax in an independent copy. The helper does not change a 0.5 or 0.6
-marker; an ORR 0.4 record still upgrades to 0.5. To adopt the 0.7 vocabulary, opt in
-explicitly, then validate the copy:
-
-```js
-const next = {...upgrade(doc), orr: "0.7"};
-```
-
-The copy can also keep its original marker if you only need the mapped fields. Upgrade
-does not rewrite referenced rules or embedded source documents. Keep each rule edition
-and embedded reference byte-for-byte intact.
+The 0.7 vocabulary replaced deprecated fields in new records. The current
+`upgrade(doc)` applies those mappings on the way to 0.8. Keep referenced rules,
+embedded source documents and their exact editions intact.
 
 For races, `upgrade` maps `classes[].tiers` and `sessions[].tier` to divisions,
 `losers` bracket sides to `elimination`, and `drop-to-losers` and `fastest-loser`
@@ -66,7 +94,7 @@ The conversion does not recalculate results or issue rulings.
   original names and have no implied priority. Before changing the version, review
   results from several sessions and any overall orders.
 
-- For an older bracket, call `upgrade` before changing the version marker. It maps the
+- For an older bracket, call `upgrade` to map the
   heat side `losers` to `elimination` and the reasons `drop-to-losers` and `fastest-loser`
   to `to-elimination-bracket` and `time-qualifier`. Existing names stay intact. Organizers
   can [set their own bracket labels](orr.md#brackets).
@@ -75,9 +103,9 @@ The conversion does not recalculate results or issue rulings.
   set the 0.6 marker and give related orders a shared [field](orr.md#classifications).
   Leave unknown relationships unassigned.
 - If an older race has `sim` on an event, course or session, or `environment: "virtual"`
-  on a course, call `upgrade` before setting the 0.6 marker. It moves those values into
-  `x-orr-legacy-setup` on the same object, adding a numeric suffix if that key is taken.
-  The original file remains readable. Use the class names the organizer supplied.
+  on a course, `upgrade` moves those values into `x-orr-legacy-setup` on the same object,
+  adding a numeric suffix if that key is taken. The original file remains readable.
+  Use the class names the organizer supplied.
 - A [compact finish board](meet.md#one-finish-board) works for a single result.
   Keep the full race when it contains timing data, local IDs or other classifications.
 - For a [season archive](javascript.md#season-zips), include each race or identify the gap
@@ -89,8 +117,8 @@ The conversion does not recalculate results or issue rulings.
 
 The JavaScript `read` and `write` functions preserve the input version, keys and values.
 Whitespace can change when saving. The validator checks an equivalent in-memory
-view of legacy fields. The full-record schemas cover that view of 0.5 and 0.6 files and
-current 0.7 files. Compact finishes are supported from 0.6 onward.
+view of legacy fields. The full-record schemas cover that view of earlier files and
+current 0.8 files. Compact finishes are supported from 0.6 onward.
 Check legacy files through a reader that understands their format version.
 
 ```js
@@ -99,12 +127,12 @@ import { read, upgrade, write } from "open-race-record";
 
 const original = read(await readFile("winter-04.season.orr.json"));
 const next = upgrade(original);
-await writeFile("winter-05.season.orr.json", write(next));
+await writeFile("winter-08.season.orr.json", write(next));
 ```
 
-`upgrade` returns an independent copy. It handles race, season, interpretation and private
-entries records. Changing only the version string can silently lose the distinction between
-the calendar identity and a group of rounds. Use the following mapping for other languages.
+`upgrade` returns an independent copy. The following table describes the 0.4 to
+0.5 step in an upgrade, including the difference between the calendar identity
+and a group of rounds. Use the mapping if implementing this step in another language.
 
 | Location | 0.4 key, including draft extensions | 0.5 key |
 |---|---|---|

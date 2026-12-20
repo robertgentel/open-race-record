@@ -1,0 +1,128 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const {spawnSync} = require("node:child_process");
+const {mkdtemp, readFile, rm, writeFile} = require("node:fs/promises");
+const {join} = require("node:path");
+const {tmpdir} = require("node:os");
+const {zipSync, unzipSync} = require("fflate");
+const tools = require("open-race-record/tools");
+
+const race = {orr:"0.8", event:{id:"test-event"}, participants:[]};
+const registry = {orr:"0.8", kind:"racers", racers:[
+  {id:"fiction:public", entries:[{race:"test-event", participant:"p1"}]},
+  {id:"fiction:withheld", private:true, entries:[{race:"test-event", participant:"p2"}]}
+]};
+const encoded = value => Buffer.from(JSON.stringify(value));
+
+async function temp(t) {
+  const path = await mkdtemp(join(tmpdir(), "orr-reference-"));
+  t.after(() => rm(path, {recursive:true, force:true}));
+  return path;
+}
+
+test("pack local ORR bytes and verify both directory and ZIP forms", async t => {
+  const dir = await temp(t);
+  const raceBytes = encoded(race);
+  await writeFile(join(dir, "race.orr.json"), raceBytes);
+  const zip = await tools.packCollection(dir, {id:"test"});
+  const packed = unzipSync(zip);
+  assert.deepEqual(Buffer.from(packed["race.orr.json"]), raceBytes);
+  await writeFile(join(dir, "collection.orr.json"), packed["collection.orr.json"]);
+  for (const input of [dir, zip]) {
+    const result = await tools.verifyCollection(input);
+    assert.equal(result.manifest.id, "test");
+    assert.deepEqual(result.records.get("race.orr.json"), race);
+  }
+  await writeFile(join(dir, "unlisted.orr.json"), raceBytes);
+  await assert.rejects(tools.verifyCollection(dir), /Unlisted collection files/);
+  packed["race.orr.json"] = encoded({...race, event:{id:"changed"}});
+  await assert.rejects(tools.verifyCollection(zipSync(packed)), /Missing or changed file/);
+  await assert.rejects(tools.packCollection(new Map([["../race.orr.json", raceBytes]]), {id:"test"}), /Invalid collection path/);
+});
+
+test("report duplicate system IDs across an otherwise valid collection", async () => {
+  const first = {...race, event:{id:"race-one", ids:{livefpv:"fictional"}}};
+  const second = {...race, event:{id:"race-two", ids:{livefpv:"fictional"}}};
+  const zip = await tools.packCollection(new Map([
+    ["one.orr.json", encoded(first)], ["two.orr.json", encoded(second)]
+  ]), {id:"test"});
+  const {records, warnings} = await tools.verifyCollection(zip);
+  assert.equal(records.size, 2);
+  assert.ok(warnings.some(warning => warning.includes("livefpv")));
+});
+
+test("verify a nested collection against its own manifest", async () => {
+  const inner = await tools.packCollection(new Map([["race.orr.json", encoded(race)]]), {id:"inner"});
+  const directoryEntries = new Map(Object.entries(unzipSync(inner)).map(([path, bytes]) => ["inner/" + path, bytes]));
+  const outer = await tools.packCollection(directoryEntries, {id:"outer"});
+  const {manifest, records} = await tools.verifyCollection(outer);
+  assert.equal(manifest.files[0].kind, "collection");
+  assert.equal(manifest.files[0].id, "inner");
+  assert.deepEqual(records.get("inner/race.orr.json"), race);
+});
+
+test("use only explicit merge and split decisions", () => {
+  const merged = tools.mergeRacers(registry, {from:"fiction:old", into:"fiction:public", reason:"Same fictional account"});
+  assert.equal(merged.merges[0].from, "fiction:old");
+  assert.equal(registry.merges, undefined);
+  assert.throws(() => tools.mergeRacers(registry, {from:"fiction:old", into:"fiction:missing", reason:"Unknown target"}), /Unknown merge target/);
+  const split = tools.splitRacers(registry, {
+    from:"fiction:public", into:"fiction:withheld", reason:"Shared fictional timing account",
+    entries:[{race:"test-event", participant:"p1"}]
+  });
+  assert.deepEqual(split.racers, registry.racers);
+  assert.equal(split.splits[0].entries[0].participant, "p1");
+});
+
+test("make a public registry and redact linked race rows without reranking", () => {
+  const merged = tools.mergeRacers(registry, {from:"fiction:alias", into:"fiction:withheld", reason:"Fictional decision"});
+  const publicRegistry = tools.publicCopy(merged);
+  assert.deepEqual(publicRegistry.racers.map(r => r.id), ["fiction:public"]);
+  assert.deepEqual(publicRegistry.merges, []);
+  const input = {...race, event:{...race.event, sources:[
+    {url:"https://example.org/withheld", archive:"https://example.org/archive", visibility:"private"},
+    {url:"https://example.org/official", visibility:"public"}
+  ]}, participants:[{id:"p1"}, {id:"p2", ref:"fiction:alias"}], classifications:[{
+    id:"finish", kind:"official", published:true, source:"https://example.org/archive",
+    entries:[{participant:"p2", position:1}, {participant:"p1", position:2}]
+  }]};
+  const copy = tools.publicCopy(input, {registry:merged});
+  assert.deepEqual(copy.event.sources, [input.event.sources[1]]);
+  assert.equal(copy.classifications[0].source, undefined);
+  assert.deepEqual(copy.participants, [{id:"p1"}]);
+  assert.deepEqual(copy.classifications[0].entries, [{participant:"p1", position:2}]);
+  assert.equal(input.event.sources.length, 2);
+  assert.equal(tools.validate(copy).valid, true);
+});
+
+test("refresh a catalogue from an exact member and preserve remote snapshots", async t => {
+  const dir = await temp(t);
+  const zip = await tools.packCollection(new Map([["race.orr.json", encoded(race)]]), {id:"test"});
+  await writeFile(join(dir, "test.zip"), zip);
+  const remote = {id:"remote", record:{url:"https://example.org/remote.orr.json"}};
+  const path = join(dir, "catalogue.orr.json");
+  await writeFile(path, encoded({orr:"0.8", kind:"catalogue", id:"test", races:[
+    {id:"local", record:{path:"test.zip", member:"race.orr.json"}}, remote
+  ]}));
+  const result = await tools.refreshCatalogueFile(path);
+  assert.equal(result.races[0].snapshot.event, race.event.id);
+  assert.deepEqual(result.races[1], remote);
+});
+
+test("orr CLI upgrades, validates and protects an existing output", async t => {
+  const dir = await temp(t);
+  const input = join(dir, "old.orr.json");
+  const output = join(dir, "new.orr.json");
+  await writeFile(input, encoded({...race, orr:"0.7"}));
+  const run = (...args) => spawnSync(process.execPath, [join(__dirname, "../tools/orr.js"), ...args], {encoding:"utf8"});
+  const upgraded = run("upgrade", input, output);
+  assert.equal(upgraded.status, 0, upgraded.stderr);
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.8");
+  const checked = run("validate", output);
+  assert.equal(checked.status, 0, checked.stderr);
+  assert.match(checked.stdout, /1 of 1 files pass/);
+  assert.equal(run("public-copy", input, output).status, 1);
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.8");
+});

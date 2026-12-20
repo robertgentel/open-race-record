@@ -18,7 +18,8 @@ try {
     "schema/leaderboard.schema.json","spec/leaderboards.md","examples/league.leaderboard.orr.json",
     "viewer/orr-base.css","viewer/orr-theme.css","viewer/orr.css","viewer/orr-components.js","viewer/components.html","viewer/orr-elements.js","demo/index.html",
     "viewer/orr-profile.js","schema/profile.schema.json","spec/profiles.md","examples/riverside.profile.orr.json",
-    "tools/validate.js","schema/checks.json","schema/legacy-fields.json","examples/harbor.season.orr.json"]) assert(paths.includes(p),p);
+    "tools/validate.js","tools/orr.js","types/index.d.ts","types/data.d.ts","spec/roadmap-1.0.md",
+    "schema/checks.json","schema/legacy-fields.json","examples/harbor.season.orr.json"]) assert(paths.includes(p),p);
   fs.writeFileSync(join(tmp,"package.json"),JSON.stringify({private:true}));
   npm(["install","--ignore-scripts","--no-audit","--no-fund",join(tmp,pkg.filename)],tmp);
   const cli = join(tmp, "node_modules/.bin/orr-validate");
@@ -65,11 +66,11 @@ try {
     assert.match(components.renderProfile(profile),/Switch/);
     assert.match(components.renderProfileSection(profile,"results"),/Night Final/);
     for (const p of data.formatPresets()) assert.deepEqual(data.sessionFromFormat(p,"s"),api.sessionFromFormat(p,"s"));
-    const sample=data.normalize({orr:"0.7",results:[{name:"Example",position:1}]});
+    const sample=data.normalize({orr:"0.8",results:[{name:"Example",position:1}]});
     assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.ok(["0.5","0.6","0.7"].includes(doc.orr),file);
+      assert.ok(["0.5","0.6","0.7","0.8"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});

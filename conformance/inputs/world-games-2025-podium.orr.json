@@ -1,0 +1,20 @@
+{
+  "orr": "0.7",
+  "kind": "race",
+  "event": {
+    "id": "the-world-games-drone-racing-2025",
+    "name": "The World Games – Drone Racing",
+    "date": "2025-08-13",
+    "sources": [ { "url": "https://www-2025.fai.org/sites/default/files/ciam/wcup_drones/twg2025-classification_detailed_results_.xlsx" } ]
+  },
+  "participants": [
+    { "id": "p1", "name": "HASHIMOTO Yuki" },
+    { "id": "p2", "name": "KWAN Chun Yan" },
+    { "id": "p3", "name": "KIM MinJae" }
+  ],
+  "classifications": [ {
+    "id": "podium", "kind": "official", "published": true,
+    "evidence": { "results": { "coverage": "partial", "note": "The fixture includes only the public podium." } },
+    "entries": [ { "participant": "p1", "position": 1 }, { "participant": "p2", "position": 2 }, { "participant": "p3", "position": 3 } ]
+  } ]
+}

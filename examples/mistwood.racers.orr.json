@@ -1,0 +1,38 @@
+{
+  "orr": "0.8",
+  "kind": "racers",
+  "id": "mistwood-racer-register",
+  "racers": [
+    {
+      "id": "mistwood:racer:clock-tern",
+      "name": "Rook Vale",
+      "callsign": "Clock-Tern",
+      "callsigns": [
+        {
+          "callsign": "CLOCKTERN",
+          "from": "2024-03-12",
+          "to": "2025-01-31"
+        }
+      ],
+      "countries": [
+        {
+          "country": "PT",
+          "from": "2024-03-12",
+          "to": "2025-01-31",
+          "source": "Fictional club's 2024 results yearbook"
+        },
+        {
+          "country": "ES",
+          "from": "2025-02-01",
+          "source": "Fictional club's 2025 results yearbook"
+        }
+      ],
+      "title_form": "feminine",
+      "title_form_source": "https://example.org/mistwood/clock-tern-statement"
+    },
+    {
+      "id": "mistwood:racer:private-example",
+      "private": true
+    }
+  ]
+}

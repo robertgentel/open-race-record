@@ -1,0 +1,25 @@
+{
+  "orr": "0.8",
+  "kind": "racers",
+  "id": "fictional-roster",
+  "racers": [
+    {
+      "id": "fictional:one",
+      "name": "Fictional Pilot One",
+      "callsign": "Kite",
+      "callsigns": [ { "callsign": "KITE", "to": "2025-12-31" }, { "callsign": "Kite", "from": "2026-01-01" } ],
+      "countries": [
+        { "country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register" },
+        { "country": "CA", "from": "2026-01-01", "source": "Fictional register" }
+      ],
+      "title_form": "feminine",
+      "title_form_source": "Requested directly by this fictional racer.",
+      "entries": [ { "race": "fictional-hill-sprint", "participant": "p1" } ]
+    },
+    {
+      "id": "fictional:two",
+      "private": true,
+      "entries": [ { "race": "fictional-hill-sprint", "participant": "p2" } ]
+    }
+  ]
+}

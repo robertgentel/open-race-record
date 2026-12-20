@@ -97,12 +97,12 @@ and score it differently. A standalone race needs none of this structure.
 
 ## JavaScript quick start
 
-Package 0.7.0 supports [compact finish boards](examples/club-sprint.orr.json),
+The package supports [compact finish boards](examples/club-sprint.orr.json),
 [modular meet files](spec/meet.md), [leaderboards](spec/leaderboards.md) and
-[racer profiles](spec/profiles.md). Use `"orr": "0.7"` for new records.
-The reader preserves existing 0.4, 0.5 and 0.6 records, including 0.6 tiers,
-simulation fields and loser-bracket values. Older records and rule editions keep
-their original version markers.
+[racer profiles](spec/profiles.md). Use `"orr": "0.8"` for new records.
+The reader preserves files from 0.4 through 0.8. The upgrade helper also
+reads 0.2 and 0.3 race and season records. Issued rule editions retain their
+version markers. [Migration guide](spec/migration.md) · [Reference tools](spec/javascript.md#reference-tools)
 
 With Node.js 22.12 or newer, install the package in your project.
 

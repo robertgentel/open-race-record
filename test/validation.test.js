@@ -128,9 +128,9 @@ test("inline extension schemas validate original values and URL declarations rem
   issue(d, "ORR-071");
   d.participants[0]["x-id"] = 1;
   d["x-label"] = "unknown";
-  assert.match(orr.inspect(d).warnings[0], /ORR-070/);
+  assert.ok(orr.inspect(d).warnings.some(warning => /^ORR-070/u.test(warning)));
   d.extensions["x-label"] = {about:"label",schema:"https://example.invalid/label.json"};
-  assert.deepEqual(orr.inspect(d), {valid:true,errors:[],warnings:[]});
+  assert.deepEqual(orr.inspect(d), {valid:true,errors:[],warnings:["ORR-090 Race sprint lists participants but has no results"]});
   d.extensions["x-id"].schema = {$ref:"#"};
   issue(d, "ORR-071");
 });
@@ -138,7 +138,7 @@ test("inline extension schemas validate original values and URL declarations rem
 test("file writer checks before opening the destination and preserves UTF-8", async t => {
   const path = temporary(t)("record.orr.json");
   const doc = {...race,note:"Café"};
-  assert.deepEqual(await writeFile(path, doc), []);
+  assert.deepEqual(await writeFile(path, doc), ["ORR-090 Race sprint lists participants but has no results"]);
   for (const invalid of [{...race,participants:[null]}, {...race,"x-test":NaN}, []]) {
     await assert.rejects(writeFile(path, invalid));
     assert.equal(fs.readFileSync(path,"utf8"), JSON.stringify(doc,null,2)+"\n");

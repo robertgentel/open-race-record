@@ -16,6 +16,7 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 | Load one heat or session, or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
 | Look up a racer by ID or share a registry | [splitRegistry, openRegistry, writeRegistry](#read-one-racer) |
 | Check a batch or save a record | [inspect, checkFiles, writeFile](#check-files) |
+| Prepare an archive or public copy | [Reference tools](#reference-tools) |
 | Start a session from a standard or custom format | [formatPresets, sessionFromFormat](#session-formats) |
 | Find qualifying positions and Top Qualifier (TQ) | [officialQualifying](#official-qualifying) |
 | Verify which rules apply | [ruleReference, resolveRules, validateRuleInput](#reusable-competition-rules) |
@@ -240,6 +241,51 @@ console.log(warnings);
 The validator checks local references and inline extension schemas. It never fetches remote
 schemas. A warning about a recorded lap or total calls for review. The file keeps the supplied
 value. Scoring and deciding which laps count are responsibilities of the consuming application.
+
+## Reference tools
+
+Use `npx orr` in a project that has ORR installed. Commands that produce JSON write
+to stdout when the output path is omitted. Pass a new path to save a copy.
+
+```sh
+npx orr upgrade race.orr.json current.orr.json
+npx orr validate --warnings --summary current.orr.json
+npx orr catalogue refresh catalogue.orr.json refreshed.orr.json
+npx orr collection pack race-files archive.orr.zip --id league-finals
+npx orr collection verify archive.orr.zip
+npx orr racers merge racers.orr.json redirect.json merged.orr.json
+npx orr racers split racers.orr.json split.json corrected.orr.json
+npx orr public-copy corrected.orr.json public.racers.orr.json
+npx orr public-copy race.orr.json public.orr.json --racers corrected.orr.json
+```
+
+The Node.js library is available without the viewer through `open-race-record/tools`.
+
+| Function | Input and result |
+|---|---|
+| `upgrade(record)`, `validate(record)`, `inspect(record)` | An ORR document. These are the same functions as in [`open-race-record/data`](#records-and-extensions). |
+| `refreshCatalogue(record, records, options)` | A catalogue and an iterable of `[entryId, {record, revision}]` pairs. It returns an updated catalogue and preserves matching audit decisions. Only supply a revision after verification. |
+| `refreshCatalogueFile(path)` | A catalogue path. It loads local linked files and exact members of collection directories or ZIPs. It preserves existing snapshots for remote links. |
+| `packCollection(input, {id, name})` | A directory, ZIP path, ZIP bytes or `Map` of relative paths to bytes. It returns a ZIP. Without a manifest, give the new collection an `id`. With a manifest, the original metadata and member bytes are preserved. |
+| `verifyCollection(input)` | The same inputs as `packCollection`. It verifies local paths, hashes, member identities and any linked histories, and returns `{manifest, records, warnings}`. `records` is a `Map` keyed by member path. A partitioned meet or registry is assembled under `collection.orr.json`. |
+| `mergeRacers(registry, decision)`, `splitRacers(registry, decision)` | A racers record and an explicit identity [decision](orr.md#merging-accounts-and-splitting-results). A merge requires `from`, `into` and `reason`. A split also needs `entries`. Both return a checked copy with the new decision appended. |
+| `publicCopy(record, {registry})` | An ORR document and an optional racers registry. It returns a checked copy after dropping private sources, their direct citations and private racer records. A supplied registry can withhold participants through exact racer references and entry links. |
+
+Collection verification is local and self-contained. Verify a directory or ZIP directly.
+Packing a bare directory accepts ORR JSON members. For a partitioned meet, partitioned
+registry or history, use its dedicated writer to generate the manifest first. The
+collection reader caps the member count at 4,096 and the input and expanded size at
+64 MiB. Include nested collections as directories with their own `collection.orr.json`.
+External or unlisted files fail verification.
+
+Racer decisions use exact IDs and supplied entry links. `publicCopy` drops affected
+registry decisions and result rows, preserving the original positions of remaining
+participants. It rejects private registration records and private racer profiles.
+Review free text, extensions and any attached files for identifying information before
+sharing a public copy.
+
+Use [`runConformance`](../conformance/README.md) from `open-race-record/conformance`
+to check an application's ORR imports and standings against the packaged fixtures.
 
 ## Reusable competition rules
 

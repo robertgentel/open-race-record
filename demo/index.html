@@ -1171,7 +1171,7 @@
 (function (root) {
   "use strict";
   const profiles = typeof module === "object" && module.exports ? require("./orr-profile.js") : root.ORRProfile;
-  var VERSION = "0.7.0";
+  var VERSION = "0.8.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -2708,7 +2708,8 @@
     if (about.revision) h += detail("Revision " + about.revision);
     if (about.content) h += detail("Content " + about.content);
     function sources(items) {
-      return (items || []).map(function (s) { return detail([s.title, s.url || s.file].filter(Boolean)); }).join("");
+      return (items || []).filter(s => s.visibility !== "private")
+        .map(s => detail([s.title, s.url || s.archive || s.file].filter(Boolean))).join("");
     }
     h += sources(doc.sources);
     (doc.orders || []).forEach(function (order) {
@@ -2788,7 +2789,7 @@
 
   /* finish:begin */
   function expandFinish(doc) {
-    if (!["0.6","0.7"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
+    if (!["0.6","0.7","0.8"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
     function keys(row, allowed, label) {
       if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
       for (const key of Object.keys(row)) {
@@ -2947,8 +2948,8 @@
     if (options?.view != null && doc.kind && doc.kind !== "race")
       throw new RangeError("Race views require a race record");
     if (doc.kind === "racers") return '<div class="orr"><header class="orr-head"><h2>Racer registry</h2></header><p>' +
-      esc(doc.racers.length) + " racers · " + esc((doc.merges || []).length) + " merges · " +
-      esc((doc.splits || []).length) + " splits</p></div>";
+      esc(doc.racers.filter(racer => racer.private !== true).length) + " racers · " +
+      esc((doc.merges || []).length) + " merges · " + esc((doc.splits || []).length) + " splits</p></div>";
     if (doc.kind === "catalogue") return catalogueHTML(doc);
     if (doc.kind === "rules") return rulesHTML(doc);
     if (doc.kind === "interpretation") return interpretationHTML(doc);
@@ -3103,7 +3104,7 @@
   function content(tag, doc, options) {
     if (!componentTags.includes(tag)) throw new RangeError("Unknown ORR element");
     checkRecord(doc);
-    const race = (doc.kind ?? "race") === "race" && (doc.event || (["0.6", "0.7"].includes(doc.orr) && doc.results));
+    const race = (doc.kind ?? "race") === "race" && (doc.event || (["0.6", "0.7", "0.8"].includes(doc.orr) && doc.results));
     if (Object.hasOwn(views,tag)) {
       if (!race) throw new TypeError("Expected a race record");
       return viewer.renderHTML(doc,{view:views[tag],...options});
@@ -3437,7 +3438,7 @@ const same = (a,b) => a===b || canonical(a)===canonical(b);
 function identity(record) {
   const kind=record.kind ?? "race";
   check(["race","season","racers"].includes(kind),"History supports race, season and racers files");
-  check(["0.4","0.5","0.6","0.7"].includes(record.orr),"Missing record identity");
+  check(["0.4","0.5","0.6","0.7","0.8"].includes(record.orr),"Missing record identity");
   if (kind==="racers") {
     check(text(record.id),"Missing registry identity");
     return {kind,id:record.id};
@@ -3568,7 +3569,7 @@ async function verifyHistory(input,wanted,visit) {
   const {history,record}=bundle;
   const key=identity(record);
   const rows=history.revisions;
-  check(["0.4","0.5","0.6","0.7"].includes(history.orr) && history.kind==="history" && history.version===1 &&
+  check(["0.4","0.5","0.6","0.7","0.8"].includes(history.orr) && history.kind==="history" && history.version===1 &&
     Array.isArray(rows) && bundle.head===head(history),"Invalid history");
   // Bound verification work in addition to the ZIP expansion limit.
   let remaining=512*1024*1024;
@@ -3655,7 +3656,7 @@ async function readHistory(bytes,{expectedHead}={}) {
   const files=unpack(bytes);
   check(files.size===3 && files.has(manifestPath),"Expected a history collection");
   const manifest=parse(files.get(manifestPath));
-  check(["0.4","0.5","0.6","0.7"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
+  check(["0.4","0.5","0.6","0.7","0.8"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
   files.delete(manifestPath);
   const side=manifest.files.find(f=>f.kind==="history");
   check(side && manifest.files.some(f=>f.kind!=="history" && f.path===side.for) &&
@@ -3781,7 +3782,7 @@ async function openParts(input, layout, indexParts, checkPart) {
     return copy;
   }
   const manifest = parse(await bytes(manifestPath));
-  need(["0.6","0.7"].includes(manifest?.orr) && manifest.kind === "collection" && manifest.layout === layout &&
+  need(["0.6","0.7","0.8"].includes(manifest?.orr) && manifest.kind === "collection" && manifest.layout === layout &&
     Array.isArray(manifest.files) && manifest.files.length < maxFiles, "Invalid " + layout + " manifest");
   const entries = new Map();
   for (const item of manifest.files) {
@@ -3854,7 +3855,7 @@ async function visitPaths(rows, partition, visit) {
 
 async function splitRegistry(input, {partition} = {}) {
   const record = read(write(input));
-  need(["0.6","0.7"].includes(record.orr) && record.kind === "racers", "Expected a 0.6 or 0.7 racer registry");
+  need(["0.6","0.7","0.8"].includes(record.orr) && record.kind === "racers", "Expected a 0.6 through 0.8 racer registry");
   const {racers, ...header} = record;
   if (partition === undefined) partition = racers.length > 256 ? "bucket" : "racer";
   need(partition === "racer" || partition === "bucket", "Unknown registry partition");
@@ -4035,7 +4036,7 @@ async function splitMeet(input, {chunkSize = 1, partition = "session"} = {}) {
   need(Number.isSafeInteger(chunkSize) && chunkSize > 0, "Expected a positive chunk size");
   need(partition === "session" || partition === "heat", "Unknown meet partition");
   const race = read(write(input));
-  need(["0.6","0.7"].includes(race.orr) && (race.kind ?? "race") === "race", "Expected a 0.6 or 0.7 race");
+  need(["0.6","0.7","0.8"].includes(race.orr) && (race.kind ?? "race") === "race", "Expected a 0.6 through 0.8 race");
   const manifest = {orr:race.orr, kind:"collection", layout:"meet", id:race.event.id, files:[]};
   if (partition === "heat") manifest.partition = "heat";
   const {add, finish} = partWriter(manifest);
@@ -4402,7 +4403,7 @@ const ORRFile = (() => {
       const doc = JSON.parse(text);
       if (doc?.kind === "entries") throw Error("Entries contain private registration details. Open a public race record instead.");
       if (!doc?.orr || !(["season", "leaderboard", "profile", "rules", "interpretation", "catalogue", "racers"].includes(doc.kind) ||
-          ((doc.event || (["0.6", "0.7"].includes(doc.orr) && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
+          ((doc.event || (["0.6", "0.7", "0.8"].includes(doc.orr) && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
         throw Error("Choose an ORR race, season, leaderboard, profile, catalogue, racers, rules or interpretation file.");
       }
       out.innerHTML = preview.renderHTML(doc);

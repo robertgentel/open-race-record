@@ -4,8 +4,33 @@ Open Race Record versions, newest first.
 
 ## Unreleased
 
-- [Import 0.2 and 0.3 races and seasons](spec/migration.md#import-a-02-or-03-archive)
-  with `upgrade()` and save a validated 0.7 copy.
+- [Upgrade through ORR 0.8](spec/migration.md), including 0.2 and 0.3 races and
+  seasons. Preserve exact issued rule editions.
+- Record [event IDs by timing and organizer system](spec/orr.md#external-event-ids).
+  Catalogue snapshots keep them for offline duplicate checks.
+- Record the [known size of an incomplete field](spec/orr.md#participants) with
+  participant evidence. Missing racers stay absent.
+- Keep a [classification excluded from comparison](spec/orr.md#classifications)
+  with its reason, attribution and published order.
+- Share [preferred racer names and callsigns, dated country history, privacy
+  flags and racer-stated title forms](spec/orr.md#racers-files).
+- Link an [archived copy and capture time](spec/orr.md#source-citations) from
+  the source citation.
+- Carry [practice, exhibition, cancellation and postponement status](spec/orr.md#dates-and-status)
+  with dates and recorded evidence as applicable.
+- [Warn about possible duplicate races, copied tables and activities with
+  participants but no results](spec/orr.md#checks-beyond-the-schema).
+- Store [IANA event time zones](spec/orr.md#dates-and-status) alongside local
+  calendar dates and timestamp offsets.
+- Label [source visibility and licence](spec/orr.md#source-citations) and omit
+  private sources from public views.
+- Use [the reference command and library](spec/javascript.md) to upgrade,
+  validate, refresh catalogues, verify collections, edit racer links and
+  prepare public copies.
+- Run the [conformance fixtures](conformance/) to check portable behavior and
+  expected standings.
+- Set out [the ORR 1.0 roadmap](spec/roadmap-1.0.md) for a frozen core,
+  declared extensions and long-term compatibility.
 - Added a [guide to viewing spreadsheet results](viewer/README.md#working-with-your-own-results) and removed the duplicate footer on the documentation homepage.
 
 ## 0.7.0

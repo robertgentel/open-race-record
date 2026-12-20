@@ -1,0 +1,10 @@
+{
+  "orr": "0.3",
+  "kind": "race",
+  "event": { "id": "fictional-early-race", "date": "2021-02-07" },
+  "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
+  "classifications": [ {
+    "id": "finish", "kind": "official", "published": true,
+    "entries": [ { "participant": "p1", "position": 1 }, { "participant": "p2", "position": 1 } ]
+  } ]
+}

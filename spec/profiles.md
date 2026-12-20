@@ -1,6 +1,6 @@
 # Racer profiles
 
-A profile is a publishable ORR 0.7 snapshot for one racer or team. It can include a
+A profile is a publishable ORR snapshot for one racer or team. It can include a
 public name, race results, series standings, rating history, awards and head-to-head
 records. The author supplies these values. The viewer displays them as recorded.
 

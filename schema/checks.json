@@ -242,5 +242,33 @@
   "ORR-087": {
     "kind": "error",
     "description": "profile links are usable absolute web URLs without credentials, and profile photos use HTTPS"
+  },
+  "ORR-088": {
+    "kind": "warning",
+    "description": "race system IDs or canonical content fingerprints repeat within the supplied races"
+  },
+  "ORR-089": {
+    "kind": "warning",
+    "description": "a classification's result rows are identical to a classification in a different class"
+  },
+  "ORR-090": {
+    "kind": "warning",
+    "description": "a race or session lists participants but no recorded results"
+  },
+  "ORR-091": {
+    "kind": "error",
+    "description": "a stated field size has a participant evidence assessment"
+  },
+  "ORR-092": {
+    "kind": "error",
+    "description": "a replacement date belongs to a postponement, and a cancelled or postponed activity has no results"
+  },
+  "ORR-094": {
+    "kind": "error",
+    "description": "an archived source URL uses HTTP or HTTPS without credentials"
+  },
+  "ORR-095": {
+    "kind": "error",
+    "description": "an event timezone is an IANA name"
   }
 }

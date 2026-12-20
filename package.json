@@ -1,21 +1,35 @@
 {
   "name": "open-race-record",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Open Race Record (ORR): an open JSON format for whole races, with its schemas, measure list and a viewer that draws any race file as a page.",
   "main": "index.js",
   "exports": {
-    ".": "./index.js",
+    ".": {
+      "types": "./types/index.d.ts",
+      "default": "./index.js"
+    },
     "./viewer/orr-view.css": "./viewer/orr.css",
     "./schema/*": "./schema/*",
     "./viewer": "./viewer/orr-view.js",
     "./viewer/*": "./viewer/*",
     "./package.json": "./package.json",
-    "./data": "./lib/data.js",
+    "./data": {
+      "types": "./types/data.d.ts",
+      "default": "./lib/data.js"
+    },
     "./files": "./lib/files.js",
     "./components": "./viewer/orr-elements.js",
     "./orr.css": "./viewer/orr.css",
     "./orr-base.css": "./viewer/orr-base.css",
-    "./orr-theme.css": "./viewer/orr-theme.css"
+    "./orr-theme.css": "./viewer/orr-theme.css",
+    "./tools": {
+      "types": "./types/reference-tools.d.ts",
+      "default": "./lib/reference-tools.js"
+    },
+    "./conformance": {
+      "types": "./types/conformance.d.ts",
+      "default": "./conformance/run.js"
+    }
   },
   "files": [
     "schema/",
@@ -42,6 +56,7 @@
     "spec/formats.md",
     "spec/javascript.md",
     "spec/migration.md",
+    "spec/roadmap-1.0.md",
     "spec/seasons.md",
     "spec/leaderboards.md",
     "spec/profiles.md",
@@ -51,13 +66,17 @@
     "CHANGELOG.md",
     "examples/*.json",
     "!examples/*.entries.orr.json",
-    "tools/validate.js"
+    "tools/validate.js",
+    "tools/orr.js",
+    "conformance/",
+    "types/"
   ],
   "scripts": {
     "demo": "node tools/build-demo.js",
-    "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js",
+    "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js && node conformance/run.js",
     "check:components": "node --test viewer/test/components.test.js",
     "check:package": "node tools/check-package.js",
+    "conformance": "node conformance/run.js",
     "prepublishOnly": "npm test",
     "sync": "node tools/sync.js",
     "validate": "node tools/validate.js"
@@ -88,6 +107,8 @@
     "fflate": "^0.8.4"
   },
   "bin": {
-    "orr-validate": "tools/validate.js"
-  }
+    "orr-validate": "tools/validate.js",
+    "orr": "tools/orr.js"
+  },
+  "types": "./types/index.d.ts"
 }

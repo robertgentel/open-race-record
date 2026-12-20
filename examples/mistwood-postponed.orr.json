@@ -1,0 +1,19 @@
+{
+  "orr": "0.8",
+  "kind": "race",
+  "event": {
+    "id": "mistwood-summer-2026",
+    "name": "Mistwood Summer Sprint",
+    "date": "2026-07-11",
+    "timezone": "Europe/Madrid",
+    "status": "postponed",
+    "postponed_to": "2026-07-18",
+    "sources": [
+      {
+        "url": "https://example.org/mistwood/summer-notice",
+        "title": "Mistwood Summer Sprint calendar notice"
+      }
+    ]
+  },
+  "participants": []
+}
