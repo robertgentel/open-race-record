@@ -1,0 +1,56 @@
+{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "foxglove-night-sprint",
+    "name": "Foxglove Night Sprint",
+    "date": "2026-07-25",
+    "sport": "fpv-drone"
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Ivo Brenner",
+      "callsign": "Lantern"
+    },
+    {
+      "id": "u2",
+      "unnamed": true
+    },
+    {
+      "id": "p3",
+      "name": "Tessa Vale",
+      "callsign": "Glowworm"
+    },
+    {
+      "id": "p4",
+      "name": "Arun Fenwick",
+      "callsign": "Nightjar"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "u2",
+          "position": 2
+        },
+        {
+          "participant": "p3",
+          "position": 3
+        },
+        {
+          "participant": "p4",
+          "position": 4
+        }
+      ]
+    }
+  ]
+}

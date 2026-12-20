@@ -6,10 +6,12 @@ const {join} = require("node:path");
 const {spawnSync} = require("node:child_process");
 const {parseArgs} = require("node:util");
 const {parse, write} = require("../lib/records.js");
+const {resultRows} = require("../lib/result-rows.js");
 const tools = require("../lib/reference-tools.js");
 
 const usage = `Usage:
   orr upgrade INPUT [OUTPUT]
+  orr results INPUT CLASSIFICATION
   orr validate [OPTIONS] FILE...
   orr catalogue refresh CATALOGUE [OUTPUT]
   orr collection pack INPUT OUTPUT [--id ID] [--name NAME]
@@ -49,6 +51,10 @@ async function main([group, ...argv]) {
   if (group === "upgrade") {
     const {positionals:[input, out]} = args(argv, 1, 2);
     return output(write(tools.upgrade(await json(input))), out);
+  }
+  if (group === "results") {
+    const {positionals:[input, classification]} = args(argv, 2, 2);
+    return output(JSON.stringify(resultRows(await json(input), classification), null, 2) + "\n");
   }
   if (group === "public-copy") {
     const {positionals:[input, out], values} = args(argv, 1, 2, {racers:{type:"string"}});

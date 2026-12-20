@@ -22,6 +22,13 @@ function sync(file, begin, end, content) {
 sync("viewer/orr-view.js", "/* finish:begin */", "  /* finish:end */",
   require("../lib/compact.js").expandFinish.toString().split("\n").map(line => "  " + line).join("\n"));
 
+const {resultHolders, resultRow} = require("../lib/archive-checks.js");
+const {emptySessions} = require("../lib/race-checks.js");
+const {raceIdentityChecks} = require("../lib/race-identity.js");
+sync("viewer/orr-view.js", "/* archive:begin */", "  /* archive:end */",
+  [resultRow,resultHolders,emptySessions,raceIdentityChecks]
+    .map(fn => fn.toString().split("\n").map(line => line ? "  " + line : "").join("\n")).join("\n\n"));
+
 const labels = measures.map(({name, label}) => "    [" + JSON.stringify(name) + ", " + JSON.stringify(label) + "]");
 sync("viewer/orr-view.js", "/* measures:begin (made by tools/sync.js from schema/measures.json) */",
   "  /* measures:end */", "  var MEASURES = [\n" + labels.join(",\n") + "];");

@@ -18,7 +18,7 @@
 (function (root) {
   "use strict";
   const profiles = typeof module === "object" && module.exports ? require("./orr-profile.js") : root.ORRProfile;
-  var VERSION = "0.8.0";
+  var VERSION = "0.9.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -120,6 +120,7 @@
     }
     var who = function (pid) {
       var p = lookup(pid);
+      if (p.unnamed) return "Unknown pilot";
       var h = o.name ? o.name(p) : null;
       if (h == null) {
         h = label(p);
@@ -129,9 +130,11 @@
       return anchor(u,h);
     };
     who.options = o;
+    who.unnamed = pid => lookup(pid).unnamed === true;
     who.org = function (id) { var g = orgs[id] || {}; return esc(g.name || id); };
     who.short = function (pid) {
       var p = lookup(pid);
+      if (p.unnamed) return "Unknown pilot";
       // A site may replace a participant's label for privacy, even in compact lists.
       var h = o.name ? o.name(p) : null;
       return h == null ? label(p) : h;
@@ -272,7 +275,7 @@
   function racerCell(e, who, tq) {
     const o = who.options;
     let name = e.org != null ? who.org(e.org) : who(e.participant);
-    if (tq) name += ' ' + qualifierBadge(o);
+    if (tq && !who.unnamed(e.participant)) name += ' ' + qualifierBadge(o);
     const members = e.members || who.members(e.participant);
     if (members?.length) name += ' <span class="' + esc(o.styles?.members ?? "orr-sub") + '">' +
       (e.members ? members.map(who).join("<br> ") : members.map(who.short).join(", ")) + "</span>";
@@ -315,7 +318,7 @@
     const {kind, entries} = board;
     if (!Array.isArray(entries)) throw new TypeError("Expected an array of entries");
     const who = makeWho(kind === "racers" ? {participants:entries} : options, options);
-    if (kind === "racers") return rosterTable(entries, who, options);
+    if (kind === "racers") return rosterTable(entries.filter(p => !p.unnamed), who, options);
     if (kind === "heat") return heatTable(board, who, board);
     if (!["finish","official","speed","qualifying","grid","points"].includes(kind))
       throw new RangeError("Unknown race table " + kind);
@@ -343,7 +346,7 @@
     return start - entry.position;
   }
 
-  function qualifyingPositions(c) {
+  function qualifyingPositions(c, who) {
     var evidence = c.evidence && c.evidence.results || {};
     if (["missing", "lost", "not-applicable"].includes(evidence.coverage) || evidence.origin === "reconstructed")
       return new Map();
@@ -351,6 +354,7 @@
     for (var e of c.entries) {
       if (!e.participant || e.org != null || seen.has(e.participant) || e.class && c.class && e.class !== c.class) return new Map();
       seen.add(e.participant);
+      if (who.unnamed(e.participant)) continue;
       if (positionOf(e.position) && (!e.status || e.status === "finished") &&
           !(e.withheld || []).some(function (field) { return ["position","participant","status"].includes(field); }))
         positions.set(e.participant, e.position);
@@ -654,7 +658,8 @@
     if (fmt === "bracket single") fmt = "Single elimination";
     if (fmt && title.toLowerCase().indexOf(fmt.toLowerCase()) >= 0) fmt = "";
     var sideLabel = shared && title.toLowerCase().indexOf(shared.toLowerCase()) < 0 ? shared : "";
-    var h = '<details class="orr-s orr-k-' + esc(s.kind || "x") + '"' + (open ? " open" : "") +
+    var h = '<details class="orr-s orr-k-' + esc(s.kind || "x") + '"' +
+      (view.primary ? ' id="' + link("session",s.id) + '" data-orr-target' : "") + (open ? " open" : "") +
       (view.primary && o.openSession && s.id === o.openSession ? " data-orr-current" : "") + "><summary><b>" + esc(title) +
       '</b> <span class="orr-m">' + [n > 1 ? n + " heats" : "", sideLabel, fmt !== "heats" && fmt, s.date]
         .filter(Boolean).map(function (x) { return "· " + esc(x); }).join(" ") + "</span></summary>";
@@ -752,10 +757,10 @@
         var key = contestKey(c, cid);
         if ((c.scope || "participant") !== "participant") return;
         if (c.kind === "qualifying" && c.published === true)
-          qualifiers.set(key, qualifiers.has(key) ? null : qualifyingPositions(c));
+          qualifiers.set(key, qualifiers.has(key) ? null : qualifyingPositions(c, who));
         if (c.kind === "grid" && c.session) {
           var keySession = JSON.stringify([key, c.session]);
-          grids.set(keySession, grids.has(keySession) ? null : qualifyingPositions(c));
+          grids.set(keySession, grids.has(keySession) ? null : qualifyingPositions(c, who));
         }
       });
       boards(current, cid).forEach(function (group) {
@@ -979,7 +984,9 @@
     const rating = board.system != null, dims = rating ? dimensionsOf(board) : [];
     const primary = board.primary ?? dims[0]?.key;
     const list = [];
+    const unnamed = new Set((options.participants || board.participants || []).filter(p => p.unnamed).map(p => p.id));
     for (const entry of board.entries) {
+      if (unnamed.has(entry.participant)) continue;
       if (options.participantId != null && entry.participant !== options.participantId) continue;
       const cells = {};
       let previous;
@@ -1319,7 +1326,7 @@
         const matches = (doc.classifications || []).filter(c => c.kind === "qualifying" && c.published === true &&
           !replaced.has(c.id) && c.division === b.division &&
           contestKey(c,who.soleClass) === contestKey(b,who.soleClass));
-        if (matches.length === 1) opts.qualifying = qualifyingPositions(b);
+        if (matches.length === 1) opts.qualifying = qualifyingPositions(b, who);
       }
       const absent = o.participantId != null && !b.entries.some(e => e.participant === o.participantId);
       return '<div data-orr-frame>' + (dates[i] ? '<p class="orr-m" data-orr-date>' + dates[i] + "</p>" : "") +
@@ -1332,7 +1339,8 @@
   function boardSections(doc, options = {}) {
     const {groups,rounds} = boardScope(doc,options);
     const styles = {columns:{racer:"orr-identity",points:"orr-total",adjustments:"orr-adjust"}};
-    const opts = {interactive:true,showRankPrefix:true,empty:"—",styles,...options,rounds};
+    const opts = {interactive:true,showRankPrefix:true,empty:"—",styles,...options,rounds,
+      participants:doc.participants ?? options.participants};
     const who = makeWho({...doc,participants:options.participants ?? doc.participants,
       organizations:options.organizations ?? doc.organizations},opts);
     return groups.map(group => boardGroup(group,doc,who,opts)).join("");
@@ -1585,13 +1593,190 @@
     return value ? '<span class="orr-note">' + esc(Array.isArray(value) ? value.join(" · ") : value) + "</span>" : "";
   }
 
-  function catalogueHTML(doc) {
+  /* archive:begin */
+  function resultRow(row) {
+    return row.position !== undefined || row.status !== undefined || row.points !== undefined ||
+      row.lap_count > 0 || row.total_time !== undefined || row.holeshot !== undefined ||
+      row.laps?.length > 0 || row.best_laps?.length > 0 || Object.keys(row.marks ?? {}).length > 0 ||
+      Object.keys(row.by_heat ?? {}).length > 0 || Object.keys(row.by_session ?? {}).length > 0;
+  }
+
+  function resultHolders(doc) {
+    const holders = new Set();
+    const tables = doc.classifications ?? [];
+    const replaced = new Set(tables.map(table => table.supersedes));
+    function count(row) {
+      if (row.status === "dns" && doc.field_size_evidence?.basis !== "entrants") return;
+      if (row.participant && (row.mark !== undefined || resultRow(row))) holders.add(row.participant);
+    }
+    for (const table of tables) if (table.kind !== "grid" && !replaced.has(table.id)) {
+      for (const row of table.entries) count(row);
+    }
+    for (const session of doc.sessions ?? []) {
+      for (const row of session.standings ?? []) count(row);
+      for (const heat of session.heats ?? []) for (const row of heat.entries) count(row);
+    }
+    return holders;
+  }
+
+  function emptySessions(doc) {
+    // An unclassified empty placeholder has no competitive meaning. Keep requiring
+    // a class as soon as another record refers to the session or it contains data.
+    const implicatedSessions = new Set();
+    const addPoint = value => {
+      if (value) implicatedSessions.add(typeof value === "string" ? value : value.session);
+    };
+    for (const c of doc.classifications ?? []) {
+      addPoint(c.session);
+      for (const id of c.sessions ?? []) addPoint(id);
+    }
+    for (const p of doc.progressions ?? []) { addPoint(p.from); addPoint(p.to); }
+    for (const b of doc.brackets ?? []) {
+      for (const id of b.sessions ?? []) addPoint(id);
+      addPoint(b.seeding?.from);
+    }
+    for (const s of doc.sessions ?? []) {
+      addPoint(s.rules?.seeding?.from);
+      addPoint(s.format?.cut?.to);
+      for (const rule of s.rules?.advance ?? []) addPoint(rule.to);
+    }
+    const empty = new Set();
+    for (const s of doc.sessions ?? []) {
+      const hasEntries = (s.standings?.length ?? 0) > 0 || (s.heats ?? []).some(h => h.entries?.length);
+      const hasImplications = implicatedSessions.has(s.id) || s.bracket || (s.seeds?.length ?? 0) > 0 ||
+        s.rules?.seeding?.from || s.rules?.seeds?.from || s.format?.cut?.to ||
+        (s.rules?.advance?.length ?? 0) > 0;
+      if (!s.class && !hasEntries && !hasImplications) empty.add(s.id);
+    }
+    return empty;
+  }
+
+  function raceIdentityChecks(onPair) {
+    const fingerprints = new Map(), systems = new Map();
+    return (label, ids, fingerprint, warn, classes = []) => {
+      const matched = new Set();
+      if (fingerprint !== undefined) {
+        if (fingerprints.has(fingerprint)) {
+          const first = fingerprints.get(fingerprint);
+          onPair?.(label, first);
+          warn(88, `${label} repeats the race fingerprint of ${first}`);
+          matched.add(first);
+        } else fingerprints.set(fingerprint, label);
+      }
+      for (const [system, id] of Object.entries(ids ?? {})) {
+        const key = JSON.stringify([system,String(id)]);
+        let candidates = systems.get(key);
+        if (!candidates) {
+          candidates = [];
+          systems.set(key, candidates);
+        }
+        const first = candidates.find(previous => !classes.length || !previous.classes.length
+          || classes.some(name => previous.classes.includes(name)));
+        if (first && !matched.has(first.label)) {
+          onPair?.(label, first.label);
+          warn(88, `${label} and ${first.label} share ${system} event ID ${id}`);
+          matched.add(first.label);
+        }
+        candidates.push({label, classes});
+      }
+    };
+  }
+  /* archive:end */
+
+  function fieldLine(doc) {
+    if (doc.field_size == null) return "";
+    const evidence = doc.field_size_evidence, source = evidence?.source;
+    const holders = resultHolders(doc);
+    const named = doc.participants.filter(p => !p.unnamed && (p.name || p.callsign) && holders.has(p.id)).length;
+    const basis = evidence?.basis === "starters" ? "started" : evidence?.basis === "entrants" ? "entered" : "in the field";
+    let citation = "";
+    if (source && source.visibility !== "private") {
+      const url = source.url || source.archive;
+      if (url) {
+        try {
+          const parsed = new URL(url);
+          if (!parsed.username && !parsed.password && ["https:","http:"].includes(parsed.protocol))
+            citation = anchor(url,"Evidence");
+        } catch { /* An unreadable link must not hide the result. */ }
+      } else if (source.file) citation = "Evidence · " + esc(source.file);
+    }
+    return '<p class="orr-field">' + esc(doc.field_size) + " " + basis + " · " + named + " named" +
+      (citation ? " · " + citation : "") + "</p>";
+  }
+
+  function warning(message) {
+    return '<p class="orr-warning"><strong>Warning</strong> ' + message + '</p>';
+  }
+
+  // Only link to sections present in this projection. The standalone viewer
+  // already reveals the class containing the target when its fragment opens.
+  function raceWarnings(doc, link, o) {
+    if (o.view !== "race" || o.division != null || o.omit.includes("warnings")) return "";
+    const messages = [];
+    const empty = doc.classes?.length > 1 ? emptySessions(doc) : new Set();
+    const tables = new Map((doc.classifications || []).map(c => [c.id,c]));
+    const linked = new Set();
+    for (const c of tables.values()) {
+      if (c.kind === "grid" || !c.entries.some(resultRow)) continue;
+      if (c.session) linked.add(c.session);
+      for (const id of c.sessions || []) linked.add(id);
+    }
+    for (const s of doc.sessions || []) {
+      if (o.sessionId != null && s.id !== o.sessionId) continue;
+      const label = anchor("#" + link("session",s.id),esc(s.name || s.id));
+      if (empty.has(s.id)) {
+        messages.push(warning(label + " has no class or results."));
+      } else if (!linked.has(s.id) && !["planned","postponed","cancelled"].includes(s.status)) {
+        const rows = (s.standings || []).concat((s.heats || []).flatMap(h => h.entries));
+        if ((s.seeds?.length || rows.length) && !rows.some(resultRow))
+          messages.push(warning(label + (s.class ? " in " + className(doc,s.class) : "") + " lists racers but has no results."));
+      }
+    }
+    if (!o.omit.includes("results") && o.classificationId == null) {
+      const group = id => anchor("#" + link("class",id),className(doc,id));
+      for (const c of tables.values()) {
+        const prior = tables.get(c.supersedes);
+        if (prior && prior.course !== c.course) {
+          const context = c.class ? " in " + group(c.class) : "";
+          messages.push(warning(esc(c.name || c.id) + context + " replaces " + esc(prior.name || prior.id) + " on a different course."));
+        }
+      }
+      if (doc.classes?.length > 1) {
+        const seen = new Map();
+        for (const c of tables.values()) {
+          if (!c.class || c.kind === "grid" || !c.entries.some(resultRow)) continue;
+          const key = JSON.stringify([c.kind,c.measure,c.scope || "participant",c.entries], (_,value) =>
+            value && typeof value === "object" && !Array.isArray(value)
+              ? Object.fromEntries(Object.keys(value).sort().map(k => [k,value[k]])) : value);
+          const previous = seen.get(key);
+          if (previous && previous !== c.class)
+            messages.push(warning(group(previous) + " and " + group(c.class) + " have identical " + esc(c.kind) + " results."));
+          else seen.set(key,c.class);
+        }
+      }
+    }
+    return messages.join("");
+  }
+
+  function catalogueHTML(doc, options) {
+    const link = raceLinks(fragmentPart(options?.idPrefix || "catalogue"));
+    const races = new Map(doc.races.map(r => [r.id,r]));
+    const titleOf = entry => entry.name || entry.snapshot?.name || entry.id;
+    const target = id => {
+      const entry = races.get(id);
+      return anchor("#" + link("race",id), esc(titleOf(entry)));
+    };
+    const warnings = [];
+    const track = raceIdentityChecks((id,prior) => {
+      warnings.push(warning(target(prior) + " and " + target(id) + " may be the same race."));
+    });
     var linked = 0;
     var rows = doc.races.map(function (entry) {
       var s = entry.snapshot, r = entry.record, a = s && s.audit;
       if (r) linked++;
       var location = r ? esc(r.path || r.url) + detail(r.member) : '<strong data-orr-gap>No record</strong>';
-      var title = entry.name || (s && s.name) || entry.id;
+      var title = titleOf(entry);
+      if (r && s && !options?.omit?.includes("warnings")) track(entry.id, s.ids, s.fingerprint, () => {}, s.classes);
       var date = entry.date || entry.when || (s && s.date);
       var evidence = evidenceHTML(entry.evidence);
       if (s && s.evidence) evidence += "<strong>Record</strong>" + evidenceHTML(s.evidence);
@@ -1599,14 +1784,14 @@
         s.lap_times + " lap times · " + s.classifications + " classifications") : "";
       var audit = a ? esc(a.findings) + " findings" + detail(a.checked + " checked · " + a.unavailable + " unavailable") +
         detail(a.policy + " · " + a.run) : "—";
-      return [esc(date || "Unknown"), "<strong>" + esc(title) + "</strong>" + (title === entry.id ? "" : detail(entry.id)) +
+      return [esc(date || "Unknown"), '<strong id="' + link("race",entry.id) + '">' + esc(title) + "</strong>" + (title === entry.id ? "" : detail(entry.id)) +
         detail(entry.source) + detail(entry.note), location + counts + (s && s.revision ? detail("Revision " + s.revision) : ""),
         evidence || "—", audit];
     });
     return '<div class="orr"><div class="orr-catalogue"><header class="orr-head"><h2>' + esc(doc.name || "Race catalogue") +
       '</h2><p class="orr-m">' + [doc.scope, doc.coverage && doc.coverage + " list", rows.length + " races",
       linked + " linked", (rows.length - linked) + " without a record"].filter(Boolean).map(esc).join(" · ") +
-      detail(doc.note) + '</p></header><div class="orr-filters" hidden><label>Find a race <input type="search"></label>' +
+      detail(doc.note) + '</p></header>' + warnings.join("") + '<div class="orr-filters" hidden><label>Find a race <input type="search"></label>' +
       '<label><input type="checkbox"> Only races without a record</label><output aria-live="polite"></output></div>' +
       table([["Date"], ["Race"], ["Record"], ["Evidence"], ["Audit"]], rows) +
       '<p class="orr-note">A dash means no information was supplied. Links are listed without opening the files.</p></div></div>';
@@ -1636,7 +1821,7 @@
 
   /* finish:begin */
   function expandFinish(doc) {
-    if (!["0.6","0.7","0.8"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
+    if (!["0.6","0.7","0.8","0.9"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
     function keys(row, allowed, label) {
       if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
       for (const key of Object.keys(row)) {
@@ -1756,6 +1941,7 @@
     const single = (doc.classes || []).length <= 1;
     const rows = [];
     for (const [id,memberships] of entrants) {
+      if (who.unnamed(id)) continue;
       if (o.participantId != null && o.participantId !== id) continue;
       const groups = [];
       for (const {c} of views) {
@@ -1797,7 +1983,7 @@
     if (doc.kind === "racers") return '<div class="orr"><header class="orr-head"><h2>Racer registry</h2></header><p>' +
       esc(doc.racers.filter(racer => racer.private !== true).length) + " racers · " +
       esc((doc.merges || []).length) + " merges · " + esc((doc.splits || []).length) + " splits</p></div>";
-    if (doc.kind === "catalogue") return catalogueHTML(doc);
+    if (doc.kind === "catalogue") return catalogueHTML(doc,options);
     if (doc.kind === "rules") return rulesHTML(doc);
     if (doc.kind === "interpretation") return interpretationHTML(doc);
     if (doc.kind === "season") return seasonHTML(doc, makeWho(doc, options || {}), options || {});
@@ -1834,12 +2020,13 @@
     }
     if (!o.omit.includes("header") && ["race","summary"].includes(o.view)) {
       const ev = doc.event || {};
-      if (o.classId == null && (ev.name || ev.id || ev.date || ev.date_end)) {
+      if (o.classId == null && (ev.name || ev.id || ev.date || ev.date_end || doc.field_size != null)) {
         const display = [ev.date_end && ev.date_end !== ev.date ? (ev.date ? ev.date + " to " : "Ended ") + ev.date_end : ev.date,
           ev.venue && (ev.venue.name || ev.venue), ev.country].filter(Boolean).map(esc);
         if (!multi && classes[0].name && classes[0].name !== ev.name) display.push(className(classes[0]));
         h += '<header class="orr-head"><h2>' + esc(ev.name || ev.id || "") + "</h2>" +
-          (display.length ? '<p class="orr-m">' + display.join(" · ") + "</p>" : "") + "</header>";
+          (display.length ? '<p class="orr-m">' + display.join(" · ") + "</p>" : "") +
+          fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
       }
     }
     h += '<div id="' + link("results") + '" data-orr-results data-orr-target tabindex="-1">';

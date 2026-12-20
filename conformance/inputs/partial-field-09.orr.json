@@ -1,0 +1,33 @@
+{
+  "orr": "0.9",
+  "event": {
+    "id": "fictional-ridge-sprint",
+    "name": "Fictional Ridge Sprint",
+    "date": "2026-04-11",
+    "ids": { "timing": "ridge-042" }
+  },
+  "field_size": 24,
+  "field_size_evidence": {
+    "basis": "starters",
+    "source": { "url": "https://example.org/results" },
+    "value": "24 started"
+  },
+  "participants": [
+    { "id": "a", "name": "Ana" },
+    { "id": "unknown2", "unnamed": true },
+    { "id": "c", "name": "Cy" }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "official",
+      "published": true,
+      "evidence": { "results": { "coverage": "partial" } },
+      "entries": [
+        { "participant": "a", "position": 1 },
+        { "participant": "unknown2", "position": 2 },
+        { "participant": "c", "position": 3 }
+      ]
+    }
+  ]
+}

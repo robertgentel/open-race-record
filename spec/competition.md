@@ -1,6 +1,6 @@
 # Competition profiles
 
-ORR 0.7 · [Rules files and stages](rules.md) · [Input and result schemas](../schema/competition.schema.json)
+ORR 0.9 · [Rules files and stages](rules.md) · [Input and result schemas](../schema/competition.schema.json)
 
 A rule edition answers one question. In a two-track series, first calculate each track's board independently.
 Then merge places. A club using one track can stop after the first board. If it changes formats next year,
@@ -39,6 +39,7 @@ Each link below opens a complete fictional edition with inputs and expected answ
 - An ID is local to its collection. Use distinct IDs for events, rounds, runs, calls, legs, boards and entrants.
   A cross-event `ref` has a namespace and value such as `club:41`. Map people explicitly across events.
   The short participant IDs in season tests stand for identities already resolved across rounds.
+  An [unnamed place](orr.md#unnamed-places) identifies one local result row and supplies no cross-event identity.
 - Supply arrays in execution order unless the profile specifies a sort. An `order` lists distinct finishers
   from first place with no gaps or ties. An explicit `position` is one-based and preserves its source place.
   In calculated standings equal rows share a position and consume places (1, 1, 3). Ignore serialization order
@@ -139,8 +140,9 @@ priority and retain input order for display. An invitation establishes neither a
 ### field-points-v1
 
 [Club standings](../examples/rules/field-points.rules.orr.json). Supply completed rounds in calendar order.
-Use the full finish order, including excluded visitors. Count every lower finisher as beaten. Excluded IDs
-must be present and earn no score. For each remaining participant calculate
+Use the full finish order, including excluded visitors. Count every lower finisher as beaten. A
+[reported field size](orr.md#reported-field-size) gives a headcount and cannot supply the full finish order.
+Excluded IDs must be present and earn no score. For each remaining participant calculate
 
 ```
 (participation + per_beaten × beaten + podium[position - 1] + speed award) × weight

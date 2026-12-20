@@ -82,7 +82,7 @@ All fields above are required. The three versions have independent meanings.
 
 | Field | Meaning |
 |---|---|
-| `orr` | File format version. New files use `"0.7"`. The worked edition above retains its original `"0.5"` marker. |
+| `orr` | File format version. New files use `"0.9"`. The worked edition above retains its original `"0.5"` marker. |
 | `id` and `version` | A stable family ID and an exact edition chosen by its author. Both are case-sensitive strings without whitespace. Compare by equality only. |
 | `profile` | The calculation and its input and output contracts, including the version of those contracts. |
 | `name` | Human-readable title. |

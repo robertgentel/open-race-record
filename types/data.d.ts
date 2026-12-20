@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -64,10 +64,11 @@ export interface DocumentRecord {
 export interface Race extends DocumentRecord {
   kind?: "race";
   event: RaceEvent;
-  participants: Array<{ id: string; [member: string]: unknown }>;
+  participants: Array<{ id: string; unnamed?: true; [member: string]: unknown }>;
   sessions?: Session[];
   classifications?: Classification[];
   field_size?: number;
+  field_size_evidence?: { basis: "starters" | "entrants"; source: Source; value: number | string };
   evidence?: Evidence;
 }
 
@@ -90,6 +91,7 @@ export interface Racers extends DocumentRecord {
 export interface CatalogueSnapshot {
   event: string;
   ids?: SystemIds;
+  classes?: string[];
   name?: string;
   date?: string;
   fingerprint: string;
@@ -117,9 +119,18 @@ export interface Validation { valid: boolean; errors: string[] }
 export interface Inspection extends Validation { warnings: string[] }
 export type Supplied<T> = Iterable<readonly [string, T]> | AsyncIterable<readonly [string, T]>;
 
+export type ResultRow = {
+  position?: number;
+  status?: "finished" | "dnf" | "dns" | "dq" | "nc";
+} & (
+  | { participant: string; unnamed?: never; placeKey?: never }
+  | { participant: null; unnamed: true; placeKey: string }
+);
+
 export function validate(document: unknown): Validation;
 export function inspect(document: unknown): Inspection;
 export function normalize(document: unknown): DocumentRecord;
+export function resultRows(document: unknown, classificationId: string): ResultRow[];
 export function read(input: string | Uint8Array): DocumentRecord;
 export function upgrade(document: unknown): DocumentRecord;
 export function write(document: unknown): string;

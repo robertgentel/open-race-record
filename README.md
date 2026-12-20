@@ -4,6 +4,8 @@ Open Race Record is an open JSON format for sharing and archiving races. A recor
 hold a finish order or every heat, lap and ruling from a race weekend. The viewer
 turns that same file into a page you can explore, embed or save offline.
 
+**[See ORR in action on FPVRank](https://fpvrank.com/)** · [Browse drone races](https://fpvrank.com/races/) and follow a pilot from a race result to their history and world ranking.
+
 ## [Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html) · [Read the documentation](https://robertgentel.github.io/open-race-record/spec/guide.html)
 
 [![Open the interactive ORR viewer gallery. Riverside FPV League standings show four rounds, a dropped score and a tie for second.](https://raw.githubusercontent.com/robertgentel/open-race-record/main/assets/viewer-gallery.png)](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
@@ -99,8 +101,8 @@ and score it differently. A standalone race needs none of this structure.
 
 The package supports [compact finish boards](examples/club-sprint.orr.json),
 [modular meet files](spec/meet.md), [leaderboards](spec/leaderboards.md) and
-[racer profiles](spec/profiles.md). Use `"orr": "0.8"` for new records.
-The reader preserves files from 0.4 through 0.8. The upgrade helper also
+[racer profiles](spec/profiles.md). Use `"orr": "0.9"` for new records.
+The reader preserves files from 0.4 through 0.9. The upgrade helper also
 reads 0.2 and 0.3 race and season records. Issued rule editions retain their
 version markers. [Migration guide](spec/migration.md) · [Reference tools](spec/javascript.md#reference-tools)
 

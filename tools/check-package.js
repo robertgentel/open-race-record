@@ -66,11 +66,11 @@ try {
     assert.match(components.renderProfile(profile),/Switch/);
     assert.match(components.renderProfileSection(profile,"results"),/Night Final/);
     for (const p of data.formatPresets()) assert.deepEqual(data.sessionFromFormat(p,"s"),api.sessionFromFormat(p,"s"));
-    const sample=data.normalize({orr:"0.8",results:[{name:"Example",position:1}]});
+    const sample=data.normalize({orr:"0.9",results:[{name:"Example",position:1}]});
     assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.ok(["0.5","0.6","0.7","0.8"].includes(doc.orr),file);
+      assert.ok(["0.5","0.6","0.7","0.8","0.9"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});

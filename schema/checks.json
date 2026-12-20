@@ -17,7 +17,7 @@
   },
   "ORR-005": {
     "kind": "error",
-    "description": "when a file has several classes, every session says which"
+    "description": "when a race has several classes, a session with results must specify its class"
   },
   "ORR-006": {
     "kind": "error",
@@ -245,7 +245,7 @@
   },
   "ORR-088": {
     "kind": "warning",
-    "description": "race system IDs or canonical content fingerprints repeat within the supplied races"
+    "description": "canonical race fingerprints repeat, or a provider event ID repeats with overlapping or unspecified classes"
   },
   "ORR-089": {
     "kind": "warning",
@@ -257,7 +257,7 @@
   },
   "ORR-091": {
     "kind": "error",
-    "description": "a stated field size has a participant evidence assessment"
+    "description": "a stated field size has participant evidence or a field size citation"
   },
   "ORR-092": {
     "kind": "error",
@@ -270,5 +270,21 @@
   "ORR-095": {
     "kind": "error",
     "description": "an event timezone is an IANA name"
+  },
+  "ORR-096": {
+    "kind": "warning",
+    "description": "an empty session has no assigned class in a race with several classes"
+  },
+  "ORR-097": {
+    "kind": "error",
+    "description": "a reported field covers all known result holders and has consistent evidence"
+  },
+  "ORR-098": {
+    "kind": "error",
+    "description": "each unnamed place has a distinct local participant without a racer identity"
+  },
+  "ORR-099": {
+    "kind": "warning",
+    "description": "a replacement classification and its predecessor specify different courses"
   }
 }

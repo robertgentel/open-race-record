@@ -1,13 +1,13 @@
 {
   "upgrade-02-season": {
-    "orr": "0.8",
+    "orr": "0.9",
     "kind": "season",
     "calendar": { "id": "fictional-cup", "name": "Fictional Cup" },
     "season": { "id": "2021" },
     "rounds": [ { "id": "opener", "event": "fictional-early-race" } ]
   },
   "upgrade-03-race": {
-    "orr": "0.8",
+    "orr": "0.9",
     "kind": "race",
     "event": { "id": "fictional-early-race", "date": "2021-02-07" },
     "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
@@ -17,7 +17,7 @@
     } ]
   },
   "upgrade-07-compact": {
-    "orr": "0.8",
+    "orr": "0.9",
     "kind": "race",
     "event": { "id": "fictional-compact-race" },
     "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
@@ -27,13 +27,13 @@
     } ]
   },
   "archive-08": { "valid": true, "errors": [], "warnings": [] },
-  "public-podiums-07-to-08": [
+  "public-podiums-07-to-09": [
     {
-      "id": "the-world-games-drone-racing-2022", "orr": "0.8", "coverage": "partial",
+      "id": "the-world-games-drone-racing-2022", "orr": "0.9", "coverage": "partial",
       "results": [[1, "Killian ROUSSEAU"], [2, "Pawel LASZCZAK"], [3, "Alejandro ZAMORA CABANAS"]]
     },
     {
-      "id": "the-world-games-drone-racing-2025", "orr": "0.8", "coverage": "partial",
+      "id": "the-world-games-drone-racing-2025", "orr": "0.9", "coverage": "partial",
       "results": [[1, "HASHIMOTO Yuki"], [2, "KWAN Chun Yan"], [3, "KIM MinJae"]]
     }
   ],
@@ -44,6 +44,14 @@
   "field-size-without-evidence": { "valid": false, "errors": ["ORR-091"], "warnings": [] },
   "held-speed-without-reason": { "valid": false, "errors": ["schema"], "warnings": [] },
   "held-speed-keeps-entries": { "published": true, "comparable": false, "participants": 2, "fieldSize": 12, "marks": [17.25, 18.31] },
+  "partial-field-09": { "valid": true, "errors": [], "warnings": [] },
+  "provider-id-overlapping-classes-09": { "direct": ["ORR-088"], "catalogue": ["ORR-088"], "catalogueValid": true },
+  "provider-id-disjoint-classes-09": { "direct": [], "catalogue": [], "catalogueValid": true },
+  "provider-id-absent-class-09": { "direct": ["ORR-088"], "catalogue": ["ORR-088"], "catalogueValid": true },
+  "empty-unassigned-session-09": { "valid": true, "errors": [], "warnings": ["ORR-096"] },
+  "field-size-smaller-than-placed-09": { "valid": false, "errors": ["ORR-097"], "warnings": [] },
+  "unnamed-participant-with-name-09": { "valid": false, "errors": ["ORR-098"], "warnings": [] },
+  "supersedes-different-course-09": { "valid": true, "errors": [], "warnings": ["ORR-099"] },
   "registry-08": { "valid": true, "errors": [], "warnings": [] },
   "registry-reversed-country": { "valid": false, "errors": ["ORR-084"], "warnings": [] },
   "registry-unknown-title-form": { "valid": false, "errors": ["schema"], "warnings": [] },

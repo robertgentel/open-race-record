@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.8 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
+ORR 0.9 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -47,7 +47,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.8"` and one of the following values for `kind` in new records.
+Use `"orr": "0.9"` and one of the following values for `kind` in new records.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
@@ -74,7 +74,7 @@ full race before reference checks. Use the full form for extensions, multiple cl
 | file | `orr`, `event`, `participants` |
 | event | `id` |
 | participant | `id` |
-| session | `id`, `kind` (and `class` when the file has more than one class) |
+| session | `id`, `kind` (and `class` for a session with entries or competition links when the file has more than one class) |
 | heat | `id`, `entries` |
 | entry (heat, standings, classification) | `participant` |
 | bracket | `id`, `sessions` |
@@ -248,7 +248,7 @@ shows how to cite the result and record more racers.
 
 ```json
 {
-  "orr": "0.8",
+  "orr": "0.9",
   "kind": "race",
   "event": {
     "id": "dock-sprint"
@@ -344,9 +344,11 @@ its file and in references to that race.
 }
 ```
 
-The collection and catalogue checks warn when two records share a system ID or a
-content fingerprint. IDs in the same system are compared as text, so the number
-`12` and the string `"12"` match. An ORR 0.8 catalogue snapshot carries known IDs
+An identical content fingerprint always triggers ORR-088. A shared provider
+event ID triggers it when the records share a class or either record lacks
+class information. Compare exact class names, falling back to the local ID
+for a class with no name. Refresh a 0.9 catalogue to include those labels. IDs in the same system are compared as text, so the number
+`12` and the string `"12"` match. Catalogue snapshots from ORR 0.8 onward carry known IDs
 in `races[].snapshot.ids` so the check works offline. Review the records before
 linking them. Each warning leaves the records intact.
 
@@ -378,24 +380,84 @@ See the [postponed event](../examples/mistwood-postponed.orr.json).
 
 Who took part, once each.
 
-When a source states how many raced, put the nonnegative whole number in
-`field_size` at the race root and include an `evidence.participants` assessment.
-Use the number who competed, with its source. Keep only the participant records
-supported by the evidence. Readers must preserve the gap without inventing racers
-or assigning them finishing places.
+#### Reported field size
+
+When a source gives the size of the field, put the nonnegative whole number in
+`field_size` at the race root. Use `field_size_evidence` to cite the count and
+record whether it covers `starters` or `entrants`. Put the source’s wording in
+`value`, or use a number equal to `field_size`.
 
 ```json
 {
-  "field_size": 14,
-  "evidence": {
-    "participants": {
-      "coverage": "partial",
-      "source": "Example club newsletter",
-      "note": "The newsletter gives the total field and names the first two racers."
-    }
+  "field_size": 24,
+  "field_size_evidence": {
+    "basis": "starters",
+    "source": {
+      "url": "https://example.org/results",
+      "file": "example.html"
+    },
+    "value": "24 started"
   }
 }
 ```
+
+From ORR 0.9, a field total can carry `field_size_evidence`,
+`evidence.participants` or both. Use `evidence.participants` to describe the
+coverage of the available participant records. ORR 0.8 uses
+`evidence.participants` to document a stated field size.
+
+ORR-097 checks that the 0.9 total covers all distinct participants with
+recorded results, including unnamed places. A participant appearing in several
+results counts once. Count current classification results and session and heat results. Exclude grids
+and replaced tables. A `dns` alone counts only for a known entrants total.
+A field total alone supplies no finishing places. Keep only participant records
+supported by the evidence.
+
+#### Unnamed places
+
+If a source gives a finishing place and leaves the racer identity unknown,
+use a dedicated local participant with just an `id` and `unnamed: true`.
+Reference it from the corresponding classification entry and keep the
+published position, including a shared position. Assign a different local ID
+to each unnamed row. Revisions of that row in one `supersedes` chain can reuse
+its ID. Keep at least one positioned classification entry for each unnamed
+participant. ORR-098 catches an unnamed participant with identity data, no
+positioned classification entry, or use in multiple rows outside one revision
+chain. Retain the place in the order. Exclude it from profiles, honours,
+racer directories and leaderboards. A local place ID cannot identify a racer,
+receive a rating or serve as a team member. A ranking system decides how to
+use the order and any difference between known results and the reported field.
+
+```json
+{
+  "participants": [
+    {
+      "id": "u2",
+      "unnamed": true
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "u2",
+          "position": 2
+        }
+      ],
+      "evidence": {
+        "results": {
+          "coverage": "partial"
+        }
+      }
+    }
+  ]
+}
+```
+
+#### Participant details
 
 ```json
 {
@@ -560,6 +622,10 @@ class and division.
 ### sessions
 
 One block of racing: practice, a qualifying round, an elimination round, a main, a final.
+
+In a multi-class race, a session with participants or linked competition
+structure needs a `class`. An empty session without those links can omit
+`class` when its assignment is unknown. ORR-096 flags it for review.
 
 ```json
 {
@@ -789,6 +855,8 @@ different fields or guess which of several unlabelled orders belong together.
 To correct an order, give the replacement its own ID and set `supersedes` to the
 earlier ID. Keep the same kind, class, division, field and scope. Omitted scope means
 `participant`. Each order may have one direct replacement. Keep both in the file.
+ORR-099 flags a replacement whose course differs from the earlier order.
+Use a separate classification for an independent result from a different course.
 A ranking that combines classes can record a separate [interpretation](#interpretation-files)
 and preserve both class winners in the race.
 
@@ -2148,7 +2216,7 @@ racers is that tool's own rule, as with any use of the data.
 
 ```json
 {
-  "orr": "0.8",
+  "orr": "0.9",
   "kind": "racers",
   "by": "example-ranking",
   "date": "2026-12-13",
@@ -2494,7 +2562,7 @@ the race into its history. Unedited records need no history. Private registratio
 
 ### History version 1
 
-A history is a JSON object with `orr` set to the original record version (`"0.4"` through `"0.8"`), `kind: "history"`, `version: 1`, `base` (original
+A history is a JSON object with `orr` set to the original record version (`"0.4"` through `"0.9"`), `kind: "history"`, `version: 1`, `base` (original
 record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
 preceding revision ID, or `base` for the first change. The head of an empty history is its base.
 Order comes from the array, even if the clocks of two operators disagree.
@@ -2673,7 +2741,9 @@ JSON Schema checks the structure of each file. The [validator](javascript.md#che
 also checks relationships such as which participant a result names. Errors fail validation.
 Warnings flag a possible discrepancy for review. They leave the supplied evidence intact.
 
-Review ORR-088 when records may represent the same event. ORR-089 flags identical
+ORR-088 flags repeated canonical race fingerprints or matching external event IDs
+from the same provider when classes overlap or class information is missing. It
+compares class names where available and local class IDs otherwise. ORR-089 flags identical
 result rows in classifications in different classes with the same kind, measure
 and scope. ORR-090 flags an event or session with listed participants and no
 recorded results. Planned, cancelled and postponed activities are excluded from
@@ -2686,7 +2756,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-002 | warning | ids have no spaces |
 | ORR-003 | error | every racer named anywhere is in participants (or, in a season, is a participant or a ref) |
 | ORR-004 | error | every class named is in classes |
-| ORR-005 | error | when a file has several classes, every session says which |
+| ORR-005 | error | when a race has several classes, a session with results must specify its class |
 | ORR-006 | error | every session named (in a progression, bracket, seeding, cut or advance) is in the file |
 | ORR-007 | error | every heat named is in its session |
 | ORR-008 | error | every course named is in courses |
@@ -2743,13 +2813,17 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-085 | error | a division belongs to the specified class and agrees with its declared divisions and direct session references |
 | ORR-086 | error | standalone leaderboard entries are unique in each table and match its participant or organization scope |
 | ORR-087 | error | profile links are usable absolute web URLs without credentials, and profile photos use HTTPS |
-| ORR-088 | warning | race system IDs or canonical content fingerprints repeat within the supplied races |
+| ORR-088 | warning | canonical race fingerprints repeat, or a provider event ID repeats with overlapping or unspecified classes |
 | ORR-089 | warning | a classification's result rows are identical to a classification in a different class |
 | ORR-090 | warning | a race or session lists participants but no recorded results |
-| ORR-091 | error | a stated field size has a participant evidence assessment |
+| ORR-091 | error | a stated field size has participant evidence or a field size citation |
 | ORR-092 | error | a replacement date belongs to a postponement, and a cancelled or postponed activity has no results |
 | ORR-094 | error | an archived source URL uses HTTP or HTTPS without credentials |
 | ORR-095 | error | an event timezone is an IANA name |
+| ORR-096 | warning | an empty session has no assigned class in a race with several classes |
+| ORR-097 | error | a reported field covers all known result holders and has consistent evidence |
+| ORR-098 | error | each unnamed place has a distinct local participant without a racer identity |
+| ORR-099 | warning | a replacement classification and its predecessor specify different courses |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

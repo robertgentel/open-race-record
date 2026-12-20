@@ -21,6 +21,13 @@ details and are excluded from both views. History ZIPs open in the revision view
 
 ## Reading a race
 
+[See ORR in action on FPVRank](https://fpvrank.com/) or try these examples in the file viewer.
+
+- [Reported field](../demo/?src=../examples/field-report.orr.json) shows how many started or entered and how many competitors are named in the results. **Evidence** opens the cited public page. A file-only citation displays the filename. An older record without an explicit basis shows the field total without guessing what was counted.
+- [Missing name](../demo/?src=../examples/unnamed-place.orr.json) keeps second place in the finish order as **Unknown pilot**. No profile link appears. When embedding a single table, pass the race’s `participants` so the viewer can recognize unnamed places.
+- [Session warning](../demo/?src=../examples/session-warning.orr.json) links to the unassigned warm-up. Warnings in a catalogue link to the affected rows within the file. Use `omit: ["warnings"]` to hide these notices in an embed. Run `orr validate` for a full check.
+
+
 The finish answers **who won?** The speed order answers **who went fastest?** The two can differ.
 The viewer shows a published official order first when one exists. Other orders stay
 visible even when the names match, because places, penalties or points can differ.

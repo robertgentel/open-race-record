@@ -1,0 +1,61 @@
+{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "tideglass-open",
+    "name": "Tideglass Coastal Open",
+    "date": "2026-05-16",
+    "sport": "fpv-drone"
+  },
+  "field_size": 24,
+  "field_size_evidence": {
+    "basis": "starters",
+    "source": {
+      "url": "https://results.example.org/tideglass/coastal-open"
+    },
+    "value": "24 pilots started"
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Mara Kell",
+      "callsign": "Slipstream"
+    },
+    {
+      "id": "p2",
+      "name": "Emil Soren",
+      "callsign": "Gannet"
+    },
+    {
+      "id": "p3",
+      "name": "Nia Calder",
+      "callsign": "Seafoam"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "evidence": {
+        "results": {
+          "coverage": "partial"
+        }
+      },
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p2",
+          "position": 2
+        },
+        {
+          "participant": "p3",
+          "position": 3
+        }
+      ]
+    }
+  ]
+}

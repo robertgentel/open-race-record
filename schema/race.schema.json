@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/race.schema.json",
-  "title": "Open Race Record (ORR) 0.7: race file",
+  "title": "Open Race Record (ORR) 0.9: race file",
   "description": "One event: plan and results. See spec/orr.md. Keys starting with x- are extensions and allowed on every object.",
   "type": "object",
   "properties": {
@@ -20,7 +20,8 @@
         "0.5",
         "0.6",
         "0.7",
-        "0.8"
+        "0.8",
+        "0.9"
       ]
     },
     "kind": {
@@ -153,6 +154,39 @@
       "type": "integer",
       "minimum": 0,
       "maximum": 9007199254740991
+    },
+    "field_size_evidence": {
+      "type": "object",
+      "properties": {
+        "basis": {
+          "enum": [
+            "starters",
+            "entrants"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "value": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "$ref": "#/properties/field_size"
+            }
+          ]
+        }
+      },
+      "required": [
+        "basis",
+        "source",
+        "value"
+      ],
+      "additionalProperties": false,
+      "patternProperties": {
+        "^x-": true
+      }
     }
   },
   "required": [
@@ -815,6 +849,10 @@
             "applies"
           ],
           "description": "a correction to the racer's result: a rating that multiplies the time, seconds added, a start offset, laps given"
+        },
+        "unnamed": {
+          "const": true,
+          "description": "One known place without a racer identity. Race records only."
         }
       },
       "required": [

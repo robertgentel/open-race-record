@@ -20,6 +20,7 @@ exports.measureText = viewer.measureText;
 exports.version = viewer.version;
 exports._secs = viewer._secs;
 exports.normalize = records.normalize;
+exports.resultRows = require("./lib/result-rows.js").resultRows;
 exports.validate = records.validate;
 exports.inspect = records.inspect;
 const measures = require("./lib/measures.js");
