@@ -14,7 +14,7 @@ lists the files inside one package and their checksums. Each works independently
 
 ```json
 {
-  "orr": "0.8",
+  "orr": "0.9",
   "kind": "catalogue",
   "races": [
     {
@@ -32,7 +32,7 @@ lists the files inside one package and their checksums. Each works independently
 }
 ```
 
-Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.8"` for new catalogues.
+Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.9"` for new catalogues.
 Readers released before catalogue support can still read the individual races.
 
 - Give each row a unique, stable `id` within this list and at least one of `name` or
@@ -177,8 +177,11 @@ Coverage on a race describes the race as a whole. It does not override individua
 
 An optional `snapshot` summarizes one linked record. It holds the `event` ID, available
 `name` and `date`, the canonical content fingerprint and, when supplied, the
-verified history head in `revision`. An ORR 0.8 snapshot also copies known
-`event.ids` into `snapshot.ids`. Count `participants`, `sessions`, `heats`,
+verified history head in `revision`. Snapshots from ORR 0.8 onward copy known
+`event.ids` into `snapshot.ids`. An ORR 0.9 catalogue also copies declared classes
+into `snapshot.classes` as an array of unique strings. Use each class's `name`
+when present and its `id` otherwise. Omit the field if the race declares no
+classes. Count `participants`, `sessions`, `heats`,
 `lap_times` (every timed lap entry, including invalid laps) and
 `classifications`. The participant count reflects stored records. A sourced
 `field_size` stays on the race record. Copy explicit race-level evidence to
@@ -189,9 +192,11 @@ two accounts differ. [Format reference](orr.md#collections-many-files-as-one)
 A full refresh replaces generated snapshots and removes those without a supplied record.
 A partial refresh changes only the rows supplied. Both preserve research, links and local keys.
 A reader can inspect a snapshot offline. To verify it against a file, read the file and recompute it.
-ORR-088 warns when two snapshots share a fingerprint or an ID in the same
-timing or organizer system. The check compares system IDs as text. Use the
-warning to review the records before linking them. [Catalogue with a deliberate duplicate warning](../examples/mistwood.catalogue.orr.json)
+ORR-088 warns when two snapshots share a fingerprint. A shared ID in the same
+timing or organizer system also warns when the snapshots have any class in
+common or either snapshot lacks class information. Compare class strings
+exactly and compare system IDs as text. Use the warning to review the records
+before linking them. [Catalogue with a deliberate duplicate warning](../examples/mistwood.catalogue.orr.json)
 
 A separate audit may attach a summary in `snapshot.audit`. Give it a `run` ID, `policy`
 identifier or version, counts of checks `checked` and `unavailable`, and a count of `findings`.

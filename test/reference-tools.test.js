@@ -119,10 +119,10 @@ test("orr CLI upgrades, validates and protects an existing output", async t => {
   const run = (...args) => spawnSync(process.execPath, [join(__dirname, "../tools/orr.js"), ...args], {encoding:"utf8"});
   const upgraded = run("upgrade", input, output);
   assert.equal(upgraded.status, 0, upgraded.stderr);
-  assert.equal(JSON.parse(await readFile(output)).orr, "0.8");
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.9");
   const checked = run("validate", output);
   assert.equal(checked.status, 0, checked.stderr);
   assert.match(checked.stdout, /1 of 1 files pass/);
   assert.equal(run("public-copy", input, output).status, 1);
-  assert.equal(JSON.parse(await readFile(output)).orr, "0.8");
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.9");
 });

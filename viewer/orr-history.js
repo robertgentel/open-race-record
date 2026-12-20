@@ -133,7 +133,7 @@ const same = (a,b) => a===b || canonical(a)===canonical(b);
 function identity(record) {
   const kind=record.kind ?? "race";
   check(["race","season","racers"].includes(kind),"History supports race, season and racers files");
-  check(["0.4","0.5","0.6","0.7","0.8"].includes(record.orr),"Missing record identity");
+  check(["0.4","0.5","0.6","0.7","0.8","0.9"].includes(record.orr),"Missing record identity");
   if (kind==="racers") {
     check(text(record.id),"Missing registry identity");
     return {kind,id:record.id};
@@ -264,7 +264,7 @@ async function verifyHistory(input,wanted,visit) {
   const {history,record}=bundle;
   const key=identity(record);
   const rows=history.revisions;
-  check(["0.4","0.5","0.6","0.7","0.8"].includes(history.orr) && history.kind==="history" && history.version===1 &&
+  check(["0.4","0.5","0.6","0.7","0.8","0.9"].includes(history.orr) && history.kind==="history" && history.version===1 &&
     Array.isArray(rows) && bundle.head===head(history),"Invalid history");
   // Bound verification work in addition to the ZIP expansion limit.
   let remaining=512*1024*1024;
@@ -351,7 +351,7 @@ async function readHistory(bytes,{expectedHead}={}) {
   const files=unpack(bytes);
   check(files.size===3 && files.has(manifestPath),"Expected a history collection");
   const manifest=parse(files.get(manifestPath));
-  check(["0.4","0.5","0.6","0.7","0.8"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
+  check(["0.4","0.5","0.6","0.7","0.8","0.9"].includes(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
   files.delete(manifestPath);
   const side=manifest.files.find(f=>f.kind==="history");
   check(side && manifest.files.some(f=>f.kind!=="history" && f.path===side.for) &&
@@ -477,7 +477,7 @@ async function openParts(input, layout, indexParts, checkPart) {
     return copy;
   }
   const manifest = parse(await bytes(manifestPath));
-  need(["0.6","0.7","0.8"].includes(manifest?.orr) && manifest.kind === "collection" && manifest.layout === layout &&
+  need(["0.6","0.7","0.8","0.9"].includes(manifest?.orr) && manifest.kind === "collection" && manifest.layout === layout &&
     Array.isArray(manifest.files) && manifest.files.length < maxFiles, "Invalid " + layout + " manifest");
   const entries = new Map();
   for (const item of manifest.files) {
@@ -550,7 +550,7 @@ async function visitPaths(rows, partition, visit) {
 
 async function splitRegistry(input, {partition} = {}) {
   const record = read(write(input));
-  need(["0.6","0.7","0.8"].includes(record.orr) && record.kind === "racers", "Expected a 0.6 through 0.8 racer registry");
+  need(["0.6","0.7","0.8","0.9"].includes(record.orr) && record.kind === "racers", "Expected a 0.6 through 0.9 racer registry");
   const {racers, ...header} = record;
   if (partition === undefined) partition = racers.length > 256 ? "bucket" : "racer";
   need(partition === "racer" || partition === "bucket", "Unknown registry partition");
@@ -731,7 +731,7 @@ async function splitMeet(input, {chunkSize = 1, partition = "session"} = {}) {
   need(Number.isSafeInteger(chunkSize) && chunkSize > 0, "Expected a positive chunk size");
   need(partition === "session" || partition === "heat", "Unknown meet partition");
   const race = read(write(input));
-  need(["0.6","0.7","0.8"].includes(race.orr) && (race.kind ?? "race") === "race", "Expected a 0.6 through 0.8 race");
+  need(["0.6","0.7","0.8","0.9"].includes(race.orr) && (race.kind ?? "race") === "race", "Expected a 0.6 through 0.9 race");
   const manifest = {orr:race.orr, kind:"collection", layout:"meet", id:race.event.id, files:[]};
   if (partition === "heat") manifest.partition = "heat";
   const {add, finish} = partWriter(manifest);

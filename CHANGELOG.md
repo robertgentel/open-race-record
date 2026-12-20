@@ -2,10 +2,22 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased
+## 0.9.0
 
-- [Upgrade through ORR 0.8](spec/migration.md), including 0.2 and 0.3 races and
+- [Cite a published field total](spec/orr.md#reported-field-size) as starters or
+  entrants. Preserve [published places without names](spec/orr.md#unnamed-places)
+  when the source shows a position.
+- Review warnings for [empty sessions with no class](spec/orr.md#sessions) and
+  [classification revisions that change course](spec/orr.md#classifications).
+  Duplicate event IDs use class names when available and local class IDs otherwise.
+- [Upgrade through ORR 0.9](spec/migration.md), including 0.2 and 0.3 races and
   seasons. Preserve exact issued rule editions.
+- Use `orr results INPUT CLASSIFICATION` or `resultRows()` for ordered
+  results with distinct place keys and no invented identities.
+- [Review open questions for 1.0](docs/proposals-1.0.md).
+
+## 0.8.0
+
 - Record [event IDs by timing and organizer system](spec/orr.md#external-event-ids).
   Catalogue snapshots keep them for offline duplicate checks.
 - Record the [known size of an incomplete field](spec/orr.md#participants) with

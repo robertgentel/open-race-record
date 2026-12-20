@@ -1,13 +1,13 @@
-# Moving to ORR 0.8
+# Moving to ORR 0.9
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.8"`** for new files. The ordinary reader accepts 0.4 through
-0.8 and preserves legacy contents when reading and writing. Keep an existing
+Use **`"orr": "0.9"`** for new files. The ordinary reader accepts 0.4 through
+0.9 and preserves legacy contents when reading and writing. Keep an existing
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
-validated 0.8 copy. Issued rules keep their original version and exact edition.
+validated 0.9 copy. Issued rules keep their original version and exact edition.
 
-## From supported records to 0.8
+## From supported records to 0.9
 
 ```js
 import {read, upgrade, write} from "open-race-record/data";
@@ -22,11 +22,18 @@ Upgrade preserves the available evidence and existing results. Use the new field
 as the sources provide the facts:
 
 - Put timing and organizer IDs in [`event.ids`](orr.md#external-event-ids). Review
-  duplicate warnings before linking records. Refresh a 0.8 catalogue to add these
+  duplicate warnings before linking records. Refresh a 0.9 catalogue to add these
   IDs to its snapshots.
-- Put a sourced count of actual racers in [`field_size`](orr.md#participants)
-  with `evidence.participants`. Keep only the racer records supported by the
-  evidence.
+- Cite a published count with [`field_size_evidence`](orr.md#reported-field-size).
+  Record whether the count covers starters or entrants. Existing
+  `evidence.participants` assessments continue to work on their own, and
+  `upgrade` preserves them without inferring a basis. If a 0.8 count contradicts
+  the known results, the original remains readable. Resolve ORR-097 against
+  the source before upgrading. The CLI refuses to invent a larger count.
+- For a published place with no published identity, add an
+  [unnamed local participant](orr.md#unnamed-places) and reference it from the
+  corresponding classification row. A published field total alone supplies no
+  places.
 - Preserve a held [classification](orr.md#classifications) with
   `comparable: false` and a `reason`. Copy the published order and marks as issued.
 - Use the [racer registry](orr.md#racers-files) for preferred names and callsigns,
@@ -58,7 +65,7 @@ const converted = upgrade(original);
 const newText = write(converted);
 ```
 
-For these two drafts, the result is a validated 0.8 record. An ordered
+For these two drafts, the result is a validated 0.9 record. An ordered
 `tiers` list becomes `division_order` and joins the class's `divisions`.
 An existing age or category label gains no priority. The same session and
 elimination bracket changes described below apply. A season's `series`
@@ -75,7 +82,7 @@ cells, orders, marks, and ties in place and never runs a scoring policy.
 ## From 0.6 to 0.7
 
 The 0.7 vocabulary replaced deprecated fields in new records. The current
-`upgrade(doc)` applies those mappings on the way to 0.8. Keep referenced rules,
+`upgrade(doc)` applies those mappings on the way to 0.9. Keep referenced rules,
 embedded source documents and their exact editions intact.
 
 For races, `upgrade` maps `classes[].tiers` and `sessions[].tier` to divisions,
@@ -118,7 +125,7 @@ The conversion does not recalculate results or issue rulings.
 The JavaScript `read` and `write` functions preserve the input version, keys and values.
 Whitespace can change when saving. The validator checks an equivalent in-memory
 view of legacy fields. The full-record schemas cover that view of earlier files and
-current 0.8 files. Compact finishes are supported from 0.6 onward.
+current 0.9 files. Compact finishes are supported from 0.6 onward.
 Check legacy files through a reader that understands their format version.
 
 ```js
@@ -127,7 +134,7 @@ import { read, upgrade, write } from "open-race-record";
 
 const original = read(await readFile("winter-04.season.orr.json"));
 const next = upgrade(original);
-await writeFile("winter-08.season.orr.json", write(next));
+await writeFile("winter-09.season.orr.json", write(next));
 ```
 
 `upgrade` returns an independent copy. The following table describes the 0.4 to

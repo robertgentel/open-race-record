@@ -13,6 +13,7 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 | Show a points table, ratings or one racer’s history | [Leaderboard components](../viewer/README.md#leaderboards) |
 | Publish or embed a racer or team profile | [renderProfile, renderProfileSection, profileModel](#build-a-racer-profile) |
 | Check a record, expand a finish board or upgrade it | [read, write, normalize, validate, upgrade](#records-and-extensions) |
+| Read an order with unnamed places | [resultRows](#result-rows) |
 | Load one heat or session, or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
 | Look up a racer by ID or share a registry | [splitRegistry, openRegistry, writeRegistry](#read-one-racer) |
 | Check a batch or save a record | [inspect, checkFiles, writeFile](#check-files) |
@@ -26,6 +27,18 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 For a browser app, import the lightweight viewer from `open-race-record/viewer` and its
 stylesheet from `open-race-record/viewer/orr.css`. See the [viewer guide](../viewer/README.md)
 for plain script tags, scoped race views and custom tables.
+
+## Result rows
+
+Call `resultRows(race, classificationId)` to read a participant classification in
+stored order. The function validates the race and expands compact finish boards.
+Each row returns `position` and `status` when present. For a named participant it
+returns the local `participant` ID. For an unnamed place it returns
+`participant: null`, `unnamed: true` and a `placeKey` scoped to that race and
+classification. Use the key to keep rows for unnamed places distinct in the table.
+
+Import `resultRows` from `open-race-record/data`, or run
+`orr results INPUT CLASSIFICATION` to write the same array as JSON to stdout.
 
 ## Official qualifying
 
@@ -92,8 +105,9 @@ pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
 - `upgrade(doc)` converts [0.2 and 0.3 races and seasons](migration.md#import-a-02-or-03-archive)
-  directly to 0.7. Pass the parsed JSON object. For 0.4 it moves fields to the
-  0.5 vocabulary and preserves newer markers. Keep immutable 0.4 rule editions intact.
+  directly to 0.9. Pass the parsed JSON object. It also converts supported records to 0.9,
+  applying the historical field and vocabulary changes. Issued rules keep their edition and wire version.
+  Keep 0.4 rule editions in their original files.
 - `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.
   `getExtension(object, "x-club")` reads the value on a record or nested object. Unknown
   extensions survive a JSON round trip.
@@ -107,7 +121,7 @@ pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
 
 ## Read one racer
 
-`splitRegistry` takes a complete ORR 0.7 [racers record](orr.md#racers-files) and
+`splitRegistry` takes a complete [racers record](orr.md#racers-files) from ORR 0.6 onward and
 returns a `Map` of relative paths to `Uint8Array` values. Open that map directly,
 provide a loader for a directory, or use `writeRegistry` to share a ZIP.
 

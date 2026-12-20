@@ -9,6 +9,7 @@ const earlyRace = require("./inputs/early-race.orr.json");
 const earlySeason = require("./inputs/early-season.orr.json");
 const compactRace = require("./inputs/compact-race.orr.json");
 const archive = require("./inputs/archive.orr.json");
+const partialField = require("./inputs/partial-field-09.orr.json");
 const registry = require("./inputs/registry.orr.json");
 const points = require("./inputs/season-points.json");
 const podiums = [require("./inputs/world-games-2022-podium.orr.json"), require("./inputs/world-games-2025-podium.orr.json")];
@@ -20,6 +21,22 @@ async function inspect(api, fixture, edit = () => {}) {
   edit(copy);
   const {valid, errors, warnings} = await api.inspect(copy);
   return {valid, errors:codes(errors), warnings:codes(warnings)};
+}
+
+async function providerClassWarnings(api, secondClass) {
+  const race = (id, name) => ({
+    orr:"0.9", event:{id, ids:{timing:"ridge-042"}}, participants:[],
+    ...(name && {classes:[{id, name}]})
+  });
+  const records = [["first", race("first", "Open")], ["second", race("second", secondClass)]];
+  const direct = codes((await api.inspectRaces(records)).warnings);
+  const catalogue = {
+    orr:"0.9", kind:"catalogue",
+    races:records.map(([id]) => ({id, record:{path:id + ".orr.json"}}))
+  };
+  const refreshed = await api.refreshCatalogue(catalogue, records.map(([id, record]) => [id, {record}]));
+  const {valid, warnings} = await api.inspect(refreshed);
+  return {direct, catalogue:codes(warnings), catalogueValid:valid};
 }
 
 async function standings(api, key) {
@@ -39,7 +56,7 @@ const cases = {
   "upgrade-03-race": api => api.upgrade(structuredClone(earlyRace)),
   "upgrade-07-compact": api => api.upgrade(structuredClone(compactRace)),
   "archive-08": api => inspect(api, archive),
-  "public-podiums-07-to-08": api => Promise.all(podiums.map(async input => {
+  "public-podiums-07-to-09": api => Promise.all(podiums.map(async input => {
     const race = await api.upgrade(structuredClone(input));
     const people = new Map(race.participants.map(({id, name}) => [id, name]));
     const table = race.classifications[0];
@@ -76,6 +93,31 @@ const cases = {
     return {published:speed.published, comparable:speed.comparable, participants:race.participants.length,
       fieldSize:race.field_size, marks:speed.entries.map(row => row.mark)};
   },
+  "partial-field-09": api => inspect(api, partialField),
+  "provider-id-overlapping-classes-09": api => providerClassWarnings(api, "Open"),
+  "provider-id-disjoint-classes-09": api => providerClassWarnings(api, "Spec"),
+  "provider-id-absent-class-09": api => providerClassWarnings(api),
+  "empty-unassigned-session-09": api => inspect(api, {
+    orr:"0.9", event:{id:"fictional-unassigned-session"}, participants:[],
+    classes:[{id:"open", name:"Open"}, {id:"spec", name:"Spec"}],
+    sessions:[{id:"unassigned", kind:"practice"}]
+  }),
+  "field-size-smaller-than-placed-09": api => inspect(api, partialField, race => {
+    race.field_size = 2;
+    race.field_size_evidence.value = "2 started";
+  }),
+  "unnamed-participant-with-name-09": api => inspect(api, partialField, race => {
+    race.participants[1].name = "Fictional name";
+  }),
+  "supersedes-different-course-09": api => inspect(api, archive, race => {
+    race.orr = "0.9";
+    delete race.field_size;
+    race.courses = [{id:"ridge"}, {id:"valley"}];
+    race.classifications[0].course = "ridge";
+    race.classifications.push({
+      ...race.classifications[0], id:"finish-correction", course:"valley", supersedes:"finish"
+    });
+  }),
   "registry-08": api => inspect(api, registry),
   "registry-reversed-country": api => inspect(api, registry, doc => { doc.racers[0].countries[0].to = "2023-12-31"; }),
   "registry-unknown-title-form": api => inspect(api, registry, doc => { doc.racers[0].title_form = "unknown"; }),

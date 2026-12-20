@@ -37,7 +37,7 @@ but the timing computer fails. Save this as `dock.orr.json` and open it in the
 
 ```json
 {
-  "orr": "0.8",
+  "orr": "0.9",
   "kind": "race",
   "event": {
     "id": "harbor-jan",
@@ -164,4 +164,4 @@ can correct a spelling error without changing a single result.
    by default. A removed value can still be recovered from a log. Inspect notes, source links
    and the current file for personal information before publishing.
 
-New files use `"orr": "0.8"`. [Migration guide](migration.md) · [File kinds and tools](../README.md#kinds-of-file)
+New files use `"orr": "0.9"`. [Migration guide](migration.md) · [File kinds and tools](../README.md#kinds-of-file)
