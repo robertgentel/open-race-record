@@ -37,3 +37,11 @@ and recomputed standings.
   missing. Record the evidence and the intended conversion with each fixture.
 - Exercise declared extensions and public-copy behavior in independent readers.
   Document any ambiguous field or reference before freezing its semantics.
+
+## Principal race demo
+
+The format and viewer already cover the underlying result concepts. A race-first
+demo with an event summary, a dense comparison table and optional session pages
+is a substantial presentation layer, so track its implementation in the
+[principal demo checklist](principal-demo-checklist.md). Keep the demo a consumer
+of recorded facts and viewer helpers; it must not create new ORR ranking rules.
