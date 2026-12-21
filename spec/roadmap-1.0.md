@@ -37,3 +37,9 @@ and recomputed standings.
   missing. Record the evidence and the intended conversion with each fixture.
 - Exercise declared extensions and public-copy behavior in independent readers.
   Document any ambiguous field or reference before freezing its semantics.
+
+## Principal race demo
+
+Follow the [principal demo checklist](principal-demo-checklist.md) to show
+official results, an event summary and links to sessions using the existing
+race format and viewer helpers.
