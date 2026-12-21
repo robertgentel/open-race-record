@@ -40,6 +40,6 @@ and recomputed standings.
 
 ## Principal race demo
 
-Follow the [principal demo checklist](principal-demo-checklist.md) to show
-official results, an event summary and links to sessions using the existing
-race format and viewer helpers.
+The [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/)
+uses the existing format and viewer helpers. See the [demo checklist](principal-demo-checklist.md)
+for the cases to keep working.

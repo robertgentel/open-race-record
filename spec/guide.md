@@ -6,7 +6,8 @@ A club has a photo of a finish board. A timekeeper has every lap. A league has a
 that covers six weekends. Each can make a useful Open Race Record (ORR) file with the evidence
 they have. Start with the smallest record that answers your question.
 
-See how those records look in the [team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
+Start with the [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/).
+Open a class, then follow a result to a heat. Compare the [team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
 [season standings](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
 and [racer profile](https://robertgentel.github.io/open-race-record/viewer/components.html#profile).
 Select **View code** in the gallery to inspect the JSON or copy an example.

@@ -6,9 +6,14 @@ turns that same file into a page you can explore, embed or save offline.
 
 **[See ORR in action on FPVRank](https://fpvrank.com/)** · [Browse drone races](https://fpvrank.com/races/) and follow a pilot from a race result to their history and world ranking.
 
-## [Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html) · [Read the documentation](https://robertgentel.github.io/open-race-record/spec/guide.html)
+## [Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/pacific-cup.orr.json) · [Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html) · [Read the documentation](https://robertgentel.github.io/open-race-record/spec/guide.html)
 
-[![Open the interactive ORR viewer gallery. Riverside FPV League standings show four rounds, a dropped score and a tie for second.](https://raw.githubusercontent.com/robertgentel/open-race-record/main/assets/viewer-gallery.png)](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
+Who won, who qualified first and who flew the fastest three laps? At the fictional
+**Pacific FPV Cup**, three different pilots did. Choose Open, sort by speed or
+follow a finish back to the heat and its lap times. Switch to Spec to see two
+divisions share a final.
+
+[![Pacific FPV Cup Open results with qualifying, highest heat, finish points and speed in one table](assets/race-demo.png)](https://robertgentel.github.io/open-race-record/demo/#pacific-cup/open)
 
 Follow an [FPV team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
 explore a [racer profile](https://robertgentel.github.io/open-race-record/viewer/components.html#profile)
@@ -23,7 +28,7 @@ Each example includes the data, code and a working HTML download.
 
 ## Try a race
 
-[Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json) and follow River through qualifying at the Valley Open. River flew three runs. The [rules](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley.rules.orr.json)
+[Open the Valley Open example](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json) and follow River through qualifying at the Valley Open. River flew three runs. The [rules](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley.rules.orr.json)
 allow two attempts. Why was there a third run?
 
 1. Find **Timed qualifying**. In heat `h1`, the timer recorded three nine-second laps for River.

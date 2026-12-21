@@ -138,7 +138,7 @@ test("the README demo opens a bundled race without a file upload", () => {
   assert.ok(example);
   const {screen, toggle} = viewer();
   const race = screen.render(example[2]);
-  assert.equal(race.event.name, "Valley Open");
+  assert.equal(race.event.name, "Pacific FPV Cup");
   assert.equal(toggle.hidden, false);
-  assert.match(require("open-race-record/viewer").renderHTML(race), /Timed qualifying/);
+  assert.match(require("open-race-record/viewer").renderHTML(race), /Open Semifinals/);
 });

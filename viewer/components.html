@@ -585,6 +585,81 @@
   .orr-auto .orr-footer a { color: #a6d3f5; }
 }
 @media print { .orr-mast, .orr-footer { display: none; } }</style>
+<style id="race-css">/* Presentation for the two hosts of the race example. */
+.cup {margin-block: 1rem; text-align:left}
+.cup .cup-head {
+  padding:clamp(1.1rem,3.1cqi,2.2rem);
+  background:linear-gradient(112deg, #11223a 48%, transparent 95%),
+    repeating-linear-gradient(118deg, #233f5f 0 27px, #2c4c6e 27px 50px);
+  border-radius:var(--_orr-radius); color:#d4e1ee; font-size:.95em;
+}
+.river-club .cup-head {background:linear-gradient(118deg,#103d36,#17665a)}
+.cup .cup-head h2 {font-size:clamp(1.55rem,4.1cqi,2.75rem); color:white; line-height:1.12; margin:.3em 0; letter-spacing:-.043em}
+.cup .cup-head :is(span,a) {font-weight:740; color:#ff9c80; font-size:.81em; letter-spacing:.1em; text-transform:uppercase}
+.cup a {text-decoration:none; color:var(--_orr-ink); font-weight:630}
+.cup a:hover {text-decoration:underline; text-underline-offset:3px}
+.cup :focus-visible {outline:3px solid #348ed7;outline-offset:2px}
+.cup [tabindex="-1"]:focus {outline:none}
+.cup h3 {font-size:1.37rem; letter-spacing:-.035em; margin:1.1em 0 .55em}
+.cup h4 {margin:1.1em 0 .55em;scroll-margin-top:1.25em}
+.cup .cup-classes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cup .cup-classes h3 a {display:flex; align-items:center; justify-content:space-between; gap:.5em; font-weight:750}
+.cup .cup-classes h3 span {color:var(--_orr-brand); font-size:.9rem; letter-spacing:0}
+.cup nav {display:flex;gap:clamp(.75rem,3cqi,2rem);flex-wrap:wrap;border-bottom:1px solid var(--_orr-border);margin-bottom:1.3em}
+.cup nav a {padding:1em 0 .8em; color:var(--_orr-soft); font-size:clamp(.79rem,2.5cqi,1rem)}
+.cup nav [aria-current] {border-bottom:3px solid var(--_orr-brand);color:var(--_orr-ink)}
+.cup .orr-t {width:100%;font-size:.97em}
+.cup .orr-t th {white-space:normal; vertical-align:middle}
+.cup .orr-t button {background:transparent; border:none;font:inherit;color:inherit;padding:.25em 0;text-align:inherit}
+.cup .orr-t button:hover {text-decoration:underline}
+.cup [aria-sort] button {color:var(--_orr-brand)}
+.cup [aria-sort=ascending] button::after {content:" ↑"}
+.cup [aria-sort=descending] button::after {content:" ↓"}
+.cup .orr-position {font-weight:810; font-size:1.12em; text-align:center}
+.cup th[data-orr-column=position] {text-align:center}
+.cup td[data-orr-column=racer] {font-weight:710}
+.cup td[data-orr-column=racer] .orr-sub {font-size:.92em}
+.cup .orr-t [data-orr-column=speed] {border-inline-start:1px solid var(--_orr-border)}
+.cup td[data-orr-column=highest] a, .cup td[data-orr-column=next] a {text-decoration:underline;text-decoration-color:var(--_orr-border);text-underline-offset:.24em}
+.cup [data-position="1"] {background:color-mix(in srgb,#f5be35 10%,var(--_orr-bg))}
+.cup .orr-position {border-inline-start:3px solid transparent}
+.cup [data-position="1"] .orr-position {border-inline-start-color:#dfa72a}
+.cup [data-position="2"] .orr-position {border-inline-start-color:#a4b4c3}
+.cup [data-position="3"] .orr-position {border-inline-start-color:#be794e}
+.cup .cup-note {font-size:.91em;color:var(--_orr-soft);margin:.7em 0}
+.cup .cup-sort,.cup .cup-label {display:none}
+@container orr-view (max-width: 45rem) {
+  .cup .cup-classes {grid-template-columns:1fr; gap:0}
+  .cup .orr-t td[data-orr-column=racer] .orr-sub {display:block; margin:0}
+}
+@container orr-view (max-width: 51rem) {
+  .cup .cup-label {display:inline}
+  .cup .cup-results th button {display:none}
+  .cup .cup-sort {display:block;font:inherit;color:inherit;background:var(--_orr-bg);border:1px solid var(--_orr-border);border-radius:5px;padding:.4em;margin-bottom:.75em}
+  .cup :is(.cup-results,.cup-run) .orr-t thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .cup :is(.cup-results,.cup-run) .orr-t tbody {display:block}
+  .cup :is(.cup-results,.cup-run) .orr-t tr {display:grid;grid-template-columns:repeat(4, minmax(0,1fr));border-bottom:1px solid var(--_orr-border); padding:.55em; gap:.45em}
+  .cup :is(.cup-results,.cup-run) .orr-t td {border:0; white-space:normal; text-align:left; padding:.15em; font-size:.94em}
+  .cup :is(.cup-results,.cup-run) .orr-t td::before {content:attr(data-label);display:block;color:var(--_orr-soft);font-size:.82em;font-weight:500}
+  .cup :is(.cup-results,.cup-run) .orr-t td[data-orr-column=racer] {grid-column:span 3; font-size:1.05em}
+  .cup :is(.cup-results,.cup-run) .orr-t td[data-orr-column=racer]::before {display:none}
+  .cup :is(.cup-results,.cup-run) .orr-t .orr-position {font-size:1.09em;padding-inline-start:.4em}
+  .cup .cup-results .orr-t td[data-orr-column=highest] {grid-column:span 2}
+  .cup .cup-run .orr-t td[data-orr-column=laps] {grid-row:3;grid-column:1/-1}
+  .cup .cup-run .orr-t td[data-orr-column=next] {grid-row:2;grid-column:4}
+  .cup .orr-laps {white-space:normal}
+  .cup :is(.cup-results,.cup-run) .orr-t td {overflow-wrap:anywhere;min-width:0}
+  .cup :is(.cup-results,.cup-run) .orr-t .orr-position::before {font-size:.73em}
+}
+
+.cup .cup-decision {border-inline-start:3px solid var(--_orr-brand); padding:.75em; background:var(--_orr-panel)}
+.cup .orr-t .orr-position {border-bottom-color:var(--_orr-border)}
+.cup .orr-t .orr-tq {font-size:.79em; text-decoration:none; letter-spacing:.02em}
+.cup .cup-results .cup-note + .cup-note {margin-top:-.35em}
+@container orr-view (max-width: 21rem) {
+  .cup :is(.cup-results,.cup-run) .orr-t tr {font-size:.91em; gap:.3em}
+  .cup .cup-classes .orr-t {font-size:.86em}
+}</style>
 </head>
 <body>
 <div class="wrap">
@@ -680,6 +755,205 @@
   </nav>
 </footer>
 </div>
+<script id="race-js">function racePage(doc, viewer, hash = "") {
+  const {event, participants, classifications = [], sessions = [], progressions = []} = doc;
+  const esc = value => String(value ?? "").replaceAll("&","&amp;").replaceAll("<","&lt;")
+    .replaceAll(">","&gt;").replaceAll('"',"&quot;");
+  const url = (...keys) => "#" + [event.id, ...keys].map(encodeURIComponent).join("/");
+  const [raceId, classId, page, sessionId, heatId] = hash.slice(1).split("/");
+  const classes = doc.classes?.length ? doc.classes : [{id:"race", name:""}];
+  const active = classes.length === 1 ? classes[0] :
+    classes.find(c => raceId === encodeURIComponent(event.id) && encodeURIComponent(c.id) === classId);
+  const same = (row, c) => row.class === c.id || (!row.class && classes.length === 1);
+  const finish = b => b.kind === "finish" || b.kind === "official";
+  const scope = b => [b.division, doc.courses?.find(c => c.id === b.course)?.name].filter(Boolean).join(" · ");
+  const note = text => text ? '<p class="cup-note">' + esc(text) + '</p>' : "";
+  const unique = list => list.length === 1 ? list[0] : undefined;
+  const options = {participants, classes, empty:"—", labels:{racer:"Pilot"}};
+  const heading = active?.name ? event.name + " · " + active.name : event.name;
+  const date = event.date && new Date(event.date + "T00:00Z");
+  const when = Number.isFinite(date?.valueOf()) ? date.toLocaleDateString("en-GB",
+    {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}) : event.date;
+  const meta = [when, event.venue].filter(Boolean).map(esc).join(" · ");
+  const title = '<header class="cup-head">' +
+    (active && classes.length > 1 ? '<a href="' + url() + '">← All classes</a>' : '<span>Race results</span>') +
+    '<h2 tabindex="-1">' + esc(heading) + '</h2><div>' + meta + '</div></header>';
+  const wrap = body => '<article class="orr cup">' + title + body + '</article>';
+
+  function decisions(applies) {
+    return (doc.rulings || []).filter(r => applies(r.scope)).map(r =>
+      '<p class="cup-decision"><strong>' + esc(r.by) + '</strong> · ' + esc(r.decision) + ' ' + esc(r.reason) + '</p>').join("");
+  }
+  function plain(board, label) {
+    return viewer.renderTable(board, {...options, ariaLabel:label}) + note(board.note) +
+      decisions(scope => board.id && scope.classification === board.id);
+  }
+  if (!active) {
+    const overall = classifications.filter(b => !b.class && finish(b));
+    const cards = classes.map(c => {
+      const boards = classifications.filter(b => same(b,c) && finish(b));
+      const main = boards.filter(b => !b.division);
+      const podium = (main.length ? main : boards).map(b => {
+        const entries = b.entries.filter(e => e.position > 0 && e.position <= 3);
+        return (scope(b) ? '<h4>' + esc(scope(b)) + '</h4>' : "") +
+          viewer.renderTable({...b, entries}, {...options, columns:["position","racer","points"],
+            ariaLabel:c.name + " podium", labels:{racer:"Pilot",position:"Place",points:"Finish pts"}});
+      }).join("");
+      return '<section><h3><a href="' + url(c.id) + '">' + esc(c.name) +
+        '<span>View results →</span></a></h3>' + podium + '</section>';
+    }).join("");
+    return wrap('<div class="cup-classes">' + cards + '</div>' +
+      overall.map(b => '<h3>Overall results</h3>' + plain(b, "Overall results")).join(""));
+  }
+
+  const boards = classifications.filter(b => same(b, active));
+  const rounds = sessions.filter(s => same(s, active));
+  const tab = s => ["practice","qualifying"].includes(s.kind) ? s.kind : "heats";
+  const tabs = [["results","Results"],["heats","Heats"],["qualifying","Qualifying"],["practice","Practice"]]
+    .filter(([key]) => key === "results" || rounds.some(s => tab(s) === key) ||
+      (key === "qualifying" && boards.some(b => b.kind === key)));
+  const selected = tabs.some(([key]) => key === page) ? page : "results";
+  const nav = '<nav aria-label="Race sections">' + tabs.map(([key,label]) =>
+    '<a href="' + (key === "results" ? url(active.id) : url(active.id,key)) + '"' +
+    (key === selected ? ' aria-current="page"' : "") + '>' + label + '</a>').join("") + '</nav>';
+  const runs = rounds.flatMap(s => (s.heats || []).map(h => ({s,h})));
+  const link = ({s,h}) => url(active.id, tab(s), s.id, h.id);
+  const matches = (run, ref) => run.s.id === ref.session && run.h.id === ref.heat;
+
+  function round(s) {
+    const heats = runs.filter(r => r.s === s).map(run => {
+      const {h} = run;
+      const target = encodeURIComponent(s.id) === sessionId && encodeURIComponent(h.id) === heatId;
+      const destinations = new Map();
+      for (const p of progressions) {
+        if (!p.from || !p.to || !matches(run, p.from)) continue;
+        const next = runs.find(r => matches(r,p.to));
+        if (next) destinations.set(p.participant,next);
+      }
+      const next = row => destinations.get(row.participant);
+      const extraColumns = destinations.size ? [{key:"next", label:"Advanced to",
+        value:e => next(e)?.h.name || next(e)?.h.id, href:e => link(next(e))}] : [];
+      return '<section class="cup-run"><h4 tabindex="-1"' + (target ? ' data-run' : "") +
+        '><a href="' + link(run) + '">' + esc(h.name || h.id) + '</a></h4>' + note(h.note) +
+        viewer.renderTable({...h,kind:"heat",class:s.class}, {...options, extraColumns,
+          ariaLabel:[s.name,h.name || h.id].join(" · "), labels:{racer:"Pilot",best:"Best lap (s)",time:"Time (s)"}}) +
+        decisions(scope => scope.session === s.id && scope.heat === h.id) + '</section>';
+    }).join("");
+    return '<h3>' + esc([s.name || s.id,scope(s)].filter(Boolean).join(" · ")) + '</h3>' + note(s.note) +
+      (s.standings?.length ? plain({kind:"finish",entries:s.standings},s.name) : "") + heats;
+  }
+  if (selected !== "results") {
+    const orders = selected === "qualifying" ? boards.filter(b => b.kind === "qualifying").map(b =>
+      '<h3>' + esc(["Qualifying order",scope(b)].filter(Boolean).join(" · ")) + '</h3>' + plain(b,"Qualifying order")).join("") : "";
+    return wrap(nav + orders + rounds.filter(s => tab(s) === selected).map(round).join(""));
+  }
+
+  const combined = new Set();
+  function results(b) {
+    // Join only compatible published orders. Never infer TQ from lap times.
+    const compatible = item => item.division === b.division && (!b.course || !item.course || b.course === item.course);
+    const related = kind => unique(boards.filter(a => a.kind === kind && a.published && compatible(a)));
+    const qualifying = related("qualifying"), speed = related("speed");
+    if (speed && (speed.measure === "best_3_consecutive" || !speed.entries.some(e => e.mark != null))) combined.add(speed);
+    const find = (board,e) => unique((board?.entries || []).filter(r => r.participant === e.participant));
+    const timed = e => find(speed,e);
+    const entries = b.entries.slice();
+    for (const order of [qualifying,speed]) {
+      for (const e of order?.entries || []) {
+        if (!entries.some(row => row.participant === e.participant)) entries.push({participant:e.participant});
+      }
+    }
+    function highest(e) {
+      const starts = runs.filter(({s,h}) => compatible(s) && tab(s) === "heats" &&
+        h.entries?.some(row => row.participant === e.participant && row.status !== "dns"));
+      // A unique terminal appearance is only meaningful along an observed path.
+      return unique(starts.filter(r => !progressions.some(p => p.participant === e.participant &&
+        p.from && p.to && matches(r,p.from) && starts.some(to => matches(to,p.to)))));
+    }
+    const reached = new Map(entries.map(row => [row,highest(row)]));
+    const rating = unique((doc.ratings || []).filter(r => r.when === "after" && r.system &&
+      r.division === b.division && same(r,active)));
+    const extraColumns = [];
+    if (entries.some(e => reached.get(e))) extraColumns.push({key:"highest",label:"Highest heat",
+      value:e => reached.get(e)?.h.name || reached.get(e)?.h.id, href:e => link(reached.get(e))});
+    if (speed?.entries.some(e => Number.isFinite(e.mark)) && speed.measure === "best_3_consecutive")
+      extraColumns.push({key:"mark3",label:"Best 3 (s)",numeric:true,value:e => Number.isFinite(timed(e)?.mark) ? timed(e).mark.toFixed(3) : null});
+    if (speed?.entries.some(e => e.points != null))
+      extraColumns.push({key:"speedPoints",label:"Speed pts",numeric:true,value:e => timed(e)?.points});
+    const table = viewer.renderTable({...b, entries}, {...options, rating, extraColumns,
+      ariaLabel:[active.name,scope(b),"results"].filter(Boolean).join(" "),
+      columns:["position","racer","division","qualifying","change","highest","count","time","mark",
+        "points","speed","mark3","speedPoints","ratingChange"],
+      labels:{position:"Finish",racer:"Pilot",qualifying:"Qual.",change:"Gain",points:"Finish pts",
+        speed:"Speed",ratingChange:rating?.system + " Δ"},
+      comparison:e => {
+        const q = find(qualifying,e)?.position;
+        return {qualifying:q,tq:q === 1,change:q && e.position ? q - e.position : null,speed:timed(e)?.position};
+      }});
+    return '<section class="cup-results">' + (scope(b) ? '<h3>' + esc(scope(b)) + '</h3>' : "") +
+      table + note(b.note) + decisions(scope => b.id && scope.classification === b.id) + note(speed?.method) + '</section>';
+  }
+  const finishes = boards.filter(finish);
+  const tables = finishes.map(results).join("");
+  const separate = boards.filter(b => b.kind === "speed" && !combined.has(b));
+  return wrap(nav + tables + separate.map(b =>
+    '<h3>' + esc(["Speed",scope(b)].filter(Boolean).join(" · ")) + '</h3>' + plain(b,"Speed")).join(""));
+}
+function showRace(root, doc, viewer, hash, navigate) {
+  root.innerHTML = racePage(doc, viewer, hash);
+  for (const table of root.querySelectorAll(".cup-results table")) {
+    const rows = Array.from(table.tBodies[0].rows);
+    const headers = Array.from(table.tHead.rows[0].cells);
+    const dom = table.ownerDocument;
+    const select = dom.createElement("select");
+    select.setAttribute("aria-label","Sort " + table.getAttribute("aria-label"));
+    select.className = "cup-sort";
+    table.parentNode.before(select);
+    headers.forEach((th,i) => {
+      const label = th.textContent;
+      const key = th.dataset.orrColumn;
+      const option = dom.createElement("option");
+      option.textContent = "Sort by " + label;
+      select.append(option);
+      for (const row of rows) row.cells[i].dataset.label = label;
+      const button = dom.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      const mobile = dom.createElement("span");
+      mobile.className = "cup-label";
+      mobile.textContent = label;
+      th.replaceChildren(button,mobile);
+      if (key === "position") th.setAttribute("aria-sort","ascending");
+      button.onclick = () => {
+        const descending = ["points","speedPoints","change","ratingChange"].includes(key);
+        const direction = key === "position" ? 1 : th.hasAttribute("aria-sort") ?
+          (th.getAttribute("aria-sort") === "ascending" ? -1 : 1) : descending ? -1 : 1;
+        for (const h of headers) h.removeAttribute("aria-sort");
+        th.setAttribute("aria-sort", direction === 1 ? "ascending" : "descending");
+        select.selectedIndex = i;
+        const value = row => row.cells[i].textContent.trim().replace("−","-");
+        const sorted = key === "position" ? rows : rows.slice().sort((a,b) => {
+          const x = value(a), y = value(b);
+          if (x === "—" || y === "—") return Number(x === "—") - Number(y === "—");
+          return direction * (Number(x) - Number(y) || x.localeCompare(y,"en",{numeric:true}));
+        });
+        table.tBodies[0].append(...sorted);
+      };
+    });
+    select.onchange = () => headers[select.selectedIndex].firstChild.click();
+  }
+  for (const table of root.querySelectorAll(".cup-run table")) {
+    for (const row of table.tBodies[0].rows) {
+      for (const td of row.cells) td.dataset.label = table.tHead.rows[0].cells[td.cellIndex].textContent;
+    }
+  }
+  const run = root.querySelector("[data-run]");
+  if (navigate || run) {
+    const focus = run || root.querySelector(".cup-head h2");
+    focus.focus({preventScroll:true});
+    (run || root).scrollIntoView({block:"start"});
+  }
+}</script>
 <script id="orr-js">/* Generated by tools/build-components.js from orr-profile.js, orr-view.js, orr-elements.js. */
 /* Reusable profile components. The browser viewer and server-side hosts use
  * the same context selection, dimensions and recorded section data. */
@@ -3547,6 +3821,1333 @@
   } else root.ORRElements = {renderComponent,registerElements,componentTags};
   registerElements();
 })(typeof globalThis !== "undefined" ? globalThis : this);
+</script>
+<script type="application/json" id="pacific-cup.orr.json">{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "pacific-cup",
+    "name": "Pacific FPV Cup",
+    "date": "2026-08-22",
+    "sport": "fpv-drone",
+    "organizer": "Pacific Coast Flight Club (fictional)",
+    "venue": "Crescent Harbor Circuit",
+    "country": "US",
+    "timing": {
+      "system": "Fictional Loop Timing",
+      "version": "1.0"
+    }
+  },
+  "participants": [
+    {
+      "id": "o1",
+      "callsign": "Aster",
+      "name": "Mina Torres"
+    },
+    {
+      "id": "o2",
+      "callsign": "Latch",
+      "name": "Eli Navarro"
+    },
+    {
+      "id": "o3",
+      "callsign": "Kestrel",
+      "name": "Jun Park"
+    },
+    {
+      "id": "o4",
+      "callsign": "Mako",
+      "name": "Rae Sullivan"
+    },
+    {
+      "id": "o5",
+      "callsign": "Bluejay",
+      "name": "Theo Kim"
+    },
+    {
+      "id": "o6",
+      "callsign": "Orbit",
+      "name": "Nia Patel"
+    },
+    {
+      "id": "o7",
+      "callsign": "Static",
+      "name": "Owen Brooks"
+    },
+    {
+      "id": "o8",
+      "callsign": "Cinder",
+      "name": "Luz Reyes"
+    },
+    {
+      "id": "o9",
+      "callsign": "Pip",
+      "name": "Sam Okafor"
+    },
+    {
+      "id": "s1",
+      "callsign": "Morrow",
+      "name": "Iris Chen",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "callsign": "Tidepool",
+      "name": "Noah Ellis",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "callsign": "Sundog",
+      "name": "Avery Cole",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "callsign": "Lantern",
+      "name": "Milo Reyes",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "callsign": "Pebble",
+      "name": "Zara Ahmed",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "callsign": "Saffron",
+      "name": "Leo Walsh",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "callsign": "Cloudline",
+      "name": "Eden Fox",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "callsign": "Rook",
+      "name": "Kai Bennett",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "callsign": "Driftwood",
+      "name": "Maya Singh",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    }
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    },
+    {
+      "id": "spec",
+      "name": "Spec",
+      "divisions": [
+        "Pro",
+        "Sport"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "harbor-loop",
+      "name": "Harbor Loop",
+      "length_m": 286,
+      "environment": "outdoor",
+      "surface": "asphalt"
+    }
+  ],
+  "rules": {
+    "classification": "Open final order, then semifinal place with qualifying as the tiebreaker. Spec follows the combined final.",
+    "speed": "Best three consecutive laps from one timed run; lower elapsed time ranks higher."
+  },
+  "sessions": [
+    {
+      "id": "open-practice",
+      "name": "Open Practice",
+      "kind": "practice",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        }
+      },
+      "heats": [
+        {
+          "id": "open-practice-h1",
+          "name": "Run 1",
+          "entries": [
+            {
+              "participant": "o1",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.1,
+                15.219999999999999,
+                15.02
+              ],
+              "total_time": 45.34,
+              "marks": {
+                "best_lap": 15.02,
+                "best_3_consecutive": 45.34
+              }
+            },
+            {
+              "participant": "o2",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.32,
+                15.419999999999998,
+                15.23
+              ],
+              "total_time": 45.97,
+              "marks": {
+                "best_lap": 15.23,
+                "best_3_consecutive": 45.97
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.54,
+                15.62,
+                15.44
+              ],
+              "total_time": 46.6,
+              "marks": {
+                "best_lap": 15.44,
+                "best_3_consecutive": 46.6
+              }
+            },
+            {
+              "participant": "o4",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.76,
+                15.819999999999999,
+                15.65
+              ],
+              "total_time": 47.23,
+              "marks": {
+                "best_lap": 15.65,
+                "best_3_consecutive": 47.23
+              }
+            },
+            {
+              "participant": "o5",
+              "position": 5,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.98,
+                16.02,
+                15.86
+              ],
+              "total_time": 47.86,
+              "marks": {
+                "best_lap": 15.86,
+                "best_3_consecutive": 47.86
+              }
+            },
+            {
+              "participant": "o6",
+              "position": 6,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.2,
+                16.22,
+                16.07
+              ],
+              "total_time": 48.49,
+              "marks": {
+                "best_lap": 16.07,
+                "best_3_consecutive": 48.49
+              }
+            },
+            {
+              "participant": "o7",
+              "position": 7,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.419999999999998,
+                16.419999999999998,
+                16.28
+              ],
+              "total_time": 49.12,
+              "marks": {
+                "best_lap": 16.28,
+                "best_3_consecutive": 49.12
+              }
+            },
+            {
+              "participant": "o8",
+              "position": 8,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.64,
+                16.619999999999997,
+                16.49
+              ],
+              "total_time": 49.75,
+              "marks": {
+                "best_lap": 16.49,
+                "best_3_consecutive": 49.75
+              }
+            },
+            {
+              "participant": "o9",
+              "position": 9,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.86,
+                16.82,
+                16.7
+              ],
+              "total_time": 50.38,
+              "marks": {
+                "best_lap": 16.7,
+                "best_3_consecutive": 50.38
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-qualifying",
+      "name": "Open Qualifying",
+      "kind": "qualifying",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        }
+      },
+      "heats": [
+        {
+          "id": "open-qualifying-h1",
+          "name": "Run 1",
+          "entries": [
+            {
+              "participant": "o1",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.8,
+                14.92,
+                14.72
+              ],
+              "total_time": 44.44,
+              "marks": {
+                "best_lap": 14.72,
+                "best_3_consecutive": 44.44
+              }
+            },
+            {
+              "participant": "o6",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.020000000000001,
+                15.12,
+                14.930000000000001
+              ],
+              "total_time": 45.07,
+              "marks": {
+                "best_lap": 14.93,
+                "best_3_consecutive": 45.07
+              }
+            },
+            {
+              "participant": "o4",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.24,
+                15.32,
+                15.14
+              ],
+              "total_time": 45.7,
+              "marks": {
+                "best_lap": 15.14,
+                "best_3_consecutive": 45.7
+              }
+            },
+            {
+              "participant": "o2",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.46,
+                15.52,
+                15.350000000000001
+              ],
+              "total_time": 46.33,
+              "marks": {
+                "best_lap": 15.35,
+                "best_3_consecutive": 46.33
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 5,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.680000000000001,
+                15.72,
+                15.56
+              ],
+              "total_time": 46.96,
+              "marks": {
+                "best_lap": 15.56,
+                "best_3_consecutive": 46.96
+              }
+            },
+            {
+              "participant": "o8",
+              "position": 6,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.9,
+                15.92,
+                15.770000000000001
+              ],
+              "total_time": 47.59,
+              "marks": {
+                "best_lap": 15.77,
+                "best_3_consecutive": 47.59
+              }
+            },
+            {
+              "participant": "o7",
+              "position": 7,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.12,
+                16.12,
+                15.98
+              ],
+              "total_time": 48.22,
+              "marks": {
+                "best_lap": 15.98,
+                "best_3_consecutive": 48.22
+              }
+            },
+            {
+              "participant": "o5",
+              "position": 8,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.34,
+                16.32,
+                16.19
+              ],
+              "total_time": 48.85,
+              "marks": {
+                "best_lap": 16.19,
+                "best_3_consecutive": 48.85
+              }
+            },
+            {
+              "participant": "o9",
+              "position": 9,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.560000000000002,
+                16.52,
+                16.400000000000002
+              ],
+              "total_time": 49.48,
+              "marks": {
+                "best_lap": 16.4,
+                "best_3_consecutive": 49.48
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-semis",
+      "name": "Open Semifinals",
+      "kind": "bracket-round",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "heats",
+        "measure": "total_time",
+        "laps": 3,
+        "time_limit_s": 120
+      },
+      "heats": [
+        {
+          "id": "semi-a",
+          "name": "Semifinal A",
+          "entries": [
+            {
+              "participant": "o4",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.72,
+                13.74,
+                13.76
+              ],
+              "total_time": 41.22,
+              "marks": {
+                "best_lap": 13.72,
+                "best_3_consecutive": 41.22
+              }
+            },
+            {
+              "participant": "o1",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.85,
+                14.15,
+                14.12
+              ],
+              "total_time": 42.12,
+              "marks": {
+                "best_lap": 13.85,
+                "best_3_consecutive": 42.12
+              }
+            },
+            {
+              "participant": "o5",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.6,
+                14.7,
+                14.4
+              ],
+              "total_time": 43.7,
+              "marks": {
+                "best_lap": 14.4,
+                "best_3_consecutive": 43.7
+              }
+            },
+            {
+              "participant": "o8",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.8,
+                14.7,
+                14.9
+              ],
+              "total_time": 44.4,
+              "marks": {
+                "best_lap": 14.7,
+                "best_3_consecutive": 44.4
+              }
+            }
+          ]
+        },
+        {
+          "id": "semi-b",
+          "name": "Semifinal B",
+          "entries": [
+            {
+              "participant": "o2",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.77,
+                13.79,
+                13.81
+              ],
+              "total_time": 41.37,
+              "marks": {
+                "best_lap": 13.77,
+                "best_3_consecutive": 41.37
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.8,
+                13.84,
+                13.83
+              ],
+              "total_time": 41.47,
+              "marks": {
+                "best_lap": 13.8,
+                "best_3_consecutive": 41.47
+              }
+            },
+            {
+              "participant": "o6",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.48,
+                14.44,
+                14.43
+              ],
+              "total_time": 43.35,
+              "marks": {
+                "best_lap": 14.43,
+                "best_3_consecutive": 43.35
+              }
+            },
+            {
+              "participant": "o7",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.8,
+                15,
+                14.95
+              ],
+              "total_time": 44.75,
+              "marks": {
+                "best_lap": 14.8,
+                "best_3_consecutive": 44.75
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-final",
+      "name": "Open Final",
+      "kind": "final",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "heats",
+        "measure": "total_time",
+        "laps": 3,
+        "time_limit_s": 120
+      },
+      "heats": [
+        {
+          "id": "open-final-heat",
+          "name": "A Final",
+          "side": "final",
+          "entries": [
+            {
+              "participant": "o2",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.91,
+                13.88,
+                13.96
+              ],
+              "total_time": 41.75,
+              "marks": {
+                "best_lap": 13.88,
+                "best_3_consecutive": 41.75
+              }
+            },
+            {
+              "participant": "o1",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.94,
+                14.02,
+                13.91
+              ],
+              "total_time": 41.87,
+              "marks": {
+                "best_lap": 13.91,
+                "best_3_consecutive": 41.87
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.02,
+                14.04,
+                14.01
+              ],
+              "total_time": 42.07,
+              "marks": {
+                "best_lap": 14.01,
+                "best_3_consecutive": 42.07
+              }
+            },
+            {
+              "participant": "o4",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.08,
+                14.06,
+                14.11
+              ],
+              "total_time": 42.25,
+              "marks": {
+                "best_lap": 14.06,
+                "best_3_consecutive": 42.25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spec-final",
+      "name": "Spec Final",
+      "kind": "final",
+      "class": "spec",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        }
+      },
+      "heats": [
+        {
+          "id": "spec-final-h1",
+          "name": "Combined final",
+          "entries": [
+            {
+              "participant": "s1",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15,
+                15.12,
+                14.92
+              ],
+              "total_time": 45.04,
+              "marks": {
+                "best_lap": 14.92,
+                "best_3_consecutive": 45.04
+              }
+            },
+            {
+              "participant": "s2",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.22,
+                15.319999999999999,
+                15.13
+              ],
+              "total_time": 45.67,
+              "marks": {
+                "best_lap": 15.13,
+                "best_3_consecutive": 45.67
+              }
+            },
+            {
+              "participant": "s3",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.44,
+                15.52,
+                15.34
+              ],
+              "total_time": 46.3,
+              "marks": {
+                "best_lap": 15.34,
+                "best_3_consecutive": 46.3
+              }
+            },
+            {
+              "participant": "s4",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.66,
+                15.719999999999999,
+                15.55
+              ],
+              "total_time": 46.93,
+              "marks": {
+                "best_lap": 15.55,
+                "best_3_consecutive": 46.93
+              }
+            },
+            {
+              "participant": "s5",
+              "position": 5,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.88,
+                15.92,
+                15.76
+              ],
+              "total_time": 47.56,
+              "marks": {
+                "best_lap": 15.76,
+                "best_3_consecutive": 47.56
+              }
+            },
+            {
+              "participant": "s6",
+              "position": 6,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.1,
+                16.119999999999997,
+                15.97
+              ],
+              "total_time": 48.19,
+              "marks": {
+                "best_lap": 15.97,
+                "best_3_consecutive": 48.19
+              }
+            },
+            {
+              "participant": "s7",
+              "position": 7,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.32,
+                16.32,
+                16.18
+              ],
+              "total_time": 48.82,
+              "marks": {
+                "best_lap": 16.18,
+                "best_3_consecutive": 48.82
+              }
+            },
+            {
+              "participant": "s8",
+              "position": 8,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.54,
+                16.52,
+                16.39
+              ],
+              "total_time": 49.45,
+              "marks": {
+                "best_lap": 16.39,
+                "best_3_consecutive": 49.45
+              }
+            },
+            {
+              "participant": "s9",
+              "position": 9,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.76,
+                16.72,
+                16.6
+              ],
+              "total_time": 50.08,
+              "marks": {
+                "best_lap": 16.6,
+                "best_3_consecutive": 50.08
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "participant": "o1",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-a",
+        "position": 2
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "o4",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-a",
+        "position": 1
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "o2",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-b",
+        "position": 1
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "o3",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-b",
+        "position": 2
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "open-qualifying-order",
+      "class": "open",
+      "kind": "qualifying",
+      "published": true,
+      "entries": [
+        {
+          "participant": "o1",
+          "position": 1
+        },
+        {
+          "participant": "o6",
+          "position": 2
+        },
+        {
+          "participant": "o4",
+          "position": 3
+        },
+        {
+          "participant": "o2",
+          "position": 4
+        },
+        {
+          "participant": "o3",
+          "position": 5
+        },
+        {
+          "participant": "o8",
+          "position": 6
+        },
+        {
+          "participant": "o7",
+          "position": 7
+        },
+        {
+          "participant": "o5",
+          "position": 8
+        },
+        {
+          "participant": "o9",
+          "position": 9
+        }
+      ],
+      "note": "The top eight advanced to the semifinals. Pip placed ninth in qualifying."
+    },
+    {
+      "id": "spec-qualifying-order",
+      "class": "spec",
+      "kind": "qualifying",
+      "published": true,
+      "entries": [
+        {
+          "participant": "s1",
+          "position": 1
+        },
+        {
+          "participant": "s2",
+          "position": 2
+        },
+        {
+          "participant": "s3",
+          "position": 3
+        },
+        {
+          "participant": "s4",
+          "position": 4
+        },
+        {
+          "participant": "s5",
+          "position": 5
+        },
+        {
+          "participant": "s6",
+          "position": 6
+        },
+        {
+          "participant": "s7",
+          "position": 7
+        },
+        {
+          "participant": "s8",
+          "position": 8
+        },
+        {
+          "participant": "s9",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "id": "open-finish",
+      "class": "open",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "o2",
+          "position": 1,
+          "points": 10
+        },
+        {
+          "participant": "o1",
+          "position": 2,
+          "points": 9
+        },
+        {
+          "participant": "o3",
+          "position": 3,
+          "points": 8
+        },
+        {
+          "participant": "o4",
+          "position": 4,
+          "points": 7
+        },
+        {
+          "participant": "o6",
+          "position": 5,
+          "points": 6
+        },
+        {
+          "participant": "o5",
+          "position": 6,
+          "points": 5
+        },
+        {
+          "participant": "o8",
+          "position": 7,
+          "points": 4
+        },
+        {
+          "participant": "o7",
+          "position": 8,
+          "points": 3
+        }
+      ],
+      "note": "Latch climbed from fourth in qualifying to win by 0.120 seconds. Mako set the fastest three laps in Semifinal A."
+    },
+    {
+      "id": "spec-finish",
+      "class": "spec",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "s1",
+          "position": 1,
+          "points": 10
+        },
+        {
+          "participant": "s2",
+          "position": 2,
+          "points": 9
+        },
+        {
+          "participant": "s3",
+          "position": 3,
+          "points": 8
+        },
+        {
+          "participant": "s4",
+          "position": 4,
+          "points": 7
+        },
+        {
+          "participant": "s5",
+          "position": 5,
+          "points": 6
+        },
+        {
+          "participant": "s6",
+          "position": 6,
+          "points": 5
+        },
+        {
+          "participant": "s7",
+          "position": 7,
+          "points": 4
+        },
+        {
+          "participant": "s8",
+          "position": 8,
+          "points": 3
+        },
+        {
+          "participant": "s9",
+          "position": 9,
+          "points": 2
+        }
+      ],
+      "note": "Pro and Sport pilots raced in one final. The published finish covers both divisions."
+    },
+    {
+      "id": "open-speed",
+      "class": "open",
+      "kind": "speed",
+      "published": true,
+      "measure": "best_3_consecutive",
+      "course": "harbor-loop",
+      "method": "Speed points use each pilot’s fastest three consecutive laps in a single run.",
+      "entries": [
+        {
+          "participant": "o4",
+          "position": 1,
+          "mark": 41.22,
+          "points": 10
+        },
+        {
+          "participant": "o2",
+          "position": 2,
+          "mark": 41.37,
+          "points": 9
+        },
+        {
+          "participant": "o3",
+          "position": 3,
+          "mark": 41.47,
+          "points": 8
+        },
+        {
+          "participant": "o1",
+          "position": 4,
+          "mark": 41.87,
+          "points": 7
+        },
+        {
+          "participant": "o6",
+          "position": 5,
+          "mark": 43.35,
+          "points": 6
+        },
+        {
+          "participant": "o5",
+          "position": 6,
+          "mark": 43.7,
+          "points": 5
+        },
+        {
+          "participant": "o8",
+          "position": 7,
+          "mark": 44.4,
+          "points": 4
+        },
+        {
+          "participant": "o7",
+          "position": 8,
+          "mark": 44.75,
+          "points": 3
+        },
+        {
+          "participant": "o9",
+          "position": 9,
+          "mark": 49.48,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "spec-speed",
+      "class": "spec",
+      "kind": "speed",
+      "published": true,
+      "measure": "best_3_consecutive",
+      "course": "harbor-loop",
+      "method": "Fastest three consecutive laps in one run; elapsed seconds.",
+      "entries": [
+        {
+          "participant": "s1",
+          "position": 1,
+          "mark": 45.04,
+          "points": 10
+        },
+        {
+          "participant": "s2",
+          "position": 2,
+          "mark": 45.67,
+          "points": 9
+        },
+        {
+          "participant": "s3",
+          "position": 3,
+          "mark": 46.3,
+          "points": 8
+        },
+        {
+          "participant": "s4",
+          "position": 4,
+          "mark": 46.93,
+          "points": 7
+        },
+        {
+          "participant": "s5",
+          "position": 5,
+          "mark": 47.56,
+          "points": 6
+        },
+        {
+          "participant": "s6",
+          "position": 6,
+          "mark": 48.19,
+          "points": 5
+        },
+        {
+          "participant": "s7",
+          "position": 7,
+          "mark": 48.82,
+          "points": 4
+        },
+        {
+          "participant": "s8",
+          "position": 8,
+          "mark": 49.45,
+          "points": 3
+        },
+        {
+          "participant": "s9",
+          "position": 9,
+          "mark": 50.08,
+          "points": 2
+        }
+      ]
+    }
+  ],
+  "rulings": [
+    {
+      "id": "timing-check",
+      "scope": {
+        "session": "open-semis",
+        "heat": "semi-b",
+        "participant": "o3"
+      },
+      "by": "Race director",
+      "decision": "Confirm Kestrel in second place.",
+      "reason": "The backup timer confirmed the final crossing."
+    }
+  ]
+}
 </script>
 <script type="application/json" id="league.leaderboard.orr.json">{
   "orr": "0.7",
@@ -8829,6 +10430,9 @@
   "use strict";
   // Each example names one public record. Preview and download use the same options.
   const examples = [
+    {group: "Featured", id: "pacific-cup", title: "Race weekend", tag: "div", weekend: true,
+      file: "pacific-cup.orr.json",
+      hint: "Choose a class and follow a pilot from the finish back to the heats."},
     {group: "Leaderboards", id: "standings", title: "Season standings", tag: "orr-leaderboard",
       file: "league.leaderboard.orr.json", options: {type: "standings",
         columns: ["position","racer","movement","points","round.opener","round.foundry","round.canal","round.night"]},
@@ -8845,7 +10449,7 @@
     {id: "summary", title: "Racer summary", tag: "orr-racer-summary",
       file: "league.leaderboard.orr.json", options: {participantId: "aadi", system: "Riverside pace ratings"},
       hint: "See one racer’s rating, pace and consistency in a compact view."},
-    {group: "Race day", id: "race", title: "Full race", tag: "orr-race",
+    {group: "Race day", id: "race", title: "FPV team relay", tag: "orr-race",
       file: "fpv-team-relay.orr.json",
       hint: "Follow a team relay from the published results back through the finals and qualifying."},
     {id: "results", title: "Final results", tag: "orr-results",
@@ -8887,6 +10491,7 @@
   const menu = get("menu"), chooser = get("chooser"), preview = get("preview");
   // Monochrome icons share the text color of their navigation item.
   const paths = {
+    "pacific-cup":"M6 3h8v4a4 4 0 0 1-8 0zM6 5H2q0 5 5 5m7-5h4q0 5-5 5m-3 1v5m-4 1h8",
     standings:"M2 18v-7h5v7zm5 0V3h6v15zm6 0V8h5v10z",
     ratings:"M3 5h9m-9 5h13M3 15h7m5-10h2m-4 10h4",
     profile:"M13.5 6A3.5 3.5 0 1 1 6.5 6a3.5 3.5 0 0 1 7 0ZM3 18a7 6 0 0 1 14 0",
@@ -8945,6 +10550,13 @@
     ...(compact.checked ? ['data-orr-density="compact"'] : [])
   ].join(" ");
 
+  function raceScript(record) {
+    return asset("race-js") + '\nconst root = document.getElementById("race");\n' +
+      'const record = ' + record + ';\n' +
+      'const draw = move => showRace(root, record, ORRView, location.hash, move);\n' +
+      'addEventListener("hashchange", () => draw(true));\ndraw(false);';
+  }
+
   function snippets() {
     const {tag, file, custom} = current;
     const header = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -8952,6 +10564,17 @@
     const css = theme === "club" ? style(asset("club-css")) + "\n" : "";
     const attrs = attributes();
     const imports = '<link rel="stylesheet" href="orr.css">\n' + css + '<script src="orr-components.js"><\/script>\n';
+    if (current.weekend) {
+      const js = raceScript('await fetch("./' + file + '").then(r => r.json())');
+      const html = header + imports + style(asset("race-css")) + '\n<div id="race" ' + attrs + '></div>\n' +
+        '<script type="module">\n' + js + '\n<\/script>';
+      return {
+        html:[html, "Serve this with the JSON, orr.css and orr-components.js. Download HTML for the offline version."],
+        javascript:[js, 'Use a module script after orr-components.js and a container with id="race".'],
+        css:[asset("race-css") + "\n" + asset("club-css"), "Load after orr.css. The optional river-club class selects the club colors."],
+        json:[asset(file).trimEnd(), "One public file supplies the event, both classes and every round."]
+      };
+    }
     const props = Object.entries(current.options || {}).map(([key, value]) =>
       '  ' + toAttr(key) + '="' + (Array.isArray(value) ? value.join(" ") : value) + '"\n').join("");
     const html = header + imports + "\n<" + tag + '\n  ' + attrs + '\n' + props +
@@ -8989,7 +10612,7 @@
   function offlinePage() {
     const {title, file, tag} = current;
     const json = '<script type="application/json" id="record">' + asset(file) + '<\/script>';
-    const setup = customOptions() + 'const view = document.querySelector("' + tag + '");\n' +
+    const setup = current.weekend ? raceScript('JSON.parse(document.getElementById("record").textContent)') : customOptions() + 'const view = document.querySelector("' + tag + '");\n' +
       "view.options = " + options() + ";\n" +
       'view.record = JSON.parse(document.getElementById("record").textContent);';
     return [
@@ -8999,7 +10622,8 @@
       style(asset("orr-css")), theme === "club" ? style(asset("club-css")) : "",
       style("body { max-width: 66rem; margin: 2rem auto; padding-inline: 1rem; background: " +
         (theme === "dark" ? "#121923" : theme === "club" ? "#fcfffd" : "#fff") + "; }"),
-      "<body>", '<' + tag + ' ' + attributes() + '></' + tag + '>',
+      current.weekend ? style(asset("race-css")) : "",
+      "<body>", '<' + tag + (current.weekend ? ' id="race" ' : ' ') + attributes() + '></' + tag + '>',
       json, script(asset("orr-js")), script(setup), "</body>", "</html>"
     ].join("\n");
   }
@@ -9029,8 +10653,18 @@
     showCode();
   }
 
-  function load() {
-    current = examples.find(e => "#" + e.id === location.hash) || examples[0];
+  function load(event) {
+    const key = location.hash.slice(1).split("/")[0];
+    if (current?.weekend && key === current.id) {
+      showRace(widget, widget.record, ORRView, location.hash, true);
+      return;
+    }
+    current = examples.find(e => e.id === key) || examples[0];
+    for (const button of get("languages").querySelectorAll("button")) {
+      button.hidden = !!current.weekend && ["react","node"].includes(button.value);
+      if (button.hidden && button.value === language) language = "html";
+      if (button.value === "css") button.textContent = current.weekend ? "CSS" : "Club CSS";
+    }
     for (const [id, link] of links) {
       if (id === current.id) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -9039,7 +10673,7 @@
     document.title = current.title + " · ORR viewer gallery";
     get("title").textContent = current.title;
     get("hint").textContent = current.hint;
-    get("tag").textContent = "<" + current.tag + ">";
+    get("tag").textContent = current.weekend ? "ORRView.renderTable" : "<" + current.tag + ">";
     get("data").textContent = current.file;
     provide("data", current.file, "application/json", asset(current.file));
     widget = document.createElement(current.tag);
@@ -9047,7 +10681,8 @@
     widget.record = JSON.parse(asset(current.file));
     preview.replaceChildren(widget);
     restyle();
-    window.scrollTo(0, 0);
+    if (current.weekend) showRace(widget, widget.record, ORRView, location.hash, !!event);
+    else window.scrollTo(0, 0);
   }
 
   get("languages").onclick = event => {

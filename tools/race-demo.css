@@ -1,0 +1,75 @@
+/* Presentation for the two hosts of the race example. */
+.cup {margin-block: 1rem; text-align:left}
+.cup .cup-head {
+  padding:clamp(1.1rem,3.1cqi,2.2rem);
+  background:linear-gradient(112deg, #11223a 48%, transparent 95%),
+    repeating-linear-gradient(118deg, #233f5f 0 27px, #2c4c6e 27px 50px);
+  border-radius:var(--_orr-radius); color:#d4e1ee; font-size:.95em;
+}
+.river-club .cup-head {background:linear-gradient(118deg,#103d36,#17665a)}
+.cup .cup-head h2 {font-size:clamp(1.55rem,4.1cqi,2.75rem); color:white; line-height:1.12; margin:.3em 0; letter-spacing:-.043em}
+.cup .cup-head :is(span,a) {font-weight:740; color:#ff9c80; font-size:.81em; letter-spacing:.1em; text-transform:uppercase}
+.cup a {text-decoration:none; color:var(--_orr-ink); font-weight:630}
+.cup a:hover {text-decoration:underline; text-underline-offset:3px}
+.cup :focus-visible {outline:3px solid #348ed7;outline-offset:2px}
+.cup [tabindex="-1"]:focus {outline:none}
+.cup h3 {font-size:1.37rem; letter-spacing:-.035em; margin:1.1em 0 .55em}
+.cup h4 {margin:1.1em 0 .55em;scroll-margin-top:1.25em}
+.cup .cup-classes {display:grid; grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.cup .cup-classes h3 a {display:flex; align-items:center; justify-content:space-between; gap:.5em; font-weight:750}
+.cup .cup-classes h3 span {color:var(--_orr-brand); font-size:.9rem; letter-spacing:0}
+.cup nav {display:flex;gap:clamp(.75rem,3cqi,2rem);flex-wrap:wrap;border-bottom:1px solid var(--_orr-border);margin-bottom:1.3em}
+.cup nav a {padding:1em 0 .8em; color:var(--_orr-soft); font-size:clamp(.79rem,2.5cqi,1rem)}
+.cup nav [aria-current] {border-bottom:3px solid var(--_orr-brand);color:var(--_orr-ink)}
+.cup .orr-t {width:100%;font-size:.97em}
+.cup .orr-t th {white-space:normal; vertical-align:middle}
+.cup .orr-t button {background:transparent; border:none;font:inherit;color:inherit;padding:.25em 0;text-align:inherit}
+.cup .orr-t button:hover {text-decoration:underline}
+.cup [aria-sort] button {color:var(--_orr-brand)}
+.cup [aria-sort=ascending] button::after {content:" ↑"}
+.cup [aria-sort=descending] button::after {content:" ↓"}
+.cup .orr-position {font-weight:810; font-size:1.12em; text-align:center}
+.cup th[data-orr-column=position] {text-align:center}
+.cup td[data-orr-column=racer] {font-weight:710}
+.cup td[data-orr-column=racer] .orr-sub {font-size:.92em}
+.cup .orr-t [data-orr-column=speed] {border-inline-start:1px solid var(--_orr-border)}
+.cup td[data-orr-column=highest] a, .cup td[data-orr-column=next] a {text-decoration:underline;text-decoration-color:var(--_orr-border);text-underline-offset:.24em}
+.cup [data-position="1"] {background:color-mix(in srgb,#f5be35 10%,var(--_orr-bg))}
+.cup .orr-position {border-inline-start:3px solid transparent}
+.cup [data-position="1"] .orr-position {border-inline-start-color:#dfa72a}
+.cup [data-position="2"] .orr-position {border-inline-start-color:#a4b4c3}
+.cup [data-position="3"] .orr-position {border-inline-start-color:#be794e}
+.cup .cup-note {font-size:.91em;color:var(--_orr-soft);margin:.7em 0}
+.cup .cup-sort,.cup .cup-label {display:none}
+@container orr-view (max-width: 45rem) {
+  .cup .cup-classes {grid-template-columns:1fr; gap:0}
+  .cup .orr-t td[data-orr-column=racer] .orr-sub {display:block; margin:0}
+}
+@container orr-view (max-width: 51rem) {
+  .cup .cup-label {display:inline}
+  .cup .cup-results th button {display:none}
+  .cup .cup-sort {display:block;font:inherit;color:inherit;background:var(--_orr-bg);border:1px solid var(--_orr-border);border-radius:5px;padding:.4em;margin-bottom:.75em}
+  .cup :is(.cup-results,.cup-run) .orr-t thead {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  .cup :is(.cup-results,.cup-run) .orr-t tbody {display:block}
+  .cup :is(.cup-results,.cup-run) .orr-t tr {display:grid;grid-template-columns:repeat(4, minmax(0,1fr));border-bottom:1px solid var(--_orr-border); padding:.55em; gap:.45em}
+  .cup :is(.cup-results,.cup-run) .orr-t td {border:0; white-space:normal; text-align:left; padding:.15em; font-size:.94em}
+  .cup :is(.cup-results,.cup-run) .orr-t td::before {content:attr(data-label);display:block;color:var(--_orr-soft);font-size:.82em;font-weight:500}
+  .cup :is(.cup-results,.cup-run) .orr-t td[data-orr-column=racer] {grid-column:span 3; font-size:1.05em}
+  .cup :is(.cup-results,.cup-run) .orr-t td[data-orr-column=racer]::before {display:none}
+  .cup :is(.cup-results,.cup-run) .orr-t .orr-position {font-size:1.09em;padding-inline-start:.4em}
+  .cup .cup-results .orr-t td[data-orr-column=highest] {grid-column:span 2}
+  .cup .cup-run .orr-t td[data-orr-column=laps] {grid-row:3;grid-column:1/-1}
+  .cup .cup-run .orr-t td[data-orr-column=next] {grid-row:2;grid-column:4}
+  .cup .orr-laps {white-space:normal}
+  .cup :is(.cup-results,.cup-run) .orr-t td {overflow-wrap:anywhere;min-width:0}
+  .cup :is(.cup-results,.cup-run) .orr-t .orr-position::before {font-size:.73em}
+}
+
+.cup .cup-decision {border-inline-start:3px solid var(--_orr-brand); padding:.75em; background:var(--_orr-panel)}
+.cup .orr-t .orr-position {border-bottom-color:var(--_orr-border)}
+.cup .orr-t .orr-tq {font-size:.79em; text-decoration:none; letter-spacing:.02em}
+.cup .cup-results .cup-note + .cup-note {margin-top:-.35em}
+@container orr-view (max-width: 21rem) {
+  .cup :is(.cup-results,.cup-run) .orr-t tr {font-size:.91em; gap:.3em}
+  .cup .cup-classes .orr-t {font-size:.86em}
+}

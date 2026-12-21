@@ -2,7 +2,16 @@
 
 [Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html) · [Customize the design](#customize-the-design) · [Use Web Components](#web-components)
 
-[Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json) to explore the Valley Open or choose another example.
+[Open the Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/) and choose Open or Spec.
+Follow a pilot’s highest heat to its lap times. Select **Finish** after sorting to restore the published order.
+The [gallery example](https://robertgentel.github.io/open-race-record/viewer/components.html#pacific-cup)
+includes the HTML, JavaScript, CSS, public race file and an offline download.
+
+The demo combines `ORRView.renderTable` calls with its own [navigation](../tools/race-demo.js)
+and [styles](../tools/race-demo.css). Its links use the event, class, session and heat IDs.
+Your app can arrange those tables differently. The regular file viewer still opens uploads
+and the [Valley Open](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json)
+with the full record inspector.
 
 If you have your own file, open [the standalone viewer](https://robertgentel.github.io/open-race-record/viewer/viewer.html) and choose a race, season, leaderboard, profile, catalogue, racers, interpretation or rules
 JSON file. You can also drag a [meet ZIP](../spec/meet.md), a [racer registry ZIP](../spec/orr.md#partitioned-racer-registries)
