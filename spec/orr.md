@@ -11,6 +11,7 @@ For an importer, start with the [JavaScript guide](javascript.md).
 | Record an event | [Event](#event), [participants](#participants), [classes](#classes-and-courses), [divisions](#divisions), [registration](#entering-and-registration) |
 | Follow a run | [Sessions](#sessions), [heat entries](#entries), [measures](#measures), [timer readings](#transponders-and-timing-readings) |
 | Explain the result | [Progressions](#progressions), [brackets](#brackets), [classifications](#classifications), [protests](#protests), [rulings](#rulings) |
+| Display a race | [Recommended presentation](presentation.md) |
 | Track a competition | [Organizations](#gear-teams-and-manufacturers), [seasons](#seasons), [leaderboards](leaderboards.md), [ratings](#ratings), [racer identities](#racers-files) |
 | Share one racer or team’s record | [Public profiles](profiles.md) |
 | Preserve evidence | [Printed values](#keeping-the-source-as-published), [interpretations](#interpretation-files), [revision bundles](#optional-revision-bundles) |

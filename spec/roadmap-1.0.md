@@ -38,8 +38,12 @@ and recomputed standings.
 - Exercise declared extensions and public-copy behavior in independent readers.
   Document any ambiguous field or reference before freezing its semantics.
 
-## Principal race demo
+## Race presentation
 
-Follow the [principal demo checklist](principal-demo-checklist.md) to show
-official results, an event summary and links to sessions using the existing
-race format and viewer helpers.
+The [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/)
+uses the existing format and viewer helpers. See the [demo checklist](principal-demo-checklist.md)
+for the cases to keep working.
+
+The [presentation guide](presentation.md) describes recommended reader behavior.
+Track the four [open investigations](../docs/TODO.md) on event grouping,
+matching result orders, advancement and loading results before laps.

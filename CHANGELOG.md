@@ -2,6 +2,14 @@
 
 Open Race Record versions, newest first.
 
+## Unreleased
+
+- [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/) opens the
+  gallery and example viewer. Follow either class from its finish order to
+  individual heats or download the interactive race as a single HTML file.
+  [Presenting a race](spec/presentation.md) explains which orders can share a
+  table and how the demo handles corrections and incomplete timing.
+
 ## 0.9.0
 
 - The [viewer](viewer/README.md#reading-a-race) shows reported field sizes, links

@@ -65,6 +65,22 @@
   }
 </style>
 <style>/* project styles */</style>
+<style>/* race styles */</style>
+<style>
+  .featured .file-title,.featured #hint {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;margin:0}
+  .featured .file-title:focus-within {position:static;clip-path:none;width:auto;height:auto}
+  .featured .tools {padding:0;margin:1.2em 0 0;background:none;border:0}
+  .featured .bar {border:0;padding:.8em 0 0}
+  .featured #examples {flex:none;width:13em;max-width:60%}
+  .featured #out {scroll-margin:1em}
+  @media(max-width:899px){.featured #file {display:none}}
+  @media(min-width:900px){
+    .featured main {display:grid;grid-template-columns:auto 1fr;gap:0 1em;align-items:center}
+    .featured .tools,.featured .bar {margin:1em 0 0;padding:0}
+    .featured #out,.featured #json {grid-column:1/-1}
+    .featured #file {margin-left:auto}
+  }
+</style>
 </head>
 <body class="orr-auto">
 <!-- project navigation -->
@@ -78,6 +94,7 @@
     <select id="examples">
       <option value="" disabled hidden>Choose an example</option>
         <optgroup label="Races">
+          <option value="../examples/pacific-cup.orr.json">Pacific FPV Cup</option>
           <option value="../examples/club-sprint.orr.json">Simple finish board</option>
           <option value="../examples/class-divisions.orr.json">Classes and divisions · Shared and separate finals</option>
           <option value="../examples/f1-grand-prix.orr.json">F1 Grand Prix</option>
@@ -135,6 +152,7 @@
 <script>/* viewer code */</script>
 <script>/* history code */</script>
 <script>/* file controls */</script>
+<script>/* race code */</script>
 <!-- embedded examples -->
 <script>
   const get = id => document.getElementById(id);
@@ -146,7 +164,11 @@
   const offline = location.protocol === "file:";
 
   const screenView = ORRFile.attach(out, code, toggle);
-  let request = 0;
+  const featured = "../examples/pacific-cup.orr.json";
+  let request = 0, race;
+  addEventListener("hashchange", () => {
+    if (race) showRace(out, race, ORRView, location.hash, true);
+  });
 
   function explain(src, doc) {
     const harbor = src === "../examples/harbor.season.orr.json";
@@ -170,6 +192,8 @@
     if (download.hasAttribute("href")) URL.revokeObjectURL(download.href);
     download.removeAttribute("href");
     learn.hidden = download.hidden = true;
+    race = null;
+    document.body.classList.remove("featured");
     screenView.clear();
     info.textContent = "Loading…";
     document.title = "Open Race Record · Viewer";
@@ -192,6 +216,11 @@
       }
       if (current !== request) return;
       const doc = screenView.render(text);
+      if (!file && src === featured) {
+        race = doc;
+        document.body.classList.add("featured");
+        showRace(out, race, ORRView, location.hash);
+      }
       const label = file ? file.name : new URL(src, location.href).pathname.split("/").pop();
       info.textContent = label + " · ORR " + doc.orr;
       if (!file) {
@@ -224,7 +253,7 @@
     e.preventDefault();
     if (e.dataTransfer.files[0]) openRecord(null, e.dataTransfer.files[0]);
   });
-  load(new URLSearchParams(location.search).get("src") || "../examples/fpv-team-relay.orr.json");
+  load(new URLSearchParams(location.search).get("src") || featured);
 </script>
 <!-- local links -->
 </body>

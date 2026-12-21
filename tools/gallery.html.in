@@ -110,6 +110,7 @@
   }
 </style>
 <style>/* project styles */</style>
+<style id="race-css">/* race styles */</style>
 </head>
 <body>
 <div class="wrap">
@@ -179,6 +180,7 @@
   </main>
   <!-- project footer -->
 </div>
+<script id="race-js">/* race code */</script>
 <script id="orr-js">/* component code */</script>
 <!-- public records -->
 <script>
@@ -186,6 +188,9 @@
   "use strict";
   // Each example names one public record. Preview and download use the same options.
   const examples = [
+    {group: "Featured", id: "pacific-cup", title: "Race weekend", tag: "div", weekend: true,
+      file: "pacific-cup.orr.json",
+      hint: "Choose a class and follow a pilot from the finish back to the heats."},
     {group: "Leaderboards", id: "standings", title: "Season standings", tag: "orr-leaderboard",
       file: "league.leaderboard.orr.json", options: {type: "standings",
         columns: ["position","racer","movement","points","round.opener","round.foundry","round.canal","round.night"]},
@@ -202,7 +207,7 @@
     {id: "summary", title: "Racer summary", tag: "orr-racer-summary",
       file: "league.leaderboard.orr.json", options: {participantId: "aadi", system: "Riverside pace ratings"},
       hint: "See one racer’s rating, pace and consistency in a compact view."},
-    {group: "Race day", id: "race", title: "Full race", tag: "orr-race",
+    {group: "Race day", id: "race", title: "FPV team relay", tag: "orr-race",
       file: "fpv-team-relay.orr.json",
       hint: "Follow a team relay from the published results back through the finals and qualifying."},
     {id: "results", title: "Final results", tag: "orr-results",
@@ -244,6 +249,7 @@
   const menu = get("menu"), chooser = get("chooser"), preview = get("preview");
   // Monochrome icons share the text color of their navigation item.
   const paths = {
+    "pacific-cup":"M6 3h8v4a4 4 0 0 1-8 0zM6 5H2q0 5 5 5m7-5h4q0 5-5 5m-3 1v5m-4 1h8",
     standings:"M2 18v-7h5v7zm5 0V3h6v15zm6 0V8h5v10z",
     ratings:"M3 5h9m-9 5h13M3 15h7m5-10h2m-4 10h4",
     profile:"M13.5 6A3.5 3.5 0 1 1 6.5 6a3.5 3.5 0 0 1 7 0ZM3 18a7 6 0 0 1 14 0",
@@ -302,6 +308,13 @@
     ...(compact.checked ? ['data-orr-density="compact"'] : [])
   ].join(" ");
 
+  function raceScript(record) {
+    return asset("race-js") + '\nconst root = document.getElementById("race");\n' +
+      'const record = ' + record + ';\n' +
+      'const draw = move => showRace(root, record, ORRView, location.hash, move);\n' +
+      'addEventListener("hashchange", () => draw(true));\ndraw(false);';
+  }
+
   function snippets() {
     const {tag, file, custom} = current;
     const header = '<!doctype html>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -309,6 +322,17 @@
     const css = theme === "club" ? style(asset("club-css")) + "\n" : "";
     const attrs = attributes();
     const imports = '<link rel="stylesheet" href="orr.css">\n' + css + '<script src="orr-components.js"><\/script>\n';
+    if (current.weekend) {
+      const js = raceScript('await fetch("./' + file + '").then(r => r.json())');
+      const html = header + imports + style(asset("race-css")) + '\n<div id="race" ' + attrs + '></div>\n' +
+        '<script type="module">\n' + js + '\n<\/script>';
+      return {
+        html:[html, "Serve this with the JSON, orr.css and orr-components.js. Download HTML for the offline version."],
+        javascript:[js, 'Use a module script after orr-components.js and a container with id="race".'],
+        css:[asset("race-css") + "\n" + asset("club-css"), "Load after orr.css. The optional river-club class selects the club colors."],
+        json:[asset(file).trimEnd(), "One public file supplies the event, both classes and every round."]
+      };
+    }
     const props = Object.entries(current.options || {}).map(([key, value]) =>
       '  ' + toAttr(key) + '="' + (Array.isArray(value) ? value.join(" ") : value) + '"\n').join("");
     const html = header + imports + "\n<" + tag + '\n  ' + attrs + '\n' + props +
@@ -346,7 +370,7 @@
   function offlinePage() {
     const {title, file, tag} = current;
     const json = '<script type="application/json" id="record">' + asset(file) + '<\/script>';
-    const setup = customOptions() + 'const view = document.querySelector("' + tag + '");\n' +
+    const setup = current.weekend ? raceScript('JSON.parse(document.getElementById("record").textContent)') : customOptions() + 'const view = document.querySelector("' + tag + '");\n' +
       "view.options = " + options() + ";\n" +
       'view.record = JSON.parse(document.getElementById("record").textContent);';
     return [
@@ -356,7 +380,8 @@
       style(asset("orr-css")), theme === "club" ? style(asset("club-css")) : "",
       style("body { max-width: 66rem; margin: 2rem auto; padding-inline: 1rem; background: " +
         (theme === "dark" ? "#121923" : theme === "club" ? "#fcfffd" : "#fff") + "; }"),
-      "<body>", '<' + tag + ' ' + attributes() + '></' + tag + '>',
+      current.weekend ? style(asset("race-css")) : "",
+      "<body>", '<' + tag + (current.weekend ? ' id="race" ' : ' ') + attributes() + '></' + tag + '>',
       json, script(asset("orr-js")), script(setup), "</body>", "</html>"
     ].join("\n");
   }
@@ -386,8 +411,18 @@
     showCode();
   }
 
-  function load() {
-    current = examples.find(e => "#" + e.id === location.hash) || examples[0];
+  function load(event) {
+    const key = location.hash.slice(1).split("/")[0];
+    if (current?.weekend && key === current.id) {
+      showRace(widget, widget.record, ORRView, location.hash, true);
+      return;
+    }
+    current = examples.find(e => e.id === key) || examples[0];
+    for (const button of get("languages").querySelectorAll("button")) {
+      button.hidden = !!current.weekend && ["react","node"].includes(button.value);
+      if (button.hidden && button.value === language) language = "html";
+      if (button.value === "css") button.textContent = current.weekend ? "CSS" : "Club CSS";
+    }
     for (const [id, link] of links) {
       if (id === current.id) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");
@@ -396,7 +431,7 @@
     document.title = current.title + " · ORR viewer gallery";
     get("title").textContent = current.title;
     get("hint").textContent = current.hint;
-    get("tag").textContent = "<" + current.tag + ">";
+    get("tag").textContent = current.weekend ? "ORRView.renderTable" : "<" + current.tag + ">";
     get("data").textContent = current.file;
     provide("data", current.file, "application/json", asset(current.file));
     widget = document.createElement(current.tag);
@@ -404,7 +439,8 @@
     widget.record = JSON.parse(asset(current.file));
     preview.replaceChildren(widget);
     restyle();
-    window.scrollTo(0, 0);
+    if (current.weekend) showRace(widget, widget.record, ORRView, location.hash, !!event);
+    else window.scrollTo(0, 0);
   }
 
   get("languages").onclick = event => {

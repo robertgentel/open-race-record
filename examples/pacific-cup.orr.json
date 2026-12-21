@@ -1,0 +1,1326 @@
+{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "pacific-cup",
+    "name": "Pacific FPV Cup",
+    "date": "2026-08-22",
+    "sport": "fpv-drone",
+    "organizer": "Pacific Coast Flight Club (fictional)",
+    "venue": "Crescent Harbor Circuit",
+    "country": "US",
+    "timing": {
+      "system": "Fictional Loop Timing",
+      "version": "1.0"
+    }
+  },
+  "participants": [
+    {
+      "id": "o1",
+      "callsign": "Aster",
+      "name": "Mina Torres"
+    },
+    {
+      "id": "o2",
+      "callsign": "Latch",
+      "name": "Eli Navarro"
+    },
+    {
+      "id": "o3",
+      "callsign": "Kestrel",
+      "name": "Jun Park"
+    },
+    {
+      "id": "o4",
+      "callsign": "Mako",
+      "name": "Rae Sullivan"
+    },
+    {
+      "id": "o5",
+      "callsign": "Bluejay",
+      "name": "Theo Kim"
+    },
+    {
+      "id": "o6",
+      "callsign": "Orbit",
+      "name": "Nia Patel"
+    },
+    {
+      "id": "o7",
+      "callsign": "Static",
+      "name": "Owen Brooks"
+    },
+    {
+      "id": "o8",
+      "callsign": "Cinder",
+      "name": "Luz Reyes"
+    },
+    {
+      "id": "o9",
+      "callsign": "Pip",
+      "name": "Sam Okafor"
+    },
+    {
+      "id": "s1",
+      "callsign": "Morrow",
+      "name": "Iris Chen",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s2",
+      "callsign": "Tidepool",
+      "name": "Noah Ellis",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s3",
+      "callsign": "Sundog",
+      "name": "Avery Cole",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s4",
+      "callsign": "Lantern",
+      "name": "Milo Reyes",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s5",
+      "callsign": "Pebble",
+      "name": "Zara Ahmed",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s6",
+      "callsign": "Saffron",
+      "name": "Leo Walsh",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s7",
+      "callsign": "Cloudline",
+      "name": "Eden Fox",
+      "class_divisions": {
+        "spec": [
+          "Pro"
+        ]
+      }
+    },
+    {
+      "id": "s8",
+      "callsign": "Rook",
+      "name": "Kai Bennett",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    },
+    {
+      "id": "s9",
+      "callsign": "Driftwood",
+      "name": "Maya Singh",
+      "class_divisions": {
+        "spec": [
+          "Sport"
+        ]
+      }
+    }
+  ],
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    },
+    {
+      "id": "spec",
+      "name": "Spec",
+      "divisions": [
+        "Pro",
+        "Sport"
+      ]
+    }
+  ],
+  "courses": [
+    {
+      "id": "harbor-loop",
+      "name": "Harbor Loop",
+      "length_m": 286,
+      "environment": "outdoor",
+      "surface": "asphalt"
+    }
+  ],
+  "rules": {
+    "classification": "Open final order, then semifinal place with qualifying as the tiebreaker. Spec follows the combined final.",
+    "speed": "Best three consecutive laps from one timed run; lower elapsed time ranks higher."
+  },
+  "sessions": [
+    {
+      "id": "open-practice",
+      "name": "Open Practice",
+      "kind": "practice",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        }
+      },
+      "heats": [
+        {
+          "id": "open-practice-h1",
+          "name": "Run 1",
+          "entries": [
+            {
+              "participant": "o1",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.1,
+                15.219999999999999,
+                15.02
+              ],
+              "total_time": 45.34,
+              "marks": {
+                "best_lap": 15.02,
+                "best_3_consecutive": 45.34
+              }
+            },
+            {
+              "participant": "o2",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.32,
+                15.419999999999998,
+                15.23
+              ],
+              "total_time": 45.97,
+              "marks": {
+                "best_lap": 15.23,
+                "best_3_consecutive": 45.97
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.54,
+                15.62,
+                15.44
+              ],
+              "total_time": 46.6,
+              "marks": {
+                "best_lap": 15.44,
+                "best_3_consecutive": 46.6
+              }
+            },
+            {
+              "participant": "o4",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.76,
+                15.819999999999999,
+                15.65
+              ],
+              "total_time": 47.23,
+              "marks": {
+                "best_lap": 15.65,
+                "best_3_consecutive": 47.23
+              }
+            },
+            {
+              "participant": "o5",
+              "position": 5,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.98,
+                16.02,
+                15.86
+              ],
+              "total_time": 47.86,
+              "marks": {
+                "best_lap": 15.86,
+                "best_3_consecutive": 47.86
+              }
+            },
+            {
+              "participant": "o6",
+              "position": 6,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.2,
+                16.22,
+                16.07
+              ],
+              "total_time": 48.49,
+              "marks": {
+                "best_lap": 16.07,
+                "best_3_consecutive": 48.49
+              }
+            },
+            {
+              "participant": "o7",
+              "position": 7,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.419999999999998,
+                16.419999999999998,
+                16.28
+              ],
+              "total_time": 49.12,
+              "marks": {
+                "best_lap": 16.28,
+                "best_3_consecutive": 49.12
+              }
+            },
+            {
+              "participant": "o8",
+              "position": 8,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.64,
+                16.619999999999997,
+                16.49
+              ],
+              "total_time": 49.75,
+              "marks": {
+                "best_lap": 16.49,
+                "best_3_consecutive": 49.75
+              }
+            },
+            {
+              "participant": "o9",
+              "position": 9,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.86,
+                16.82,
+                16.7
+              ],
+              "total_time": 50.38,
+              "marks": {
+                "best_lap": 16.7,
+                "best_3_consecutive": 50.38
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-qualifying",
+      "name": "Open Qualifying",
+      "kind": "qualifying",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        }
+      },
+      "heats": [
+        {
+          "id": "open-qualifying-h1",
+          "name": "Run 1",
+          "entries": [
+            {
+              "participant": "o1",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.8,
+                14.92,
+                14.72
+              ],
+              "total_time": 44.44,
+              "marks": {
+                "best_lap": 14.72,
+                "best_3_consecutive": 44.44
+              }
+            },
+            {
+              "participant": "o6",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.020000000000001,
+                15.12,
+                14.930000000000001
+              ],
+              "total_time": 45.07,
+              "marks": {
+                "best_lap": 14.93,
+                "best_3_consecutive": 45.07
+              }
+            },
+            {
+              "participant": "o4",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.24,
+                15.32,
+                15.14
+              ],
+              "total_time": 45.7,
+              "marks": {
+                "best_lap": 15.14,
+                "best_3_consecutive": 45.7
+              }
+            },
+            {
+              "participant": "o2",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.46,
+                15.52,
+                15.350000000000001
+              ],
+              "total_time": 46.33,
+              "marks": {
+                "best_lap": 15.35,
+                "best_3_consecutive": 46.33
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 5,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.680000000000001,
+                15.72,
+                15.56
+              ],
+              "total_time": 46.96,
+              "marks": {
+                "best_lap": 15.56,
+                "best_3_consecutive": 46.96
+              }
+            },
+            {
+              "participant": "o8",
+              "position": 6,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.9,
+                15.92,
+                15.770000000000001
+              ],
+              "total_time": 47.59,
+              "marks": {
+                "best_lap": 15.77,
+                "best_3_consecutive": 47.59
+              }
+            },
+            {
+              "participant": "o7",
+              "position": 7,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.12,
+                16.12,
+                15.98
+              ],
+              "total_time": 48.22,
+              "marks": {
+                "best_lap": 15.98,
+                "best_3_consecutive": 48.22
+              }
+            },
+            {
+              "participant": "o5",
+              "position": 8,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.34,
+                16.32,
+                16.19
+              ],
+              "total_time": 48.85,
+              "marks": {
+                "best_lap": 16.19,
+                "best_3_consecutive": 48.85
+              }
+            },
+            {
+              "participant": "o9",
+              "position": 9,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.560000000000002,
+                16.52,
+                16.400000000000002
+              ],
+              "total_time": 49.48,
+              "marks": {
+                "best_lap": 16.4,
+                "best_3_consecutive": 49.48
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-semis",
+      "name": "Open Semifinals",
+      "kind": "bracket-round",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "heats",
+        "measure": "total_time",
+        "laps": 3,
+        "time_limit_s": 120
+      },
+      "heats": [
+        {
+          "id": "semi-a",
+          "name": "Semifinal A",
+          "entries": [
+            {
+              "participant": "o4",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.72,
+                13.74,
+                13.76
+              ],
+              "total_time": 41.22,
+              "marks": {
+                "best_lap": 13.72,
+                "best_3_consecutive": 41.22
+              }
+            },
+            {
+              "participant": "o1",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.85,
+                14.15,
+                14.12
+              ],
+              "total_time": 42.12,
+              "marks": {
+                "best_lap": 13.85,
+                "best_3_consecutive": 42.12
+              }
+            },
+            {
+              "participant": "o5",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.6,
+                14.7,
+                14.4
+              ],
+              "total_time": 43.7,
+              "marks": {
+                "best_lap": 14.4,
+                "best_3_consecutive": 43.7
+              }
+            },
+            {
+              "participant": "o8",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.8,
+                14.7,
+                14.9
+              ],
+              "total_time": 44.4,
+              "marks": {
+                "best_lap": 14.7,
+                "best_3_consecutive": 44.4
+              }
+            }
+          ]
+        },
+        {
+          "id": "semi-b",
+          "name": "Semifinal B",
+          "entries": [
+            {
+              "participant": "o2",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.77,
+                13.79,
+                13.81
+              ],
+              "total_time": 41.37,
+              "marks": {
+                "best_lap": 13.77,
+                "best_3_consecutive": 41.37
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.8,
+                13.84,
+                13.83
+              ],
+              "total_time": 41.47,
+              "marks": {
+                "best_lap": 13.8,
+                "best_3_consecutive": 41.47
+              }
+            },
+            {
+              "participant": "o6",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.48,
+                14.44,
+                14.43
+              ],
+              "total_time": 43.35,
+              "marks": {
+                "best_lap": 14.43,
+                "best_3_consecutive": 43.35
+              }
+            },
+            {
+              "participant": "o7",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.8,
+                15,
+                14.95
+              ],
+              "total_time": 44.75,
+              "marks": {
+                "best_lap": 14.8,
+                "best_3_consecutive": 44.75
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-final",
+      "name": "Open Final",
+      "kind": "final",
+      "class": "open",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "heats",
+        "measure": "total_time",
+        "laps": 3,
+        "time_limit_s": 120
+      },
+      "heats": [
+        {
+          "id": "open-final-heat",
+          "name": "A Final",
+          "side": "final",
+          "entries": [
+            {
+              "participant": "o2",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.91,
+                13.88,
+                13.96
+              ],
+              "total_time": 41.75,
+              "marks": {
+                "best_lap": 13.88,
+                "best_3_consecutive": 41.75
+              }
+            },
+            {
+              "participant": "o1",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                13.94,
+                14.02,
+                13.91
+              ],
+              "total_time": 41.87,
+              "marks": {
+                "best_lap": 13.91,
+                "best_3_consecutive": 41.87
+              }
+            },
+            {
+              "participant": "o3",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.02,
+                14.04,
+                14.01
+              ],
+              "total_time": 42.07,
+              "marks": {
+                "best_lap": 14.01,
+                "best_3_consecutive": 42.07
+              }
+            },
+            {
+              "participant": "o4",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                14.08,
+                14.06,
+                14.11
+              ],
+              "total_time": 42.25,
+              "marks": {
+                "best_lap": 14.06,
+                "best_3_consecutive": 42.25
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spec-final",
+      "name": "Spec Final",
+      "kind": "final",
+      "class": "spec",
+      "course": "harbor-loop",
+      "date": "2026-08-22",
+      "status": "run",
+      "format": {
+        "type": "timed",
+        "measure": "best_3_consecutive",
+        "time_limit_s": 120,
+        "combine": {
+          "how": "best"
+        }
+      },
+      "heats": [
+        {
+          "id": "spec-final-h1",
+          "name": "Combined final",
+          "entries": [
+            {
+              "participant": "s1",
+              "position": 1,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15,
+                15.12,
+                14.92
+              ],
+              "total_time": 45.04,
+              "marks": {
+                "best_lap": 14.92,
+                "best_3_consecutive": 45.04
+              }
+            },
+            {
+              "participant": "s2",
+              "position": 2,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.22,
+                15.319999999999999,
+                15.13
+              ],
+              "total_time": 45.67,
+              "marks": {
+                "best_lap": 15.13,
+                "best_3_consecutive": 45.67
+              }
+            },
+            {
+              "participant": "s3",
+              "position": 3,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.44,
+                15.52,
+                15.34
+              ],
+              "total_time": 46.3,
+              "marks": {
+                "best_lap": 15.34,
+                "best_3_consecutive": 46.3
+              }
+            },
+            {
+              "participant": "s4",
+              "position": 4,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.66,
+                15.719999999999999,
+                15.55
+              ],
+              "total_time": 46.93,
+              "marks": {
+                "best_lap": 15.55,
+                "best_3_consecutive": 46.93
+              }
+            },
+            {
+              "participant": "s5",
+              "position": 5,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                15.88,
+                15.92,
+                15.76
+              ],
+              "total_time": 47.56,
+              "marks": {
+                "best_lap": 15.76,
+                "best_3_consecutive": 47.56
+              }
+            },
+            {
+              "participant": "s6",
+              "position": 6,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.1,
+                16.119999999999997,
+                15.97
+              ],
+              "total_time": 48.19,
+              "marks": {
+                "best_lap": 15.97,
+                "best_3_consecutive": 48.19
+              }
+            },
+            {
+              "participant": "s7",
+              "position": 7,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.32,
+                16.32,
+                16.18
+              ],
+              "total_time": 48.82,
+              "marks": {
+                "best_lap": 16.18,
+                "best_3_consecutive": 48.82
+              }
+            },
+            {
+              "participant": "s8",
+              "position": 8,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.54,
+                16.52,
+                16.39
+              ],
+              "total_time": 49.45,
+              "marks": {
+                "best_lap": 16.39,
+                "best_3_consecutive": 49.45
+              }
+            },
+            {
+              "participant": "s9",
+              "position": 9,
+              "status": "finished",
+              "lap_count": 3,
+              "laps": [
+                16.76,
+                16.72,
+                16.6
+              ],
+              "total_time": 50.08,
+              "marks": {
+                "best_lap": 16.6,
+                "best_3_consecutive": 50.08
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "progressions": [
+    {
+      "participant": "o1",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-a",
+        "position": 2
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "o4",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-a",
+        "position": 1
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "o2",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-b",
+        "position": 1
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    },
+    {
+      "participant": "o3",
+      "from": {
+        "session": "open-semis",
+        "heat": "semi-b",
+        "position": 2
+      },
+      "to": {
+        "session": "open-final",
+        "heat": "open-final-heat"
+      },
+      "reason": "advance"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "open-qualifying-order",
+      "class": "open",
+      "kind": "qualifying",
+      "published": true,
+      "entries": [
+        {
+          "participant": "o1",
+          "position": 1
+        },
+        {
+          "participant": "o6",
+          "position": 2
+        },
+        {
+          "participant": "o4",
+          "position": 3
+        },
+        {
+          "participant": "o2",
+          "position": 4
+        },
+        {
+          "participant": "o3",
+          "position": 5
+        },
+        {
+          "participant": "o8",
+          "position": 6
+        },
+        {
+          "participant": "o7",
+          "position": 7
+        },
+        {
+          "participant": "o5",
+          "position": 8
+        },
+        {
+          "participant": "o9",
+          "position": 9
+        }
+      ],
+      "note": "The top eight advanced to the semifinals. Pip placed ninth in qualifying."
+    },
+    {
+      "id": "spec-qualifying-order",
+      "class": "spec",
+      "kind": "qualifying",
+      "published": true,
+      "entries": [
+        {
+          "participant": "s1",
+          "position": 1
+        },
+        {
+          "participant": "s2",
+          "position": 2
+        },
+        {
+          "participant": "s3",
+          "position": 3
+        },
+        {
+          "participant": "s4",
+          "position": 4
+        },
+        {
+          "participant": "s5",
+          "position": 5
+        },
+        {
+          "participant": "s6",
+          "position": 6
+        },
+        {
+          "participant": "s7",
+          "position": 7
+        },
+        {
+          "participant": "s8",
+          "position": 8
+        },
+        {
+          "participant": "s9",
+          "position": 9
+        }
+      ]
+    },
+    {
+      "id": "open-finish",
+      "class": "open",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "o2",
+          "position": 1,
+          "points": 10
+        },
+        {
+          "participant": "o1",
+          "position": 2,
+          "points": 9
+        },
+        {
+          "participant": "o3",
+          "position": 3,
+          "points": 8
+        },
+        {
+          "participant": "o4",
+          "position": 4,
+          "points": 7
+        },
+        {
+          "participant": "o6",
+          "position": 5,
+          "points": 6
+        },
+        {
+          "participant": "o5",
+          "position": 6,
+          "points": 5
+        },
+        {
+          "participant": "o8",
+          "position": 7,
+          "points": 4
+        },
+        {
+          "participant": "o7",
+          "position": 8,
+          "points": 3
+        }
+      ],
+      "note": "Latch climbed from fourth in qualifying to win by 0.120 seconds. Mako set the fastest three laps in Semifinal A."
+    },
+    {
+      "id": "spec-finish",
+      "class": "spec",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "s1",
+          "position": 1,
+          "points": 10
+        },
+        {
+          "participant": "s2",
+          "position": 2,
+          "points": 9
+        },
+        {
+          "participant": "s3",
+          "position": 3,
+          "points": 8
+        },
+        {
+          "participant": "s4",
+          "position": 4,
+          "points": 7
+        },
+        {
+          "participant": "s5",
+          "position": 5,
+          "points": 6
+        },
+        {
+          "participant": "s6",
+          "position": 6,
+          "points": 5
+        },
+        {
+          "participant": "s7",
+          "position": 7,
+          "points": 4
+        },
+        {
+          "participant": "s8",
+          "position": 8,
+          "points": 3
+        },
+        {
+          "participant": "s9",
+          "position": 9,
+          "points": 2
+        }
+      ],
+      "note": "Pro and Sport pilots raced in one final. The published finish covers both divisions."
+    },
+    {
+      "id": "open-speed",
+      "class": "open",
+      "kind": "speed",
+      "published": true,
+      "measure": "best_3_consecutive",
+      "course": "harbor-loop",
+      "method": "Speed points use each pilot’s fastest three consecutive laps in a single run.",
+      "entries": [
+        {
+          "participant": "o4",
+          "position": 1,
+          "mark": 41.22,
+          "points": 10
+        },
+        {
+          "participant": "o2",
+          "position": 2,
+          "mark": 41.37,
+          "points": 9
+        },
+        {
+          "participant": "o3",
+          "position": 3,
+          "mark": 41.47,
+          "points": 8
+        },
+        {
+          "participant": "o1",
+          "position": 4,
+          "mark": 41.87,
+          "points": 7
+        },
+        {
+          "participant": "o6",
+          "position": 5,
+          "mark": 43.35,
+          "points": 6
+        },
+        {
+          "participant": "o5",
+          "position": 6,
+          "mark": 43.7,
+          "points": 5
+        },
+        {
+          "participant": "o8",
+          "position": 7,
+          "mark": 44.4,
+          "points": 4
+        },
+        {
+          "participant": "o7",
+          "position": 8,
+          "mark": 44.75,
+          "points": 3
+        },
+        {
+          "participant": "o9",
+          "position": 9,
+          "mark": 49.48,
+          "points": 2
+        }
+      ]
+    },
+    {
+      "id": "spec-speed",
+      "class": "spec",
+      "kind": "speed",
+      "published": true,
+      "measure": "best_3_consecutive",
+      "course": "harbor-loop",
+      "method": "Fastest three consecutive laps in one run; elapsed seconds.",
+      "entries": [
+        {
+          "participant": "s1",
+          "position": 1,
+          "mark": 45.04,
+          "points": 10
+        },
+        {
+          "participant": "s2",
+          "position": 2,
+          "mark": 45.67,
+          "points": 9
+        },
+        {
+          "participant": "s3",
+          "position": 3,
+          "mark": 46.3,
+          "points": 8
+        },
+        {
+          "participant": "s4",
+          "position": 4,
+          "mark": 46.93,
+          "points": 7
+        },
+        {
+          "participant": "s5",
+          "position": 5,
+          "mark": 47.56,
+          "points": 6
+        },
+        {
+          "participant": "s6",
+          "position": 6,
+          "mark": 48.19,
+          "points": 5
+        },
+        {
+          "participant": "s7",
+          "position": 7,
+          "mark": 48.82,
+          "points": 4
+        },
+        {
+          "participant": "s8",
+          "position": 8,
+          "mark": 49.45,
+          "points": 3
+        },
+        {
+          "participant": "s9",
+          "position": 9,
+          "mark": 50.08,
+          "points": 2
+        }
+      ]
+    }
+  ],
+  "rulings": [
+    {
+      "id": "timing-check",
+      "scope": {
+        "session": "open-semis",
+        "heat": "semi-b",
+        "participant": "o3"
+      },
+      "by": "Race director",
+      "decision": "Confirm Kestrel in second place.",
+      "reason": "The backup timer confirmed the final crossing."
+    }
+  ]
+}
