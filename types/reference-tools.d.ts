@@ -1,6 +1,6 @@
-import type { Catalogue, DocumentRecord, Inspection, Note, Racers } from "./data";
+import type { CalculationInput, Catalogue, DocumentRecord, Inspection, Note, Racers } from "./data";
 
-export { upgrade, validate, inspect, inspectRaces, refreshCatalogue } from "./data";
+export { eventRaces, upgrade, validate, inspect, inspectRaces, refreshCatalogue } from "./data";
 
 export type CollectionInput = string | Uint8Array | ArrayBuffer | Map<string, Uint8Array>;
 export interface CollectionManifest {
@@ -13,7 +13,13 @@ export interface CollectionManifest {
   [member: string]: unknown;
 }
 
-export function packCollection(input: CollectionInput, options?: {id?: string; name?: string}): Promise<Uint8Array>;
+export function packCollection(input: CollectionInput, options?: {id?: string; name?: string; evidence?: string[]}): Promise<Uint8Array>;
+export function auditCollection(input: CollectionInput): Promise<{
+  issues: string[];
+  inputs: Array<CalculationInput & {path: string; status: "current" | "historical" | "unresolved" | "missing" | "ambiguous"}>;
+  evidence: Array<{path: string; visibility: "public" | "private"}>;
+  warnings: string[];
+}>;
 export function verifyCollection(input: CollectionInput): Promise<{
   manifest: CollectionManifest; records: Map<string, DocumentRecord>; warnings: string[];
 }>;

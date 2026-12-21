@@ -14,6 +14,9 @@ or in a standalone leaderboard.
 | Skill ratings at a particular date | `ratings` with a system, date and entries |
 | Just the tables, without a race or season file | A `leaderboard` file containing one or more of the above |
 
+For saved engine output, use [a separate leaderboard per calculation](portable-archives.md#save-one-calculation).
+The file can identify its inputs and settings while remaining readable without the engine.
+
 ## A points table
 
 Save this as `club.leaderboard.orr.json`. Both racers share first place. Rook

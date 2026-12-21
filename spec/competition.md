@@ -1,6 +1,6 @@
 # Competition profiles
 
-ORR 0.9 · [Rules files and stages](rules.md) · [Input and result schemas](../schema/competition.schema.json)
+ORR 0.11 · [Rules files and stages](rules.md) · [Input and result schemas](../schema/competition.schema.json)
 
 A rule edition answers one question. In a two-track series, first calculate each track's board independently.
 Then merge places. A club using one track can stop after the first board. If it changes formats next year,

@@ -1,0 +1,211 @@
+{
+  "orr": "0.11",
+  "kind": "history",
+  "originals": [
+    {
+      "orr": "0.11",
+      "event": {
+        "id": "ridge",
+        "sources": [
+          {
+            "url": "https://example.org/ridge/timing"
+          }
+        ]
+      },
+      "participants": [
+        {
+          "id": "a",
+          "callsign": "Wrne",
+          "ref": "club:a"
+        },
+        {
+          "id": "b",
+          "callsign": "Finch"
+        }
+      ],
+      "sessions": [
+        {
+          "id": "final",
+          "kind": "final",
+          "heats": [
+            {
+              "id": "main",
+              "entries": [
+                {
+                  "participant": "a",
+                  "laps": [
+                    {
+                      "lap": 1,
+                      "time": 14.283,
+                      "x-clock": {
+                        "reading": "14.283"
+                      }
+                    },
+                    {
+                      "lap": 2,
+                      "time": 15.03
+                    }
+                  ]
+                },
+                {
+                  "participant": "b",
+                  "laps": [
+                    {
+                      "lap": 1,
+                      "time": 14.11
+                    },
+                    {
+                      "lap": 2,
+                      "time": 14.41
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "classifications": [
+        {
+          "id": "open-finish",
+          "kind": "finish",
+          "published": true,
+          "entries": [
+            {
+              "participant": "b",
+              "position": 1
+            },
+            {
+              "participant": "a",
+              "position": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "orr": "0.11",
+      "kind": "racers",
+      "id": "club",
+      "racers": [
+        {
+          "id": "club:a"
+        },
+        {
+          "id": "club:alias"
+        },
+        {
+          "id": "club:c"
+        }
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "The timer confirmed the spelling, lap and finish order.",
+      "by": "Ridge timing desk",
+      "at": "2026-06-06T12:00:00Z",
+      "sources": [
+        {
+          "url": "https://example.org/ridge/correction"
+        }
+      ],
+      "operations": [
+        {
+          "race": "ridge",
+          "op": "replace",
+          "path": [
+            "participants",
+            {
+              "id": "a"
+            },
+            "callsign"
+          ],
+          "before": "Wrne",
+          "value": "Wren"
+        },
+        {
+          "race": "ridge",
+          "op": "replace",
+          "path": [
+            "sessions",
+            {
+              "id": "final"
+            },
+            "heats",
+            {
+              "id": "main"
+            },
+            "entries",
+            {
+              "participant": "a"
+            },
+            "laps",
+            {
+              "lap": 1
+            },
+            "time"
+          ],
+          "before": 14.283,
+          "value": 13.892
+        },
+        {
+          "race": "ridge",
+          "op": "reorder",
+          "classification": "open-finish",
+          "before": [
+            "b",
+            "a"
+          ],
+          "value": [
+            "a",
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "The registration sheet confirms an alias and a different pilot sharing a timer.",
+      "by": "Ridge registrar",
+      "at": "2026-06-07T12:00:00Z",
+      "operations": [
+        {
+          "op": "merge",
+          "racers": "club",
+          "from": "club:alias",
+          "into": "club:a"
+        },
+        {
+          "op": "split",
+          "racers": "club",
+          "from": "club:a",
+          "into": "club:c",
+          "entries": [
+            {
+              "race": "ridge",
+              "participant": "a"
+            }
+          ]
+        },
+        {
+          "op": "add",
+          "race": "relay",
+          "value": {
+            "orr": "0.11",
+            "id": "relay",
+            "results": [
+              {
+                "position": 1,
+                "callsign": "Amber"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

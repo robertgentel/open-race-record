@@ -14,7 +14,10 @@ try {
   const [pkg] = JSON.parse(npm(["pack","--json","--pack-destination",tmp]));
   const paths = pkg.files.map(f=>f.path);
   assert(!paths.some(p=>/\.(entries|history)\.orr\.json$|\.zip$/.test(p)));
-  for (const p of ["schema/format-presets.json","lib/formats.js","spec/formats.md","schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
+  for (const p of ["schema/changes.schema.json","schema/history.schema.json","lib/changes.js",
+    "spec/changes.md","spec/legacy-history.md","docs/viewer-extraction.md","examples/ridge-trail.orr.json",
+    "spec/portable-archives.md","spec/sporting-context.md","examples/harbor-archive/evidence/finish.txt",
+    "spec/events.md","schema/event.schema.json","examples/harbor-festival/festival.event.orr.json","schema/format-presets.json","lib/formats.js","spec/formats.md","schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
     "schema/leaderboard.schema.json","spec/leaderboards.md","examples/league.leaderboard.orr.json",
     "viewer/orr-base.css","viewer/orr-theme.css","viewer/orr.css","viewer/orr-components.js","viewer/components.html","viewer/orr-elements.js","demo/index.html",
     "viewer/orr-profile.js","schema/profile.schema.json","spec/profiles.md","examples/riverside.profile.orr.json",
@@ -71,7 +74,7 @@ try {
     assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.ok(["0.5","0.6","0.7","0.8","0.9"].includes(doc.orr),file);
+      assert.ok(["0.5","0.6","0.7","0.8","0.9","0.10","0.11"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});

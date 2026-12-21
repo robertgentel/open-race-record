@@ -3,6 +3,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const {spawnSync} = require("node:child_process");
+const {createHash} = require("node:crypto");
 const {mkdtemp, readFile, rm, writeFile} = require("node:fs/promises");
 const {join} = require("node:path");
 const {tmpdir} = require("node:os");
@@ -53,6 +54,24 @@ test("report duplicate system IDs across an otherwise valid collection", async (
   assert.ok(warnings.some(warning => warning.includes("livefpv")));
 });
 
+test("keep current correction trails out of collections and public projections", async () => {
+  const changes = {orr:"0.11", kind:"changes", id:"title-correction", reason:"Restore the published title",
+    by:"Director", at:"2026-06-10T12:00:00Z",
+    operations:[{op:"add", race:"test-event", path:["event", "name"], value:"Club Race"}]};
+  const history = {orr:"0.11", kind:"history", id:"trail", originals:[race], changes:[changes]};
+  for (const doc of [changes, history]) {
+    const path = doc.kind + ".orr.json";
+    const bytes = encoded(doc);
+    assert.throws(() => tools.publicCopy(doc), /private prior values/);
+    await assert.rejects(tools.packCollection(new Map([[path, bytes]]), {id:"test"}), /private prior values/);
+    const manifest = {orr:"0.11", kind:"collection", id:"test", files:[
+      {path, kind:doc.kind, id:doc.id, sha256:createHash("sha256").update(bytes).digest("hex")}
+    ]};
+    await assert.rejects(tools.verifyCollection(new Map([[path, bytes],
+      ["collection.orr.json", encoded(manifest)]])), /private prior values/);
+  }
+});
+
 test("verify a nested collection against its own manifest", async () => {
   const inner = await tools.packCollection(new Map([["race.orr.json", encoded(race)]]), {id:"inner"});
   const directoryEntries = new Map(Object.entries(unzipSync(inner)).map(([path, bytes]) => ["inner/" + path, bytes]));
@@ -73,7 +92,7 @@ test("0.9 collection manifests accept nested 0.9 records and enforce version bou
   assert.equal(manifest.orr, "0.9");
   assert.deepEqual(records.get("inner/race.orr.json"), record);
   const original = JSON.parse(Buffer.from(contents["collection.orr.json"]));
-  for (const [orr, reason] of [["0.8", /predates/], ["0.10", /Invalid collection manifest/]]) {
+  for (const [orr, reason] of [["0.8", /predates/], ["0.12", /Invalid collection manifest/]]) {
     contents["collection.orr.json"] = encoded({...original, orr});
     await assert.rejects(tools.verifyCollection(zipSync(contents)), reason);
   }
@@ -135,10 +154,10 @@ test("orr CLI upgrades, validates and protects an existing output", async t => {
   const run = (...args) => spawnSync(process.execPath, [join(__dirname, "../tools/orr.js"), ...args], {encoding:"utf8"});
   const upgraded = run("upgrade", input, output);
   assert.equal(upgraded.status, 0, upgraded.stderr);
-  assert.equal(JSON.parse(await readFile(output)).orr, "0.9");
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.11");
   const checked = run("validate", output);
   assert.equal(checked.status, 0, checked.stderr);
   assert.match(checked.stdout, /1 of 1 files pass/);
   assert.equal(run("public-copy", input, output).status, 1);
-  assert.equal(JSON.parse(await readFile(output)).orr, "0.9");
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.11");
 });

@@ -2,7 +2,32 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased
+## Unreleased · 0.11.0
+
+- [Changes and History](spec/changes.md) support guarded edits across records,
+  lap and result corrections, merges, splits and self-contained replay.
+  Use the JavaScript API or the `orr changes` and `orr history` commands.
+- Breaking change for correction trails. New histories contain originals
+  and ordered changes. The [legacy tools](spec/legacy-history.md) still
+  handle revision bundles through 0.10. See [migration](spec/migration.md).
+- The data entry point stays independent of the viewer. Existing embeds
+  continue to work during [viewer extraction](docs/viewer-extraction.md).
+- [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
+
+## 0.10.0 development changes
+
+- Keep [calculated results](spec/portable-archives.md) alongside the official
+  record. Audit saved inputs against current and historical revisions, verify
+  offline links and include explicitly selected evidence files.
+- Record [organizer roles, attributed designations, represented countries and
+  location references](spec/sporting-context.md) when known.
+- [Events](spec/events.md) group independently recorded races and nested events
+  across multiple dates. An empty event can announce a program before racing.
+  Existing files and their identities stay intact.
+- Verify member references, cycles and duplicate paths in collections. Follow
+  the program in the offline viewer, call `eventRaces()` or run `orr event races`.
+- Read versions numerically through 0.10. See the [migration guide](spec/migration.md)
+  before exchanging a mixed-version package.
 
 - [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/) opens the
   gallery and example viewer. Follow either class from its finish order to

@@ -9,18 +9,14 @@ when the source states a fact that both readers need and ORR cannot preserve.
 
 ## Group independently archived races into one event
 
-A [meet](../spec/meet.md) splits one race into parts. A [catalogue](../spec/catalogue.md)
-can index separate races. Neither a shared date nor a provider ID proves that
-two races belong to one event.
+ORR 0.10 adds [explicit event members](../spec/events.md). The Harbor Festival
+fixture covers separate weekends, a nested cup, a moved file and a corrected
+race. The conformance fixture adds an unrelated race on the same date.
 
-- [ ] Save Open and Spec as independent records. Add an unrelated race on the
-  same day. Try to recover the intended two-class summary from explicit
-  references alone.
-- [ ] Correct one class, move its file and rename the event. Check that the
-  other class retains its ID and revision, old links still resolve, and the
-  summary counts each class once.
-- [ ] Decide whether existing references suffice or a parent event needs
-  explicit links to child IDs and revisions. Preserve the original records.
+- [x] Resolve typed member IDs in program order without changing child records.
+- [x] Reject cycles, duplicate paths and ambiguous targets in a complete package.
+- [ ] Confirm the same behavior in a second independent implementation before
+  freezing 1.0, including a previously published race URL after regrouping.
 
 ## Match finish, qualifying and speed orders
 

@@ -1,0 +1,81 @@
+{
+  "orr": "0.11",
+  "event": {
+    "id": "ridge",
+    "sources": [
+      {
+        "url": "https://example.org/ridge/timing"
+      }
+    ]
+  },
+  "participants": [
+    {
+      "id": "a",
+      "callsign": "Wren",
+      "ref": "club:a"
+    },
+    {
+      "id": "b",
+      "callsign": "Finch"
+    }
+  ],
+  "sessions": [
+    {
+      "id": "final",
+      "kind": "final",
+      "heats": [
+        {
+          "id": "main",
+          "entries": [
+            {
+              "participant": "a",
+              "laps": [
+                {
+                  "lap": 1,
+                  "time": 13.892,
+                  "x-clock": {
+                    "reading": "14.283"
+                  }
+                },
+                {
+                  "lap": 2,
+                  "time": 15.03
+                }
+              ]
+            },
+            {
+              "participant": "b",
+              "laps": [
+                {
+                  "lap": 1,
+                  "time": 14.11
+                },
+                {
+                  "lap": 2,
+                  "time": 14.41
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "classifications": [
+    {
+      "id": "open-finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "a",
+          "position": 1
+        },
+        {
+          "participant": "b",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

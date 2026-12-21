@@ -80,7 +80,7 @@ produce the same race structure for analysis.
 | Two tracks feed one leaderboard | See [how to merge results when the same racer wins on both tracks](https://robertgentel.github.io/open-race-record/demo/?src=../examples/rules/rank-merge.rules.orr.json). |
 | A racer or team wants to share their results | Open [the Riverside profile](https://robertgentel.github.io/open-race-record/demo/?src=../examples/riverside.profile.orr.json) or [write a profile](spec/profiles.md). |
 | A calculation disagrees with the official result | [Keep both orders](spec/guide.md#when-the-record-changes) and identify who produced each one. |
-| Someone corrects a transcription error | [Save the original and the correction](spec/javascript.md#optional-revision-history) in a private revision history. |
+| Someone corrects a transcription error | [Send a guarded correction](spec/changes.md) or keep a replayable trail. |
 
 All [example files](https://github.com/robertgentel/open-race-record/tree/main/examples) are fictional.
 See [format coverage](spec/orr.md#coverage-racing-formats-and-whether-orr-holds-them) for more racing formats.
@@ -102,12 +102,18 @@ and score it differently. A standalone race needs none of this structure.
 [Describe a scoring rule](https://robertgentel.github.io/open-race-record/spec/rules.html) ·
 [Browse the calculations](https://robertgentel.github.io/open-race-record/spec/competition.html)
 
+[Group races into an event](spec/events.md) without rewriting
+their results. In the [Harbor Festival example](examples/harbor-festival/festival.event.orr.json),
+a two-weekend cup and a team relay share one program. Each race still opens on its own.
+[Keep the original results and calculated rankings together](spec/portable-archives.md)
+and check which race revisions each ranking used, even offline.
+
 ## JavaScript quick start
 
 The package supports [compact finish boards](examples/club-sprint.orr.json),
 [modular meet files](spec/meet.md), [leaderboards](spec/leaderboards.md) and
-[racer profiles](spec/profiles.md). Use `"orr": "0.9"` for new records.
-The reader preserves files from 0.4 through 0.9. The upgrade helper also
+[racer profiles](spec/profiles.md). Use `"orr": "0.11"` for new records.
+The reader supports sporting records from 0.4 through 0.11. The upgrade helper also
 reads 0.2 and 0.3 race and season records. Issued rule editions retain their
 version markers. [Migration guide](spec/migration.md) · [Reference tools](spec/javascript.md#reference-tools)
 
@@ -156,11 +162,21 @@ the package installed. In a checkout use `npm run validate -- --warnings my-race
 [Validate a batch](spec/javascript.md#check-files) ·
 [Read and write season ZIPs](spec/javascript.md#season-zips)
 
+## Send a correction
+
+A timer finds a typo and a lap transcribed incorrectly. Compare the
+[original race](examples/ridge-original.orr.json), [the patch](examples/ridge.changes.orr.json)
+and [the corrected result](examples/ridge-result.orr.json). The patch checks the
+old values before changing anything. A race file needs no history of its own.
+
+[Apply a correction or reverse it](spec/changes.md) · [Replay the complete trail](examples/ridge-trail.orr.json)
+
 ## Kinds of file
 
 | Kind | What it holds | Tool support |
 |---|---|---|
-| [race](spec/orr.md#the-race-file) | One event, from the plan to the results | Schema, readers and viewer |
+| [race](spec/orr.md#the-race-file) | One competition, from the plan to the results | Schema, readers and viewer |
+| [event](spec/events.md) | Optional groups of independent races or nested events | Schema, readers and viewer |
 | [leaderboard](spec/leaderboards.md) | Points standings, qualifying orders and skill ratings | Schema, readers and viewer |
 | [profile](spec/profiles.md) | A publishable snapshot of one racer or team | Schema, readers and viewer |
 | [season](spec/seasons.md) | Rounds, series and their standings | Schema, readers and viewer |
@@ -168,8 +184,10 @@ the package installed. In a checkout use `npm run validate -- --warnings my-race
 | [rules](spec/rules.md) | A rule edition with sources and worked tests | Schema, readers and viewer |
 | [interpretation](spec/orr.md#interpretation-files) | An attributed reading of a race or season | Schema, readers and viewer |
 | [entries](spec/orr.md#entering-and-registration) | Private registration, payment and check-in records | Schema and readers. Keep private. |
-| [collection](spec/orr.md#collections-many-files-as-one) | A manifest of related files | Season, meet and history ZIP helpers |
-| [racers](spec/orr.md#racers-files) | Racer identities, merges and splits | Schema, readers and revision history |
+| [collection](spec/orr.md#collections-many-files-as-one) | A manifest of related files | Season, meet and collection ZIP helpers |
+| [racers](spec/orr.md#racers-files) | Racer identities, merges and splits | Schema, readers and identity checks |
+| [changes](spec/changes.md) | One atomic correction across records | Generate, validate, apply and reverse |
+| [history](spec/changes.md#validation-reversal-and-history) | Original records and applied changes | Validate and replay offline |
 
 ## Contributing
 

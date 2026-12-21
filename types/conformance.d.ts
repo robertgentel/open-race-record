@@ -1,5 +1,5 @@
 import type * as tools from "./reference-tools";
-import type { validateRuleInput } from "./data";
+import type { validateRuleInput, validate, createChanges, applyChanges, replayHistory } from "./data";
 
 type Adapter<F> = F extends (...args: infer P) => infer R ? (...args: P) => Awaited<R> | Promise<Awaited<R>> : never;
 type ToolAdapters = { [K in keyof typeof tools]?: Adapter<(typeof tools)[K]> };
@@ -14,6 +14,10 @@ export interface StandingsResult {
 
 export type ConformanceAdapters = ToolAdapters & {
   validateRuleInput?: Adapter<typeof validateRuleInput>;
+  validate?: Adapter<typeof validate>;
+  createChanges?: Adapter<typeof createChanges>;
+  applyChanges?: Adapter<typeof applyChanges>;
+  replayHistory?: Adapter<typeof replayHistory>;
   calculateStandings?: (profile: "season-points-v1", parameters: {
     points: { from: "finish" | "official"; by_position: number[]; beyond: number };
   }, input: StandingsInput) => StandingsResult | Promise<StandingsResult>;

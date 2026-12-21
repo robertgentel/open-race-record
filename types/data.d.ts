@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -26,7 +26,42 @@ export interface Source {
   licence?: string;
 }
 
-export interface RaceEvent {
+export interface SportingLocation {
+  venue_ref?: string;
+  track_ref?: string;
+  layout_ref?: string;
+}
+
+export interface SportingContext extends SportingLocation {
+  organizer?: string;
+  organizers?: string[];
+  designations?: Array<{
+    label: string;
+    by: string;
+    authority: "organizer" | "third-party";
+    date?: string;
+    source?: string;
+  }>;
+}
+
+export interface CalculationInput {
+  kind: "race" | "event" | "season" | "racers" | "interpretation" | "leaderboard";
+  id: string;
+  fingerprint: string;
+  revision?: string;
+}
+
+export interface Calculation {
+  engine: string;
+  version?: string;
+  calculated_at?: string;
+  scope?: string;
+  configuration?: Record<string, unknown>;
+  rules?: Array<{id: string; version: string; content: string}>;
+  inputs: CalculationInput[];
+}
+
+export interface RaceEvent extends SportingContext {
   id: string;
   name?: string;
   date?: string;
@@ -61,10 +96,25 @@ export interface DocumentRecord {
   [member: string]: unknown;
 }
 
+export interface EventRecord extends DocumentRecord, SportingContext {
+  orr: "0.10" | "0.11";
+  kind: "event";
+  id: string;
+  name: string;
+  date?: string;
+  date_end?: string;
+  timezone?: string;
+  members?: Array<{kind: "race" | "event"; id: string; name?: string}>;
+  sources?: Source[];
+}
+
+export function eventRaces(id: string, documents: Iterable<DocumentRecord>): Race[];
+
 export interface Race extends DocumentRecord {
   kind?: "race";
   event: RaceEvent;
-  participants: Array<{ id: string; unnamed?: true; [member: string]: unknown }>;
+  courses?: Array<SportingLocation & {id: string; [member: string]: unknown}>;
+  participants: Array<{ id: string; representing_country?: string; unnamed?: true; [member: string]: unknown }>;
   sessions?: Session[];
   classifications?: Classification[];
   field_size?: number;
@@ -190,3 +240,45 @@ export function officialQualifying(record: unknown): Array<{
   positions: Array<{participant: string; position: number}>;
   topQualifiers: string[];
 }>;
+
+export type RowSelector = Record<string, string | number | boolean | null>;
+export type ChangePath = (string | RowSelector)[];
+export type ChangeTarget = {race: string} | {racers: string} | {record: {
+  kind: "race" | "racers" | "event" | "season" | "catalogue" | "leaderboard" | "interpretation" | "profile" | "entries";
+  id: string;
+}};
+export type ChangeOperation =
+  | (ChangeTarget & {path?: ChangePath} & (
+    | {op: "test" | "remove"; before: unknown}
+    | {op: "replace"; before: unknown; value: unknown}
+    | {op: "add"; value: unknown; insert_before?: RowSelector}))
+  | {op: "reorder"; race: string; classification: string; before: string[]; value: string[]}
+  | {op: "merge"; racers: string; from: string; into: string}
+  | {op: "split"; racers: string; from: string; into: string; entries: {race: string; participant: string}[]};
+
+export interface ChangeMetadata {
+  reason: string;
+  id?: string;
+  by?: string;
+  at?: string;
+  sources?: Source[];
+}
+export interface Changes extends DocumentRecord, ChangeMetadata {
+  orr: "0.11";
+  kind: "changes";
+  operations: ChangeOperation[];
+}
+export interface CorrectionHistory extends DocumentRecord {
+  orr: "0.11";
+  kind: "history";
+  id?: string;
+  originals: DocumentRecord[];
+  changes: (Changes & {by: string; at: string})[];
+}
+export type ChangeResult =
+  | {ok: true; records: DocumentRecord[]; inverse: Changes}
+  | {ok: false; conflicts: {code: string; message: string; operation?: number;
+      target?: {kind: string; id: string}; path?: ChangePath}[]};
+export function createChanges(before: readonly DocumentRecord[], after: readonly DocumentRecord[], metadata: ChangeMetadata): Changes;
+export function applyChanges(records: readonly DocumentRecord[], changes: Changes): ChangeResult;
+export function replayHistory(history: CorrectionHistory): DocumentRecord[];

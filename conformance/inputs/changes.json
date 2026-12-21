@@ -1,0 +1,306 @@
+{
+  "records": {
+    "race": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "a", "ref": "club:a", "callsign": "Wrne"}, {"id": "b", "ref": "club:b", "callsign": "Finch"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "corrected": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "a", "ref": "club:a", "callsign": "Wren"}, {"id": "b", "ref": "club:b", "callsign": "Finch"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "stale": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "a", "ref": "club:a", "callsign": "River"}, {"id": "b", "ref": "club:b", "callsign": "Finch"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "reordered": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "b", "ref": "club:b", "callsign": "Finch"}, {"id": "a", "ref": "club:a", "callsign": "Wrne"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "reorderedCorrected": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "b", "ref": "club:b", "callsign": "Finch"}, {"id": "a", "ref": "club:a", "callsign": "Wren"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "independent": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "a", "ref": "club:a", "callsign": "Wrne"}, {"id": "b", "ref": "club:b", "callsign": "Flicker"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "independentCorrected": {
+      "orr": "0.11",
+      "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
+      "participants": [{"id": "a", "ref": "club:a", "callsign": "Wren"}, {"id": "b", "ref": "club:b", "callsign": "Flicker"}],
+      "extensions": {"x-timing-notes": {"about": "Uninterpreted timing notes"}},
+      "x-timing-notes": [{"code": "clock", "text": "handwritten"}, {"code": "clock", "text": "transcribed"}],
+      "evidence": {"original": {"coverage": "complete", "origin": "recorded", "source": "https://example.org/ridge/finish.txt"}}
+    },
+    "second": {
+      "orr": "0.11",
+      "event": {"id": "ridge-relay"},
+      "participants": []
+    },
+    "registry": {
+      "orr": "0.11",
+      "kind": "racers",
+      "id": "reg",
+      "racers": [{"id": "club:a", "callsign": "Wren"}, {"id": "club:b", "callsign": "Finch"}]
+    },
+    "mergedRegistry": {
+      "orr": "0.11",
+      "kind": "racers",
+      "id": "reg",
+      "racers": [{"id": "club:a", "callsign": "Wren"}, {"id": "club:b", "callsign": "Finch"}],
+      "merges": [{"from": "club:a", "into": "club:b", "reason": "Confirmed duplicate registration"}]
+    },
+    "linkedRegistry": {
+      "orr": "0.11",
+      "kind": "racers",
+      "id": "reg",
+      "racers": [{"id": "club:a", "entries": [{"race": "spring", "participant": "p4"}]}, {"id": "club:b"}]
+    },
+    "splitRegistry": {
+      "orr": "0.11",
+      "kind": "racers",
+      "id": "reg",
+      "racers": [{"id": "club:a", "entries": [{"race": "spring", "participant": "p4"}]}, {"id": "club:b"}],
+      "splits": [{"from": "club:a", "into": "club:b", "entries": [{"race": "spring", "participant": "p4"}], "reason": "Loaned timing unit"}]
+    },
+    "timed": {
+      "orr": "0.11",
+      "event": {"id": "ridge-timed"},
+      "participants": [{"id": "a", "callsign": "Wren"}, {"id": "b", "callsign": "Finch"}],
+      "sessions": [{
+        "id": "final",
+        "kind": "final",
+        "heats": [{
+          "id": "main",
+          "entries": [
+            {"participant": "a", "laps": [{"lap": 1, "time": 14.283}, {"lap": 2, "time": 15.03}]},
+            {"participant": "b", "laps": [{"lap": 1, "time": 14.11}, {"lap": 2, "time": 14.41}]}
+          ]
+        }]
+      }],
+      "classifications": [{"id": "open-finish", "kind": "finish", "published": true, "entries": [{"participant": "b", "position": 1}, {"participant": "a", "position": 2}]}]
+    },
+    "timedCorrected": {
+      "orr": "0.11",
+      "event": {"id": "ridge-timed"},
+      "participants": [{"id": "a", "callsign": "Wren"}, {"id": "b", "callsign": "Finch"}],
+      "sessions": [{
+        "id": "final",
+        "kind": "final",
+        "heats": [{
+          "id": "main",
+          "entries": [
+            {"participant": "a", "laps": [{"lap": 1, "time": 13.892}, {"lap": 2, "time": 15.03}]},
+            {"participant": "b", "laps": [{"lap": 1, "time": 14.11}, {"lap": 2, "time": 14.41}]}
+          ]
+        }]
+      }],
+      "classifications": [{"id": "open-finish", "kind": "finish", "published": true, "entries": [{"participant": "b", "position": 2}, {"participant": "a", "position": 1}]}]
+    },
+    "timedReordered": {
+      "orr": "0.11",
+      "event": {"id": "ridge-timed"},
+      "participants": [{"id": "a", "callsign": "Wren"}, {"id": "b", "callsign": "Finch"}],
+      "sessions": [{
+        "id": "final",
+        "kind": "final",
+        "heats": [{
+          "id": "main",
+          "entries": [
+            {"participant": "a", "laps": [{"lap": 1, "time": 14.283}, {"lap": 2, "time": 15.03}]},
+            {"participant": "b", "laps": [{"lap": 1, "time": 14.11}, {"lap": 2, "time": 14.41}]}
+          ]
+        }]
+      }],
+      "classifications": [{"id": "open-finish", "kind": "finish", "published": true, "entries": [{"participant": "a", "position": 1}, {"participant": "b", "position": 2}]}]
+    },
+    "timedInserted": {
+      "orr": "0.11",
+      "event": {"id": "ridge-timed"},
+      "participants": [{"id": "a", "callsign": "Wren"}, {"id": "b", "callsign": "Finch"}],
+      "sessions": [{
+        "id": "final",
+        "kind": "final",
+        "heats": [{
+          "id": "main",
+          "entries": [
+            {"participant": "a", "laps": [{"lap": 0, "time": 6.49}, {"lap": 1, "time": 14.283}, {"lap": 2, "time": 15.03}]},
+            {"participant": "b", "laps": [{"lap": 1, "time": 14.11}, {"lap": 2, "time": 14.41}]}
+          ]
+        }]
+      }],
+      "classifications": [{"id": "open-finish", "kind": "finish", "published": true, "entries": [{"participant": "b", "position": 1}, {"participant": "a", "position": 2}]}]
+    }
+  },
+  "patches": {
+    "callsign": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Correct the timing sheet transcription",
+      "operations": [
+        {"race": "ridge-sprint", "op": "replace", "path": ["participants", {"id": "a"}, "callsign"], "before": "Wrne", "value": "Wren"}
+      ]
+    },
+    "attributedCallsign": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Correct the timing sheet transcription",
+      "by": "Ridge timing desk",
+      "at": "2026-06-06T12:00:00Z",
+      "operations": [
+        {"race": "ridge-sprint", "op": "replace", "path": ["participants", {"id": "a"}, "callsign"], "before": "Wrne", "value": "Wren"}
+      ]
+    },
+    "attributedRelay": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Include relay",
+      "by": "Ridge timing desk",
+      "at": "2026-06-06T12:10:00Z",
+      "operations": [
+        {"race": "ridge-relay", "op": "add", "value": {"orr": "0.11", "event": {"id": "ridge-relay"}, "participants": []}}
+      ]
+    },
+    "ambiguous": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Correct a timing note",
+      "operations": [
+        {"race": "ridge-sprint", "op": "replace", "path": ["x-timing-notes", {"code": "clock"}, "text"], "before": "handwritten", "value": "scanned"}
+      ]
+    },
+    "merge": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Confirmed duplicate registration",
+      "operations": [
+        {"op": "merge", "racers": "reg", "from": "club:a", "into": "club:b"}
+      ]
+    },
+    "split": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Loaned timing unit",
+      "operations": [
+        {"op": "split", "racers": "reg", "from": "club:a", "into": "club:b", "entries": [{"race": "spring", "participant": "p4"}]}
+      ]
+    },
+    "addRace": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Include relay",
+      "operations": [
+        {"race": "ridge-relay", "op": "add", "value": {"orr": "0.11", "event": {"id": "ridge-relay"}, "participants": []}}
+      ]
+    },
+    "atomic": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Include relay and correct the sprint together",
+      "operations": [
+        {"race": "ridge-relay", "op": "add", "value": {"orr": "0.11", "event": {"id": "ridge-relay"}, "participants": []}},
+        {"race": "ridge-sprint", "op": "replace", "path": ["participants", {"id": "a"}, "callsign"], "before": "Wrne", "value": "Wren"}
+      ]
+    },
+    "unguarded": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Correct the timing sheet transcription",
+      "operations": [
+        {"race": "ridge-sprint", "op": "replace", "path": ["participants", {"id": "a"}, "callsign"], "value": "Wren"}
+      ]
+    },
+    "positional": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Correct the first row",
+      "operations": [
+        {"race": "ridge-sprint", "op": "replace", "path": ["participants", 0, "callsign"], "before": "Wrne", "value": "Wren"}
+      ]
+    },
+    "insertLap": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Include the opening timing mark",
+      "operations": [
+        {"race": "ridge-timed", "op": "add", "path": ["sessions", {"id": "final"}, "heats", {"id": "main"}, "entries", {"participant": "a"}, "laps", {"lap": 0}], "value": {"lap": 0, "time": 6.49}, "insert_before": {"lap": 1}}
+      ]
+    },
+    "removeLap": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "The opening timing mark belonged to a test run",
+      "operations": [
+        {"race": "ridge-timed", "op": "remove", "path": ["sessions", {"id": "final"}, "heats", {"id": "main"}, "entries", {"participant": "a"}, "laps", {"lap": 0}], "before": {"lap": 0, "time": 6.49}}
+      ]
+    },
+    "reorder": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Confirm the finish order",
+      "operations": [
+        {"race": "ridge-timed", "op": "reorder", "classification": "open-finish", "before": ["b", "a"], "value": ["a", "b"]}
+      ]
+    },
+    "timed": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Timing review changed the final order",
+      "operations": [
+        {"race": "ridge-timed", "op": "replace", "path": ["sessions", {"id": "final"}, "heats", {"id": "main"}, "entries", {"participant": "a"}, "laps", {"lap": 1}, "time"], "before": 14.283, "value": 13.892},
+        {"race": "ridge-timed", "op": "replace", "path": ["classifications", {"id": "open-finish"}, "entries", {"participant": "a"}, "position"], "before": 2, "value": 1},
+        {"race": "ridge-timed", "op": "replace", "path": ["classifications", {"id": "open-finish"}, "entries", {"participant": "b"}, "position"], "before": 1, "value": 2}
+      ]
+    }
+  },
+  "cases": {
+    "validate": {"validate": "callsign", "valid": true},
+    "require-before": {"validate": "unguarded", "valid": false},
+    "reject-index": {"validate": "positional", "valid": false},
+    "generate": {"generate": ["race"], "records": ["corrected"], "patch": "callsign"},
+    "apply-preserves-evidence-and-extensions": {"input": ["race"], "patch": "callsign", "records": ["corrected"]},
+    "reverse": {"input": ["race"], "patch": "callsign", "reverse": true, "records": ["race"]},
+    "stale": {"input": ["stale"], "patch": "callsign", "conflicts": ["stale"]},
+    "already-applied": {"input": ["corrected"], "patch": "callsign", "conflicts": ["already-applied"]},
+    "ambiguous-selector": {"input": ["race"], "patch": "ambiguous", "conflicts": ["ambiguous"]},
+    "reordered-rows": {"input": ["reordered"], "patch": "callsign", "records": ["reorderedCorrected"]},
+    "independent-edit": {"input": ["independent"], "patch": "callsign", "records": ["independentCorrected"]},
+    "merge": {"input": ["registry"], "patch": "merge", "records": ["mergedRegistry"]},
+    "split": {"input": ["linkedRegistry"], "patch": "split", "records": ["splitRegistry"]},
+    "unconfirmed-split": {"input": ["registry"], "patch": "split", "conflicts": ["identity"]},
+    "identity-conflict": {"input": ["race", "registry"], "patch": "merge", "conflicts": ["identity"]},
+    "add-race": {"input": ["race"], "patch": "addRace", "records": ["race", "second"]},
+    "reverse-add-race": {"input": ["race"], "patch": "addRace", "reverse": true, "records": ["race"]},
+    "atomic-success": {"input": ["race"], "patch": "atomic", "records": ["corrected", "second"]},
+    "atomic-stale": {"input": ["stale"], "patch": "atomic", "conflicts": ["stale"]},
+    "replay-history": {"input": ["race"], "history": ["attributedCallsign", "attributedRelay"], "records": ["corrected", "second"]},
+    "insert-lap": {"input": ["timed"], "patch": "insertLap", "records": ["timedInserted"]},
+    "remove-lap": {"input": ["timedInserted"], "patch": "removeLap", "records": ["timed"]},
+    "reorder-classification": {"input": ["timed"], "patch": "reorder", "records": ["timedReordered"]},
+    "lap-and-finishing-positions": {"input": ["timed"], "patch": "timed", "records": ["timedCorrected"]}
+  }
+}

@@ -17,7 +17,7 @@ test("a 0.4 round trip preserves identity and source, and upgrades only owned fi
   const before=await orr.fingerprint(oldSeason);
   const read=orr.read(orr.write(oldSeason));
   const doc=orr.upgrade(read);
-  assert.equal(doc.orr,"0.9");
+  assert.equal(doc.orr,"0.11");
   assert.deepEqual(doc.calendar,oldSeason.series);
   assert.deepEqual(doc.series,oldSeason["x-orr-series"]);
   assert.equal(doc.league.name,"League");
@@ -43,14 +43,18 @@ test("old archives, mixed editions and reversible upgrades keep original hashes"
   const original=await orr.readSeason(await orr.writeSeason({season,races,rules:[rule]}));
   assert.equal(original.manifest.orr,"0.4");
   const base=await orr.startHistory(season);
-  const next=await orr.appendRevision(base,orr.upgrade(season),{
-    by:"Club",at:"2026-12-14T00:00:00Z",reason:"Updated record format",action:"amend",expectedHead:base.head});
+  const upgraded=orr.upgrade(season);
+  const details={
+    by:"Club",at:"2026-12-14T00:00:00Z",reason:"Updated record format",action:"amend",expectedHead:base.head};
+  await assert.rejects(orr.startHistory(upgraded), /legacy ORR version/i);
+  await assert.rejects(orr.appendRevision(base,upgraded,details), /legacy ORR version/i);
+  const next=await orr.appendRevision(base,{...upgraded,orr:"0.10"},details);
   const verified=await orr.readHistory(await orr.writeHistory(next),{expectedHead:next.head});
   assert.deepEqual(await orr.atRevision(verified,base.head),season);
   const id="club/winter";
   const result=await orr.readSeason(await orr.writeSeason({season:next.record,races,rules:[rule],
     histories:[{kind:"season",id,head:next.head,history:next.history}]}));
-  assert.equal(result.manifest.orr,"0.9");
+  assert.equal(result.manifest.orr,"0.10");
   const selected=await orr.selectRevisions(result,[{kind:"season",id,revision:base.head}]);
   assert.deepEqual(selected.season,season);
   assert.deepEqual(selected.rules,[rule]);
@@ -166,7 +170,7 @@ test("historical elimination terms remain part of the original race and its revi
     assert.equal(orr.validate(race).valid,true);
     assert.deepEqual(orr.read(orr.write(race)),before);
     const upgraded=orr.upgrade(race);
-    assert.equal(upgraded.orr,"0.9");
+    assert.equal(upgraded.orr,"0.11");
     const expected=structuredClone(before);
     expected.orr=upgraded.orr;
     expected.sessions[0].heats[0].side="elimination";
@@ -201,7 +205,7 @@ test("a 0.6 upgrade keeps existing extension contracts separate from archived se
   const copy = structuredClone(old);
   const next = orr.upgrade(old);
   assert.deepEqual(old,copy);
-  assert.equal(next.orr,"0.9");
+  assert.equal(next.orr,"0.11");
   assert.deepEqual(next.extensions["x-orr-legacy-setup"],old.extensions["x-orr-legacy-setup"]);
   assert.deepEqual(next.event["x-orr-legacy-setup-2"],{sim:old.event.sim});
   assert.deepEqual(orr.upgrade(next),next);

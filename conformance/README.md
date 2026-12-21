@@ -9,6 +9,10 @@ records complete upgrades, error and warning codes, preserved values, public cop
 collection checks, and recalculated standings. A structural schema error is `schema`.
 Repeated check codes are preserved when one record has multiple issues of that kind.
 
+The event fixture places a two-weekend cup and a relay under one parent.
+A separate race on the same day stays outside the program. The `eventRaces`
+adapter also checks cycles, missing children and multiple paths to one result.
+
 To run the same cases through an application’s import, validation or scoring adapter,
 pass overrides for the functions the application implements. Other cases use the ORR
 reference tools. The runner returns each case result and includes the expected and actual
@@ -29,3 +33,22 @@ The standings cases exercise the normalized `season-points-v1` calculation with 
 round, points beyond the table, a missing appearance, a zero-weight round and shared
 positions. The bundled calculation is a fixture runner. A consuming application supplies
 its own calculation to check its standings against the same expected outputs.
+
+## Changes and History vectors
+
+`inputs/changes.json` contains complete fictional records, patch documents and expected
+outcomes. Each case references documents by key so implementations in other languages can
+consume the same vectors without loading the JavaScript runner.
+
+- `validate` selects a patch to validate and `valid` gives the expected verdict.
+- `generate` selects the original records and `records` selects the corrected records.
+  Pass the reason from the named `patch` to the generator and expect that patch.
+- `input` selects the starting records for application of the named `patch`.
+  Expect the full output in `records` or the conflict codes in `conflicts`.
+  If `reverse` is true, apply the returned inverse before comparing with `records`.
+- `input` and `history` select the originals and ordered Changes documents for a
+  History replay. Compare the result with `records`.
+
+The runner also checks that application leaves its input documents intact and a
+failed batch returns only its failure. The Changes adapters are `validate`,
+`createChanges` and `applyChanges`. History uses `replayHistory`.

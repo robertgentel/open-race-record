@@ -1,0 +1,75 @@
+{
+  "orr": "0.10",
+  "event": {
+    "id": "harbor-open",
+    "name": "Harbor Open",
+    "date": "2026-06-06",
+    "organizer": "Harbor Club",
+    "organizers": [
+      "club"
+    ],
+    "designations": [
+      {
+        "label": "Invitational",
+        "by": "club",
+        "authority": "organizer"
+      },
+      {
+        "label": "Major",
+        "by": "journal",
+        "authority": "third-party"
+      }
+    ],
+    "venue_ref": "example:harbor",
+    "country": "PT",
+    "sources": [
+      {
+        "file": "evidence/finish.txt",
+        "visibility": "private"
+      }
+    ]
+  },
+  "organizations": [
+    {
+      "id": "club",
+      "name": "Harbor Club",
+      "ref": "example:club",
+      "country": "ES"
+    },
+    {
+      "id": "journal",
+      "name": "Race Journal"
+    }
+  ],
+  "participants": [
+    {
+      "id": "a",
+      "ref": "example:wren",
+      "callsign": "Wren",
+      "representing_country": "PT"
+    },
+    {
+      "id": "b",
+      "ref": "example:robin",
+      "callsign": "Robin"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "final",
+      "kind": "finish",
+      "published": true,
+      "source": "evidence/finish.txt",
+      "entries": [
+        {
+          "participant": "a",
+          "position": 1
+        },
+        {
+          "participant": "b",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

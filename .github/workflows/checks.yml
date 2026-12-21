@@ -24,5 +24,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
-      - run: npm run validate -- examples/*.json examples/rules/*.json
+      - run: npm run validate -- examples/*.json examples/rules/*.json examples/harbor-festival/*.json
       - run: npm run check:package

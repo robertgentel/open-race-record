@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/history.schema.json",
+  "title": "Open Race Record (ORR) 0.11: history file",
+  "type": "object",
+  "properties": {
+    "orr": {
+      "const": "0.11"
+    },
+    "kind": {
+      "const": "history"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "originals": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "changes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "allOf": [
+          {
+            "$ref": "changes.schema.json"
+          },
+          {
+            "required": [
+              "by",
+              "at"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "orr",
+    "kind",
+    "originals",
+    "changes"
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false
+}

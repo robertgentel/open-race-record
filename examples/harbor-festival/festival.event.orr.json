@@ -1,0 +1,20 @@
+{
+  "orr": "0.10",
+  "kind": "event",
+  "id": "festival",
+  "name": "Harbor Festival",
+  "date": "2026-06-06",
+  "date_end": "2026-06-20",
+  "members": [
+    {
+      "kind": "event",
+      "id": "cup",
+      "name": "Harbor Cup"
+    },
+    {
+      "kind": "race",
+      "id": "relay",
+      "name": "Team Relay"
+    }
+  ]
+}

@@ -43,7 +43,7 @@ test("a leaderboard round-trips published orders and leaves totals, ties and his
   assert.deepEqual(inspect(doc), {valid:true, errors:[], warnings:[]});
   assert.deepEqual(read(write(doc)), before);
   assert.deepEqual(normalize(doc), before);
-  assert.deepEqual(upgrade(doc), {...before,orr:"0.9"});
+  assert.deepEqual(upgrade(doc), {...before,orr:"0.11"});
   assert.deepEqual(doc, before);
   doc.standings[1].entries[0].points = 16;
   const report = inspect(doc);

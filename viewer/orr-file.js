@@ -150,6 +150,7 @@ const ORRFile = (() => {
   // The history reader renders each revision with this same standalone preview.
   const preview = {
     renderHTML(doc, options) {
+      if (doc.kind === "event") return ORRView.renderHTML(doc,options);
       const config = {...options, link:target => "#" + target.id};
       const kind = doc.kind || (doc.event || doc.results ? "race" : null);
       if (typeof ORRElements !== "undefined" && ["race","profile","leaderboard"].includes(kind))
@@ -198,15 +199,15 @@ const ORRFile = (() => {
       out.replaceChildren();
       view(false);
     }
-    function render(text) {
+    function render(text, options) {
       if (!text.trim()) throw Error("The file is empty.");
       const doc = JSON.parse(text);
       if (doc?.kind === "entries") throw Error("Entries contain private registration details. Open a public race record instead.");
-      if (!doc?.orr || !(["season", "leaderboard", "profile", "rules", "interpretation", "catalogue", "racers"].includes(doc.kind) ||
-          ((doc.event || (["0.6", "0.7", "0.8", "0.9"].includes(doc.orr) && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
-        throw Error("Choose an ORR race, season, leaderboard, profile, catalogue, racers, rules or interpretation file.");
+      if (!doc?.orr || !(["event", "season", "leaderboard", "profile", "rules", "interpretation", "catalogue", "racers"].includes(doc.kind) ||
+          ((doc.event || (["0.6", "0.7", "0.8", "0.9", "0.10", "0.11"].includes(doc.orr) && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
+        throw Error("Choose an ORR race, event, season, leaderboard, profile, catalogue, racers, rules or interpretation file.");
       }
-      out.innerHTML = preview.renderHTML(doc);
+      out.innerHTML = preview.renderHTML(doc,options);
       preview.enhance(out);
       document.title = (doc.event?.name || doc.calendar?.name || doc.series?.name || doc.name ||
         doc.participant?.callsign || doc.participant?.name || (doc.kind === "racers" ? "Racer registry" : "Race")) + " · Open Race Record";
