@@ -28,6 +28,9 @@ Race archives and importers often keep extra files to explain incomplete results
 
 ## Decisions before 1.0
 
+The [investigation list](TODO.md) gives concrete cases for testing event
+relationships, order matching, advancement and selective reads.
+
 - **Evidence for pilot corrections.** Existing registry merges and dated country observations can cite sources. Decide whether changes of preferred name, callsign or country need a shared correction record with old and new values, author, date and evidence. Keep review state in the receiving application.
 - **Interpretation and scoring.** Consider a portable profile for stacking divisions and retaining a racer at their highest tier. Define source priority, ties, missing rows and unresolved identities. Compare its results with rank merge, which interleaves places. Evaluate separate profiles for bracket placement, win-count formats and timed lap windows with explicit invalid runs, void attempts and incomplete windows. Add typed source-classification or row references if independent consumers need to reproduce an exclusion or a replacement mark.
 - **Stable crossing IDs and credited laps.** Resolve whether crossing IDs are scoped to a device, export, heat or race and how readers link a credited lap to a crossing across reimports. Keep source IDs in declared extensions while that scope is open. Test a numbered gap and a removed or uncredited crossing once the model is agreed. Preserve provider identifiers as issued and keep timestamps and lap numbers in their own fields.
