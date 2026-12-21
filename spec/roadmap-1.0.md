@@ -40,8 +40,6 @@ and recomputed standings.
 
 ## Principal race demo
 
-The format and viewer already cover the underlying result concepts. A race-first
-demo with an event summary, a dense comparison table and optional session pages
-is a substantial presentation layer, so track its implementation in the
-[principal demo checklist](principal-demo-checklist.md). Keep the demo a consumer
-of recorded facts and viewer helpers; it must not create new ORR ranking rules.
+Follow the [principal demo checklist](principal-demo-checklist.md) to show
+official results, an event summary and links to sessions using the existing
+race format and viewer helpers.
