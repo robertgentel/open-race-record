@@ -20,7 +20,7 @@
   function content(tag, doc, options) {
     if (!componentTags.includes(tag)) throw new RangeError("Unknown ORR element");
     checkRecord(doc);
-    const race = (doc.kind ?? "race") === "race" && (doc.event || (["0.6", "0.7", "0.8", "0.9", "0.10"].includes(doc.orr) && doc.results));
+    const race = (doc.kind ?? "race") === "race" && (doc.event || (["0.6", "0.7", "0.8", "0.9", "0.10", "0.11"].includes(doc.orr) && doc.results));
     if (Object.hasOwn(views,tag)) {
       if (!race) throw new TypeError("Expected a race record");
       return viewer.renderHTML(doc,{view:views[tag],...options});
