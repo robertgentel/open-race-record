@@ -28,6 +28,7 @@ return module.exports;})();
     if (name==="./version-numbers.js") return numbers;
     if (name==="fflate") return zipLib;
     if (name==="./zip.js") return zip;
+    if (name==="./fingerprint.js") return hashes;
     if (name==="./parts.js") return parts;
     if (name==="./records.js") {
       const parse=function parse(input, warnings) {
@@ -48,7 +49,7 @@ return module.exports;})();
   const numbers=(function(){const module={exports:{}},exports=module.exports;
 "use strict";
 
-const versions = Object.freeze(["0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10"]);
+const versions = Object.freeze(["0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11"]);
 const latest = versions.at(-1);
 
 function minor(version) {
@@ -126,10 +127,29 @@ function pack(files) {
 module.exports = {pack,unpack,manifestPath,digest,limit,maxFiles,encode};
 
 return module.exports;})();
+  const hashes=(function(){const module={exports:{}},exports=module.exports;
+"use strict";
+
+const {encode,digest} = require("./zip.js");
+
+// JSON data only. Sort keys by UTF-16 code units, including integer-like names.
+function canonical(v) {
+  if (Array.isArray(v)) return "["+v.map(canonical).join(",")+"]";
+  if (v!==null && typeof v==="object") return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}";
+  if (v!==null && typeof v!=="boolean" && !Number.isFinite(v) && typeof v!=="string") throw Error("Invalid JSON value");
+  return JSON.stringify(v);
+}
+const fingerprint = value => digest(encode(canonical(value)));
+
+module.exports = {canonical,fingerprint};
+
+return module.exports;})();
   const {reverse,readHistory}=(function(){const module={exports:{}},exports=module.exports;
 "use strict";
 
+// ORR 0.4–0.10 inverse revision bundles.
 const {supports, minor} = require("./version-numbers.js");
+const {canonical,fingerprint} = require("./fingerprint.js");
 
 const {read,write,parse} = require("./records.js");
 const {pack,unpack,manifestPath,encode,digest} = require("./zip.js");
@@ -138,22 +158,16 @@ const check = (ok,msg) => { if (!ok) throw Error(msg); };
 const text = v => typeof v === "string" && v.trim().length > 0;
 const natural = v => Number.isSafeInteger(v) && v>=0;
 const object = v => v!==null && typeof v==="object" && !Array.isArray(v);
+const supportsLegacy = version => supports(version) && minor(version) <= 10;
 const head = log => log.revisions.at(-1)?.id ?? log.base;
 
-// JSON data only. Sort keys by UTF-16 code units, including integer-like names.
-function canonical(v) {
-  if (Array.isArray(v)) return "["+v.map(canonical).join(",")+"]";
-  if (object(v)) return "{"+Object.keys(v).sort().map(k=>JSON.stringify(k)+":"+canonical(v[k])).join(",")+"}";
-  check(v===null || typeof v==="boolean" || Number.isFinite(v) || typeof v==="string","Invalid JSON value");
-  return JSON.stringify(v);
-}
-const fingerprint = value => digest(encode(canonical(value)));
 const same = (a,b) => a===b || canonical(a)===canonical(b);
 
 function identity(record) {
   const kind=record.kind ?? "race";
   check(["race","season","racers","event"].includes(kind),"History supports race, season, racers and event files");
   check(supports(record.orr, kind === "event" ? 10 : 4),"Missing record identity");
+  check(minor(record.orr) <= 10,"Expected a legacy ORR version through 0.10");
   if (kind==="event") {
     check(text(record.id),"Missing event identity");
     return {kind,id:record.id};
@@ -288,7 +302,7 @@ async function verifyHistory(input,wanted,visit) {
   const {history,record}=bundle;
   const key=identity(record);
   const rows=history.revisions;
-  check(supports(history.orr) && history.kind==="history" && history.version===1 &&
+  check(supportsLegacy(history.orr) && history.kind==="history" && history.version===1 &&
     Array.isArray(rows) && bundle.head===head(history),"Invalid history");
   // Bound verification work in addition to the ZIP expansion limit.
   let remaining=512*1024*1024;
@@ -376,7 +390,7 @@ async function readHistory(bytes,{expectedHead}={}) {
   const files=unpack(bytes);
   check(files.size===3 && files.has(manifestPath),"Expected a history collection");
   const manifest=parse(files.get(manifestPath));
-  check(supports(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
+  check(supportsLegacy(manifest.orr) && manifest.kind==="collection" && Array.isArray(manifest.files) && manifest.files.length===2,"Unexpected history manifest or head");
   files.delete(manifestPath);
   const side=manifest.files.find(f=>f.kind==="history");
   check(side && manifest.files.some(f=>f.kind!=="history" && f.path===side.for) &&
@@ -399,7 +413,7 @@ async function readHistory(bytes,{expectedHead}={}) {
   return bundle;
 }
 
-module.exports={fingerprint,reverse,verifyHistory,undoRevision,startHistory,appendRevision,atRevision,writeHistory,readHistory};
+module.exports={reverse,verifyHistory,undoRevision,startHistory,appendRevision,atRevision,writeHistory,readHistory};
 
 return module.exports;})();
   // Offline reader. Share the package's bounded ZIP reader and hash checks.
@@ -980,7 +994,7 @@ return module.exports;})();
 
 // Embedded verbatim in the offline viewer by tools/sync.js.
 function expandFinish(doc) {
-  if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|10)$/.test(doc.orr)) return doc;
+  if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|1[01])$/.test(doc.orr)) return doc;
   if ((doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
   function keys(row, allowed, label) {
     if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
@@ -1019,7 +1033,7 @@ return module.exports;})();
 async function openEvents(manifest, files) {
   const records = new Map(), seen = new Set();
   const invalid = () => { throw Error("Invalid event collection"); };
-  if (manifest.kind !== "collection" || manifest.orr !== "0.10" || !manifest.id ||
+  if (manifest.kind !== "collection" || !numbers.supports(manifest.orr, 10) || !manifest.id ||
       manifest.files.length + 1 !== files.size) invalid();
   const parse = require("./records.js").parse;
   for (const item of manifest.files) {
@@ -1036,9 +1050,10 @@ async function openEvents(manifest, files) {
     const kind = doc.kind ?? "race";
     if (kind === "entries") throw Error("Private entries cannot be shared in a collection");
     if (kind === "collection" || kind === "history") throw Error("Open nested collections and histories separately");
-    if (kind !== item.kind || !numbers.supports(doc.orr)) invalid();
+    if (kind !== item.kind || !numbers.supports(doc.orr) ||
+        numbers.minor(doc.orr) > numbers.minor(manifest.orr)) invalid();
     if (kind === "event") {
-      if (doc.orr !== "0.10" || !doc.id || doc.id !== item.id || !doc.name ||
+      if (!numbers.supports(doc.orr, 10) || !doc.id || doc.id !== item.id || !doc.name ||
           (doc.members !== undefined && !Array.isArray(doc.members))) invalid();
       for (const ref of doc.members ?? []) {
         if (!["race","event"].includes(ref?.kind) || typeof ref.id !== "string" || !ref.id) invalid();

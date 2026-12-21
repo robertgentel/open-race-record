@@ -204,7 +204,7 @@ const ORRFile = (() => {
       const doc = JSON.parse(text);
       if (doc?.kind === "entries") throw Error("Entries contain private registration details. Open a public race record instead.");
       if (!doc?.orr || !(["event", "season", "leaderboard", "profile", "rules", "interpretation", "catalogue", "racers"].includes(doc.kind) ||
-          ((doc.event || (["0.6", "0.7", "0.8", "0.9", "0.10"].includes(doc.orr) && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
+          ((doc.event || (["0.6", "0.7", "0.8", "0.9", "0.10", "0.11"].includes(doc.orr) && doc.results)) && (doc.kind === "race" || doc.kind == null)))) {
         throw Error("Choose an ORR race, event, season, leaderboard, profile, catalogue, racers, rules or interpretation file.");
       }
       out.innerHTML = preview.renderHTML(doc,options);

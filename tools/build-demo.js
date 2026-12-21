@@ -29,6 +29,7 @@ const ORRHistory = (function(){
     if (name==="./version-numbers.js") return numbers;
     if (name==="fflate") return zipLib;
     if (name==="./zip.js") return zip;
+    if (name==="./fingerprint.js") return hashes;
     if (name==="./parts.js") return parts;
     if (name==="./records.js") {
       const parse=${require("../lib/records.js").parse.toString()};
@@ -38,7 +39,8 @@ const ORRHistory = (function(){
   }
   const numbers=${wrap("lib/version-numbers.js")};
   const zip=${wrap("lib/zip.js")};
-  const {reverse,readHistory}=${wrap("lib/history.js")};
+  const hashes=${wrap("lib/fingerprint.js")};
+  const {reverse,readHistory}=${wrap("lib/legacy-history.js")};
   ${read("tools/history-browser.js")}
   const parts=${wrap("lib/parts.js")};
   const {openRegistry}=${wrap("lib/registry.js")};

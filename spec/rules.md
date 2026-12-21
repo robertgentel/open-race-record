@@ -82,7 +82,7 @@ All fields above are required. The three versions have independent meanings.
 
 | Field | Meaning |
 |---|---|
-| `orr` | File format version. New files use `"0.10"`. The worked edition above retains its original `"0.5"` marker. |
+| `orr` | File format version. New files use `"0.11"`. The worked edition above retains its original `"0.5"` marker. |
 | `id` and `version` | A stable family ID and an exact edition chosen by its author. Both are case-sensitive strings without whitespace. Compare by equality only. |
 | `profile` | The calculation and its input and output contracts, including the version of those contracts. |
 | `name` | Human-readable title. |
@@ -153,7 +153,7 @@ Do not claim an end-to-end replay in that case.
 
 ### Checking references
 
-Compute `content` with the [revision fingerprint](orr.md#optional-revision-bundles) over the **entire rules object**.
+Compute `content` with the [canonical content fingerprint](orr.md#canonical-content-fingerprints) over the **entire rules object**.
 Use lowercase hexadecimal SHA-256 over compact UTF-8 JSON, sorting object keys recursively in UTF-16 code unit order,
 preserving array order and using ECMAScript primitive serialization. Whitespace outside strings and object key order do not affect it.
 The digest checks equality with a trusted reference. It does not prove who wrote or approved a rule.
@@ -166,11 +166,11 @@ prevent recalculation. Report the specific reason. Never infer the rule from fil
 
 A self-contained season ZIP includes all editions referenced by the current records. List each once in `collection.orr.json`
 with `kind: "rules"`, `id`, `version`, local `path` and `sha256`. That last digest covers the **actual file bytes**.
-Different versions can coexist. Keep prior editions needed by historical revisions in the same bundle when sharing that history.
-An archive can be read without replaying every historical rule. On revision selection resolve the references in the selected records again.
+Different versions can coexist. When sharing a [correction trail](changes.md), keep the rule editions
+needed by its historical records. Resolve references against the records selected for calculation.
 If an older edition is absent, the original record can still be viewed and its calculation remains unavailable.
 
-Treat rules as immutable documents. Change a record's reference in a new record revision when adopting another edition.
+Treat rules as immutable documents. Update a record's reference when adopting another edition.
 Changing the reference does not recalculate, invalidate or replace published results.
 Some earlier readers reject ZIPs with additional file kinds. Offer the ordinary current records separately when needed.
 

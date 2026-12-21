@@ -22,7 +22,20 @@ test("ORR 0.10 retains the 0.8 and 0.9 race semantics", () => {
   assert.ok(orr.validate(invalid).errors.some(message => message.startsWith("ORR-097 ")));
   assert.equal(orr.validate({...doc, orr:"0.8"}).valid, false);
   assert.equal(orr.validate({...doc, orr:"0.010"}).valid, false);
-  assert.equal(orr.validate({...doc, orr:"0.11"}).valid, false);
+  assert.equal(orr.validate({...doc, orr:"0.12"}).valid, false);
+});
+
+test("ORR 0.11 upgrades events and calculated leaderboards while preserving their data", () => {
+  const records = [
+    require("../examples/harbor-festival/cup.event.orr.json"),
+    require("../examples/harbor-archive/ratings.leaderboard.orr.json")
+  ];
+  for (const original of records) {
+    const upgraded = {...original, orr:"0.11"};
+    assert.deepEqual(orr.upgrade(original), upgraded);
+    assert.deepEqual(orr.read(orr.write(upgraded)), upgraded);
+    assert.deepEqual(orr.read(orr.write(original)), original);
+  }
 });
 
 test("ORR 0.10 catalogue refresh retains race identifiers and class names", async () => {

@@ -8,6 +8,7 @@ const {parseArgs} = require("node:util");
 const {parse, write} = require("../lib/records.js");
 const {resultRows} = require("../lib/result-rows.js");
 const tools = require("../lib/reference-tools.js");
+const data = require("../lib/data.js");
 
 const usage = `Usage:
   orr upgrade INPUT [OUTPUT]
@@ -20,6 +21,10 @@ const usage = `Usage:
   orr collection verify ZIP_OR_DIRECTORY
   orr racers merge REGISTRY DECISION [OUTPUT]
   orr racers split REGISTRY DECISION [OUTPUT]
+  orr changes create BEFORE AFTER --reason TEXT [OUTPUT]
+  orr changes apply BASE PATCH [OUTPUT]
+  orr changes reverse BASE PATCH [OUTPUT]
+  orr history replay HISTORY [OUTPUT]
   orr public-copy INPUT [OUTPUT] [--racers REGISTRY]
 
 JSON output goes to stdout when OUTPUT is omitted. An existing output is never overwritten.
@@ -41,6 +46,13 @@ async function output(text, path) {
   if (path === undefined) process.stdout.write(text);
   else await writeFile(path, text, {flag:"wx"});
 }
+
+async function records(path) {
+  const value = await json(path);
+  return Array.isArray(value) ? value : [value];
+}
+
+function jsonArray(value) { return JSON.stringify(value, null, 2) + "\n"; }
 
 async function main([group, ...argv]) {
   if (group === "--help" || group === "-h") { console.log(usage); return; }
@@ -64,6 +76,21 @@ async function main([group, ...argv]) {
     return output(write(tools.publicCopy(await json(input), {registry})), out);
   }
   const [command, ...rest] = argv;
+  if (group === "changes" && command === "create") {
+    const {positionals:[before, after, out], values} = args(rest, 2, 3, {reason:{type:"string"}});
+    if (values.reason === undefined) throw new UsageError("Missing required --reason TEXT");
+    return output(JSON.stringify(data.createChanges(await records(before), await records(after), {reason:values.reason}), null, 2) + "\n", out);
+  }
+  if (group === "changes" && (command === "apply" || command === "reverse")) {
+    const {positionals:[base, patch, out]} = args(rest, 2, 3);
+    const result = data.applyChanges(await records(base), await json(patch));
+    if (!result.ok) throw new Error(result.conflicts.map(conflict => `${conflict.code}: ${conflict.message}`).join("\n"));
+    return output(command === "reverse" ? JSON.stringify(result.inverse, null, 2) + "\n" : jsonArray(result.records), out);
+  }
+  if (group === "history" && command === "replay") {
+    const {positionals:[history, out]} = args(rest, 1, 2);
+    return output(jsonArray(data.replayHistory(await json(history))), out);
+  }
   if (group === "event" && command === "races") {
     const {positionals:[id, source]} = args(rest, 2, 2);
     const {records} = await tools.verifyCollection(source);

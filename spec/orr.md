@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.10 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
+ORR 0.11 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -16,7 +16,7 @@ For an importer, start with the [JavaScript guide](javascript.md).
 | Display a race | [Recommended presentation](presentation.md) |
 | Track a competition | [Organizations](#gear-teams-and-manufacturers), [seasons](#seasons), [leaderboards](leaderboards.md), [ratings](#ratings), [racer identities](#racers-files) |
 | Share one racer or team’s record | [Public profiles](profiles.md) |
-| Preserve evidence | [Printed values](#keeping-the-source-as-published), [interpretations](#interpretation-files), [revision bundles](#optional-revision-bundles) |
+| Preserve evidence | [Printed values](#keeping-the-source-as-published), [interpretations](#interpretation-files), [Changes and History](changes.md) |
 
 A race records one competition. An optional [event](events.md) groups independent races. A season references races. A rule describes a calculation.
 An interpretation records someone's reading of the evidence. A collection lists files that travel together.
@@ -50,7 +50,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.10"` and one of the following values for `kind` in new records.
+Use `"orr": "0.11"` and one of the following values for `kind` in new records.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
@@ -65,6 +65,8 @@ See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-
 | `entries` | [Private sign-ups](#entering-and-registration) |
 | `racers` | [Identities across events](#racers-files) |
 | `collection` | [A manifest](#collections-many-files-as-one) listing related files |
+| `changes` | [One atomic group of edits](changes.md) |
+| `history` | [Originals and ordered corrections](changes.md#validation-reversal-and-history) |
 | `catalogue` | [An index](catalogue.md) of known races, including those without files |
 
 The `orr` marker uses the major and minor numbers of the format. Patch releases keep
@@ -2306,7 +2308,7 @@ racers is that tool's own rule, as with any use of the data.
 [Example registry](../examples/valley.racers.orr.json) · [Preferred and private records](../examples/mistwood.racers.orr.json) · [Registry schema](../schema/racers.schema.json)
 
 Save the file as `club.racers.orr.json`. Only `orr`, `kind` and `racers` are required at
-the root. Give the registry a stable `id` to use [revision history](#collections-many-files-as-one).
+the root. Give the registry a stable `id` to target it with [ORR Changes](changes.md).
 Use `by`, `date` and `note` for the maintainer, edition date and context.
 
 - A merge redirects `from` to `into`. Each source has one target. A chain must end at a
@@ -2315,16 +2317,16 @@ Use `by`, `date` and `note` for the maintainer, edition date and context.
   `race` event ID and a local `participant` ID. In the example, a shared timing account usually
   belongs to `club:1`. Only participant `p4` at `spring` belongs to `club:2` instead.
   Both endpoints must resolve to distinct listed racers. Each entry can have one original
-  link and one split from that link. Keep superseded decisions in earlier revisions.
+  link and one split from that link. Keep superseded decisions in the correction trail.
 - Include a `reason` with each merge or split. Add `by`, `date`, `source` or `note` where known.
-  Dates document decisions. To reproduce an earlier mapping, select its registry revision.
+  Dates document decisions. Replay the [correction trail](changes.md) to recover an earlier mapping.
 - Use one event ID per race within a registry. Keep separate registries for archives whose
   event IDs overlap. A race's participant IDs and recorded positions stay intact.
 - A shared callsign, account or transponder can be evidence of a possible match. The file
   does not prescribe automatic matching. Keep unresolved entries separate for review.
 
 For example, an organizer who finds that a timing account was lent out for one race can add
-a split, record a new registry revision and recalculate the relevant standings. The original
+a split, record the correction and recalculate the relevant standings. The original
 race and earlier registry remain available for comparison. Keep identity evidence and history
 private unless explicitly cleared for sharing.
 
@@ -2366,8 +2368,8 @@ Verify a part's checksum and address before using it. To assemble the registry, 
 the header ID against the manifest, require exactly the listed sections, and match
 every racer once to `racer_ids`. Restore the original array order and remove the two
 header lists. Validate the entire racers record, including links, redirects, splits,
-ratings and extensions, before accepting a revision. The [history](#optional-revision-bundles)
-fingerprint covers the assembled record. Changing only the layout preserves that fingerprint.
+ratings and extensions. The [content fingerprint](#canonical-content-fingerprints) covers the
+assembled record. Changing only the layout preserves that fingerprint.
 
 ## Interpretation files
 
@@ -2427,8 +2429,9 @@ file, so it is also how old races with only a partial record get in. A ranking c
 - If the same class ran more than one contest, use the original `field` on each
   applicable order. Each `participant` or `racer` ID may occur once per order. Names
   can repeat. Use only one identity type per row, optionally alongside a display name.
-- When the exact revision matters, add its `revision` and `content` fingerprints to
-  `about`. An interpretation can never claim `published: true` as an organizer result.
+- When the exact source matters, add its `content` fingerprint to `about`. The `revision`
+  field can also pin a [legacy revision](legacy-history.md). An interpretation can never
+  claim `published: true` as an organizer result.
 
 ## Rulings
 
@@ -2474,7 +2477,7 @@ belong to that series. A specified class must be eligible for the series and rou
 
 A ruling documents authority. Its text never runs as a scoring instruction. Store the effect
 on the affected record, such as a [refunded attempt](rules.md#connecting-attempts-to-a-race)
-or published points. Keep the original laps and rule edition. Use a [revision](#optional-revision-bundles)
+or published points. Keep the original laps and rule edition. Use [ORR History](changes.md)
 to preserve a change to the record. An [interpretation](#interpretation-files) can explain
 an alternative calculation without changing the organizer's decision.
 
@@ -2490,7 +2493,7 @@ describes the file and reference.
 
 ## Collections: many files as one
 
-An [event program](events.md) requires a 0.10 collection. Leave older members
+An [event program](events.md) requires a collection at version 0.10 or later. Leave older members
 at their original version. Resolve the program by typed IDs after checking
 the manifest and member hashes. Packaging races together implies no membership.
 
@@ -2550,7 +2553,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
 - A single file is enough to share one race.
 - The [portable archive rules](portable-archives.md#carry-the-source-files) define
-  local evidence members for generic 0.10 collections. Offline verification
+  local evidence members for generic collections using ORR 0.10 or later. Offline verification
   requires local members. The reference tools never download external URLs.
 - In a season ZIP, use a nonempty collection `id` and a format version at least as
   recent as every current member. A collection with `missing_races` requires ORR 0.6 or later.
@@ -2561,86 +2564,20 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
   rounds or versions refer to it. Omit it once the file is included. A missing race
   remains distinct from an included race whose lap or result evidence is partial.
 
-## Optional revision bundles
+## Canonical content fingerprints
 
-A race, event, season or racer registry can travel alone. To include prior versions, package its **current** JSON file once
-in a collection and list a second file of kind `history`. This profile is optional. The current
-record still uses its original format. A reader that does not support histories can read that file
-directly. An older ZIP reader may reject the extra member.
+Compute a content fingerprint as lowercase hexadecimal SHA-256 of compact UTF-8
+JSON. Sort object keys recursively in UTF-16 code unit order, keep array order
+and use ECMAScript primitive serialization. Use interoperable JSON values and
+unique object keys. A collection's file checksum covers the exact file bytes.
 
-A one-record archive contains `collection.orr.json`, `race.orr.json` (or `event.orr.json`, `season.orr.json` or `racers.orr.json`) and
-`history.orr.json`. In a season collection, put each history beside its subject, for example
-`races/1.history.orr.json` beside `races/1.orr.json`. A history row in the manifest has the same
-`id` as its subject, `for` equal to the subject's path, the latest revision fingerprint in `head`,
-and the usual `path`, `kind` and file `sha256`. At most one history per subject. Do not copy
-the race into its history. Unedited records need no history. Private registration files are excluded.
+## Changes and History
 
-### History version 1
-
-A history is a JSON object with `orr` set to the original record version (`"0.4"` through `"0.10"`), `kind: "history"`, `version: 1`, `base` (original
-record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
-preceding revision ID, or `base` for the first change. The head of an empty history is its base.
-Order comes from the array, even if the clocks of two operators disagree.
-
-Each revision contains `id`, `by` (public author or role), `at` (UTC timestamp ending in Z),
-`action`, `reason` and a nonempty `changes` array. Optionally include `source` (text evidence
-reference) and a lap `target` with session, heat and participant IDs and zero-based lap array
-`index`. For reassignment include destination `to` and `toIndex`. An `undo` action also names the
-earlier revision in `undo`. Reverting is a new revision. It preserves the previous history.
-A correction can change several fields atomically. A split of one interval into two might store
-this single inverse change:
-
-```json
-{
-  "path": [
-    "sessions",
-    0,
-    "heats",
-    0,
-    "entries",
-    0,
-    "laps"
-  ],
-  "at": 1,
-  "remove": 2,
-  "restore": [
-    36.84
-  ]
-}
-```
-
-Starting at the current record, walk revisions newest to oldest. Apply each revision's inverse
-changes in array order. A path is a nonempty array of literal object keys and zero-based numeric
-array indexes. Only follow the document's own properties. No expression evaluation or implicit
-object creation. Paths refer to this exact revision, never another copy or a reordered list.
-
-- With `at`, the path selects an array. Replace `remove` elements starting at `at` with the items
-  in `restore`. Both numbers are nonnegative integers. No out-of-bounds access.
-- Otherwise `restore: [value]` restores the member or existing array slot. `restore: []` removes
-  a newly added object member. A missing member and a null value are distinct.
-- Record kind and stable event, registry or calendar/season identity must remain the same. An undo may conflict
-  with later changes. Resolve such conflicts before appending a correction.
-
-### Integrity and publication
-
-For JSON fingerprints, use SHA-256 of compact UTF-8 JSON with ECMAScript primitive serialization,
-recursively sorted object keys in UTF-16 code unit order and unchanged array order. Use interoperable
-JSON values, unique object keys and lowercase hexadecimal digests. The base fingerprint covers the
-original record. Each revision ID is the fingerprint of
-`{"parent": previousID, "content": fingerprint(resultingRecord), "entry": revisionWithoutId}`.
-File checksums in the collection still cover the exact file bytes.
-
-Verify the manifest, file checksums and head, verify each revision against its resulting document
-before applying its inverse changes, then verify the base. Check that the recovered original
-record has the version named in the history, even if later revisions upgraded the format. A missing or damaged link invalidates
-the history. A trusted external head is needed to detect replacement with a different valid chain.
-Fingerprints do not authenticate authors. Publishing the current record and publishing the full
-history are separate decisions. Review displaced values, evidence and author labels for privacy.
-
-A revision describes an edit to a record. A heat rerun still uses the race control model.
-A revised published classification still uses `supersedes` where the source gives both orders.
-Keep a different reading of unchanged evidence in an interpretation. A later correction does
-not retroactively change which competitors actually started a heat.
+[ORR Changes](changes.md) describes edits to one or more records as a separate JSON
+document. [ORR History](changes.md) preserves applied Changes in order with provenance
+and the original records needed to replay them. A race, season, event or registry can
+still travel alone. The [legacy revision bundle reference](legacy-history.md) covers
+inverse sidecars from ORR 0.4 through 0.10.
 
 ## Example (shortened)
 

@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -97,7 +97,7 @@ export interface DocumentRecord {
 }
 
 export interface EventRecord extends DocumentRecord, SportingContext {
-  orr: "0.10";
+  orr: "0.10" | "0.11";
   kind: "event";
   id: string;
   name: string;
@@ -240,3 +240,45 @@ export function officialQualifying(record: unknown): Array<{
   positions: Array<{participant: string; position: number}>;
   topQualifiers: string[];
 }>;
+
+export type RowSelector = Record<string, string | number | boolean | null>;
+export type ChangePath = (string | RowSelector)[];
+export type ChangeTarget = {race: string} | {racers: string} | {record: {
+  kind: "race" | "racers" | "event" | "season" | "catalogue" | "leaderboard" | "interpretation" | "profile" | "entries";
+  id: string;
+}};
+export type ChangeOperation =
+  | (ChangeTarget & {path?: ChangePath} & (
+    | {op: "test" | "remove"; before: unknown}
+    | {op: "replace"; before: unknown; value: unknown}
+    | {op: "add"; value: unknown; insert_before?: RowSelector}))
+  | {op: "reorder"; race: string; classification: string; before: string[]; value: string[]}
+  | {op: "merge"; racers: string; from: string; into: string}
+  | {op: "split"; racers: string; from: string; into: string; entries: {race: string; participant: string}[]};
+
+export interface ChangeMetadata {
+  reason: string;
+  id?: string;
+  by?: string;
+  at?: string;
+  sources?: Source[];
+}
+export interface Changes extends DocumentRecord, ChangeMetadata {
+  orr: "0.11";
+  kind: "changes";
+  operations: ChangeOperation[];
+}
+export interface CorrectionHistory extends DocumentRecord {
+  orr: "0.11";
+  kind: "history";
+  id?: string;
+  originals: DocumentRecord[];
+  changes: (Changes & {by: string; at: string})[];
+}
+export type ChangeResult =
+  | {ok: true; records: DocumentRecord[]; inverse: Changes}
+  | {ok: false; conflicts: {code: string; message: string; operation?: number;
+      target?: {kind: string; id: string}; path?: ChangePath}[]};
+export function createChanges(before: readonly DocumentRecord[], after: readonly DocumentRecord[], metadata: ChangeMetadata): Changes;
+export function applyChanges(records: readonly DocumentRecord[], changes: Changes): ChangeResult;
+export function replayHistory(history: CorrectionHistory): DocumentRecord[];

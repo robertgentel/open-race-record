@@ -100,9 +100,10 @@ test("offline ZIP preview checks hashes, identities and links before rendering",
 
 test("offline event preview verifies evidence bytes and never parses them as racing records", async () => {
   const path = "evidence/board.txt";
-  const files = new Map([["program.json",bytes(event)], [path,Buffer.from("finish sheet")]]);
+  const files = new Map([["program.json",bytes({...event, orr:"0.11"})], [path,Buffer.from("finish sheet")]]);
   for (const [i,doc] of records.slice(1).entries()) files.set(i+".json",bytes(doc));
   const zip = await tools.packCollection(files,{id:"cup",evidence:[path]});
+  assert.equal((await tools.verifyCollection(zip)).manifest.orr,"0.11");
   const preview = await viewer.openArchive(zip);
   assert.equal(preview.records.size,records.length);
   assert.equal(preview.records.has(path),false);

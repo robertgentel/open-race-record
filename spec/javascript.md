@@ -24,7 +24,8 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 | Start a session from a standard or custom format | [formatPresets, sessionFromFormat](#session-formats) |
 | Find qualifying positions and Top Qualifier (TQ) | [officialQualifying](#official-qualifying) |
 | Verify which rules apply | [ruleReference, resolveRules, validateRuleInput](#reusable-competition-rules) |
-| Correct a race or inspect an earlier version | [startHistory, appendRevision, atRevision, undoRevision](#optional-revision-history) |
+| Record a correction | [ORR Changes and History](changes.md) |
+| Read a legacy revision bundle | [Legacy history API](#optional-revision-history) |
 | Exchange a season and its races | [readSeason, writeSeason](#season-zips) |
 
 For a browser app, import the lightweight viewer from `open-race-record/viewer` and its
@@ -108,7 +109,7 @@ pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
 - `upgrade(doc)` converts [0.2 and 0.3 races and seasons](migration.md#import-a-02-or-03-archive)
-  directly to 0.10. Pass the parsed JSON object. It also converts supported records to 0.10,
+  directly to 0.11. Pass the parsed JSON object. It also converts supported records to 0.11,
   applying the historical field and vocabulary changes. Issued rules keep their edition and wire version.
   Keep 0.4 rule editions in their original files.
 - `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.
@@ -341,11 +342,40 @@ await writeFile("season.orr.zip", await writeSeason({season, races: [], rules: [
 `validateRuleInput(profile, input)` returns `{valid, errors}` for the shape of a normalized calculation input.
 ORR checks the data and references. Calculation and comparison with expected results belong to scoring software.
 
+## Changes and History
+
+Use the [Changes reference](changes.md) for selectors, preconditions and
+worked examples. Use the original wire objects when editing a compact record.
+The usual `read` helper expands compact results.
+
+```js
+import { readFile } from "node:fs/promises";
+import { createChanges, applyChanges, replayHistory } from "open-race-record/data";
+
+const root = import.meta.resolve("open-race-record/package.json");
+const load = async name => JSON.parse(await readFile(new URL("examples/" + name + ".orr.json", root), "utf8"));
+const before = [await load("ridge-original")];
+const after = [await load("ridge-result")];
+const change = createChanges(before, after, {reason: "Checked against the timing sheet"});
+const preview = applyChanges(before, change);
+if (!preview.ok) throw Error(preview.conflicts[0].message);
+const restored = applyChanges(preview.records, preview.inverse);
+if (!restored.ok) throw Error(restored.conflicts[0].message);
+const finalRecords = replayHistory(await load("ridge-trail"));
+console.log(finalRecords.length);
+```
+
+These synchronous calls leave all inputs unchanged. Generation and replay
+throw on invalid input. Application returns either `{ok:true,records,inverse}`
+or `{ok:false,conflicts}`. Persist all records together only after success.
+Check that the base is still current before saving in a concurrent application.
+
 ## Optional revision history
 
-See the [revision bundle format](orr.md#optional-revision-bundles) for storage and verification.
+This compatibility API handles [ORR 0.4–0.10 revision bundles](legacy-history.md). Use
+[ORR Changes and History](changes.md) for new correction trails.
 
-The history API stores the current document once and a separate list of reversible
+The legacy history API stores the current document once and a separate list of reversible
 changes. The software computes revision IDs. A race needs no revision fields of its own.
 
 ```js

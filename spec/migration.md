@@ -1,17 +1,36 @@
-# Moving to ORR 0.10
+# Moving to ORR 0.11
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.10"`** for new files. The ordinary reader accepts 0.4 through
-0.10 and preserves legacy contents when reading and writing. Keep an existing
+Use **`"orr": "0.11"`** for new files. The ordinary reader accepts sporting
+records from 0.4 through 0.11 and preserves their version and contents. Keep an existing
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
-validated 0.10 copy. Issued rules keep their original version and exact edition.
+validated 0.11 copy. Issued rules keep their original version and exact edition.
+
+## Moving correction trails to 0.11
+
+1. Keep existing sporting records, IDs, checksums and issued rules unchanged.
+   Add support for the two [optional JSON kinds](changes.md) before writing
+   them. Applications that only exchange results need no conversion.
+2. Keep old ZIPs intact. Use the [legacy reader](legacy-history.md) to verify
+   the ZIP and retrieve its first record and each successive record with
+   `atRevision`. Preserve the old bundle when its exact hashes matter.
+3. For each consecutive pair call `createChanges([previous], [next], metadata)`
+   with the recorded reason, author, time and any portable evidence. Keep
+   identical snapshots or absent provenance for separate review. Never
+   invent attribution. Append each patch to `changes`, starting with the
+   first record in `originals`. Check `replayHistory` against every known
+   result. Only then switch readers. No change to the old chain is needed.
+4. Use `applyChanges` for new edits. Write the actual resulting records and
+   optionally record the attributed change. The old head, parents and inverse
+   log have no fields in the new format. Store repository state separately.
+   Recheck permissions before sharing a file containing earlier values.
 
 ## Grouping existing races
 
 No conversion is required for a working 0.9 collection. Update readers before
 sending an event. Add an [event file](events.md) referencing the exact race
-IDs, set the enclosing collection marker to `"0.10"`, and add the new file's
+IDs, use `"0.11"` for the enclosing collection, and add the new file's
 path, kind, ID and SHA-256 to its manifest. A new outer collection can also
 include the old collection as an intact nested directory. Recompute hashes
 of changed manifests in any containing package. Verify the resulting collection.
@@ -40,7 +59,7 @@ snapshots for deliberately upgraded documents. Retain the old versions for
 existing pins. Check results, points, rating histories and public projections
 against the pre-migration outputs before replacing a working copy.
 
-## From supported records to 0.10
+## From supported records to 0.11
 
 ```js
 import {read, upgrade, write} from "open-race-record/data";
@@ -98,7 +117,7 @@ const converted = upgrade(original);
 const newText = write(converted);
 ```
 
-For these two drafts, the result is a validated 0.10 record. An ordered
+For these two drafts, the result is a validated 0.11 record. An ordered
 `tiers` list becomes `division_order` and joins the class's `divisions`.
 An existing age or category label gains no priority. The same session and
 elimination bracket changes described below apply. A season's `series`
@@ -115,7 +134,7 @@ cells, orders, marks, and ties in place and never runs a scoring policy.
 ## From 0.6 to 0.7
 
 The 0.7 vocabulary replaced deprecated fields in new records. The current
-`upgrade(doc)` applies those mappings on the way to 0.10. Keep referenced rules,
+`upgrade(doc)` applies those mappings on the way to 0.11. Keep referenced rules,
 embedded source documents and their exact editions intact.
 
 For races, `upgrade` maps `classes[].tiers` and `sessions[].tier` to divisions,
@@ -158,7 +177,7 @@ The conversion does not recalculate results or issue rulings.
 The JavaScript `read` and `write` functions preserve the input version, keys and values.
 Whitespace can change when saving. The validator checks an equivalent in-memory
 view of legacy fields. The full-record schemas cover that view of earlier files and
-current 0.10 files. Compact finishes are supported from 0.6 onward.
+current 0.11 files. Compact finishes are supported from 0.6 onward.
 Check legacy files through a reader that understands their format version.
 
 ```js
@@ -167,7 +186,7 @@ import { read, upgrade, write } from "open-race-record";
 
 const original = read(await readFile("winter-04.season.orr.json"));
 const next = upgrade(original);
-await writeFile("winter-09.season.orr.json", write(next));
+await writeFile("winter-011.season.orr.json", write(next));
 ```
 
 `upgrade` returns an independent copy. The following table describes the 0.4 to
@@ -195,9 +214,7 @@ Unknown extensions retain their own keys and values. See the [field map](../sche
 - The season archive key remains the same string. Its components are now `calendar.id` and
   `season.id`. The manifest uses the newest record version in the bundle,
   with a minimum of 0.6 when it declares a missing race. Mixed records retain their individual markers.
-- For a record with history, use [appendRevision](javascript.md#optional-revision-history)
-  with the upgraded record and a reason. Save the verified result as a new bundle. Changing a
-  file in place breaks its digest. Preserve the old head and keep revision logs private.
+- Follow [the correction trail migration](#moving-correction-trails-to-011) before upgrading a record with legacy history.
 - Keep a referenced 0.4 rule edition intact. A 0.5 record can still reference it.
   `upgrade` refuses to rewrite a 0.4 rules file. Issuing a new edition requires a new
   edition version, updated tests and a new fingerprint from `ruleReference`.

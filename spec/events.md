@@ -30,7 +30,7 @@ lists the cup first. Each child retains its own organizer's results.
 
 ```json
 {
-  "orr": "0.10",
+  "orr": "0.11",
   "kind": "event",
   "id": "festival",
   "name": "Harbor Festival",
@@ -58,7 +58,7 @@ Follow [Harbor Cup](../examples/harbor-festival/cup.event.orr.json) to
 
 ## Record rules
 
-- Require `orr` set to `"0.10"`, `kind` set to `"event"`, a stable `id` and
+- Require a supported `orr` version of 0.10 or later, `kind` set to `"event"`, a stable `id` and
   a display `name`. Both strings must contain a non-whitespace character.
   Omit `members` or use an empty array for an event with no known races.
 - Optional `date` and `date_end` are the first and last local calendar dates.
@@ -87,11 +87,10 @@ Follow [Harbor Cup](../examples/harbor-festival/cup.event.orr.json) to
   When checking loose files together, check the links available locally.
   A complete collection must resolve each reference exactly once. Include
   child documents in the same package or in a self-contained nested collection.
-  A nested collection has to verify independently. A single-record [history
-  bundle](orr.md#optional-revision-bundles) can preserve the event alone.
+  A nested collection has to verify independently. [ORR History](changes.md) can preserve corrections to an event separately.
   A catalogue entry without a race file cannot satisfy a race reference.
 - The manifest's path, kind, ID and SHA-256 bind each included file. Keep one
-  current record per referenced identity. Use its history for older revisions.
+  current record per referenced identity. Use correction trails to recover earlier versions.
   Moving a file changes its manifest path. Correcting it changes its digest.
   Neither operation requires editing its parent or its siblings.
 

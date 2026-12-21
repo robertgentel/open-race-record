@@ -62,7 +62,7 @@ sessions/2.orr.json
 classifications/1.orr.json
 ```
 
-The manifest uses the race’s `orr` version (0.6 through 0.10), `kind` collection, `layout` meet and the event ID
+The manifest uses the race’s `orr` version (0.6 through 0.11), `kind` collection, `layout` meet and the event ID
 as `id`. Each member of `files` gives a `path`, `kind` part, `section` and lowercase
 `sha256` of the exact bytes. The two required sections are the event header
 and participants. The header contains the full race's remaining properties including
@@ -170,5 +170,5 @@ including references across files. The offline viewer checks parts and displays 
 assembled record. Use the library for full validation. Checksums detect changes
 relative to the supplied manifest. They cannot establish who wrote it.
 
-Keep [revision histories](orr.md#optional-revision-bundles) and original timer
+Keep [correction trails](changes.md) and original timer
 exports in private storage. A meet contains the selected record only.

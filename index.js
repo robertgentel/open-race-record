@@ -1,24 +1,45 @@
 "use strict";
 
-const viewer = require("./viewer/orr-view.js");
 const records = require("./lib/records.js");
 const archives = require("./lib/archives.js");
 
-// Keep the original viewer entry points and support named ESM imports.
-exports.renderHTML = viewer.renderHTML;
-exports.renderTable = viewer.renderTable;
-exports.renderLeaderboard = viewer.renderLeaderboard;
-exports.leaderboardRows = viewer.leaderboardRows;
-exports.renderRacerSummary = viewer.renderRacerSummary;
-exports.renderRatingHistory = viewer.renderRatingHistory;
-exports.profileModel = viewer.profileModel;
-exports.renderProfileParts = viewer.renderProfileParts;
-exports.renderProfileSection = viewer.renderProfileSection;
-exports.renderProfile = viewer.renderProfile;
-exports.enhance = viewer.enhance;
-exports.measureText = viewer.measureText;
-exports.version = viewer.version;
-exports._secs = viewer._secs;
+// Preserve the historical root-level viewer exports without loading viewer code
+// for consumers that only read or validate ORR documents. The assignments are
+// kept explicit so Node can discover these names for CommonJS named ESM imports.
+function lazyViewerExport(name) {
+  Object.defineProperty(exports, name, {
+    enumerable: true,
+    get() { return require("./viewer/orr-view.js")[name]; }
+  });
+}
+exports.renderHTML = undefined;
+exports.renderTable = undefined;
+exports.renderLeaderboard = undefined;
+exports.leaderboardRows = undefined;
+exports.renderRacerSummary = undefined;
+exports.renderRatingHistory = undefined;
+exports.profileModel = undefined;
+exports.renderProfileParts = undefined;
+exports.renderProfileSection = undefined;
+exports.renderProfile = undefined;
+exports.enhance = undefined;
+exports.measureText = undefined;
+exports.version = undefined;
+exports._secs = undefined;
+lazyViewerExport("renderHTML");
+lazyViewerExport("renderTable");
+lazyViewerExport("renderLeaderboard");
+lazyViewerExport("leaderboardRows");
+lazyViewerExport("renderRacerSummary");
+lazyViewerExport("renderRatingHistory");
+lazyViewerExport("profileModel");
+lazyViewerExport("renderProfileParts");
+lazyViewerExport("renderProfileSection");
+lazyViewerExport("renderProfile");
+lazyViewerExport("enhance");
+lazyViewerExport("measureText");
+lazyViewerExport("version");
+lazyViewerExport("_secs");
 exports.normalize = records.normalize;
 exports.eventRaces = records.eventRaces;
 exports.resultRows = require("./lib/result-rows.js").resultRows;
@@ -35,14 +56,14 @@ exports.getExtension = records.getExtension;
 exports.readSeason = archives.readSeason;
 exports.writeSeason = archives.writeSeason;
 
-const history = require("./lib/history.js");
+const history = require("./lib/legacy-history.js");
 exports.startHistory = history.startHistory;
 exports.appendRevision = history.appendRevision;
 exports.atRevision = history.atRevision;
 exports.writeHistory = history.writeHistory;
 exports.readHistory = history.readHistory;
 exports.undoRevision = history.undoRevision;
-exports.fingerprint = history.fingerprint;
+exports.fingerprint = require("./lib/fingerprint.js").fingerprint;
 exports.selectRevisions = require("./lib/revisions.js").selectRevisions;
 exports.inspectRaces = require("./lib/race-identity.js").inspectRaces;
 const {catalogueSnapshot, refreshCatalogue} = require("./lib/data.js");
@@ -67,3 +88,8 @@ const formats = require("./lib/formats.js");
 exports.formatPresets = formats.formatPresets;
 exports.sessionFromFormat = formats.sessionFromFormat;
 exports.officialQualifying = require("./lib/qualifying.js").officialQualifying;
+
+const changes = require("./lib/changes.js");
+exports.createChanges = changes.createChanges;
+exports.applyChanges = changes.applyChanges;
+exports.replayHistory = changes.replayHistory;

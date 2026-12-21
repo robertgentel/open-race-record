@@ -81,7 +81,7 @@ existing canonical ORR content digest, as in a [catalogue snapshot](catalogue.md
 Use the original JSON before expanding a compact finish or upgrading a version.
 For a partitioned record use its assembled document. The ZIP member's SHA-256
 covers bytes and can change with whitespace. It serves a different purpose.
-When using ORR history, add the selected `revision` ID alongside the fingerprint.
+For a [legacy revision bundle](legacy-history.md), include the selected `revision` ID alongside the fingerprint.
 Include the actual race inputs even if an event provided the program.
 An event reference alone tells a reader nothing about which race results were used.
 
@@ -102,7 +102,7 @@ never awards points or changes the published order.
 
 ## Carry the source files
 
-In a generic 0.10 collection, an optional manifest member of kind `evidence`
+In a generic collection using ORR 0.10 or later, an optional manifest member of kind `evidence`
 holds the original source bytes. Supply its SHA-256 and explicit `visibility`
 (`private` or `public`). Use a safe path under `evidence/` relative to the
 containing manifest. Reserve `.orr.json` for records. Cite this exact path
@@ -160,10 +160,9 @@ fact is present or that an engine reproduced the correct result.
    members. Read the record with its extensions, change only the intended field
    and serialize the whole record. Never rebuild from a viewer projection.
 2. Keep IDs through renames. Update path references and manifest hashes on
-   moves. For a correction, append a revision against the expected head.
-   Verify an incoming chain before adopting it. Keep divergent heads separate
-   for explicit review. A published correction can also preserve both orders
-   with `supersedes`.
+   moves. To share a correction trail, record applied changes and their provenance
+   with [ORR History](changes.md). A published correction can also preserve both
+   orders with `supersedes`.
 3. Recheck the package and saved input pins. Recalculate separately when
    appropriate. Saving another system's output must leave the sources intact.
 4. Build public exports in a fresh directory from an explicit allowlist.
@@ -173,6 +172,10 @@ fact is present or that an engine reproduced the correct result.
    links. Redaction changes fingerprints. Never claim a private calculation
    ran against redacted inputs. Share the table without sensitive provenance
    or issue a separate calculation from the public inputs. Repack and verify.
+
+Keep [ORR Changes and History](changes.md) as standalone documents. They can
+contain private prior values and evidence. The reference collection and
+public-copy tools require ordinary sporting records for those exports.
 
 A private archive can hold private evidence. Neither a verified package nor a
 visibility label grants permission to publish it. Archive access, hosting,

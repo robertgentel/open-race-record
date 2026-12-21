@@ -3,7 +3,7 @@
 async function openEvents(manifest, files) {
   const records = new Map(), seen = new Set();
   const invalid = () => { throw Error("Invalid event collection"); };
-  if (manifest.kind !== "collection" || manifest.orr !== "0.10" || !manifest.id ||
+  if (manifest.kind !== "collection" || !numbers.supports(manifest.orr, 10) || !manifest.id ||
       manifest.files.length + 1 !== files.size) invalid();
   const parse = require("./records.js").parse;
   for (const item of manifest.files) {
@@ -20,9 +20,10 @@ async function openEvents(manifest, files) {
     const kind = doc.kind ?? "race";
     if (kind === "entries") throw Error("Private entries cannot be shared in a collection");
     if (kind === "collection" || kind === "history") throw Error("Open nested collections and histories separately");
-    if (kind !== item.kind || !numbers.supports(doc.orr)) invalid();
+    if (kind !== item.kind || !numbers.supports(doc.orr) ||
+        numbers.minor(doc.orr) > numbers.minor(manifest.orr)) invalid();
     if (kind === "event") {
-      if (doc.orr !== "0.10" || !doc.id || doc.id !== item.id || !doc.name ||
+      if (!numbers.supports(doc.orr, 10) || !doc.id || doc.id !== item.id || !doc.name ||
           (doc.members !== undefined && !Array.isArray(doc.members))) invalid();
       for (const ref of doc.members ?? []) {
         if (!["race","event"].includes(ref?.kind) || typeof ref.id !== "string" || !ref.id) invalid();

@@ -16,7 +16,7 @@ test("all examples upgrade and preserve their original data and issued rule edit
     const original = JSON.parse(fs.readFileSync(path.join(directory,file),"utf8"));
     const before = await orr.fingerprint(original);
     const upgraded = orr.upgrade(original);
-    assert.equal(upgraded.orr, original.kind === "rules" ? original.orr : "0.10", file);
+    assert.equal(upgraded.orr, original.kind === "rules" ? original.orr : "0.11", file);
     assert.deepEqual(orr.read(orr.write(upgraded)), upgraded, file);
     assert.deepEqual(orr.upgrade(upgraded), upgraded, file);
     assert.equal(await orr.fingerprint(original), before, file);
@@ -123,10 +123,13 @@ test("0.8 compact races, partitioned meets and histories remain readable", async
   assert.deepEqual(await (await orr.openMeet(archive)).assemble(),race);
   const old = {...race,orr:"0.7"};
   const base = await orr.startHistory(old);
-  const updated = await orr.appendRevision(base,orr.upgrade(old),{
+  const updated = await orr.appendRevision(base,race,{
     by:"Archivist", at:"2026-04-22T10:00:00Z", reason:"Upgrade format", action:"amend", expectedHead:base.head,
   });
   const checked = await orr.readHistory(await orr.writeHistory(updated));
-  assert.deepEqual(checked.record,{...race,orr:"0.10"});
+  assert.deepEqual(checked.record,race);
+  const latest = orr.upgrade(checked.record);
+  const change = orr.createChanges([checked.record],[latest],{reason:"Upgrade the record",by:"Archivist",at:"2026-04-23T10:00:00Z"});
+  assert.deepEqual(orr.replayHistory({orr:"0.11",kind:"history",originals:[race],changes:[change]}),[latest]);
   assert.deepEqual(await orr.atRevision(checked,base.head),old);
 });

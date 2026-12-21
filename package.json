@@ -1,6 +1,6 @@
 {
   "name": "open-race-record",
-  "version": "0.10.0",
+  "version": "0.11.0",
   "description": "Open Race Record (ORR): an open JSON format for whole races, with its schemas, measure list and a viewer that draws any race file as a page.",
   "main": "index.js",
   "exports": {
@@ -53,6 +53,11 @@
     "index.js",
     "lib/",
     "spec/orr.md",
+    "spec/changes.md",
+    "spec/legacy-history.md",
+    "docs/patch-proposal.md",
+    "docs/scope-review.md",
+    "docs/viewer-extraction.md",
     "spec/meet.md",
     "spec/events.md",
     "spec/sporting-context.md",

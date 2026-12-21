@@ -2,8 +2,9 @@
 
 const {isDeepStrictEqual} = require("node:util");
 const tools = require("../lib/reference-tools.js");
-const {validateRuleInput} = require("../lib/data.js");
+const {validateRuleInput, validate, createChanges, applyChanges, replayHistory} = require("../lib/data.js");
 const {calculateStandings} = require("./standings.js");
+const {changeCases} = require("./changes.js");
 const expected = require("./expected.json");
 const earlyRace = require("./inputs/early-race.orr.json");
 const earlySeason = require("./inputs/early-season.orr.json");
@@ -79,7 +80,7 @@ const cases = {
   "upgrade-03-race": api => api.upgrade(structuredClone(earlyRace)),
   "upgrade-07-compact": api => api.upgrade(structuredClone(compactRace)),
   "archive-08": api => inspect(api, archive),
-  "public-podiums-07-to-010": api => Promise.all(podiums.map(async input => {
+  "public-podiums-07-to-011": api => Promise.all(podiums.map(async input => {
     const race = await api.upgrade(structuredClone(input));
     const people = new Map(race.participants.map(({id, name}) => [id, name]));
     const table = race.classifications[0];
@@ -202,15 +203,17 @@ const cases = {
 };
 
 async function runConformance(overrides = {}) {
-  const api = {...tools, validateRuleInput, calculateStandings, ...overrides};
+  const api = {...tools, validateRuleInput, calculateStandings, validate, createChanges, applyChanges, replayHistory,
+    ...overrides};
   if (Object.keys(expected).length !== Object.keys(cases).length ||
       Object.keys(cases).some(name => !Object.hasOwn(expected, name))) throw Error("Conformance cases and expected outputs differ");
+  const checks = Object.entries(cases).map(([name, check]) => [name, check, expected[name]]);
   const results = [];
-  for (const [name, check] of Object.entries(cases)) {
+  for (const [name, check, want] of [...checks, ...changeCases]) {
     try {
       const actual = await check(api);
-      const ok = isDeepStrictEqual(actual, expected[name]);
-      results.push(ok ? {name, ok} : {name, ok, actual, expected:structuredClone(expected[name])});
+      const ok = isDeepStrictEqual(actual, want);
+      results.push(ok ? {name, ok} : {name, ok, actual, expected:structuredClone(want)});
     } catch (error) { results.push({name, ok:false, error:error.message}); }
   }
   return results;

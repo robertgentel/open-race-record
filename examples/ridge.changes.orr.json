@@ -1,0 +1,65 @@
+{
+  "orr": "0.11",
+  "kind": "changes",
+  "reason": "The timer confirmed the spelling, lap and finish order.",
+  "by": "Ridge timing desk",
+  "at": "2026-06-06T12:00:00Z",
+  "sources": [
+    {
+      "url": "https://example.org/ridge/correction"
+    }
+  ],
+  "operations": [
+    {
+      "race": "ridge",
+      "op": "replace",
+      "path": [
+        "participants",
+        {
+          "id": "a"
+        },
+        "callsign"
+      ],
+      "before": "Wrne",
+      "value": "Wren"
+    },
+    {
+      "race": "ridge",
+      "op": "replace",
+      "path": [
+        "sessions",
+        {
+          "id": "final"
+        },
+        "heats",
+        {
+          "id": "main"
+        },
+        "entries",
+        {
+          "participant": "a"
+        },
+        "laps",
+        {
+          "lap": 1
+        },
+        "time"
+      ],
+      "before": 14.283,
+      "value": 13.892
+    },
+    {
+      "race": "ridge",
+      "op": "reorder",
+      "classification": "open-finish",
+      "before": [
+        "b",
+        "a"
+      ],
+      "value": [
+        "a",
+        "b"
+      ]
+    }
+  ]
+}

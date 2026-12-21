@@ -165,7 +165,7 @@ published name or callsign. A participant's `orgs.team` points to an
 organization in the same record. For a team that competed as one entry, use a
 team participant and list its members with local participant IDs.
 
-For an older full race, keep the same race ID when upgrading to 0.10.
+When upgrading an older full race, keep the same race ID.
 Keep its existing organizer and venue text. Add an organization link,
 location reference, competitive representation, or designation only when
 there is evidence for that relationship. A compact finish board continues to
