@@ -11,8 +11,13 @@ for (const f of files) {
   if (!ok) bad++;
   console.log(`${ok ? "ok  " : "FAIL"} ${path.basename(f)}: ${heats} heats, ${drawn} drawn, ${Math.round(h.length / 1024)} KB`);
 }
-// An incomplete record keeps distinct entrants and a surviving end date.
 const assert = require("node:assert/strict");
+const {renderComponent} = require("../orr-elements.js");
+const compactRace = {...require("../../examples/club-sprint.orr.json"), orr:"0.11"};
+assert.match(renderComponent("orr-race",compactRace), /^<orr-race>.*Dock Sprint.*Kite.*Finch.*<\/orr-race>$/s);
+assert.match(renderComponent("orr-results",compactRace), /^<orr-results>.*Kite.*Finch.*<\/orr-results>$/s);
+
+// An incomplete record keeps distinct entrants and a surviving end date.
 const partial = {
   orr: "0.4", event: {id: "race1", date_end: "2026-05-12"},
   participants: [{id: "p47"}, {id: "p<48>"}],

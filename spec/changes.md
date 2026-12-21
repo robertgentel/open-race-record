@@ -138,8 +138,13 @@ Validate the [schema](../schema/changes.schema.json), target identities,
 permutations and whole-document values first. Checking a patch alone cannot
 prove that its targets exist. Validate each resulting record and its local
 references after the group, then check supplied event relationships and
-identity collisions. Missing external event members are allowed for a partial
-set. Verify the full collection separately before distributing it.
+identity collisions. A new split needs a positive source link in the resulting
+records, including when ordinary edits add the directive or change its links.
+An existing identity disagreement can stay in scope if the group leaves it
+intact. Reject a change if its inverse would newly introduce an identity
+disagreement in the supplied records. Missing external event members are
+allowed for a partial set. Verify the full collection separately before
+distributing it.
 
 For independent edits use narrow selectors and `test` any other fact the
 decision depends on. For instance, check the participant row before awarding
