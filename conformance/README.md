@@ -9,6 +9,10 @@ records complete upgrades, error and warning codes, preserved values, public cop
 collection checks, and recalculated standings. A structural schema error is `schema`.
 Repeated check codes are preserved when one record has multiple issues of that kind.
 
+The event fixture places a two-weekend cup and a relay under one parent.
+A separate race on the same day stays outside the program. The `eventRaces`
+adapter also checks cycles, missing children and multiple paths to one result.
+
 To run the same cases through an application’s import, validation or scoring adapter,
 pass overrides for the functions the application implements. Other cases use the ORR
 reference tools. The runner returns each case result and includes the expected and actual

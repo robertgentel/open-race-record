@@ -102,12 +102,16 @@ and score it differently. A standalone race needs none of this structure.
 [Describe a scoring rule](https://robertgentel.github.io/open-race-record/spec/rules.html) ·
 [Browse the calculations](https://robertgentel.github.io/open-race-record/spec/competition.html)
 
+**New in 0.10** · [Group races into an event](spec/events.md) without rewriting
+their results. In the [Harbor Festival example](examples/harbor-festival/festival.event.orr.json),
+a two-weekend cup and a team relay share one program. Each race still opens on its own.
+
 ## JavaScript quick start
 
 The package supports [compact finish boards](examples/club-sprint.orr.json),
 [modular meet files](spec/meet.md), [leaderboards](spec/leaderboards.md) and
-[racer profiles](spec/profiles.md). Use `"orr": "0.9"` for new records.
-The reader preserves files from 0.4 through 0.9. The upgrade helper also
+[racer profiles](spec/profiles.md). Use `"orr": "0.10"` for new records.
+The reader supports files from 0.4 through 0.10. The upgrade helper also
 reads 0.2 and 0.3 race and season records. Issued rule editions retain their
 version markers. [Migration guide](spec/migration.md) · [Reference tools](spec/javascript.md#reference-tools)
 
@@ -160,7 +164,8 @@ the package installed. In a checkout use `npm run validate -- --warnings my-race
 
 | Kind | What it holds | Tool support |
 |---|---|---|
-| [race](spec/orr.md#the-race-file) | One event, from the plan to the results | Schema, readers and viewer |
+| [race](spec/orr.md#the-race-file) | One competition, from the plan to the results | Schema, readers and viewer |
+| [event](spec/events.md) | Optional groups of independent races or nested events | Schema, readers and viewer |
 | [leaderboard](spec/leaderboards.md) | Points standings, qualifying orders and skill ratings | Schema, readers and viewer |
 | [profile](spec/profiles.md) | A publishable snapshot of one racer or team | Schema, readers and viewer |
 | [season](spec/seasons.md) | Rounds, series and their standings | Schema, readers and viewer |

@@ -13,6 +13,7 @@ const usage = `Usage:
   orr upgrade INPUT [OUTPUT]
   orr results INPUT CLASSIFICATION
   orr validate [OPTIONS] FILE...
+  orr event races EVENT_ID ZIP_OR_DIRECTORY
   orr catalogue refresh CATALOGUE [OUTPUT]
   orr collection pack INPUT OUTPUT [--id ID] [--name NAME]
   orr collection verify ZIP_OR_DIRECTORY
@@ -62,6 +63,12 @@ async function main([group, ...argv]) {
     return output(write(tools.publicCopy(await json(input), {registry})), out);
   }
   const [command, ...rest] = argv;
+  if (group === "event" && command === "races") {
+    const {positionals:[id, source]} = args(rest, 2, 2);
+    const {records} = await tools.verifyCollection(source);
+    const ids = tools.eventRaces(id, records.values()).map(doc => doc.event.id);
+    return output(JSON.stringify(ids, null, 2) + "\n");
+  }
   if (group === "catalogue" && command === "refresh") {
     const {positionals:[input, out]} = args(rest, 1, 2);
     return output(write(await tools.refreshCatalogueFile(input)), out);

@@ -10,6 +10,10 @@ The JSON Schemas and conformance fixtures will define what a 1.0 reader accepts.
 Each expected result and diagnostic in the conformance suite should be
 reproducible without a live data source.
 
+Every change after 1.0 must be fully backward compatible. Existing 1.0 records
+must retain their meaning, and additions must remain usable with unmodified
+1.0 readers. Retain the 1.0 suite as a permanent compatibility check.
+
 After 1.0, additions belong in [declared extensions](orr.md#versions-required-keys-and-extensions).
 An extension declares its key, meaning, scope and version and can provide a schema.
 Readers can use extensions they understand and preserve unfamiliar extension
@@ -45,5 +49,5 @@ uses the existing format and viewer helpers. See the [demo checklist](principal-
 for the cases to keep working.
 
 The [presentation guide](presentation.md) describes recommended reader behavior.
-Track the four [open investigations](../docs/TODO.md) on event grouping,
+See [events](events.md) for grouping and the [remaining investigations](../docs/TODO.md) on
 matching result orders, advancement and loading results before laps.

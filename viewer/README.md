@@ -13,9 +13,17 @@ Your app can arrange those tables differently. The regular file viewer still ope
 and the [Valley Open](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json)
 with the full record inspector.
 
-If you have your own file, open [the standalone viewer](https://robertgentel.github.io/open-race-record/viewer/viewer.html) and choose a race, season, leaderboard, profile, catalogue, racers, interpretation or rules
+If you have your own file, open [the standalone viewer](https://robertgentel.github.io/open-race-record/viewer/viewer.html) and choose a race, event, season, leaderboard, profile, catalogue, racers, interpretation or rules
 JSON file. You can also drag a [meet ZIP](../spec/meet.md), a [racer registry ZIP](../spec/orr.md#partitioned-racer-registries)
 or a single-record history ZIP onto the page. For offline use, open `viewer/viewer.html` from the checkout.
+
+Open a flat [event collection](../spec/events.md) ZIP to follow its program
+into nested events and individual races. The viewer checks file hashes and
+member identities locally. Use the CLI for full validation, nested collection
+manifests or event packages with attached histories. Opening just the event
+JSON shows the program without fetching any files. Embedders can supply
+`renderHTML(event, {records, link})` with the verified records map and a
+callback that receives each resolved member’s kind, ID and path.
 
 Choose **Preview** to read the results or **JSON** to inspect the same file with indentation
 and highlighted fields. The JSON view keeps number spellings and field order. Large files

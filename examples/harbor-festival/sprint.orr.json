@@ -1,0 +1,36 @@
+{
+  "orr": "0.7",
+  "kind": "race",
+  "event": {
+    "id": "sprint",
+    "name": "Open Sprint",
+    "date": "2026-06-06"
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Finch"
+    },
+    {
+      "id": "p2",
+      "name": "Kite"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p2",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

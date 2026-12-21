@@ -1,0 +1,38 @@
+{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "relay",
+    "name": "Team Relay",
+    "date": "2026-06-20"
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Team Pier",
+      "type": "team"
+    },
+    {
+      "id": "p2",
+      "name": "Team Harbor",
+      "type": "team"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p2",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

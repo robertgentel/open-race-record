@@ -1,6 +1,6 @@
 import type { Catalogue, DocumentRecord, Inspection, Note, Racers } from "./data";
 
-export { upgrade, validate, inspect, inspectRaces, refreshCatalogue } from "./data";
+export { eventRaces, upgrade, validate, inspect, inspectRaces, refreshCatalogue } from "./data";
 
 export type CollectionInput = string | Uint8Array | ArrayBuffer | Map<string, Uint8Array>;
 export interface CollectionManifest {

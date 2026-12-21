@@ -6,6 +6,8 @@ A club has a photo of a finish board. A timekeeper has every lap. A league has a
 that covers six weekends. Each can make a useful Open Race Record (ORR) file with the evidence
 they have. Start with the smallest record that answers your question.
 
+For independent competitions on the same program, [group races into an event](events.md).
+
 Start with the [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/).
 Open a class, then follow a result to a heat. See [Presenting a race](presentation.md) for the recommended layout. Compare the [team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
 [season standings](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
@@ -165,4 +167,4 @@ can correct a spelling error without changing a single result.
    by default. A removed value can still be recovered from a log. Inspect notes, source links
    and the current file for personal information before publishing.
 
-New files use `"orr": "0.9"`. [Migration guide](migration.md) · [File kinds and tools](../README.md#kinds-of-file)
+New files use `"orr": "0.10"`. [Migration guide](migration.md) · [File kinds and tools](../README.md#kinds-of-file)

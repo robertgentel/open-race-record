@@ -51,12 +51,29 @@ async function standings(api, key) {
     (a.participant < b.participant ? -1 : a.participant > b.participant ? 1 : 0))};
 }
 
+const program = require("./inputs/event-program.json");
+async function programOrder(api, change = () => {}) {
+  const records = structuredClone(program);
+  change(records);
+  try {
+    return (await api.eventRaces("festival", records)).map(race => race.event.id);
+  } catch (err) {
+    return codes([err.message]);
+  }
+}
+
 const cases = {
+  "event-weekends": api => programOrder(api),
+  "event-cycle": api => programOrder(api, rows => rows[1].members.push({kind:"event", id:"festival"})),
+  "event-repeat": api => programOrder(api, rows => rows[0].members.push({kind:"race", id:"sprint"})),
+  "event-missing": api => programOrder(api, rows => rows.splice(2,1)),
+  "event-empty": api => inspect(api, {orr:"0.10", kind:"event", id:"new", name:"New Cup"}),
+  "event-backward": api => inspect(api, program[0], event => { event.date_end="2026-06-01"; }),
   "upgrade-02-season": api => api.upgrade(structuredClone(earlySeason)),
   "upgrade-03-race": api => api.upgrade(structuredClone(earlyRace)),
   "upgrade-07-compact": api => api.upgrade(structuredClone(compactRace)),
   "archive-08": api => inspect(api, archive),
-  "public-podiums-07-to-09": api => Promise.all(podiums.map(async input => {
+  "public-podiums-07-to-010": api => Promise.all(podiums.map(async input => {
     const race = await api.upgrade(structuredClone(input));
     const people = new Map(race.participants.map(({id, name}) => [id, name]));
     const table = race.classifications[0];

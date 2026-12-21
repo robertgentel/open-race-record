@@ -202,6 +202,7 @@
         const bundle = await ORRHistory.openArchive(await file.arrayBuffer());
         if (current !== request) return;
         info.textContent = file.name;
+        if (bundle.roots) return ORRHistory.showEvents(out,screenView,bundle);
         if (bundle.meet || bundle.registry) return screenView.render(JSON.stringify(bundle.meet ?? bundle.registry));
         document.title = "Revision history · Open Race Record";
         return await ORRHistory.showHistory(out, bundle, ORRFile.preview);

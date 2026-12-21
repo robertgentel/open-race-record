@@ -2,7 +2,15 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased
+## Unreleased · 0.10.0
+
+- [Events](spec/events.md) group independently recorded races and nested events
+  across multiple dates. An empty event can announce a program before racing.
+  Existing files and their identities stay intact.
+- Verify member references, cycles and duplicate paths in collections. Follow
+  the program in the offline viewer, call `eventRaces()` or run `orr event races`.
+- Read versions numerically through 0.10. See the [migration guide](spec/migration.md)
+  before exchanging a mixed-version package.
 
 - [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/) opens the
   gallery and example viewer. Follow either class from its finish order to

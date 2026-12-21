@@ -18,7 +18,7 @@
 (function (root) {
   "use strict";
   const profiles = typeof module === "object" && module.exports ? require("./orr-profile.js") : root.ORRProfile;
-  var VERSION = "0.9.0";
+  var VERSION = "0.10.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -1821,7 +1821,8 @@
 
   /* finish:begin */
   function expandFinish(doc) {
-    if (!["0.6","0.7","0.8","0.9"].includes(doc?.orr) || (doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
+    if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|10)$/.test(doc.orr)) return doc;
+    if ((doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
     function keys(row, allowed, label) {
       if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
       for (const key of Object.keys(row)) {
@@ -1967,12 +1968,47 @@
       rosterTable(rows, who, o, notes) + "</section>";
   }
 
+  function eventHTML(doc, options) {
+    const period = row => row.date_end && row.date_end !== row.date ?
+      (row.date ? row.date + " to " : "Ended ") + row.date_end : row.date;
+    const date = period(doc);
+    const location = [doc.venue, doc.city, doc.country].filter(Boolean).map(esc).join(", ");
+    const metadata = [date && esc(date), location, doc.organizer && "Organized by " + esc(doc.organizer)]
+      .filter(Boolean).join(" · ");
+    const records = new Map();
+    const key = (kind, id) => JSON.stringify([kind, id]);
+    for (const [path, record] of options.records || []) {
+      const kind = record.kind ?? "race";
+      const identity = kind === "event" ? record : kind === "race" ? (record.event ?? record) : null;
+      if (!identity || typeof identity.id !== "string" || !identity.id) continue;
+      const ref = key(kind, identity.id);
+      // A duplicate identity does not select a destination.
+      records.set(ref, records.has(ref) ? null : {path, name:identity.name, date:period(identity)});
+    }
+    const members = (doc.members || []).map(({kind, id, name}) => {
+      const match = kind === "event" && id === doc.id ? null : records.get(key(kind, id));
+      const title = esc(name || match?.name || id);
+      const href = match && options.link?.({kind,id,path:match.path});
+      return '<li>' + anchor(href,title) + ' <span class="orr-m">· ' + esc(cap(kind)) +
+        (match?.date ? " · " + esc(match.date) : "") + '</span></li>';
+    }).join("");
+    return '<div class="orr" data-orr-version="' + VERSION + '"><article data-orr-event><header class="orr-head"><h2>' +
+      esc(doc.name || doc.id) + '</h2>' + (metadata ? '<p class="orr-m">' + metadata + '</p>' : "") + '</header>' +
+      (doc.description ? '<p>' + esc(doc.description) + '</p>' : "") +
+      (members ? '<section><h3>Program</h3><ol>' + members + '</ol></section>' :
+        '<p class="orr-m">No races listed yet.</p>') + '</article></div>';
+  }
+
   function renderHTML(doc, options) {
     if (doc?.kind === "profile") {
       if (!profiles) throw new Error("Load orr-profile.js before orr-view.js to view profiles");
       if (options?.view != null && options.view !== "profile")
         return profiles.renderProfileSection(doc,options.view,options);
       return profiles.renderProfile(doc,options);
+    }
+    if (doc?.kind === "event") {
+      if (options?.view != null && options.view !== "event") throw new RangeError("Expected an event view");
+      return eventHTML(doc, options || {});
     }
     doc = expandFinish(doc);
     if (options?.view === "leaderboard" || (doc.kind === "leaderboard" && options?.view == null))

@@ -26,6 +26,7 @@ ${read("node_modules/fflate/LICENSE")} */
 const ORRHistory = (function(){
   const zipLib=${wrap("node_modules/fflate/umd/index.js")};
   function require(name) {
+    if (name==="./version-numbers.js") return numbers;
     if (name==="fflate") return zipLib;
     if (name==="./zip.js") return zip;
     if (name==="./parts.js") return parts;
@@ -35,6 +36,7 @@ const ORRHistory = (function(){
     }
     throw Error("Unknown viewer dependency");
   }
+  const numbers=${wrap("lib/version-numbers.js")};
   const zip=${wrap("lib/zip.js")};
   const {reverse,readHistory}=${wrap("lib/history.js")};
   ${read("tools/history-browser.js")}
@@ -42,11 +44,15 @@ const ORRHistory = (function(){
   const {openRegistry}=${wrap("lib/registry.js")};
   const {racerChecks}=${wrap("lib/racers.js")};
   const {openMeet}=${wrap("lib/meet.js")};
+  const {eventGraph,eventChecks}=${wrap("lib/events.js")};
+  const {expandFinish}=${wrap("lib/compact.js")};
+  ${read("tools/event-browser.js")}
   async function openArchive(bytes) {
     const files=zip.unpack(bytes);
     const raw=files.get(zip.manifestPath);
     if (!raw) throw Error("Missing collection manifest");
-    const {layout}=require("./records.js").parse(raw);
+    const manifest=require("./records.js").parse(raw);
+    const {layout}=manifest;
     if (layout==="registry") {
       const registry=await (await openRegistry(files)).assemble();
       racerChecks(registry, (_,reason) => { throw Error(reason); });
@@ -55,9 +61,11 @@ const ORRHistory = (function(){
     if (layout==="meet") {
       return {meet:await (await openMeet(files)).assemble()};
     }
+    if (!layout && Array.isArray(manifest.files) && manifest.files.some(f => f.kind === "event") &&
+        !manifest.files.some(f => f.kind === "history")) return openEvents(manifest,files);
     return readHistory(bytes);
   }
-  return {readHistory,showHistory,openArchive};
+  return {readHistory,showHistory,openArchive,showEvents};
 })();
 `;
 const html = template

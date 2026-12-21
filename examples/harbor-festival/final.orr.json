@@ -1,0 +1,36 @@
+{
+  "orr": "0.9",
+  "kind": "race",
+  "event": {
+    "id": "final",
+    "name": "Open Final",
+    "date": "2026-06-13"
+  },
+  "participants": [
+    {
+      "id": "p1",
+      "name": "Finch"
+    },
+    {
+      "id": "p2",
+      "name": "Kite"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "finish",
+      "kind": "finish",
+      "published": true,
+      "entries": [
+        {
+          "participant": "p2",
+          "position": 1
+        },
+        {
+          "participant": "p1",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

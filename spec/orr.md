@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.9 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
+ORR 0.10 · [Compact races and meet files](meet.md) · [Changes](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -8,7 +8,8 @@ For an importer, start with the [JavaScript guide](javascript.md).
 | Task | Relevant fields and checks |
 |---|---|
 | Identify a file | [Required keys](#versions-required-keys-and-extensions), [extensions](#versions-required-keys-and-extensions), [validation codes](#checks-beyond-the-schema) |
-| Record an event | [Event](#event), [participants](#participants), [classes](#classes-and-courses), [divisions](#divisions), [registration](#entering-and-registration) |
+| Group races | [Events across dates and nested programs](events.md) |
+| Record a race | [Race details](#event), [participants](#participants), [classes](#classes-and-courses), [divisions](#divisions), [registration](#entering-and-registration) |
 | Follow a run | [Sessions](#sessions), [heat entries](#entries), [measures](#measures), [timer readings](#transponders-and-timing-readings) |
 | Explain the result | [Progressions](#progressions), [brackets](#brackets), [classifications](#classifications), [protests](#protests), [rulings](#rulings) |
 | Display a race | [Recommended presentation](presentation.md) |
@@ -16,7 +17,7 @@ For an importer, start with the [JavaScript guide](javascript.md).
 | Share one racer or team’s record | [Public profiles](profiles.md) |
 | Preserve evidence | [Printed values](#keeping-the-source-as-published), [interpretations](#interpretation-files), [revision bundles](#optional-revision-bundles) |
 
-A race records the event and its outcomes. A season references races. A rule describes a calculation.
+A race records one competition. An optional [event](events.md) groups independent races. A season references races. A rule describes a calculation.
 An interpretation records someone's reading of the evidence. A collection lists files that travel together.
 Keep private registration information in a separate entries file.
 
@@ -48,12 +49,13 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.9"` and one of the following values for `kind` in new records.
+Use `"orr": "0.10"` and one of the following values for `kind` in new records.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
 |---|---|
-| `race` | [One event](#the-race-file), including its plan or results |
+| `race` | [One competition](#the-race-file), including its plan or results |
+| `event` | [A program of independently recorded races and events](events.md) |
 | `leaderboard` | [Standalone standings, orders and ratings](leaderboards.md) |
 | `profile` | [A standalone record](profiles.md) for one racer or team |
 | `season` | [Rounds and series](#seasons) on one calendar |
@@ -284,6 +286,10 @@ The following JSON snippets show individual objects or fields to place in a reco
 A complete file includes `orr` at the top level.
 
 ### event
+
+Inside a race, `event.id` identifies **the race**. The separate [event
+document](events.md) introduced in 0.10 has its own ID. Existing season
+rounds and entries continue to reference the race.
 
 `id`, `name`, `date` (first day), `date_end`, `sport` (`fpv-drone`, `rc-car`, `karting`, `athletics`, …),
 `organizer`, `series`, `venue`, `city`, `country` (ISO 3166 alpha-2; the printed form, if different, in
@@ -2430,7 +2436,7 @@ rerun, a jury applies a penalty or a league makes a one-off exception to its poi
 An unexplained difference between the handbook and a published award stays an unexplained
 difference. Preserve the published result and document the calculation separately.
 
-A race or season can have a top-level `rulings` array. This entry from the
+A race, season or [event](events.md) can have a top-level `rulings` array. This entry from the
 [Valley Open](../examples/valley-open.orr.json) refers to one attempt.
 
 ```json
@@ -2483,12 +2489,16 @@ describes the file and reference.
 
 ## Collections: many files as one
 
+An [event program](events.md) requires a 0.10 collection. Leave older members
+at their original version. Resolve the program by typed IDs after checking
+the manifest and member hashes. Packaging races together implies no membership.
+
 See the [meet layout](meet.md#a-meet-directory-or-zip) for a single competition split
 across files, optionally with [one file per heat](meet.md#one-file-per-heat).
 A [partitioned racer registry](#partitioned-racer-registries) uses the same collection
 structure to store identities by ID or in groups.
 
-Race, season, racers, interpretation and rules files are separate files that point at each other by id. A collection
+Race, event, season, racers, interpretation and rules files are separate files that point at each other by id. A collection
 hands a set of them over as one: a season with its races, a whole archive, a benchmark dataset. It is a folder (or the
 same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
@@ -2549,12 +2559,12 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ## Optional revision bundles
 
-A race or a season can travel alone. To include prior versions, package its **current** JSON file once
+A race, event, season or racer registry can travel alone. To include prior versions, package its **current** JSON file once
 in a collection and list a second file of kind `history`. This profile is optional. The current
 record still uses its original format. A reader that does not support histories can read that file
 directly. An older ZIP reader may reject the extra member.
 
-A one-record archive contains `collection.orr.json`, `race.orr.json` (or `season.orr.json` or `racers.orr.json`) and
+A one-record archive contains `collection.orr.json`, `race.orr.json` (or `event.orr.json`, `season.orr.json` or `racers.orr.json`) and
 `history.orr.json`. In a season collection, put each history beside its subject, for example
 `races/1.history.orr.json` beside `races/1.orr.json`. A history row in the manifest has the same
 `id` as its subject, `for` equal to the subject's path, the latest revision fingerprint in `head`,
@@ -2563,7 +2573,7 @@ the race into its history. Unedited records need no history. Private registratio
 
 ### History version 1
 
-A history is a JSON object with `orr` set to the original record version (`"0.4"` through `"0.9"`), `kind: "history"`, `version: 1`, `base` (original
+A history is a JSON object with `orr` set to the original record version (`"0.4"` through `"0.10"`), `kind: "history"`, `version: 1`, `base` (original
 record fingerprint) and `revisions` in append order. This is a linear history. The parent is the
 preceding revision ID, or `base` for the first change. The head of an empty history is its base.
 Order comes from the array, even if the clocks of two operators disagree.
@@ -2825,6 +2835,10 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-097 | error | a reported field covers all known result holders and has consistent evidence |
 | ORR-098 | error | each unnamed place has a distinct local participant without a racer identity |
 | ORR-099 | warning | a replacement classification and its predecessor specify different courses |
+| ORR-100 | error | an event ends on or after its first day |
+| ORR-101 | error | event membership has no cycles |
+| ORR-102 | error | each member occurs only once under an event, including nested paths |
+| ORR-103 | error | each event reference resolves to a unique record of its kind in a collection |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

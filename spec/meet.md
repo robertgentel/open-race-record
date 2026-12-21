@@ -62,7 +62,7 @@ sessions/2.orr.json
 classifications/1.orr.json
 ```
 
-The manifest uses the race’s `orr` version (0.6 through 0.9), `kind` collection, `layout` meet and the event ID
+The manifest uses the race’s `orr` version (0.6 through 0.10), `kind` collection, `layout` meet and the event ID
 as `id`. Each member of `files` gives a `path`, `kind` part, `section` and lowercase
 `sha256` of the exact bytes. The two required sections are the event header
 and participants. The header contains the full race's remaining properties including

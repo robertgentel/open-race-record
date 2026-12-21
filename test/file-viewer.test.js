@@ -102,6 +102,56 @@ test("the file picker accepts a standalone catalogue", () => {
   assert.equal(screen.render(fs.readFileSync("examples/valley.catalogue.orr.json","utf8")).kind,"catalogue");
 });
 
+test("the file picker previews an event in member order and preserves its JSON", () => {
+  const {screen, out, code, show} = viewer();
+  const event = {orr:"0.10",kind:"event",id:"festival",name:"<Festival>",
+    date:"2026-06-04",date_end:"2026-06-05",venue:"Track",city:"Town",country:"US",organizer:"Club",
+    description:"Open to everyone <except bots>",members:[
+      {kind:"event",id:"saturday",name:"Saturday"}, {kind:"race",id:"saturday"}, {kind:"race",id:"missing"}
+    ]};
+  assert.equal(screen.render(JSON.stringify(event)).kind, "event");
+  assert.match(out.innerHTML, /&lt;Festival&gt;.*2026-06-04 to 2026-06-05.*Track, Town, US.*Organized by Club/);
+  assert.match(out.innerHTML, /Open to everyone &lt;except bots&gt;/);
+  assert.match(out.innerHTML, /<ol><li>Saturday .*Event.*<li>saturday .*Race.*<li>missing .*Race.*<\/ol>/);
+  assert.doesNotMatch(out.innerHTML, /href=|Final result/);
+  show();
+  assert.deepEqual(JSON.parse(code.text), event);
+  screen.clear();
+  screen.render(JSON.stringify({...event,members:undefined}));
+  assert.match(out.innerHTML, /No races listed yet/);
+});
+
+test("an event resolves only unambiguous kind and ID pairs in its collection", () => {
+  const {screen, out} = viewer();
+  const event = {orr:"0.10",kind:"event",id:"main",name:"Main",members:[
+    {kind:"race",id:"shared"}, {kind:"event",id:"shared"}, {kind:"event",id:"main"},
+    {kind:"event",id:"ambiguous"}, {kind:"event",id:"race-only"}, {kind:"race",id:"unsafe"}
+  ]};
+  const child = {...event,id:"shared",name:"Shared subevent",members:[{kind:"event",id:"main"},{kind:"race",id:"shared"}]};
+  const race = id => ({orr:"0.9",kind:"race",event:{id,name:"Race " + id,date:"2026-06-06"}});
+  const records = new Map([
+    ["main.orr.json",event], ["shared.orr.json",race("shared")], ["shared.event.orr.json",child],
+    ["ambiguous-a.event.orr.json",{...child,id:"ambiguous"}], ["ambiguous-b.event.orr.json",{...child,id:"ambiguous"}],
+    ["race-only.orr.json",race("race-only")], ["unsafe.orr.json",race("unsafe")]
+  ]);
+  const linked = [];
+  const options = {records, link(target) {
+    linked.push([target.kind,target.id,target.path]);
+    return target.id === "unsafe" ? "javascript:alert(1)" : "#file=" + target.path;
+  }};
+  screen.render(JSON.stringify(event),options);
+  assert.match(out.innerHTML, /Race · 2026-06-06/);
+  assert.deepEqual(linked, [
+    ["race","shared","shared.orr.json"], ["event","shared","shared.event.orr.json"], ["race","unsafe","unsafe.orr.json"]
+  ]);
+  assert.match(out.innerHTML, /href="#file=shared\.orr\.json">Race shared.*href="#file=shared\.event\.orr\.json">Shared subevent/);
+  assert.doesNotMatch(out.innerHTML, /href="javascript:|href="#file=main/);
+  screen.clear();
+  screen.render(JSON.stringify(child),options);
+  assert.match(out.innerHTML, /href="#file=main\.orr\.json">Main.*href="#file=shared\.orr\.json">Race shared/);
+  assert.equal((out.innerHTML.match(/<ol>/g) || []).length, 1);
+});
+
 test("the file picker previews a leaderboard and preserves its JSON", () => {
   const {screen, out, code, show, toggle} = viewer();
   const source = fs.readFileSync("examples/league.leaderboard.orr.json","utf8");

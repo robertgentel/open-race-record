@@ -100,12 +100,12 @@ Use [meet files](meet.md) for lazy loading, assembly and ZIP export. For direct 
 pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
 [`meet.heat(sessionId, heatId)`](meet.md#read-a-heat-or-assemble-the-race) on an opened meet.
 
-- `validate(doc)` returns `{valid, errors}` for a parsed ORR race, season, leaderboard, profile, catalogue, racers, rules, interpretation or private entries
+- `validate(doc)` returns `{valid, errors}` for a parsed ORR race, event, season, leaderboard, profile, catalogue, racers, rules, interpretation or private entries
   document. Errors are strings. A missing kind means race. Keep entries files private.
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
 - `upgrade(doc)` converts [0.2 and 0.3 races and seasons](migration.md#import-a-02-or-03-archive)
-  directly to 0.9. Pass the parsed JSON object. It also converts supported records to 0.9,
+  directly to 0.10. Pass the parsed JSON object. It also converts supported records to 0.10,
   applying the historical field and vocabulary changes. Issued rules keep their edition and wire version.
   Keep 0.4 rule editions in their original files.
 - `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.
@@ -283,6 +283,7 @@ The Node.js library is available without the viewer through `open-race-record/to
 | `packCollection(input, {id, name})` | A directory, ZIP path, ZIP bytes or `Map` of relative paths to bytes. It returns a ZIP. Without a manifest, give the new collection an `id`. With a manifest, the original metadata and member bytes are preserved. |
 | `verifyCollection(input)` | The same inputs as `packCollection`. It verifies local paths, hashes, member identities and any linked histories, and returns `{manifest, records, warnings}`. `records` is a `Map` keyed by member path. A partitioned meet or registry is assembled under `collection.orr.json`. |
 | `mergeRacers(registry, decision)`, `splitRacers(registry, decision)` | A racers record and an explicit identity [decision](orr.md#merging-accounts-and-splitting-results). A merge requires `from`, `into` and `reason`. A split also needs `entries`. Both return a checked copy with the new decision appended. |
+| `eventRaces(id, documents)` | Resolve an [event program](events.md) to normalized races in order. Pass the complete iterable of records, including the event itself, such as `records.values()` from `verifyCollection`. |
 | `publicCopy(record, {registry})` | An ORR document and an optional racers registry. It returns a checked copy after dropping private sources, their direct citations and private racer records. A supplied registry can withhold participants through exact racer references and entry links. |
 
 Collection verification is local and self-contained. Verify a directory or ZIP directly.

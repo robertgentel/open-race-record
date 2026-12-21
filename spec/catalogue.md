@@ -32,7 +32,7 @@ lists the files inside one package and their checksums. Each works independently
 }
 ```
 
-Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.9"` for new catalogues.
+Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.10"` for new catalogues.
 Readers released before catalogue support can still read the individual races.
 
 - Give each row a unique, stable `id` within this list and at least one of `name` or
@@ -178,7 +178,7 @@ Coverage on a race describes the race as a whole. It does not override individua
 An optional `snapshot` summarizes one linked record. It holds the `event` ID, available
 `name` and `date`, the canonical content fingerprint and, when supplied, the
 verified history head in `revision`. Snapshots from ORR 0.8 onward copy known
-`event.ids` into `snapshot.ids`. An ORR 0.9 catalogue also copies declared classes
+`event.ids` into `snapshot.ids`. An ORR 0.9 or later catalogue also copies declared classes
 into `snapshot.classes` as an array of unique strings. Use each class's `name`
 when present and its `id` otherwise. Omit the field if the race declares no
 classes. Count `participants`, `sessions`, `heats`,

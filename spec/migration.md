@@ -1,13 +1,28 @@
-# Moving to ORR 0.9
+# Moving to ORR 0.10
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.9"`** for new files. The ordinary reader accepts 0.4 through
-0.9 and preserves legacy contents when reading and writing. Keep an existing
+Use **`"orr": "0.10"`** for new files. The ordinary reader accepts 0.4 through
+0.10 and preserves legacy contents when reading and writing. Keep an existing
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
-validated 0.9 copy. Issued rules keep their original version and exact edition.
+validated 0.10 copy. Issued rules keep their original version and exact edition.
 
-## From supported records to 0.9
+## Grouping existing races
+
+No conversion is required for a working 0.9 collection. Update readers before
+sending an event. Add an [event file](events.md) referencing the exact race
+IDs, set the enclosing collection marker to `"0.10"`, and add the new file's
+path, kind, ID and SHA-256 to its manifest. A new outer collection can also
+include the old collection as an intact nested directory. Recompute hashes
+of changed manifests in any containing package. Verify the resulting collection.
+The race files, their histories, ratings, catalogue fingerprints and prior
+editions can stay byte-for-byte intact. A compact finish without an explicit
+ID needs a stable ID before membership. Never infer a group from a shared date.
+
+Treat versions as strings and compare the numeric components separately.
+Decimal and alphabetical ordering both misread `"0.10"`.
+
+## From supported records to 0.10
 
 ```js
 import {read, upgrade, write} from "open-race-record/data";
@@ -65,7 +80,7 @@ const converted = upgrade(original);
 const newText = write(converted);
 ```
 
-For these two drafts, the result is a validated 0.9 record. An ordered
+For these two drafts, the result is a validated 0.10 record. An ordered
 `tiers` list becomes `division_order` and joins the class's `divisions`.
 An existing age or category label gains no priority. The same session and
 elimination bracket changes described below apply. A season's `series`
@@ -82,7 +97,7 @@ cells, orders, marks, and ties in place and never runs a scoring policy.
 ## From 0.6 to 0.7
 
 The 0.7 vocabulary replaced deprecated fields in new records. The current
-`upgrade(doc)` applies those mappings on the way to 0.9. Keep referenced rules,
+`upgrade(doc)` applies those mappings on the way to 0.10. Keep referenced rules,
 embedded source documents and their exact editions intact.
 
 For races, `upgrade` maps `classes[].tiers` and `sessions[].tier` to divisions,
@@ -125,7 +140,7 @@ The conversion does not recalculate results or issue rulings.
 The JavaScript `read` and `write` functions preserve the input version, keys and values.
 Whitespace can change when saving. The validator checks an equivalent in-memory
 view of legacy fields. The full-record schemas cover that view of earlier files and
-current 0.9 files. Compact finishes are supported from 0.6 onward.
+current 0.10 files. Compact finishes are supported from 0.6 onward.
 Check legacy files through a reader that understands their format version.
 
 ```js

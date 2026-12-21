@@ -286,5 +286,21 @@
   "ORR-099": {
     "kind": "warning",
     "description": "a replacement classification and its predecessor specify different courses"
+  },
+  "ORR-100": {
+    "kind": "error",
+    "description": "an event ends on or after its first day"
+  },
+  "ORR-101": {
+    "kind": "error",
+    "description": "event membership has no cycles"
+  },
+  "ORR-102": {
+    "kind": "error",
+    "description": "each member occurs only once under an event, including nested paths"
+  },
+  "ORR-103": {
+    "kind": "error",
+    "description": "each event reference resolves to a unique record of its kind in a collection"
   }
 }

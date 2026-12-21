@@ -1,0 +1,18 @@
+{
+  "orr": "0.10",
+  "kind": "event",
+  "id": "cup",
+  "name": "Harbor Cup",
+  "date": "2026-06-06",
+  "date_end": "2026-06-13",
+  "members": [
+    {
+      "kind": "race",
+      "id": "sprint"
+    },
+    {
+      "kind": "race",
+      "id": "final"
+    }
+  ]
+}

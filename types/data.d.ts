@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -60,6 +60,20 @@ export interface DocumentRecord {
   kind?: string;
   [member: string]: unknown;
 }
+
+export interface EventRecord extends DocumentRecord {
+  orr: "0.10";
+  kind: "event";
+  id: string;
+  name: string;
+  date?: string;
+  date_end?: string;
+  timezone?: string;
+  members?: Array<{kind: "race" | "event"; id: string; name?: string}>;
+  sources?: Source[];
+}
+
+export function eventRaces(id: string, documents: Iterable<DocumentRecord>): Race[];
 
 export interface Race extends DocumentRecord {
   kind?: "race";

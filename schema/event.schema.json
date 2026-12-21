@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/event.schema.json",
+  "title": "Open Race Record 0.10: event",
+  "description": "An occasion grouping independent races or events in program order.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "id",
+    "name"
+  ],
+  "properties": {
+    "orr": {
+      "const": "0.10"
+    },
+    "kind": {
+      "const": "event"
+    },
+    "id": {
+      "$ref": "#/$defs/label"
+    },
+    "name": {
+      "$ref": "#/$defs/label"
+    },
+    "description": {
+      "$ref": "#/$defs/label"
+    },
+    "date": {
+      "$ref": "race.schema.json#/$defs/date"
+    },
+    "date_end": {
+      "$ref": "race.schema.json#/$defs/date"
+    },
+    "timezone": {
+      "$ref": "#/$defs/label"
+    },
+    "sport": {
+      "$ref": "race.schema.json#/$defs/event/properties/sport"
+    },
+    "organizer": {
+      "$ref": "#/$defs/label"
+    },
+    "venue": {
+      "$ref": "#/$defs/label"
+    },
+    "city": {
+      "$ref": "#/$defs/label"
+    },
+    "country": {
+      "$ref": "race.schema.json#/$defs/event/properties/country"
+    },
+    "url": {
+      "$ref": "#/$defs/label"
+    },
+    "sources": {
+      "$ref": "race.schema.json#/$defs/event/properties/sources"
+    },
+    "videos": {
+      "$ref": "race.schema.json#/$defs/videos"
+    },
+    "entry": {
+      "$ref": "race.schema.json#/$defs/entry_info"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions"
+    },
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/ruling",
+        "properties": {
+          "scope": {
+            "required": [
+              "whole"
+            ]
+          }
+        }
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "race",
+              "event"
+            ]
+          },
+          "id": {
+            "$ref": "#/$defs/label"
+          },
+          "name": {
+            "$ref": "#/$defs/label"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "dependentRequired": {
+    "date_end": [
+      "date"
+    ]
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}
