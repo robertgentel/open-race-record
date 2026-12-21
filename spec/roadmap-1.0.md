@@ -38,8 +38,18 @@ and recomputed standings.
 - Exercise declared extensions and public-copy behavior in independent readers.
   Document any ambiguous field or reference before freezing its semantics.
 
-## Principal race demo
+## Race presentation
 
 The [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/)
 uses the existing format and viewer helpers. See the [demo checklist](principal-demo-checklist.md)
 for the cases to keep working.
+
+The [presentation guide](presentation.md) describes recommended reader behavior.
+These four questions concern what independent readers can recover from the data.
+
+| Question | ORR 0.9 today | Before 1.0 |
+| --- | --- | --- |
+| Can several files represent one event? | One race supports multiple classes. A [meet](meet.md) partitions one race. A [catalogue](catalogue.md) indexes independent records and a collection packages them. Neither grouping by date nor a shared provider ID proves a common parent. | Test an explicit parent event with independently revised child races and persistent child IDs. Consider an optional relationship only if existing references cannot preserve grouping and provenance. |
+| Which orders belong together? | [Classifications](orr.md#classifications) carry class, division, field, scope, course, session references and correction links. These cover separate contests and course-specific orders. | Exercise two independent finishes and several course orders. Evaluate an explicit order reference only where the source states a pairing that remains ambiguous. |
+| How far did a racer advance? | [Sessions](orr.md#sessions), brackets, entries and progressions describe appearances. A [rule stage](rules.md#multiple-stages) describes a calculation. | Compare bump-ups, parallel heats and elimination brackets across readers. Leave unrelated appearances unordered. Investigate stage precedence only if a documented order cannot be recovered. |
+| Can results load before laps? | The heat partition and a byte loader support selective verified reads. ZIP input expands in memory. | Keep the selective-read regression test. No new format field is needed. Evaluate a derived lookup for large archives only if measured access costs warrant it. |

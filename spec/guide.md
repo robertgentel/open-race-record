@@ -7,7 +7,7 @@ that covers six weekends. Each can make a useful Open Race Record (ORR) file wit
 they have. Start with the smallest record that answers your question.
 
 Start with the [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/).
-Open a class, then follow a result to a heat. Compare the [team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
+Open a class, then follow a result to a heat. See [Presenting a race](presentation.md) for the recommended layout. Compare the [team relay](https://robertgentel.github.io/open-race-record/viewer/components.html#race),
 [season standings](https://robertgentel.github.io/open-race-record/viewer/components.html#standings)
 and [racer profile](https://robertgentel.github.io/open-race-record/viewer/components.html#profile).
 Select **View code** in the gallery to inspect the JSON or copy an example.

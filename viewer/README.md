@@ -7,7 +7,7 @@ Follow a pilot’s highest heat to its lap times. Select **Finish** after sortin
 The [gallery example](https://robertgentel.github.io/open-race-record/viewer/components.html#pacific-cup)
 includes the HTML, JavaScript, CSS, public race file and an offline download.
 
-The demo combines `ORRView.renderTable` calls with its own [navigation](../tools/race-demo.js)
+The demo follows the [race presentation guidelines](../spec/presentation.md). It combines `ORRView.renderTable` calls with its own [navigation](../tools/race-demo.js)
 and [styles](../tools/race-demo.css). Its links use the event, class, session and heat IDs.
 Your app can arrange those tables differently. The regular file viewer still opens uploads
 and the [Valley Open](https://robertgentel.github.io/open-race-record/demo/?src=../examples/valley-open.orr.json)

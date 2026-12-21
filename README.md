@@ -11,7 +11,7 @@ turns that same file into a page you can explore, embed or save offline.
 Who won, who qualified first and who flew the fastest three laps? At the fictional
 **Pacific FPV Cup**, three different pilots did. Choose Open, sort by speed or
 follow a finish back to the heat and its lap times. Switch to Spec to see two
-divisions share a final.
+divisions share a final. [How to present a race](spec/presentation.md)
 
 [![Pacific FPV Cup Open results with qualifying, highest heat, finish points and speed in one table](assets/race-demo.png)](https://robertgentel.github.io/open-race-record/demo/#pacific-cup/open)
 

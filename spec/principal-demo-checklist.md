@@ -1,6 +1,6 @@
-# Make a race the main viewer demo
+# Race demo verification
 
-[Roadmap](roadmap-1.0.md) · [Viewer guide](../viewer/README.md) · [Race format](orr.md) · [Leaderboards](leaderboards.md)
+[Presentation guidelines](presentation.md) · [Roadmap](roadmap-1.0.md) · [Viewer guide](../viewer/README.md) · [Race format](orr.md) · [Leaderboards](leaderboards.md)
 
 Use the [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/viewer/components.html#pacific-cup) to answer two questions. Who finished where?
 How did they get there? Link to it prominently from the README and viewer guide.
