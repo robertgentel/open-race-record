@@ -98,6 +98,18 @@ test("offline ZIP preview checks hashes, identities and links before rendering",
   await assert.rejects(tools.verifyCollection(zipSync(files)),/changed file/);
 });
 
+test("offline event preview verifies evidence bytes and never parses them as racing records", async () => {
+  const path = "evidence/board.txt";
+  const files = new Map([["program.json",bytes(event)], [path,Buffer.from("finish sheet")]]);
+  for (const [i,doc] of records.slice(1).entries()) files.set(i+".json",bytes(doc));
+  const zip = await tools.packCollection(files,{id:"cup",evidence:[path]});
+  const preview = await viewer.openArchive(zip);
+  assert.equal(preview.records.size,records.length);
+  assert.equal(preview.records.has(path),false);
+  const altered = {...unzipSync(zip),[path]:Buffer.from("edited")};
+  await assert.rejects(viewer.openArchive(zipSync(altered)),/changed file/);
+});
+
 test("CLI lists race IDs in program order, loose file checks catch cycles without fetching children", async t => {
   const dir = mkdtempSync(join(tmpdir(),"orr-event-"));
   t.after(()=>rmSync(dir,{recursive:true,force:true}));

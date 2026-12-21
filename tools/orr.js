@@ -15,7 +15,8 @@ const usage = `Usage:
   orr validate [OPTIONS] FILE...
   orr event races EVENT_ID ZIP_OR_DIRECTORY
   orr catalogue refresh CATALOGUE [OUTPUT]
-  orr collection pack INPUT OUTPUT [--id ID] [--name NAME]
+  orr collection pack INPUT OUTPUT [--id ID] [--name NAME] [--evidence evidence/FILE]...
+  orr collection audit ZIP_OR_DIRECTORY
   orr collection verify ZIP_OR_DIRECTORY
   orr racers merge REGISTRY DECISION [OUTPUT]
   orr racers split REGISTRY DECISION [OUTPUT]
@@ -74,8 +75,14 @@ async function main([group, ...argv]) {
     return output(write(await tools.refreshCatalogueFile(input)), out);
   }
   if (group === "collection" && command === "pack") {
-    const {positionals:[input, out], values} = args(rest, 2, 2, {id:{type:"string"}, name:{type:"string"}});
+    const {positionals:[input, out], values} = args(rest, 2, 2, {id:{type:"string"}, name:{type:"string"}, evidence:{type:"string",multiple:true}});
     return output(await tools.packCollection(input, values), out);
+  }
+  if (group === "collection" && command === "audit") {
+    const {positionals:[input]} = args(rest, 1, 1);
+    const report = await tools.auditCollection(input);
+    if (report.issues.length) process.exitCode = 1;
+    return output(JSON.stringify(report, null, 2) + "\n");
   }
   if (group === "collection" && command === "verify") {
     const {positionals:[input]} = args(rest, 1, 1);

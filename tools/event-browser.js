@@ -1,15 +1,21 @@
 // Preview a flat event package locally. Check every byte and identity used
 // for navigation. Full schema and history validation stay in the Node tools.
 async function openEvents(manifest, files) {
-  const records = new Map();
+  const records = new Map(), seen = new Set();
   const invalid = () => { throw Error("Invalid event collection"); };
   if (manifest.kind !== "collection" || manifest.orr !== "0.10" || !manifest.id ||
       manifest.files.length + 1 !== files.size) invalid();
   const parse = require("./records.js").parse;
   for (const item of manifest.files) {
     const bytes = files.get(item.path);
-    if (!bytes || item.path === zip.manifestPath || records.has(item.path) || item.url !== undefined ||
+    if (!bytes || item.path === zip.manifestPath || seen.has(item.path) || item.url !== undefined ||
         await zip.digest(bytes) !== item.sha256) throw Error("Missing or changed file: " + item.path);
+    seen.add(item.path);
+    if (item.kind === "evidence") {
+      if (!item.path.startsWith("evidence/") || item.path.endsWith(".orr.json") ||
+          !["private","public"].includes(item.visibility)) invalid();
+      continue;
+    }
     const doc = parse(bytes);
     const kind = doc.kind ?? "race";
     if (kind === "entries") throw Error("Private entries cannot be shared in a collection");

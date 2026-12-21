@@ -8,6 +8,7 @@ For an importer, start with the [JavaScript guide](javascript.md).
 | Task | Relevant fields and checks |
 |---|---|
 | Identify a file | [Required keys](#versions-required-keys-and-extensions), [extensions](#versions-required-keys-and-extensions), [validation codes](#checks-beyond-the-schema) |
+| Preserve an archive | [Calculated results and offline checks](portable-archives.md), [organizers, designations and places](sporting-context.md) |
 | Group races | [Events across dates and nested programs](events.md) |
 | Record a race | [Race details](#event), [participants](#participants), [classes](#classes-and-courses), [divisions](#divisions), [registration](#entering-and-registration) |
 | Follow a run | [Sessions](#sessions), [heat entries](#entries), [measures](#measures), [timer readings](#transponders-and-timing-readings) |
@@ -2548,6 +2549,9 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 - `by`, `date`, `licence` (an SPDX id, or the terms in words), `url` (where the official copy of the collection is),
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
 - A single file is enough to share one race.
+- The [portable archive rules](portable-archives.md#carry-the-source-files) define
+  local evidence members for generic 0.10 collections. Offline verification
+  requires local members. The reference tools never download external URLs.
 - In a season ZIP, use a nonempty collection `id` and a format version at least as
   recent as every current member. A collection with `missing_races` requires ORR 0.6 or later.
   Keep the original version markers on older members.
@@ -2839,6 +2843,8 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-101 | error | event membership has no cycles |
 | ORR-102 | error | each member occurs only once under an event, including nested paths |
 | ORR-103 | error | each event reference resolves to a unique record of its kind in a collection |
+| ORR-104 | error | sporting context uses valid organizations and attribution |
+| ORR-105 | error | a calculation lists unique typed inputs and never cites itself |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

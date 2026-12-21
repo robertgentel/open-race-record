@@ -1,4 +1,8 @@
 {
+  "organizer-and-editor": { "valid": true, "errors": [], "warnings": [] },
+  "incorrect-issuer": { "valid": false, "errors": ["ORR-104"], "warnings": [] },
+  "saved-calculation": { "valid": true, "errors": [], "warnings": [] },
+  "repeated-input": { "valid": false, "errors": ["ORR-105"], "warnings": [] },
   "event-weekends": ["sprint", "final", "relay"],
   "event-cycle": ["ORR-101"],
   "event-repeat": ["ORR-102"],

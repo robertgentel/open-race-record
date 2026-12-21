@@ -26,7 +26,42 @@ export interface Source {
   licence?: string;
 }
 
-export interface RaceEvent {
+export interface SportingLocation {
+  venue_ref?: string;
+  track_ref?: string;
+  layout_ref?: string;
+}
+
+export interface SportingContext extends SportingLocation {
+  organizer?: string;
+  organizers?: string[];
+  designations?: Array<{
+    label: string;
+    by: string;
+    authority: "organizer" | "third-party";
+    date?: string;
+    source?: string;
+  }>;
+}
+
+export interface CalculationInput {
+  kind: "race" | "event" | "season" | "racers" | "interpretation" | "leaderboard";
+  id: string;
+  fingerprint: string;
+  revision?: string;
+}
+
+export interface Calculation {
+  engine: string;
+  version?: string;
+  calculated_at?: string;
+  scope?: string;
+  configuration?: Record<string, unknown>;
+  rules?: Array<{id: string; version: string; content: string}>;
+  inputs: CalculationInput[];
+}
+
+export interface RaceEvent extends SportingContext {
   id: string;
   name?: string;
   date?: string;
@@ -61,7 +96,7 @@ export interface DocumentRecord {
   [member: string]: unknown;
 }
 
-export interface EventRecord extends DocumentRecord {
+export interface EventRecord extends DocumentRecord, SportingContext {
   orr: "0.10";
   kind: "event";
   id: string;
@@ -78,7 +113,8 @@ export function eventRaces(id: string, documents: Iterable<DocumentRecord>): Rac
 export interface Race extends DocumentRecord {
   kind?: "race";
   event: RaceEvent;
-  participants: Array<{ id: string; unnamed?: true; [member: string]: unknown }>;
+  courses?: Array<SportingLocation & {id: string; [member: string]: unknown}>;
+  participants: Array<{ id: string; representing_country?: string; unnamed?: true; [member: string]: unknown }>;
   sessions?: Session[];
   classifications?: Classification[];
   field_size?: number;

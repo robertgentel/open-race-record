@@ -302,5 +302,13 @@
   "ORR-103": {
     "kind": "error",
     "description": "each event reference resolves to a unique record of its kind in a collection"
+  },
+  "ORR-104": {
+    "kind": "error",
+    "description": "sporting context uses valid organizations and attribution"
+  },
+  "ORR-105": {
+    "kind": "error",
+    "description": "a calculation lists unique typed inputs and never cites itself"
   }
 }

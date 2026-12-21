@@ -105,6 +105,8 @@ and score it differently. A standalone race needs none of this structure.
 **New in 0.10** · [Group races into an event](spec/events.md) without rewriting
 their results. In the [Harbor Festival example](examples/harbor-festival/festival.event.orr.json),
 a two-weekend cup and a team relay share one program. Each race still opens on its own.
+[Keep the original results and calculated rankings together](spec/portable-archives.md)
+and check which race revisions each ranking used, even offline.
 
 ## JavaScript quick start
 

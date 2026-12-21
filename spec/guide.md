@@ -21,6 +21,8 @@ Select **View code** in the gallery to inspect the JSON or copy an example.
 | Timing and advancement data | [Sessions and heats](#follow-a-racer) | How each entrant reached the final |
 | A large race with many laps | [One file per heat](meet.md#one-file-per-heat) | How to load a single heat and preserve the rest of the race |
 | A calendar, a points table or several cups | [A season](seasons.md) | Which races count for each title |
+| An official result and a calculated ranking | [Portable archives](portable-archives.md) | Which source revisions produced the ranking |
+| Several organizers, championships or labels | [Sporting context](sporting-context.md) | Who issued each designation |
 | An archive with gaps | [A race catalogue](catalogue.md) | Which races have records and what is missing |
 | A racer or team with results to share | [A public profile](profiles.md) | Their recorded results, ratings and awards across competitions |
 | A large racer directory | [Read one racer](javascript.md#read-one-racer) | How to load one identity or share the whole registry |

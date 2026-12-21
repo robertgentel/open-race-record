@@ -41,8 +41,26 @@
     "organizer": {
       "$ref": "#/$defs/label"
     },
+    "organizers": {
+      "$ref": "race.schema.json#/$defs/organizers"
+    },
+    "organizations": {
+      "$ref": "race.schema.json#/properties/organizations"
+    },
+    "designations": {
+      "$ref": "race.schema.json#/$defs/designations"
+    },
     "venue": {
       "$ref": "#/$defs/label"
+    },
+    "venue_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/venue_ref"
+    },
+    "track_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/track_ref"
+    },
+    "layout_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/layout_ref"
     },
     "city": {
       "$ref": "#/$defs/label"

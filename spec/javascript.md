@@ -1,5 +1,8 @@
 # Using ORR in JavaScript
 
+See [portable archives](portable-archives.md) for `packCollection` with evidence,
+`verifyCollection` and `auditCollection` from the Node-only tools entry point.
+
 [First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to 0.7](migration.md)
 
 Use Node.js 22.12 or newer. The examples use ES modules. CommonJS users can load the

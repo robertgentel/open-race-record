@@ -4,6 +4,11 @@ Open Race Record versions, newest first.
 
 ## Unreleased · 0.10.0
 
+- Keep [calculated results](spec/portable-archives.md) alongside the official
+  record. Audit saved inputs against current and historical revisions, verify
+  offline links and include explicitly selected evidence files.
+- Record [organizer roles, attributed designations, represented countries and
+  location references](spec/sporting-context.md) when known.
 - [Events](spec/events.md) group independently recorded races and nested events
   across multiple dates. An empty event can announce a program before racing.
   Existing files and their identities stay intact.

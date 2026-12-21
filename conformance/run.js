@@ -62,7 +62,13 @@ async function programOrder(api, change = () => {}) {
   }
 }
 
+const recorded = require("../examples/harbor-archive/open.orr.json");
+const calculated = require("../examples/harbor-archive/ratings.leaderboard.orr.json");
 const cases = {
+  "organizer-and-editor": api => inspect(api, recorded),
+  "incorrect-issuer": api => inspect(api, recorded, doc => { doc.event.designations[1].authority = "organizer"; }),
+  "saved-calculation": api => inspect(api, calculated),
+  "repeated-input": api => inspect(api, calculated, doc => { doc.calculation.inputs.push(doc.calculation.inputs[0]); }),
   "event-weekends": api => programOrder(api),
   "event-cycle": api => programOrder(api, rows => rows[1].members.push({kind:"event", id:"festival"})),
   "event-repeat": api => programOrder(api, rows => rows[0].members.push({kind:"race", id:"sprint"})),

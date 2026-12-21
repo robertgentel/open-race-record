@@ -22,6 +22,24 @@ ID needs a stable ID before membership. Never infer a group from a shared date.
 Treat versions as strings and compare the numeric components separately.
 Decimal and alphabetical ordering both misread `"0.10"`.
 
+## Keep an archive usable during rollout
+
+Follow the [draft release checklist](roadmap-1.0.md#before-each-draft-release).
+Upgrade readers first, including bundled validators, viewers, collection
+importers and tools that negotiate a format version. Test the exact same candidate
+with a legacy finish, a mixed archive and a new calculation. Keep the existing
+writer format for readers that have yet to upgrade. Then switch new writes
+and exports, update examples and verify each shipped distribution.
+
+Add [sporting context](sporting-context.md) only where a source supports it.
+Keep names and labels as printed. Never infer organizer roles or eligibility
+from a site owner, country or filename. Existing ratings need no invented
+calculation metadata. Write a new [calculated leaderboard](portable-archives.md)
+for the next run. Copy verified historical members unchanged. Recompute
+snapshots for deliberately upgraded documents. Retain the old versions for
+existing pins. Check results, points, rating histories and public projections
+against the pre-migration outputs before replacing a working copy.
+
 ## From supported records to 0.10
 
 ```js
