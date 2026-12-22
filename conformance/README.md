@@ -49,6 +49,10 @@ consume the same vectors without loading the JavaScript runner.
 - `input` and `history` select the originals and ordered Changes documents for a
   History replay. Compare the result with `records`.
 
+Keep number literals exact when loading the vectors. `rounded-guard` holds 9007199254740993
+beside a stored 9007199254740992. A reader with big integers sees two values, a JavaScript
+reader sees one, and both must refuse the patch.
+
 The runner also checks that application leaves its input documents intact and a
 failed batch returns only its failure. The Changes adapters are `validate`,
 `createChanges` and `applyChanges`. History uses `replayHistory`.

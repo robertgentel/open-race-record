@@ -1,5 +1,23 @@
 {
   "records": {
+    "long-number": {
+      "orr": "0.11",
+      "event": {
+        "id": "long-number"
+      },
+      "participants": [],
+      "x-device": 9007199254740992,
+      "x-label": "9007199254740993"
+    },
+    "long-number-text": {
+      "orr": "0.11",
+      "event": {
+        "id": "long-number"
+      },
+      "participants": [],
+      "x-device": 9007199254740992,
+      "x-label": "9007199254740995"
+    },
     "race": {
       "orr": "0.11",
       "event": {"id": "ridge-sprint", "sources": [{"url": "https://example.org/ridge/finish.txt", "visibility": "public"}]},
@@ -157,6 +175,38 @@
     }
   },
   "patches": {
+    "rounded-guard": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Guard a number one above the stored one",
+      "operations": [
+        {
+          "race": "long-number",
+          "op": "replace",
+          "path": [
+            "x-device"
+          ],
+          "before": 9007199254740993,
+          "value": 1
+        }
+      ]
+    },
+    "long-number-as-text": {
+      "orr": "0.11",
+      "kind": "changes",
+      "reason": "Correct a long ID kept as text",
+      "operations": [
+        {
+          "race": "long-number",
+          "op": "replace",
+          "path": [
+            "x-label"
+          ],
+          "before": "9007199254740993",
+          "value": "9007199254740995"
+        }
+      ]
+    },
     "callsign": {
       "orr": "0.11",
       "kind": "changes",
@@ -278,6 +328,28 @@
     }
   },
   "cases": {
+    "rounded-guard-is-invalid": {
+      "validate": "rounded-guard",
+      "valid": false
+    },
+    "rounded-guard-is-refused": {
+      "input": [
+        "long-number"
+      ],
+      "patch": "rounded-guard",
+      "conflicts": [
+        "invalid"
+      ]
+    },
+    "long-number-as-text": {
+      "input": [
+        "long-number"
+      ],
+      "patch": "long-number-as-text",
+      "records": [
+        "long-number-text"
+      ]
+    },
     "validate": {"validate": "callsign", "valid": true},
     "require-before": {"validate": "unguarded", "valid": false},
     "reject-index": {"validate": "positional", "valid": false},

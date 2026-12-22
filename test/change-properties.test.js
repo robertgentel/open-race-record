@@ -180,6 +180,15 @@ test("generated patches carry any valid edit of the example records", () => {
   if (only === undefined) assert.ok(compared > 60, compared + " comparisons");
 });
 
+test("numbers readers could round are refused as guards and values", () => {
+  const race = {orr:"0.11", event:{id:"r"}, participants:[], "x-id":9007199254740992, "x-ok":Number.MAX_SAFE_INTEGER};
+  const replace = (field, before, value) => applyChanges([race], patch([{op:"replace", race:"r", path:[field], before, value}]));
+  for (const args of [["x-id", 9007199254740992, 1], ["x-ok", Number.MAX_SAFE_INTEGER, 1e21], ["x-ok", Number.MAX_SAFE_INTEGER, {deep:[-9007199254740992]}]])
+    assert.equal(replace(...args).conflicts?.[0].code, "invalid");
+  assert.equal(replace("x-ok", Number.MAX_SAFE_INTEGER, 2).ok, true);
+  assert.throws(() => createChanges([race], [{...race, "x-id":1}], {reason:"Checked"}), {code:"invalid"});
+});
+
 test("values JSON cannot hold are refused or read as a file would hold them", () => {
   const race = {orr:"0.11", event:{id:"r"}, participants:[{id:"a",callsign:"Kite"}]};
   const edited = extra => createChanges([race], [{...race, ...extra}], {reason:"Checked"});

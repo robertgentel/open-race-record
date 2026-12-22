@@ -95,6 +95,10 @@ extensions, literal punctuation in keys, and all values outside the edit.
 
 Compare JSON values structurally, ignoring object member order and respecting
 array order, value types and number values. Missing differs from `null`.
+A path, `before` or `value` holding a number beyond 9007199254740991 in either direction is
+invalid. Some readers would round it and accept a guard for a different number, so store long
+IDs as text. Untouched parts of a record can hold such a number. This follows the interoperable
+range in [RFC 7493](https://www.rfc-editor.org/rfc/rfc7493).
 Keep the precision of the supplied times. Do not round for display while
 applying. Never infer a match from a similar name, time or nearby position.
 
@@ -164,6 +168,20 @@ zero-based operation, target and path where applicable. `already-applied`
 means that operation already has its requested effect. Never silently skip it
 or infer that the rest succeeded. A missing target for removal can also mean
 the wrong base was supplied.
+
+### Why not JSON Patch
+
+[RFC 6902](https://www.rfc-editor.org/rfc/rfc6902) (JSON Patch) and
+[RFC 7386](https://www.rfc-editor.org/rfc/rfc7386) (JSON Merge Patch) edit any JSON document.
+ORR Changes borrows operation names from the first but is a separate format.
+
+| | JSON Patch | JSON Merge Patch | ORR Changes |
+|---|---|---|---|
+| Finds an array row by | Index, which moves when a row is added | Can't, it replaces the array | Its ID or other fields |
+| Checks the old value | Only with a separate `test` | Never | Always, when replacing or removing |
+| Covers several documents | No | No | Yes, all or none |
+| Can be undone | Only with the original | Only with the original | An inverse comes with the result |
+| `null` | A value | Deletes the member | A value |
 
 ### What to rely on
 
