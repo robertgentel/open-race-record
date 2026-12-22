@@ -793,6 +793,12 @@
     return esc(e.result);
   }
 
+  // "best lap (seconds)" becomes "best lap", in one pass whatever the length.
+  function withoutUnit(label) {
+    const at = label.endsWith(")") && !/[\n\r\u2028\u2029]/.test(label) ? label.indexOf("(") : -1;
+    return at < 0 ? label : label.slice(0, at).trimEnd();
+  }
+
   function measureLabel(c) {
     return c.measure_label || (c.measure && measureText(c.measure)) || "";
   }
@@ -995,7 +1001,8 @@
     if (E.some(e => num(e.total_time) != null)) cols.push(["time","Time",1,e => secs(e.total_time)]);
     if (best.some(x => x != null)) cols.push(["best","Best recorded lap",1,(_,i) => secs(best[i])]);
     if (E.some(e => e.points != null)) cols.push(["points","Pts",1,e => esc(e.points)]);
-    if (E.some(e => e.pit_stops?.length)) cols.push(["stops","Stops",1,e => e.pit_stops?.length || ""]);
+    const stops = e => Array.isArray(e.pit_stops) && e.pit_stops.length || "";
+    if (E.some(stops)) cols.push(["stops","Stops",1,stops]);
     if (E.some(e => e.stints?.length > 1 || e.stints?.some(st => st.member != null)))
       cols.push(["stints",s.format?.legs ? "Legs" : "Stints",0,e => {
         const stints = e.stints || [], equipment = new Set(stints.map(st => JSON.stringify(st.equipment || null)));
@@ -1317,7 +1324,7 @@
             {tq:e => qual.get(e.participant) === 1}]] : [];
         decided += '<div class="orr-q">' + title(esc(name) + provenance(c) +
           (ml ? ' <span class="orr-m">· ' + esc(ml) + "</span>" : "")) +
-          result(c, classTable(c, who, ml ? cap(ml.replace(/\s*\(.*\)$/, "")) : "Result", extras)) + "</div>";
+          result(c, classTable(c, who, ml ? cap(withoutUnit(ml)) : "Result", extras)) + "</div>";
       });
       if (full) old.forEach(function (c) {
         decided += "<details><summary>Superseded result · " + esc(c.name || c.id) + provenance(c) + "</summary>" +
