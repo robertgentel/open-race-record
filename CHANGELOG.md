@@ -16,6 +16,7 @@ Open Race Record versions, newest first.
 - A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
   such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
+  Software that shows every warning from `inspect()` will show the new ones too. Filter by code to choose which appear.
 - A first [normative text](spec/core.md) for exchanging race records.
 - The [conformance suite](conformance/README.md) covers every validation code.
 - Breaking change for correction trails. New histories contain originals
