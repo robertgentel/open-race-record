@@ -97,6 +97,15 @@
         "date": {
           "type": "string",
           "format": "date"
+        },
+        "venue": {
+          "$ref": "#/$defs/text"
+        },
+        "country": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "race.schema.json#/$defs/note"
         }
       },
       "not": {
@@ -202,6 +211,9 @@
                 },
                 "points": {
                   "type": "number"
+                },
+                "note": {
+                  "$ref": "race.schema.json#/$defs/note"
                 }
               },
               "not": {
@@ -211,6 +223,9 @@
                 ]
               }
             }
+          },
+          "note": {
+            "$ref": "race.schema.json#/$defs/note"
           }
         }
       }
@@ -220,6 +235,12 @@
     },
     "published": {
       "const": false
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions"
     }
   },
   "$defs": {
@@ -227,5 +248,113 @@
       "type": "string",
       "pattern": "\\S"
     }
-  }
+  },
+  "if": {
+    "properties": {
+      "orr": {
+        "const": "0.11"
+      }
+    }
+  },
+  "then": {
+    "propertyNames": {
+      "anyOf": [
+        {
+          "enum": [
+            "orr",
+            "kind",
+            "by",
+            "date",
+            "about",
+            "orders",
+            "sources",
+            "published",
+            "note",
+            "extensions"
+          ]
+        },
+        {
+          "pattern": "^x-"
+        }
+      ]
+    },
+    "properties": {
+      "about": {
+        "propertyNames": {
+          "anyOf": [
+            {
+              "enum": [
+                "race",
+                "revision",
+                "content",
+                "name",
+                "season",
+                "date",
+                "venue",
+                "country",
+                "note"
+              ]
+            },
+            {
+              "pattern": "^x-"
+            }
+          ]
+        }
+      },
+      "orders": {
+        "items": {
+          "propertyNames": {
+            "anyOf": [
+              {
+                "enum": [
+                  "rule_ref",
+                  "kind",
+                  "method",
+                  "complete",
+                  "class",
+                  "division",
+                  "field",
+                  "course",
+                  "scope",
+                  "published",
+                  "sources",
+                  "evidence",
+                  "entries",
+                  "note"
+                ]
+              },
+              {
+                "pattern": "^x-"
+              }
+            ]
+          },
+          "properties": {
+            "entries": {
+              "items": {
+                "propertyNames": {
+                  "anyOf": [
+                    {
+                      "enum": [
+                        "position",
+                        "racer",
+                        "participant",
+                        "name",
+                        "mark",
+                        "points",
+                        "note"
+                      ]
+                    },
+                    {
+                      "pattern": "^x-"
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$comment": "Readers through 0.10 ignored unknown keys in an interpretation. From 0.11 they are errors."
 }

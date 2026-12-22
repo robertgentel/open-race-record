@@ -25,7 +25,7 @@ class, timing data or enclosing event.
 
 ```json
 {
-  "orr": "0.10",
+  "orr": "0.11",
   "event": {
     "id": "open",
     "name": "Harbor Open",
@@ -40,7 +40,7 @@ does not assert a field size of zero. An organizer can supply only the order.
 
 ```json
 {
-  "orr": "0.10",
+  "orr": "0.11",
   "published": true,
   "results": [
     {
