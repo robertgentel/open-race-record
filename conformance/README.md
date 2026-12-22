@@ -42,6 +42,15 @@ sit alongside them. Three checks need files on disk. ORR-037 and ORR-120 depend 
 the text itself and ORR-061 compares a registration file with its race.
 Other cases in `expected.json` cover checks that compare several records.
 
+### Two levels
+
+A **valid** record passes the schema and every check marked `error`. A **consistent** record also
+has none of the warnings marked `"level": "consistent"` in `schema/checks.json`. Those find facts
+that contradict each other, such as a total time shorter than its own laps.
+A pattern that real timing exports produce for good reasons, such as one racer
+in two start slots, stays a plain warning. Say which level your reader applies. Published results can be wrong, so an archive should accept valid
+records and show the contradictions. An application that writes new records should reach the consistent level.
+
 ## Changes and History vectors
 
 `inputs/changes.json` contains complete fictional records, patch documents and expected
