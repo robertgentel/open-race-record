@@ -69,10 +69,14 @@ kinds. File names, URLs, names and ordering never identify a record.
 | season | JSON stringification of the pair `[calendar.id,season.id]` without whitespace, using the legacy series ID where applicable |
 | profile | `participant.ref`, otherwise `participant.id` |
 | entries | `event`, kept private |
-| interpretation | `about.race` when one interpretation of that race is in scope |
+| interpretation | `id`, or `about.race` for a file without one |
+
+An older group can name an interpretation by `about.race` although the file has an
+`id`. It still applies when one such file about that race is in scope, and is
+`ambiguous` when there are several. Give each reading an `id` to correct them separately.
 
 Leave anonymous documents out. Select a unique scope before editing multiple
-interpretations or profiles of the same subject. Issue a new immutable rule
+profiles of the same subject. Issue a new immutable rule
 edition separately. A change of record identity needs explicit removal and
 addition. A patch cannot target itself or another patch.
 

@@ -2,6 +2,12 @@
 
 Open Race Record versions, newest first.
 
+## Unreleased
+
+- [Changes and History](spec/changes.md) identify an interpretation by its `id` when it has one, so an archive
+  can hold several readings of one race. Existing groups that name the race still apply when one reading matches.
+  ORR 0.11.0 answers `missing` to a group that names an interpretation by its own `id`.
+
 ## 0.11.0
 
 The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes below.
