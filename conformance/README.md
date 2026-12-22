@@ -49,7 +49,7 @@ A **valid** record passes the schema and every check marked `error`. A **consist
 has none of the warnings marked `"level": "consistent"` in `schema/checks.json`. Those find facts
 that contradict each other, such as a total time shorter than its own laps.
 A pattern that real timing exports produce for good reasons, such as one racer
-in two start slots, stays a plain warning. Say which level your reader applies. Published results can be wrong, so an archive should accept valid
+in two start slots or rows listed in start order, stays a plain warning. Say which level your reader applies. Published results can be wrong, so an archive should accept valid
 records and show the contradictions. An application that writes new records should reach the consistent level.
 
 ## Changes and History vectors

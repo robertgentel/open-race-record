@@ -26,6 +26,13 @@ test("every valid example and fixture is also consistent", () => {
   assert.ok(count > 60);
 });
 
+test("rows listed in another order than the places are not a contradiction", () => {
+  const record = {orr:"0.11", event:{id:"r1"}, participants:[{id:"p1",callsign:"Kite"},{id:"p2",callsign:"Wren"}],
+    classifications:[{id:"finish",kind:"finish",published:false,entries:[{participant:"p1",position:2},{participant:"p2",position:1}]}]};
+  assert.ok(inspect(record).warnings.some(warning => warning.startsWith("ORR-036")));
+  assert.equal(strict(record).valid, true);
+});
+
 test("contradictions stay valid, are reported and fail only the consistent level", () => {
   const seen = new Set();
   for (const [name, {record, errors, warnings}] of Object.entries(vectors)) {
