@@ -35,6 +35,10 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
   handle revision bundles through 0.10 and refuse a 0.11 record. See [migration](spec/migration.md).
 - The data entry point stays independent of the viewer. Existing embeds
   continue to work during [viewer extraction](docs/viewer-extraction.md).
+  The [viewer](viewer/README.md) isolates right-to-left names, names tables for screen readers,
+  keeps rows short on phones, says when a race has no results, prints whole tables and keeps
+  a reader's search and focus when the record updates. Sorting is announced, and
+  `rowHeaders: true` marks each racer's name as the header of its row. Files that are not result pages show a short message.
 - [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
 - Viewer: stint lap numbers are now escaped when displayed, as other values already were. This concerns
   displaying records that have not been validated. Records that pass validation were never affected.

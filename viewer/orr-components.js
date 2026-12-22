@@ -46,6 +46,8 @@
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g,ch =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+  const DIRECTIONAL = /[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
+  const nameText = value => DIRECTIONAL.test(value ?? "") ? "<bdi>" + esc(value) + "</bdi>" : esc(value);
   const num = value => Number.isFinite(value) ? value : null;
   const delta = n => n == null ? "" : (n > 0 ? "+" : "") + esc(n);
   const reading = (v,u) => esc(v) + (u && v != null ? (u === "%" ? "" : " ") + esc(u) : "");
@@ -66,8 +68,8 @@
     return url ? '<a href="' + url + '" rel="noreferrer">' + html + '</a>' : html;
   }
   function display(p) {
-    return esc(p.name || p.callsign) + (p.name && p.callsign && p.callsign !== p.name ?
-      ' <span class="orr-p-handle">' + esc(p.callsign) + '</span>' : "");
+    return nameText(p.name || p.callsign) + (p.name && p.callsign && p.callsign !== p.name ?
+      ' <span class="orr-p-handle">' + nameText(p.callsign) + '</span>' : "");
   }
   function identityCard({participant:p,bio,links,photo,as_of},options) {
     const initials = String(p.name || p.callsign).trim().split(/\s+/).slice(0,2).map(s => Array.from(s)[0]).join("");
@@ -78,8 +80,8 @@
     const social = links.filter(l => safeURL(l.url)).map(l => link(l.url,esc(l.label))).join(" · ");
     return '<header class="orr-p-header"><div class="orr-p-avatar" aria-hidden="true">' + avatar + '</div>' +
       '<div><h2>' + display(p) + '</h2>' +
-      (meta.length ? '<p>' + meta.map(esc).join(" · ") + '</p>' : "") +
-      (p.members?.length ? '<p>Members · ' + p.members.map(esc).join(", ") + '</p>' : "") +
+      (meta.length ? '<p>' + meta.map(nameText).join(" · ") + '</p>' : "") +
+      (p.members?.length ? '<p>Members · ' + p.members.map(nameText).join(", ") + '</p>' : "") +
       (aliases ? '<p>Also known as ' + aliases + '</p>' : "") + '</div>' +
       (as_of ? '<span class="orr-p-date">As of ' + esc(as_of) + '</span>' : "") + '</header>' +
       (bio ? '<p class="orr-p-bio">' + esc(bio) + '</p>' : "") +
@@ -127,15 +129,16 @@
       if (showPosition && Number.isSafeInteger(row.position) && row.position > 0)
         attrs += ' data-position="' + row.position + '"';
       if (showStatus && row.status) attrs += ' data-status="' + esc(row.status) + '"';
-      return '<tr' + attrs + '>' + fields.map(([key,,render]) => {
+      return '<tr' + attrs + '>' + fields.map(([key,,render],i) => {
         const value = row[key];
         const text = render ? render(row) : esc(value);
         let attr = column(key);
         if (hooks && key === "position") attr += ' class="orr-position"';
         if (hooks && key === "change" && num(value) != null)
           attr += ' class="orr-delta" data-direction="' + (value > 0 ? "up" : value < 0 ? "down" : "same") + '"';
-        return '<td' + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
-          '>' + (text || "—") + '</td>';
+        const tag = options.rowHeaders && !i ? 'th' : 'td';
+        return '<' + tag + (tag === 'th' ? ' scope="row"' : "") + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
+          '>' + (text || "—") + '</' + tag + '>';
       }).join("") + '</tr>';
     }).join("");
     const tools = !enhanced || rows.length < 5 ? "" : '<div class="orr-board-tools" hidden><label>Find <input type="search" aria-label="Search ' +
@@ -586,6 +589,10 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; });
   }
+  // A right-to-left name or a direction control must not reorder the text
+  // around it. Other names keep plain markup.
+  const DIRECTIONAL = /[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
+  function nameText(s) { return DIRECTIONAL.test(s ?? "") ? "<bdi>" + esc(s) + "</bdi>" : esc(s); }
   function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
   function secs(s) {
     s = num(s); if (s == null) return "";
@@ -645,7 +652,7 @@
     (doc.organizations || []).forEach(function (g) { orgs[g.id] = g; });
     function lookup(pid) { return parts[pid] || o.participant?.(pid) || {id:pid}; }
     function label(p) {
-      return esc(p.callsign || p.name || p.ref || ("Unknown participant (" + p.id + ")"));
+      return nameText(p.callsign || p.name || p.ref || ("Unknown participant (" + p.id + ")"));
     }
     var who = function (pid) {
       var p = lookup(pid);
@@ -653,14 +660,14 @@
       var h = o.name ? o.name(p) : null;
       if (h == null) {
         h = label(p);
-        if (p.callsign && p.name && p.name !== p.callsign) h += ' <span class="orr-sub">' + esc(p.name) + "</span>";
+        if (p.callsign && p.name && p.name !== p.callsign) h += ' <span class="orr-sub">' + nameText(p.name) + "</span>";
       }
       var u = o.href ? o.href(p) : null;
       return anchor(u,h);
     };
     who.options = o;
     who.unnamed = pid => lookup(pid).unnamed === true;
-    who.org = function (id) { var g = orgs[id] || {}; return esc(g.name || id); };
+    who.org = function (id) { var g = orgs[id] || {}; return nameText(g.name || id); };
     who.short = function (pid) {
       var p = lookup(pid);
       if (p.unnamed) return "Unknown pilot";
@@ -712,7 +719,7 @@
   }
 
   function headingLink(o, target, name) {
-    return anchor(o.link && o.link(target), esc(name));
+    return anchor(o.link && o.link(target), nameText(name));
   }
 
   function classAttr(...names) {
@@ -781,7 +788,9 @@
           // Callbacks belong to the host, never to the document. The return
           // value is trusted HTML. Preserve the original sort value and scope.
           const body = cell.custom?.(row,{html,key:cell.key,index:i,kind}) ?? html;
-          return '<td' + attr + '>' + body + '</td>';
+          // Host styles may select td, so a row header is the host's choice.
+          return o.rowHeaders && cell.key === "racer" ? '<th scope="row"' + attr + '>' + body + '</th>' :
+            '<td' + attr + '>' + body + '</td>';
         }).join("") + '</tr>';
       }).join("") + '</tbody></table></div>';
   }
@@ -1196,7 +1205,7 @@
     var sideLabel = shared && title.toLowerCase().indexOf(shared.toLowerCase()) < 0 ? shared : "";
     var h = '<details class="orr-s orr-k-' + esc(s.kind || "x") + '"' +
       (view.primary ? ' id="' + link("session",s.id) + '" data-orr-target' : "") + (open ? " open" : "") +
-      (view.primary && o.openSession && s.id === o.openSession ? " data-orr-current" : "") + "><summary><b>" + esc(title) +
+      (view.primary && o.openSession && s.id === o.openSession ? " data-orr-current" : "") + "><summary><b>" + nameText(title) +
       '</b> <span class="orr-m">' + [n > 1 ? n + " heats" : "", sideLabel, fmt !== "heats" && fmt, s.date]
         .filter(Boolean).map(function (x) { return "· " + esc(x); }).join(" ") + "</span></summary>";
     if (view.primary && draw) h += detail(draw[1]);
@@ -1893,7 +1902,7 @@
     const scope = options.seriesId == null ? null : doc.series?.find?.(s => s.id === options.seriesId);
     const title = scope?.name || (doc.kind === "leaderboard" && doc.name) || doc.season?.name || doc.event?.name;
     const heading = title && !options.omit?.includes("header") ?
-      '<header class="orr-head"><h2>' + esc(title) + "</h2></header>" : "";
+      '<header class="orr-head"><h2>' + nameText(title) + "</h2></header>" : "";
     return '<div class="orr">' + heading + body + "</div>";
   }
 
@@ -1910,6 +1919,13 @@
     const frames = Array.from(section.querySelectorAll("[data-orr-frame]"));
     const count = tools?.querySelector("output");
     const collator = new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+    // Sorting moves rows without moving focus, so say the new order aloud.
+    // The styles are set here because a host may not load the ORR stylesheet.
+    const status = section.ownerDocument.createElement("div");
+    status.setAttribute("role","status");
+    for (const [key,value] of [["position","absolute"],["width","1px"],["height","1px"],["overflow","hidden"],
+      ["clip-path","inset(50%)"],["white-space","nowrap"]]) status.style.setProperty(key,value);
+    section.appendChild(status);
     function compare(a,b,sign) {
       if (a == null || b == null) return Number(a == null) - Number(b == null);
       if (Array.isArray(a) && Array.isArray(b)) return sign*(a[0]-b[0]) || compare(a[1],b[1],-sign);
@@ -1926,9 +1942,10 @@
         const first = cell.dataset.orrOrder;
         if (!first) continue;
         const button = section.ownerDocument.createElement("button");
+        const label = cell.textContent;
         button.type = "button";
-        button.textContent = cell.textContent;
-        button.setAttribute("aria-label",cell.textContent);
+        button.textContent = label;
+        button.setAttribute("aria-label",label);
         cell.replaceChildren(button);
         button.addEventListener("click", () => {
           const previous = cell.getAttribute("aria-sort");
@@ -1943,6 +1960,7 @@
           });
           ordered.sort((a,b) => compare(a.value,b.value,direction === "ascending" ? 1 : -1));
           for (const item of ordered) body.appendChild(item.row);
+          status.textContent = "Sorted by " + label + ", " + direction;
         });
       }
       return rows;
@@ -2546,6 +2564,9 @@
       if (options?.view != null && options.view !== "event") throw new RangeError("Expected an event view");
       return eventHTML(doc, options || {});
     }
+    // Registrations hold private details, and the other kinds are not results.
+    if (["entries","changes","history","collection"].includes(doc?.kind))
+      return '<div class="orr"><p class="orr-m" data-orr-empty>There is no page view for an ORR ' + doc.kind + ' file.</p></div>';
     doc = expandFinish(doc);
     if (options?.view === "leaderboard" || (doc.kind === "leaderboard" && options?.view == null))
       return renderLeaderboard(doc,options);
@@ -2596,7 +2617,7 @@
         const display = [ev.date_end && ev.date_end !== ev.date ? (ev.date ? ev.date + " to " : "Ended ") + ev.date_end : ev.date,
           ev.venue && (ev.venue.name || ev.venue), ev.country].filter(Boolean).map(esc);
         if (!multi && classes[0].name && classes[0].name !== ev.name) display.push(className(classes[0]));
-        h += '<header class="orr-head"><h2>' + esc(ev.name || ev.id || "") + "</h2>" +
+        h += '<header class="orr-head"><h2>' + nameText(ev.name || ev.id || "") + "</h2>" +
           (display.length ? '<p class="orr-m">' + display.join(" · ") + "</p>" : "") +
           fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
       }
@@ -2620,6 +2641,8 @@
           (board.detail ? '<div data-orr-detail>' + board.detail + "</div>" : "") + "</section>";
       }
       if (overall.detail) body += '<div data-orr-detail data-orr-shared>' + overall.detail + "</div>";
+      if (full && !o.omit.includes("results") && !body.replace(/<[^>]*>/g,"").trim())
+        body = '<p class="orr-m" data-orr-empty>No results recorded.</p>';
       if (!body) continue;
       const title = (multi || o.classId != null || o.view === "division") && (c.name || c.id !== "_");
       h += '<section class="orr-class" id="' + link("class",c.id) + '" data-orr-class data-orr-target tabindex="-1">' +
@@ -2654,6 +2677,48 @@
     return o;
   }
 
+  // Name each table after the headings above it, so a list of tables makes
+  // sense to a screen reader. A label or caption from the host always wins.
+  function nameTables(el) {
+    const path = [];
+    for (const node of el.querySelectorAll("h2, h3, h4, summary, .orr-t")) {
+      if (node.localName !== "table") {
+        const depth = node.localName === "summary" ? 3 : Number(node.localName[1]);
+        path.length = Math.min(path.length,depth);
+        path[depth] = node.textContent.replace(/\s+/g," ").trim();
+      } else if (!node.caption && !node.hasAttribute("aria-label") && !node.hasAttribute("aria-labelledby")) {
+        const label = path.filter(Boolean).slice(-2).join(", ");
+        if (label) node.setAttribute("aria-label",label);
+      }
+    }
+  }
+
+  // Only a table wider than its frame needs a keyboard stop. Check again
+  // whenever the frame or the table changes size.
+  const watched = new WeakSet();
+  function enableScrolling(el) {
+    const Observer = el.ownerDocument?.defaultView?.ResizeObserver;
+    if (!Observer) return;
+    const observer = new Observer(entries => {
+      for (const {target} of entries) {
+        const frame = target.matches(".orr-tw") ? target : target.parentElement;
+        if (!frame) continue;
+        if (frame.scrollWidth > frame.clientWidth + 1) {
+          const label = frame.querySelector("table")?.getAttribute("aria-label");
+          frame.tabIndex = 0;
+          frame.setAttribute("role","group");
+          if (label) frame.setAttribute("aria-label",label + ", scrolls sideways");
+        } else for (const name of ["tabindex","role","aria-label"]) frame.removeAttribute(name);
+      }
+    });
+    for (const frame of el.querySelectorAll(".orr-tw")) {
+      if (watched.has(frame) || !frame.firstElementChild) continue;
+      watched.add(frame);
+      observer.observe(frame);
+      observer.observe(frame.firstElementChild);
+    }
+  }
+
   const expanded = new WeakSet();
   function enhance(el) {
     if (!el || !el.querySelectorAll) return;
@@ -2667,6 +2732,8 @@
     el.querySelectorAll(".orr-filters").forEach(enableSearch);
     el.querySelectorAll(".orr-board").forEach(enhanceLeaderboard);
     profiles?.enhance(el);
+    nameTables(el);
+    enableScrolling(el);
   }
 
   // Explicit assignments also expose named imports from the viewer subpath.
@@ -2746,6 +2813,43 @@
     const {customElements,HTMLElement} = scope;
     if (!customElements || !HTMLElement) return;
     let instance = 0;
+
+    // A new record redraws the view. Carry over what the reader had typed,
+    // chosen or closed when the same controls come back.
+    const controls = root => Array.from(root.querySelectorAll("input, select"));
+    const sections = root => Array.from(root.querySelectorAll("details"));
+    const caption = details => details.querySelector("summary")?.textContent;
+    function remember(root) {
+      const active = root.ownerDocument.activeElement;
+      const fields = controls(root).map(el => ({tag:el.localName,type:el.type,value:el.value,checked:el.checked,
+        // A reader on the latest round stays on the latest round.
+        latest:el.localName === "select" && el.selectedIndex === el.options.length - 1,
+        focused:el === active,range:el === active && el.type === "search" ? [el.selectionStart,el.selectionEnd] : null}));
+      return {fields,closed:sections(root).map(el => [caption(el),el.open])};
+    }
+    function restore(root, {fields,closed}) {
+      const next = controls(root);
+      sections(root).forEach((el,i) => { if (closed[i]?.[0] === caption(el)) el.open = closed[i][1]; });
+      if (next.length !== fields.length) return;
+      next.forEach((el,i) => {
+        const old = fields[i];
+        if (el.localName !== old.tag || el.type !== old.type) return;
+        if (el.type === "checkbox") {
+          if (el.checked !== old.checked) {
+            el.checked = old.checked;
+            el.dispatchEvent(new scope.Event("change",{bubbles:true}));
+          }
+        } else if (el.type === "search" || el.localName === "select") {
+          const before = el.value;
+          if (el.localName !== "select") el.value = old.value;
+          else if (!old.latest && Array.from(el.options).some(option => option.value === old.value)) el.value = old.value;
+          if (el.value !== before) el.dispatchEvent(new scope.Event(el.localName === "select" ? "change" : "input",{bubbles:true}));
+        }
+        if (!old.focused) return;
+        el.focus({preventScroll:true});
+        if (old.range) el.setSelectionRange(...old.range);
+      });
+    }
 
     class ORRElement extends HTMLElement {
       static observedAttributes = ["src","columns",...selectors];
@@ -2870,6 +2974,7 @@
           return;
         }
         this.#dirty = false;
+        let kept;
         try {
           if (this.record !== null) {
             this.#dynamic = true;
@@ -2879,7 +2984,9 @@
               if (this.hasAttribute(name))
                 options[name.replace(/-([a-z])/g,(_,letter) => letter.toUpperCase())] = this.getAttribute(name);
             }
-            this.innerHTML = content(this.localName,this.record,options);
+            const html = content(this.localName,this.record,options);
+            kept = this.firstElementChild && remember(this);
+            this.innerHTML = html;
           } else if (this.src) {
             this.#dynamic = true;
             this.#dirty = true;
@@ -2890,6 +2997,7 @@
             return;
           } else if (!this.firstElementChild) return;
           viewer.enhance(this);
+          if (kept) restore(this,kept);
           this.dispatchEvent(new scope.CustomEvent("orr-ready",{bubbles:true}));
         } catch (error) {
           this.#fail(error);
