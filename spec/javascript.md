@@ -222,6 +222,9 @@ section order and rating selectors.
 
 ## Check files
 
+Pass `{level: "consistent"}` to `validate` or `checkFiles`, or `--consistent` on the command line, to refuse a record whose
+own facts contradict each other. The default accepts it and `inspect` lists the contradictions as warnings.
+
 The CLI ships with the package. From a project with ORR installed, run
 
 ```sh
@@ -384,7 +387,7 @@ import { read, startHistory, appendRevision, writeHistory, readHistory, atRevisi
 
 const root = import.meta.resolve("open-race-record/package.json");
 const race = read(await readFile(new URL("examples/valley-open.orr.json", root)));
-const original = await startHistory(race);
+const original = await startHistory({...race, orr: "0.10"});
 const corrected = structuredClone(original.record);
 corrected.event.name = "Valley Open Finals";
 const edited = await appendRevision(original, corrected, {
