@@ -225,9 +225,9 @@ section order and rating selectors.
 `open-race-record/data` builds its validators on first use, which a strict content security policy or some workers forbid.
 Import the same functions from `open-race-record/data/precompiled` there. Its validators are ready made.
 
-The entry point adds about 2 MB of source, or 250 KB compressed, so use it only where you need it. A schema written inside a
-record's `extensions` still needs generated code. Where that is blocked, the record is checked without it and `inspect`
-reports ORR-121. In a checkout, run `npm run precompile` first.
+The entry point adds about 2 MB of source, or 250 KB compressed, so use it only where you need it. It never
+generates code, and a bundle made from it leaves the schema compiler out. A schema written inside a record's `extensions` is
+therefore not applied. The rest of the record is checked and `inspect` reports ORR-121. In a checkout, run `npm run precompile` first.
 
 ## Show problems in an editor
 
