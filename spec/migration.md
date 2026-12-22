@@ -7,6 +7,25 @@ records from 0.4 through 0.11 and preserves their version and contents. Keep an 
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
 validated 0.11 copy. Issued rules keep their original version and exact edition.
 
+## From the 0.7 package to 0.11
+
+The npm package went from 0.7.0 straight to 0.11.0. Every function exported by
+0.7.0 is still exported, and files written for 0.7 keep their version and
+validate as before. Check three things in an application that pins 0.7.
+
+- `upgrade()` now returns `"orr": "0.11"`. A 0.7 reader rejects that marker, so
+  update every reader before saving or publishing an upgraded record.
+- `startHistory()`, `appendRevision()` and the rest of the [legacy history API](legacy-history.md)
+  accept records marked 0.4 through 0.10. They throw on a 0.11 record. Keep the
+  original version on a record with an old history, or start a new trail with
+  [Changes and History](changes.md).
+- `validate()` accepts `event`, `changes` and `history` documents. Code that
+  switches on `kind` needs a default branch.
+
+New exports are `eventRaces`, `resultRows`, `inspectRaces`, `catalogueSnapshot`,
+`refreshCatalogue`, `createChanges`, `applyChanges` and `replayHistory`, with the
+additional entry points `open-race-record/tools` and `open-race-record/conformance`.
+
 ## Moving correction trails to 0.11
 
 1. Keep existing sporting records, IDs, checksums and issued rules unchanged.

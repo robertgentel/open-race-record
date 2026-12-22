@@ -42,10 +42,14 @@ jobs:
               !/^\d+\.\d+\.\d+$/.test(pkg.version) || pkg.private) {
             throw Error('Check the package name, version and visibility')
           }
+          const heading = '## ' + pkg.version
+          if (!require('node:fs').readFileSync('CHANGELOG.md', 'utf8').split('\n').includes(heading)) {
+            throw Error('Add a changelog section headed ' + heading)
+          }
           NODE
       - run: npm ci
       - run: npm test
-      - run: npm run validate -- examples/*.json examples/rules/*.json
+      - run: npm run validate -- examples/*.json examples/rules/*.json examples/harbor-festival/*.json
       - run: npm run check:package
       - name: Pack and check the release
         run: |
