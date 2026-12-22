@@ -12,6 +12,6 @@ export interface ORRElementProperties {
 }
 
 export const componentTags: readonly ComponentTag[];
-export function renderComponent(tag: ComponentTag, record: object, options?: RenderOptions): string;
+export function renderComponent(tag: ComponentTag, record: unknown, options?: RenderOptions | object): string;
 /** Runs on import in a browser. Safe to call again and a no-op without a DOM. */
 export function registerElements(scope?: object): void;
