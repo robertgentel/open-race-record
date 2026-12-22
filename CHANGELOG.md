@@ -27,6 +27,7 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
 - [`auditRecords()`](spec/portable-archives.md#check-records-in-a-store) checks the links in an archive of any size without a package.
 - `diagnose()` returns validation problems as [codes, paths and rules](spec/javascript.md#show-problems-in-an-editor) for
   editors and translations. `upgrade(record, {to: "0.9"})` stops at a chosen version. The browser code no longer needs `node:util`.
+- An [interpretation](spec/orr.md#interpretation-files) can carry an `id`. A collection can list one without it under its race ID.
 - A first [normative text](spec/core.md) for exchanging race records.
 - The [conformance suite](conformance/README.md) covers every validation code.
 - Breaking change for correction trails. New histories contain originals
