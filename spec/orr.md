@@ -2803,6 +2803,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-118 | warning | consistent | an interpretation has only the keys the format defines, and x- extensions |
 | ORR-119 | warning | consistent | a rating in a racer registry follows the rules for every other rating table |
 | ORR-120 | warning | consistent | a JSON object never repeats a key |
+| ORR-121 | warning |  | an inline extension schema could be checked in this environment |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

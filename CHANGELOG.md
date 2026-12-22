@@ -16,6 +16,8 @@ Open Race Record versions, newest first.
 - A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
   such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
+- [`open-race-record/data/precompiled`](spec/javascript.md#pages-and-workers-without-generated-code) validates where
+  generated code is forbidden, such as a page with a strict content security policy.
 - `diagnose()` returns validation problems as [codes, paths and rules](spec/javascript.md#show-problems-in-an-editor) for
   editors and translations. `upgrade(record, {to: "0.9"})` stops at a chosen version. The browser code no longer needs `node:util`.
 - A first [normative text](spec/core.md) for exchanging race records.
