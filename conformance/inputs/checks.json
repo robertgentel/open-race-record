@@ -1,0 +1,2646 @@
+{
+  "cases": {
+    "duplicate-participant-id": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p1",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-001"
+      ],
+      "warnings": []
+    },
+    "id-with-space": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p 1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p 1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-002"
+      ]
+    },
+    "unknown-participant": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p9",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-003"
+      ],
+      "warnings": []
+    },
+    "unknown-class": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "class": "spec"
+          }
+        ],
+        "classes": [
+          {
+            "id": "open",
+            "name": "Open"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-004"
+      ],
+      "warnings": []
+    },
+    "session-missing-class": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [],
+        "classes": [
+          {
+            "id": "open",
+            "name": "Open"
+          },
+          {
+            "id": "spec",
+            "name": "Spec"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "final",
+            "kind": "final",
+            "standings": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-005"
+      ],
+      "warnings": []
+    },
+    "unknown-session": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "session": "q9"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-006"
+      ],
+      "warnings": []
+    },
+    "unknown-heat": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [],
+        "sessions": [
+          {
+            "id": "final",
+            "kind": "final",
+            "standings": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "by_heat": {
+                  "h9": 1
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-007"
+      ],
+      "warnings": []
+    },
+    "unknown-course": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "course": "ridge"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-008"
+      ],
+      "warnings": []
+    },
+    "unknown-bracket": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [],
+        "sessions": [
+          {
+            "id": "final",
+            "kind": "final",
+            "bracket": "b9",
+            "standings": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-009"
+      ],
+      "warnings": []
+    },
+    "unknown-organization": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "organizations": [
+          {
+            "id": "club",
+            "name": "Orbit Club",
+            "parent": "league"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-010"
+      ],
+      "warnings": []
+    },
+    "supersedes-missing": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "supersedes": "draft"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-011"
+      ],
+      "warnings": []
+    },
+    "protest-heat-without-session": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "protests": [
+          {
+            "about": "Start timing",
+            "heat": "h1"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-012"
+      ],
+      "warnings": []
+    },
+    "participant-without-identity": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-013"
+      ]
+    },
+    "supersedes-itself": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "supersedes": "finish"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-014"
+      ],
+      "warnings": []
+    },
+    "two-replacements": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          },
+          {
+            "id": "v2",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "supersedes": "finish"
+          },
+          {
+            "id": "v3",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "supersedes": "finish"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-015"
+      ],
+      "warnings": []
+    },
+    "interpretation-repeated-participant": {
+      "record": {
+        "orr": "0.11",
+        "kind": "interpretation",
+        "by": "Wren",
+        "date": "2026-01-02",
+        "about": {
+          "name": "Orbit heat"
+        },
+        "orders": [
+          {
+            "kind": "finish",
+            "method": "Read from the board",
+            "complete": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-016"
+      ],
+      "warnings": []
+    },
+    "team-without-members": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-020"
+      ]
+    },
+    "stint-by-non-member": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          },
+          {
+            "id": "p3",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p3",
+                    "lap_from": 1,
+                    "lap_to": 2
+                  }
+                ],
+                "lap_count": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-021"
+      ],
+      "warnings": []
+    },
+    "stint-ends-before-start": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p1",
+                    "lap_from": 1,
+                    "lap_to": 2
+                  },
+                  {
+                    "member": "p2",
+                    "lap_from": 3,
+                    "lap_to": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-022"
+      ],
+      "warnings": []
+    },
+    "stints-overlap": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p1",
+                    "lap_from": 1,
+                    "lap_to": 2
+                  },
+                  {
+                    "member": "p2",
+                    "lap_from": 2,
+                    "lap_to": 3
+                  }
+                ],
+                "lap_count": 3
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-023"
+      ],
+      "warnings": []
+    },
+    "stints-leave-gap": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p1",
+                    "lap_from": 1,
+                    "lap_to": 1
+                  },
+                  {
+                    "member": "p2",
+                    "lap_from": 3,
+                    "lap_to": 3
+                  }
+                ],
+                "lap_count": 3
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-024"
+      ]
+    },
+    "stint-past-last-lap": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p1",
+                    "lap_from": 1,
+                    "lap_to": 3
+                  }
+                ],
+                "lap_count": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-025"
+      ],
+      "warnings": []
+    },
+    "stint-time-mismatch": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p1",
+                    "lap_from": 1,
+                    "lap_to": 2,
+                    "time": 25
+                  }
+                ],
+                "laps": [
+                  10,
+                  11
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-026"
+      ]
+    },
+    "pit-stop-past-last-lap": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "lap_count": 2,
+                "pit_stops": [
+                  {
+                    "lap": 3
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-027"
+      ],
+      "warnings": []
+    },
+    "lap-count-mismatch": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "lap_count": 3,
+                "laps": [
+                  10,
+                  11
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-030"
+      ]
+    },
+    "consecutive-mark-mismatch": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "laps": [
+                  10,
+                  11
+                ],
+                "marks": {
+                  "best_2_consecutive": 20
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-031"
+      ]
+    },
+    "heat-points-mismatch": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [],
+        "sessions": [
+          {
+            "id": "final",
+            "kind": "final",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1
+                  }
+                ]
+              }
+            ],
+            "standings": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "points": 9,
+                "by_heat": {
+                  "h1": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-032"
+      ]
+    },
+    "racer-twice-in-heat": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [],
+        "sessions": [
+          {
+            "id": "final",
+            "kind": "final",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1
+                  },
+                  {
+                    "participant": "p1",
+                    "position": 2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-033"
+      ]
+    },
+    "racer-twice-in-standings": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [],
+        "sessions": [
+          {
+            "id": "final",
+            "kind": "final",
+            "standings": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-034"
+      ]
+    },
+    "racer-twice-in-classification": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-035"
+      ]
+    },
+    "positions-go-backwards": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 2
+              },
+              {
+                "participant": "p2",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-036"
+      ]
+    },
+    "laps-contradict-coverage": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "lap_count": 2,
+                "laps": [
+                  {
+                    "lap": 1,
+                    "time": 10
+                  },
+                  {
+                    "lap": 1,
+                    "time": 11
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-038"
+      ]
+    },
+    "rating-after-unknown-round": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1"
+        },
+        "rounds": [
+          {
+            "id": "r1"
+          }
+        ],
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              }
+            ],
+            "after_round": "r9"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-040"
+      ],
+      "warnings": []
+    },
+    "rating-unknown-class": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              }
+            ],
+            "class": "spec"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-041"
+      ],
+      "warnings": []
+    },
+    "dimension-unknown-parent": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              }
+            ],
+            "dimensions": [
+              {
+                "key": "speed",
+                "parent": "overall"
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-042"
+      ],
+      "warnings": []
+    },
+    "unknown-primary-dimension": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              }
+            ],
+            "dimensions": [
+              {
+                "key": "speed"
+              }
+            ],
+            "primary": "overall"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-043"
+      ],
+      "warnings": []
+    },
+    "field-strength-unknown-dimension": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              }
+            ],
+            "dimensions": [
+              {
+                "key": "speed"
+              }
+            ],
+            "field": [
+              {
+                "dimension": "overall",
+                "value": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-044"
+      ],
+      "warnings": []
+    },
+    "value-undeclared-dimension": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              }
+            ],
+            "dimensions": [
+              {
+                "key": "pace"
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-045"
+      ],
+      "warnings": []
+    },
+    "rank-exceeds-pool": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1,
+                    "rank": 3,
+                    "of": 2
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-046"
+      ],
+      "warnings": []
+    },
+    "racer-twice-in-rating": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "ratings": [
+          {
+            "id": "pace",
+            "system": "Orbit rating",
+            "entries": [
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 1
+                  }
+                }
+              },
+              {
+                "participant": "p1",
+                "values": {
+                  "speed": {
+                    "value": 2
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-047"
+      ]
+    },
+    "standings-unknown-round": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1"
+        },
+        "rounds": [
+          {
+            "id": "r1"
+          }
+        ],
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "standings": [
+          {
+            "published": false,
+            "after_round": "r9",
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-050"
+      ],
+      "warnings": []
+    },
+    "standings-points-mismatch": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1"
+        },
+        "rounds": [
+          {
+            "id": "r1"
+          }
+        ],
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "standings": [
+          {
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "points": 9,
+                "by_round": {
+                  "r1": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-051"
+      ]
+    },
+    "drop-fraction-not-below-one": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1"
+        },
+        "rounds": [
+          {
+            "id": "r1"
+          }
+        ],
+        "scoring": {
+          "counting": {
+            "drop_fraction": {
+              "numerator": 1,
+              "denominator": 1,
+              "rounding": "floor"
+            }
+          }
+        }
+      },
+      "errors": [
+        "ORR-052"
+      ],
+      "warnings": []
+    },
+    "repeated-round-result-class": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1"
+        },
+        "rounds": [
+          {
+            "id": "r1",
+            "results": [
+              {
+                "class": "open",
+                "session": "a"
+              },
+              {
+                "class": "open",
+                "session": "b"
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-053"
+      ],
+      "warnings": []
+    },
+    "season-ends-before-start": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1",
+          "start": "2026-02-01",
+          "end": "2026-01-01"
+        },
+        "rounds": [
+          {
+            "id": "r1"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-054"
+      ],
+      "warnings": []
+    },
+    "repeated-registration": {
+      "record": {
+        "orr": "0.11",
+        "kind": "entries",
+        "event": "r1",
+        "entries": [
+          {
+            "participant": "p1",
+            "class": "open"
+          },
+          {
+            "participant": "p1",
+            "class": "open"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-060"
+      ],
+      "warnings": []
+    },
+    "paid-at-on-unpaid": {
+      "record": {
+        "orr": "0.11",
+        "kind": "entries",
+        "event": "r1",
+        "entries": [
+          {
+            "participant": "p1",
+            "class": "open",
+            "paid": false,
+            "paid_at": "2026-01-01"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-062"
+      ]
+    },
+    "undeclared-extension": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "x-orbit": 1,
+        "extensions": {
+          "x-wren": {
+            "about": "Another field"
+          }
+        }
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-070"
+      ]
+    },
+    "extension-fails-schema": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "x-orbit": "one",
+        "extensions": {
+          "x-orbit": {
+            "about": "A number",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        }
+      },
+      "errors": [
+        "ORR-071"
+      ],
+      "warnings": []
+    },
+    "ruling-unknown-participant": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "rulings": [
+          {
+            "id": "u1",
+            "by": "Referee",
+            "decision": "Result stands",
+            "reason": "Reviewed",
+            "scope": {
+              "participant": "p9"
+            }
+          }
+        ]
+      },
+      "errors": [
+        "ORR-078"
+      ],
+      "warnings": []
+    },
+    "field-newer-than-version": {
+      "record": {
+        "orr": "0.9",
+        "event": {
+          "id": "r1",
+          "organizers": [
+            "club"
+          ]
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "organizations": [
+          {
+            "id": "club",
+            "name": "Orbit Club"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "repeated-stage-id": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ]
+          }
+        ],
+        "stages": [
+          {
+            "id": "a",
+            "rule_ref": {
+              "id": "orbit-rules",
+              "version": "1",
+              "content": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          },
+          {
+            "id": "a",
+            "rule_ref": {
+              "id": "orbit-rules",
+              "version": "1",
+              "content": "0000000000000000000000000000000000000000000000000000000000000000"
+            }
+          }
+        ]
+      },
+      "errors": [
+        "ORR-080"
+      ],
+      "warnings": []
+    },
+    "repeated-rule-test-name": {
+      "record": {
+        "orr": "0.11",
+        "kind": "rules",
+        "id": "orbit-rules",
+        "version": "1",
+        "name": "Orbit rules",
+        "source": {
+          "status": "proposal",
+          "reference": "Draft"
+        },
+        "profile": "x-orbit-v1",
+        "parameters": {},
+        "tests": [
+          {
+            "name": "a",
+            "input": {},
+            "expected": {}
+          },
+          {
+            "name": "a",
+            "input": {},
+            "expected": {}
+          }
+        ]
+      },
+      "errors": [
+        "ORR-081"
+      ],
+      "warnings": []
+    },
+    "rules-heats-below-wins": {
+      "record": {
+        "orr": "0.11",
+        "kind": "rules",
+        "id": "orbit-rules",
+        "version": "1",
+        "name": "Orbit rules",
+        "source": {
+          "status": "proposal",
+          "reference": "Draft"
+        },
+        "profile": "repeated-heats-v1",
+        "parameters": {
+          "until": {
+            "wins": 2
+          },
+          "max_heats": 1,
+          "rank": [
+            "wins"
+          ]
+        },
+        "tests": [
+          {
+            "name": "a",
+            "input": {
+              "legs": [
+                {
+                  "id": "h1",
+                  "order": [
+                    "kite",
+                    "wren"
+                  ]
+                }
+              ]
+            },
+            "expected": {
+              "status": "pending",
+              "counted": [
+                "h1"
+              ],
+              "uncounted": [],
+              "standings": []
+            }
+          }
+        ]
+      },
+      "errors": [
+        "ORR-082"
+      ],
+      "warnings": []
+    },
+    "catalogue-repeated-key": {
+      "record": {
+        "orr": "0.11",
+        "kind": "catalogue",
+        "races": [
+          {
+            "id": "a",
+            "record": {
+              "path": "a.orr.json"
+            }
+          },
+          {
+            "id": "a",
+            "record": {
+              "path": "b.orr.json"
+            }
+          }
+        ]
+      },
+      "errors": [
+        "ORR-083"
+      ],
+      "warnings": []
+    },
+    "registry-repeated-racer": {
+      "record": {
+        "orr": "0.11",
+        "kind": "racers",
+        "racers": [
+          {
+            "id": "orbit:kite"
+          },
+          {
+            "id": "orbit:kite"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-084"
+      ],
+      "warnings": []
+    },
+    "unknown-division": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              }
+            ],
+            "class": "open",
+            "division": "junior"
+          }
+        ],
+        "classes": [
+          {
+            "id": "open",
+            "name": "Open",
+            "divisions": [
+              "pro"
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-085"
+      ],
+      "warnings": []
+    },
+    "leaderboard-repeated-entrant": {
+      "record": {
+        "orr": "0.11",
+        "kind": "leaderboard",
+        "name": "Orbit Board",
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "standings": [
+          {
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-086"
+      ],
+      "warnings": []
+    },
+    "profile-unusable-url": {
+      "record": {
+        "orr": "0.11",
+        "kind": "profile",
+        "participant": {
+          "id": "p1",
+          "callsign": "Kite"
+        },
+        "links": [
+          {
+            "label": "Site",
+            "url": "https://example.org:99999/"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-087"
+      ],
+      "warnings": []
+    },
+    "valid-race": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "lap_count": 2,
+                "laps": [
+                  10,
+                  11
+                ],
+                "marks": {
+                  "best_2_consecutive": 21
+                }
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "valid-team-stints": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "t1",
+            "callsign": "Orbit",
+            "type": "team",
+            "members": [
+              "p1",
+              "p2"
+            ]
+          },
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": false,
+            "entries": [
+              {
+                "participant": "t1",
+                "position": 1,
+                "stints": [
+                  {
+                    "member": "p1",
+                    "lap_from": 1,
+                    "lap_to": 1,
+                    "time": 10
+                  },
+                  {
+                    "member": "p2",
+                    "lap_from": 2,
+                    "lap_to": 2,
+                    "time": 11
+                  }
+                ],
+                "laps": [
+                  10,
+                  11
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "valid-season": {
+      "record": {
+        "orr": "0.11",
+        "kind": "season",
+        "calendar": {
+          "id": "cup",
+          "name": "Orbit Cup"
+        },
+        "season": {
+          "id": "s1"
+        },
+        "rounds": [
+          {
+            "id": "r1"
+          }
+        ],
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "standings": [
+          {
+            "published": false,
+            "after_round": "r1",
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "points": 5,
+                "by_round": {
+                  "r1": 5
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "valid-leaderboard": {
+      "record": {
+        "orr": "0.11",
+        "kind": "leaderboard",
+        "name": "Orbit Board",
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          }
+        ],
+        "standings": [
+          {
+            "published": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "points": 5
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "valid-entries": {
+      "record": {
+        "orr": "0.11",
+        "kind": "entries",
+        "event": "r1",
+        "entries": [
+          {
+            "participant": "p1",
+            "class": "open",
+            "paid": true,
+            "paid_at": "2026-01-01"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "valid-interpretation": {
+      "record": {
+        "orr": "0.11",
+        "kind": "interpretation",
+        "by": "Wren",
+        "date": "2026-01-02",
+        "about": {
+          "name": "Orbit heat"
+        },
+        "orders": [
+          {
+            "kind": "finish",
+            "method": "Read from the board",
+            "complete": false,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "collection-repeated-path": {
+      "record": {
+        "orr": "0.11",
+        "kind": "collection",
+        "id": "set",
+        "files": [
+          {
+            "path": "a.orr.json",
+            "kind": "race",
+            "id": "a",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          {
+            "path": "a.orr.json",
+            "kind": "racers",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-106"
+      ],
+      "warnings": []
+    },
+    "valid-collection": {
+      "record": {
+        "orr": "0.11",
+        "kind": "collection",
+        "id": "set",
+        "files": [
+          {
+            "path": "a.orr.json",
+            "kind": "race",
+            "id": "a",
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "interpretation-unknown-key": {
+      "record": {
+        "orr": "0.11",
+        "kind": "interpretation",
+        "by": "Kite",
+        "date": "2026-06-01",
+        "about": {
+          "race": "r1"
+        },
+        "orders": [
+          {
+            "kind": "finish",
+            "method": "Read from a photo",
+            "complete": false,
+            "titel": "Final",
+            "entries": []
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-118"
+      ]
+    },
+    "registry-rating-unknown-primary": {
+      "record": {
+        "orr": "0.11",
+        "kind": "racers",
+        "racers": [
+          {
+            "id": "club:a"
+          }
+        ],
+        "ratings": [
+          {
+            "system": "Pace",
+            "primary": "speed",
+            "dimensions": [
+              {
+                "key": "pace"
+              }
+            ],
+            "entries": []
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-119"
+      ]
+    }
+  }
+}

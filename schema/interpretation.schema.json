@@ -97,6 +97,15 @@
         "date": {
           "type": "string",
           "format": "date"
+        },
+        "venue": {
+          "description": "where the race was held, when there is no race file. Any value is accepted, because earlier versions did not check it."
+        },
+        "country": {
+          "description": "the country, when there is no race file. Any value is accepted, because earlier versions did not check it."
+        },
+        "note": {
+          "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
         }
       },
       "not": {
@@ -202,6 +211,9 @@
                 },
                 "points": {
                   "type": "number"
+                },
+                "note": {
+                  "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
                 }
               },
               "not": {
@@ -211,6 +223,9 @@
                 ]
               }
             }
+          },
+          "note": {
+            "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
           }
         }
       }
@@ -220,6 +235,12 @@
     },
     "published": {
       "const": false
+    },
+    "note": {
+      "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
+    },
+    "extensions": {
+      "description": "declares the x- extensions this file uses. Any value is accepted, because earlier versions did not check it."
     }
   },
   "$defs": {
