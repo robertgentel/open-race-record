@@ -35,6 +35,16 @@ test("prebuilt validators give the same answers without generated code", () => {
   assert.ok(blocked > 0 && blocked < 5, String(blocked));
 });
 
+test("both entry points export the same functions, by name as well", () => {
+  const code = `import * as ready from "open-race-record/data/precompiled"; import * as data from "open-race-record/data";
+    const names = api => Object.keys(api).filter(name => name !== "default" && name !== "module.exports").sort();
+    console.log(JSON.stringify([names(ready), names(data), names(ready).every(name => ready[name] === data[name])]));`;
+  const [ready, data, same] = JSON.parse(execFileSync(process.execPath,
+    ["--disallow-code-generation-from-strings", "--input-type=module", "-e", code], {encoding:"utf8"}));
+  assert.deepEqual(ready, data);
+  assert.ok(same && ready.includes("diagnose"));
+});
+
 test("a record with an inline schema stays valid where the schema can't run", () => {
   const code = `
     const {inspect} = require("open-race-record/data/precompiled");
