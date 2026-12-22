@@ -62,6 +62,7 @@
     "index.js",
     "lib/",
     "spec/orr.md",
+    "spec/core.md",
     "spec/changes.md",
     "spec/legacy-history.md",
     "docs/patch-proposal.md",

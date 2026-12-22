@@ -93,11 +93,15 @@ Done in 0.11:
 - [x] Unknown keys in an interpretation are reported. They stay warnings, because readers have always accepted them.
 - [x] A portable case for every validation code, including seven nothing had exercised.
 - [x] Registry ratings, uncovered final laps, repeated JSON keys and extreme nesting are checked.
+- [x] Two [conformance levels](core.md#6-conformance-levels). A valid record can still contradict itself, and the
+  consistent level finds that. Every example and fixture reaches both.
+- [x] A first [normative text](core.md) for the parts nobody disputes.
 - [x] The compatibility policy above and conversion notes between every pair of versions.
 - [x] A worked example for every kind of file, in `examples/` or the format reference.
 
 Still to do, with no decision needed:
 
+- [ ] Extend the [core requirements](core.md) to every core field, then trim repeated rules from the guides.
 - [ ] Work through the [presentation investigations](../docs/TODO.md). Each one ends as a fixture
   or a named gap.
 - [ ] Have a second implementation, in another language, pass the conformance suite.
@@ -107,39 +111,96 @@ Still to do, with no decision needed:
 
 ## Needs a decision
 
-Each has a recommendation. Robert decides.
+Each has a recommendation. Robert decides. The first eight shape what 1.0 is.
 
-1. **What does a later file look like to a 1.0 reader?** The roadmap promises that additions stay
-   usable with unmodified readers, but readers refuse unknown versions and unknown keys.
-   *Recommended:* the marker stays `"1.0"` for good, and later additions are `x-` extensions only.
-   That is the simplest rule that keeps the promise. The alternative is to accept any `1.x` and
-   turn unknown keys into warnings, which hides typing mistakes.
-2. **Do the scoring profiles freeze with the core?** `season-points-v1` and the others carry their
-   own version. *Recommended:* freeze the core alone. Let each profile become stable once a second
-   implementation reproduces its standings.
-3. **Should `seeds`, `win` and `advance` in session rules stay open?** They accept any key, unlike the
-   rest of the format. *Recommended:* refuse unknown keys from 1.0, as `x-` covers local additions.
-4. **Validators without generated code.** Ajv builds its validators with `new Function`. A page
-   with a strict content security policy, or a worker that forbids `eval`, can import the library
-   but can't call `validate()`. Shipping prebuilt validators fixes that and adds about 2.3 MB of
-   source (245 KB compressed). Inline extension schemas would still need Ajv.
-   *Recommended:* add them as a separate entry point if one of the consuming applications needs it.
-5. **A shared pilot correction record.** Changes can now edit a registry with evidence, author and
-   date. *Recommended:* close the [proposal](../docs/proposals-1.0.md) as covered by Changes.
-6. **Crossing IDs and alternate timing views.** No two providers agree on their scope.
-   *Recommended:* leave both to extensions and out of 1.0.
-7. **Shared class definitions across races and seasons.** *Recommended:* leave out of 1.0.
-   Repeating a class in each file keeps every file readable alone.
-8. **When do the 0.7 compatibility exports go?** The legacy history API and the viewer functions on
-   the package root are both candidates. *Recommended:* keep reading old bundles for good, stop
-   documenting the writers at 1.0 and move the viewer exports when it gets
-   [its own package](../docs/viewer-extraction.md).
-9. **Fixtures from real events.** Three early-format fixtures in `test/fixtures/early` keep real lap
-   and result values with changed names, and two conformance files hold public World Games podiums.
-   *Recommended:* replace the first three with invented values and keep the podiums, which test
-   published names and sources.
-10. **Links to one site.** The README and viewer guide present FPVRank as a live example.
-    *Recommended:* keep one link in the README and remove the rest.
+### Decide first
+
+**What belongs in 1.0?** ORR has 13 kinds of document. Freezing all of them together is a large promise.
+*Recommended:* freeze a core of race, event, collection, changes and history. Seasons, leaderboards, profiles,
+racer registries, catalogues, rules, interpretations and registrations become modules with their own versions,
+each stable once a second implementation uses it. Nothing has to move or be renamed.
+
+**What does a later file look like to a 1.0 reader?** The roadmap promises additions that unmodified readers can use, but
+readers refuse unknown versions and keys. The reference also says a popular `x-` key joins the core.
+*Recommended:* a reader accepts any `1.x`, ignores keys it doesn't know and keeps them when rewriting. A validator still
+refuses an unknown key when the file's version is one it knows, so typing mistakes are caught. New values in
+closed lists, such as a status, are read as unknown.
+
+**Must a conforming reader support 0.4 to 0.11?** *Recommended:* no. Core conformance starts at 1.0. Reading and
+upgrading drafts stays a promise of the reference tools, with its own conformance cases.
+
+**Who runs the format, and where do its schemas live?** Schema IDs point at the `main` branch, which changes.
+*Recommended:* give each release a permanent address on a domain the project controls, and never edit a
+published schema. Keep the lists of measures, statuses and formats as registries in this repository, changed by pull request
+with a named editor.
+
+**How are personal details handled by default?** Birth date, age, gender, hometown and licence numbers are allowed in a public race.
+*Recommended:* public copies leave them out unless asked, and always for a racer marked as a minor. Add a record-level
+data licence.
+
+**How can a history forget a name?** A history keeps every removed value, which conflicts with a request to be forgotten.
+*Recommended:* a redaction that rewrites the trail. It replaces the value everywhere in the originals and
+changes with one placeholder, and records who redacted what kind of field, when and why, but never the old value or a hash of
+it, since a name is easy to guess from a hash. The trail still replays. Earlier fingerprints stop matching, which is the point.
+
+**Do records need globally unique IDs?** Two organizers can both use `spring-open`. *Recommended:* keep local IDs, and
+recommend a publisher prefix such as `example-club:spring-open-2026` for anything shared beyond one archive.
+
+**Does 1.0 wait for a second implementation?** *Recommended:* yes. A small validator and Changes engine in another language,
+written from the [core requirements](core.md) and vectors alone, would show whether the specification is clear.
+
+### Format questions
+
+**How precise is a time?** Seconds are floating-point numbers with no stated resolution. *Recommended:* keep them, state a
+resolution of one microsecond and compare after rounding to it. Whole milliseconds would lose detail from some timers, and
+strings would change every file.
+
+**More statuses and measures?** `dnq`, `retired`, an exclusion after the finish and a gap to the leader have no exact place.
+*Recommended:* add `dnq` and `excluded`, keep `retired` as `dnf` with the printed word, and add gap and laps-down measures.
+
+**Partial dates?** A birth date can be a year but an event can't be `1998-07`. *Recommended:* accept a year or a year and month
+for event dates.
+
+**Time penalties after the finish?** Nothing links a penalty to the classification it changed, or keeps the time before it.
+*Recommended:* add the time as crossed beside the final time, and let a ruling name the classification it produced.
+
+**Names in several scripts?** *Recommended:* allow alternate names with a language tag, and compare names after Unicode
+normalization (NFC). Never match people by name alone.
+
+**A planned race with no participants yet?** `participants` is required, so it needs an empty list.
+*Recommended:* keep it. An [event](events.md) already announces a program.
+
+**Tamper evidence in a history?** *Recommended:* allow each change to name the fingerprint of the records it was applied to. It
+stays optional.
+
+**Should `seeds`, `win` and `advance` in session rules stay open?** They accept any key, unlike the rest of the format.
+*Recommended:* treat them like every other object from 1.0.
+
+**Crossing IDs and alternate timing views?** No two providers agree on their scope. *Recommended:* leave both to extensions.
+
+**Shared class definitions across races and seasons?** *Recommended:* leave out of 1.0. Repeating a class keeps every file
+readable alone.
+
+**A shared pilot correction record?** *Recommended:* close the [proposal](../docs/proposals-1.0.md). Changes can edit a registry with
+evidence, author and date.
+
+**A media type and live results?** *Recommended:* register `application/orr+json` after 1.0. Leave streaming to a separate profile.
+
+### Package and project
+
+**Validators without generated code?** Ajv builds its validators with `new Function`. A page with a strict content security policy,
+or a worker that forbids `eval`, can import the library but can't call `validate()`. Prebuilt validators fix that and
+add about 2.3 MB of source (245 KB compressed). *Recommended:* add them as a separate entry point if a consuming application needs it.
+
+**When do the 0.7 compatibility exports go?** The legacy history API and the viewer functions on the package root are candidates.
+*Recommended:* read old bundles for good, stop documenting the writers at 1.0, and move the viewer to
+[its own package](../docs/viewer-extraction.md) then. Until that happens `open-race-record/data` never loads the viewer, though the
+download includes it.
+
+**Fixtures from real events?** Three early-format fixtures in `test/fixtures/early` keep real lap and result values with changed names,
+and two conformance files hold public World Games podiums. *Recommended:* replace the first three with invented values and keep the podiums.
+
+**Links to one site?** The README and viewer guide present FPVRank as a live example. *Recommended:* keep one link in the README.
 
 ## Nice to have
 
