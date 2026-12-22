@@ -95,9 +95,9 @@ extensions, literal punctuation in keys, and all values outside the edit.
 
 Compare JSON values structurally, ignoring object member order and respecting
 array order, value types and number values. Missing differs from `null`.
-A path, `before` or `value` holding a number beyond 9007199254740991 in either direction is
-invalid. Some readers would round it and accept a guard for a different number, so store long
-IDs as text. Untouched parts of a record can hold such a number. This follows the interoperable
+A path, `before` or `value` holding a number beyond 9007199254740991 in either direction can't
+be created or applied. Some readers would round it and accept a guard for a different number, so store long
+IDs as text. A stored patch or history that already holds one stays valid. Untouched parts of a record can hold such a number. This follows the interoperable
 range in [RFC 7493](https://www.rfc-editor.org/rfc/rfc7493).
 Keep the precision of the supplied times. Do not round for display while
 applying. Never infer a match from a similar name, time or nearby position.

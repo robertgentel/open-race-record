@@ -328,10 +328,6 @@
     }
   },
   "cases": {
-    "rounded-guard-is-invalid": {
-      "validate": "rounded-guard",
-      "valid": false
-    },
     "rounded-guard-is-refused": {
       "input": [
         "long-number"
