@@ -15,6 +15,8 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
   handle revision bundles through 0.10 and refuse a 0.11 record. See [migration](spec/migration.md).
 - The data entry point stays independent of the viewer. Existing embeds
   continue to work during [viewer extraction](docs/viewer-extraction.md).
+- Security: the viewer escapes stint lap numbers. In 0.7.0 and earlier an invalid race file
+  could insert markup in a page that displays it without validating it first.
 - TypeScript declarations cover the viewer, components and file entry points.
 - [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
 

@@ -936,7 +936,7 @@
       var v = st.equipment[k]; return v && typeof v === "object" ? (v.spec || v.model || v.brand || "") : v;
     }).filter(Boolean).join(", ") : "";
     var label = [st.member != null ? (who.short ? who.short(st.member) : who(st.member)) : "", esc(eq)].filter(Boolean).join(" ");
-    var range = st.lap_from == null ? "" : st.lap_from + (st.lap_to != null && st.lap_to !== st.lap_from ? "–" + st.lap_to : "");
+    var range = st.lap_from == null ? "" : esc(st.lap_from) + (st.lap_to != null && st.lap_to !== st.lap_from ? "–" + esc(st.lap_to) : "");
     return label + (range ? ' <span class="orr-m">' + range + "</span>" : "");
   }
 
