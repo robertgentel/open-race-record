@@ -12,7 +12,7 @@ Open Race Record versions, newest first.
 - New warnings for unknown keys in an interpretation, registry ratings that break the rules for other
   rating tables, repeated JSON keys in a file and stints that leave the last laps uncovered.
   Nothing that validated before is refused. Extreme nesting is an error where it used to throw.
-- Schemas compile on first use, so importing the library is about ten times faster.
+- Schemas compile on first use. Importing the library is quick and the first validation does the work.
 - A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
   such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
