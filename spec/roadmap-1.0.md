@@ -69,8 +69,8 @@ Two numbers move separately.
 
 - A reader accepts every earlier format version and keeps the version it read.
   Only `upgrade()` changes the marker.
-- A stricter check applies from the format version that introduced it. A record
-  that was valid when it was written stays valid.
+- A record that is valid today stays valid. A stricter check starts as a warning that an
+  application can choose to refuse. It becomes an error only in a new format version.
 - An error code such as `ORR-003` keeps its meaning. A retired code is never reused.
 - A new warning can appear in any release. Warnings never make a record invalid.
 
@@ -90,7 +90,7 @@ What changed in each version and how to convert:
 Done in 0.11:
 
 - [x] A schema and checks for collection manifests.
-- [x] Unknown keys in an interpretation are errors, as the format reference says.
+- [x] Unknown keys in an interpretation are reported. They stay warnings, because readers have always accepted them.
 - [x] A portable case for every validation code, including seven nothing had exercised.
 - [x] Registry ratings, uncovered final laps, repeated JSON keys and extreme nesting are checked.
 - [x] The compatibility policy above and conversion notes between every pair of versions.

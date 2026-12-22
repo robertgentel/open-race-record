@@ -2590,6 +2590,57 @@
       },
       "errors": [],
       "warnings": []
+    },
+    "interpretation-unknown-key": {
+      "record": {
+        "orr": "0.11",
+        "kind": "interpretation",
+        "by": "Kite",
+        "date": "2026-06-01",
+        "about": {
+          "race": "r1"
+        },
+        "orders": [
+          {
+            "kind": "finish",
+            "method": "Read from a photo",
+            "complete": false,
+            "titel": "Final",
+            "entries": []
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-118"
+      ]
+    },
+    "registry-rating-unknown-primary": {
+      "record": {
+        "orr": "0.11",
+        "kind": "racers",
+        "racers": [
+          {
+            "id": "club:a"
+          }
+        ],
+        "ratings": [
+          {
+            "system": "Pace",
+            "primary": "speed",
+            "dimensions": [
+              {
+                "key": "pace"
+              }
+            ],
+            "entries": []
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-119"
+      ]
     }
   }
 }

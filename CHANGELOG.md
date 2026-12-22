@@ -9,10 +9,9 @@ Open Race Record versions, newest first.
   Use the JavaScript API or the `orr changes` and `orr history` commands.
 - Collection manifests have a [schema](schema/collection.schema.json). `validate()` and
   `orr validate` accept them and `orr collection verify` reports manifest problems as warnings.
-- Stricter checks for records marked 0.11. An interpretation refuses unknown keys and
-  registry ratings follow the same rules as other rating tables. Earlier records read as before.
-- `orr validate` refuses a file with a repeated JSON key. Validation warns when stints
-  leave the last laps uncovered and reports extreme nesting as an error.
+- New warnings for unknown keys in an interpretation, registry ratings that break the rules for other
+  rating tables, repeated JSON keys in a file and stints that leave the last laps uncovered.
+  Nothing that validated before is refused. Extreme nesting is an error where it used to throw.
 - Schemas compile on first use, so importing the library is about ten times faster.
 - The [conformance suite](conformance/README.md) covers every validation code.
 - Breaking change for correction trails. New histories contain originals

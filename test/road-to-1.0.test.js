@@ -73,17 +73,18 @@ test("verification reports manifest problems without refusing an existing packag
   assert.equal(warnings.filter(text => /Manifest collection\.orr\.json: .*curator/.test(text)).length, 1);
 });
 
-test("interpretations refuse unknown keys from 0.11 and keep reading earlier ones", () => {
+test("interpretations report unknown keys and stay valid", () => {
   const doc = example("valley-recount.interpretation.orr.json");
   assert.deepEqual(orr.inspect(doc), {valid:true,errors:[],warnings:[]});
   const edits = [d => d.titel = "x", d => d.about.titel = "x", d => d.orders[0].titel = "x", d => d.orders[0].entries[0].titel = "x"];
-  for (const edit of edits) {
-    const next = structuredClone(doc);
+  for (const edit of edits) for (const version of ["0.5","0.11"]) {
+    const next = {...structuredClone(doc), orr:version};
     edit(next);
-    assert.match(orr.validate(next).errors.join("\n"), /unknown field titel/);
-    assert.equal(orr.validate({...next, orr:"0.10"}).valid, true);
+    const {valid, warnings} = orr.inspect(next);
+    assert.equal(valid, true);
+    assert.match(warnings.join("\n"), /^ORR-118 .*unknown key titel$/);
   }
-  assert.equal(orr.validate({...doc, "x-club":1}).valid, true);
+  assert.deepEqual(orr.inspect({...doc, "x-club":1}).warnings, []);
 });
 
 test("values nested past the call stack are refused as an ordinary error", () => {
@@ -106,25 +107,27 @@ test("file checks find repeated keys, decimal places and unknown registrations",
     '"classifications":[{"id":"f","kind":"finish","published":true,"entries":[{"participant":"a","position":1.0}]}]}';
   const paths = [file("race.orr.json", race),
     file("twice.orr.json", race.replace('"event"', '"participants":[],"event"')),
-    file("escaped.orr.json", race.replace('"callsign"', '"id":"b","callsign"').replace('"id":"b"', '"\\u0069d":"b"')),
+    file("escaped.orr.json", race.replace('"callsign"', '"id":"b","callsign"').replace('"id":"b"', '"\\u0069d":"a"')),
     file("text.orr.json", race.replace("Kite", '{\\"id\\":1,\\"id\\":2}')),
     file("r.entries.orr.json", '{"orr":"0.11","kind":"entries","event":"r1","entries":[{"participant":"p9"}]}')];
   const [ok, twice, escaped, text, entries] = await checkFiles(paths);
   assert.equal(ok.valid, true);
   assert.match(ok.warnings.join(), /ORR-037/);
-  assert.match(twice.errors.join(), /Repeated JSON key "participants"/);
-  assert.match(escaped.errors.join(), /Repeated JSON key "id"/);
-  assert.equal(text.errors.some(error => /Repeated/.test(error)), false);
+  assert.match(twice.warnings.join(), /ORR-120 Repeated JSON key "participants"/);
+  assert.match(escaped.warnings.join(), /ORR-120 Repeated JSON key "id"/);
+  assert.deepEqual([twice.valid, escaped.valid], [true, true]);
+  assert.equal(text.warnings.some(warning => /Repeated/.test(warning)), false);
   assert.equal(entries.valid, false);
 });
 
-test("registry ratings follow the shared rating checks from 0.11", () => {
+test("registry ratings report what other rating tables refuse", () => {
   const registry = {orr:"0.11", kind:"racers", racers:[{id:"club:a"}], ratings:[{system:"Pace", primary:"speed",
     dimensions:[{key:"pace",parent:"skill"}], entries:[
       {participant:"club:a",values:{pace:{rank:3,of:2}, flow:{value:1}}}, {participant:"club:a",values:{}}]}]};
-  assert.deepEqual(codes(registry).sort(), ["ORR-042","ORR-043","ORR-045","ORR-046"]);
-  assert.match(orr.inspect(registry).warnings.join(), /ORR-047/);
-  assert.deepEqual(codes({...registry, orr:"0.10"}), []);
+  const {valid, warnings} = orr.inspect(registry);
+  assert.equal(valid, true);
+  assert.equal(warnings.length, 5);
+  assert.ok(warnings.every(text => text.startsWith("ORR-119")));
 });
 
 test("stints warn about uncovered laps at the end", () => {
@@ -137,7 +140,7 @@ test("stints warn about uncovered laps at the end", () => {
 });
 
 test("every check code has a portable case or a named test", () => {
-  const covered = new Set(["ORR-037","ORR-061"]);
+  const covered = new Set(["ORR-037","ORR-061","ORR-120"]);
   for (const text of [fs.readFileSync("conformance/expected.json","utf8"), fs.readFileSync("conformance/inputs/checks.json","utf8")])
     for (const [code] of text.matchAll(/ORR-\d{3}/g)) covered.add(code);
   assert.deepEqual(Object.keys(require("../schema/checks.json")).filter(code => !covered.has(code)), []);
