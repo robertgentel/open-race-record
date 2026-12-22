@@ -129,15 +129,16 @@
       if (showPosition && Number.isSafeInteger(row.position) && row.position > 0)
         attrs += ' data-position="' + row.position + '"';
       if (showStatus && row.status) attrs += ' data-status="' + esc(row.status) + '"';
-      return '<tr' + attrs + '>' + fields.map(([key,,render]) => {
+      return '<tr' + attrs + '>' + fields.map(([key,,render],i) => {
         const value = row[key];
         const text = render ? render(row) : esc(value);
         let attr = column(key);
         if (hooks && key === "position") attr += ' class="orr-position"';
         if (hooks && key === "change" && num(value) != null)
           attr += ' class="orr-delta" data-direction="' + (value > 0 ? "up" : value < 0 ? "down" : "same") + '"';
-        return '<td' + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
-          '>' + (text || "—") + '</td>';
+        const tag = options.rowHeaders && !i ? 'th' : 'td';
+        return '<' + tag + (tag === 'th' ? ' scope="row"' : "") + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
+          '>' + (text || "—") + '</' + tag + '>';
       }).join("") + '</tr>';
     }).join("");
     const tools = !enhanced || rows.length < 5 ? "" : '<div class="orr-board-tools" hidden><label>Find <input type="search" aria-label="Search ' +
@@ -787,7 +788,9 @@
           // Callbacks belong to the host, never to the document. The return
           // value is trusted HTML. Preserve the original sort value and scope.
           const body = cell.custom?.(row,{html,key:cell.key,index:i,kind}) ?? html;
-          return '<td' + attr + '>' + body + '</td>';
+          // Host styles may select td, so a row header is the host's choice.
+          return o.rowHeaders && cell.key === "racer" ? '<th scope="row"' + attr + '>' + body + '</th>' :
+            '<td' + attr + '>' + body + '</td>';
         }).join("") + '</tr>';
       }).join("") + '</tbody></table></div>';
   }
@@ -1909,6 +1912,13 @@
     const frames = Array.from(section.querySelectorAll("[data-orr-frame]"));
     const count = tools?.querySelector("output");
     const collator = new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+    // Sorting moves rows without moving focus, so say the new order aloud.
+    // The styles are set here because a host may not load the ORR stylesheet.
+    const status = section.ownerDocument.createElement("div");
+    status.setAttribute("role","status");
+    for (const [key,value] of [["position","absolute"],["width","1px"],["height","1px"],["overflow","hidden"],
+      ["clip-path","inset(50%)"],["white-space","nowrap"]]) status.style.setProperty(key,value);
+    section.appendChild(status);
     function compare(a,b,sign) {
       if (a == null || b == null) return Number(a == null) - Number(b == null);
       if (Array.isArray(a) && Array.isArray(b)) return sign*(a[0]-b[0]) || compare(a[1],b[1],-sign);
@@ -1925,9 +1935,10 @@
         const first = cell.dataset.orrOrder;
         if (!first) continue;
         const button = section.ownerDocument.createElement("button");
+        const label = cell.textContent;
         button.type = "button";
-        button.textContent = cell.textContent;
-        button.setAttribute("aria-label",cell.textContent);
+        button.textContent = label;
+        button.setAttribute("aria-label",label);
         cell.replaceChildren(button);
         button.addEventListener("click", () => {
           const previous = cell.getAttribute("aria-sort");
@@ -1942,6 +1953,7 @@
           });
           ordered.sort((a,b) => compare(a.value,b.value,direction === "ascending" ? 1 : -1));
           for (const item of ordered) body.appendChild(item.row);
+          status.textContent = "Sorted by " + label + ", " + direction;
         });
       }
       return rows;

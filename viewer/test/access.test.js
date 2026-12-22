@@ -83,6 +83,39 @@ test("tables, scrolling and live updates work for every reader",async t => {
     assert.equal(await page.locator("details").first().evaluate(el => el.open),false);
   });
 
+  await t.test("sorting announces the new order",async () => {
+    await show("orr-leaderboard",example("league.leaderboard"));
+    const board = page.locator(".orr-board").first(), status = board.getByRole("status").last();
+    assert.equal(await status.textContent(),"");
+    const button = board.locator("thead button:visible").last(), name = await button.textContent();
+    await button.click();
+    const first = await status.textContent();
+    assert.match(first,/^Sorted by .+, (as|des)cending$/);
+    assert.ok(first.includes(name),first);
+    await button.click();
+    assert.notEqual(await status.textContent(),first);
+    assert.ok(await status.evaluate(el => el.offsetWidth <= 1 && el.offsetHeight <= 1));
+  });
+
+  await t.test("row headers look and sort like the cells they replace",async () => {
+    for (const [tag,name] of [["orr-race","drone-qualifying-double-elim"],["orr-leaderboard","league.leaderboard"],["orr-profile","riverside.profile"]]) {
+      const looks = [];
+      for (const rowHeaders of [false,true]) {
+        await show(tag,example(name),{rowHeaders});
+        assert.equal(await page.locator('tbody th[scope="row"]').count() > 0,rowHeaders,tag);
+        const sort = page.locator("thead button:visible").first();
+        if (await sort.count()) await sort.click();
+        looks.push(await page.locator("tbody :is(th,td):visible").evaluateAll(cells => cells.map(el => {
+          const style = getComputedStyle(el), box = el.getBoundingClientRect();
+          return [el.textContent,box.width,box.height,...["fontSize","fontWeight","color","backgroundColor","textAlign",
+            "whiteSpace","borderBottomWidth","position","padding"].map(key => style[key])].join("|");
+        })));
+      }
+      assert.ok(looks[0].length);
+      assert.deepEqual(looks[1],looks[0],tag);
+    }
+  });
+
   await t.test("controls are at least 24 pixels high",async () => {
     await show("orr-leaderboard",example("league.leaderboard"));
     const small = await page.locator(".orr button:visible, .orr select:visible, .orr input:visible").evaluateAll(els =>
