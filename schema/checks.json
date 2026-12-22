@@ -127,8 +127,7 @@
   },
   "ORR-036": {
     "kind": "warning",
-    "description": "positions in an order never go backwards",
-    "level": "consistent"
+    "description": "positions in an order never go backwards"
   },
   "ORR-037": {
     "kind": "warning",
