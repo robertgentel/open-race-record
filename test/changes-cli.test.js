@@ -79,3 +79,17 @@ test("orr changes apply reports conflicts without producing output", async t => 
   assert.notEqual(applied.status, 0);
   await assert.rejects(readFile(outputPath));
 });
+
+test("orr changes create records who made a correction and when", async t => {
+  const {dir, before, after} = await fixture(t);
+  const args = ["changes", "create", before, after, "--reason", "Corrected callsign", "--by", "Race office", "--id", "fix-1"];
+  const created = run(...args, "--at", "2026-06-10T18:00:00Z");
+  assert.equal(created.status, 0, created.stderr);
+  const patch = JSON.parse(created.stdout);
+  assert.deepEqual([patch.by, patch.id, patch.at], ["Race office", "fix-1", "2026-06-10T18:00:00Z"]);
+  const history = join(dir, "history.json");
+  await writeFile(history, JSON.stringify({orr:"0.11", kind:"history", originals:[original], changes:[patch]}));
+  const replayed = run("history", "replay", history);
+  assert.deepEqual(JSON.parse(replayed.stdout), [revised]);
+  assert.equal(run(...args, "--at", "yesterday").status, 1);
+});
