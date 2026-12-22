@@ -44,8 +44,11 @@
   .orr-t [data-orr-column="racer"] { min-width: 8.5em; overflow-wrap: anywhere; }
   .orr-t :is(.orr-adjust, .orr-note, .orr-sub) { overflow-wrap: anywhere; }
   .orr-t .orr-identity { overflow-wrap: anywhere; }
-  .orr-t :is(th,td) { text-align: left; vertical-align: top; }
-  .orr-t .orr-n { text-align: right; white-space: nowrap; }
+  .orr-t :is(th,td) { text-align: start; vertical-align: top; }
+  .orr-t .orr-n { text-align: end; white-space: nowrap; }
+  /* Keep a few laps per line. Otherwise a narrow frame stacks them out of sight. */
+  .orr-t th:is([data-orr-column="laps"], [data-orr-column="stints"], [data-orr-column="stops"]) { min-width: 17em; }
+  .orr-t thead th { white-space: nowrap; }
   .orr-tq, .orr-series th { white-space: nowrap; }
   .orr-catalogue .orr-t { min-width: 42em; }
   .orr-catalogue .orr-t th:is(:nth-child(2),:nth-child(3)) { width: 27%; }
@@ -59,7 +62,7 @@
   .orr-board .orr-sub .orr-sub { display: inline; }
   .orr-board .orr-t th button { white-space: nowrap; text-align: inherit; }
   .orr-board .orr-identity { min-width: 9em; }
-  .orr-board .orr-adjust { min-width: 10em; }
+  .orr-board .orr-adjust { min-width: 16em; }
   .orr-rating-history .orr-t td:nth-child(2) { min-width: 6em; }
   .orr-rating-history svg { display: block; width: 100%; max-width: 44em; }
   @container orr-view (min-width: 34rem) {
@@ -132,7 +135,7 @@
   .orr-p-awards { grid-template-columns: repeat(auto-fit,minmax(min(16em,100%),1fr)); }
   .orr-p-awards li { display: grid; align-content: start; }
   .orr-p-grid .orr-t :is(td,th):not(:first-child) { text-align: right; white-space: nowrap; }
-  .orr-p-grid .orr-t td:first-child { min-width: 11em; }
+  .orr-p-grid .orr-t tbody :is(th,td):first-child { min-width: 11em; }
   @container orr-view (max-width: 42em) {
     .orr-p-header { display: grid; grid-template-columns: auto minmax(0,1fr); }
     .orr-p-header .orr-p-date { grid-column: 2; margin: 0; }
@@ -151,6 +154,17 @@
   /* Controls are only revealed once their interaction has been installed. */
   :where(.orr, .orr-json, .orr *)[hidden] { display: none; }
   .orr :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .orr-tw:focus-visible { outline-offset: -2px; }
+  .orr :is(button, select, input[type=search], input[type=range], summary) { min-block-size: 24px; }
+  .orr input[type=checkbox] { inline-size: 24px; block-size: 24px; }
+
+  /* Paper can't scroll or open a section. */
+  @media print {
+    .orr-tw, .orr-ph-table { overflow: visible; max-block-size: none; }
+    .orr :is(.orr-board-tools, .orr-filters, .orr-race-nav, .orr-ph-tools, .orr-ph-range) { display: none; }
+    .orr-t tr { break-inside: avoid; }
+    .orr :is(h2,h3,h4,summary) { break-after: avoid; }
+  }
 }
 
 /* ORR's optional default theme. Public --orr-* tokens always inherit from the host.
@@ -217,7 +231,7 @@
   .orr a { color: inherit; text-decoration: underline; text-decoration-color: var(--_orr-brand); text-underline-offset: .2em; }
   .orr a:hover { color: var(--_orr-brand); }
   .orr-m, .orr-sub, .orr-note { color: var(--_orr-soft); font-weight: 400; }
-  .orr-sub { margin-left: .3em; }
+  .orr-sub { margin-inline-start: .3em; }
   .orr-note { font-size: .87em; }
   .orr-two { gap: calc(1.5 * var(--_orr-gap)); }
 
@@ -226,7 +240,8 @@
   .orr-t { font-size: .94em; }
   .orr-t :is(th,td) { padding: var(--_orr-pad); border-bottom: 1px solid var(--_orr-border); }
   .orr-t th { background: var(--_orr-panel); font-weight: var(--_orr-heading); font-size: .86em; color: var(--_orr-soft); }
-  .orr-t tr:last-child td { border-bottom: 0; }
+  .orr-t tbody th { background: none; font-weight: inherit; font-size: inherit; color: inherit; }
+  .orr-t :is(tr:last-child td, tbody tr:last-child th) { border-bottom: 0; }
   .orr-t tbody tr:hover { background: var(--_orr-panel); }
   .orr-t .orr-position { font-weight: var(--_orr-heading); }
   .orr-row[data-position="1"] { --_orr-medal: var(--orr-gold, #dca731); }
@@ -275,7 +290,7 @@
   .orr-series { margin-block: calc(1.6 * var(--_orr-gap)); }
   .orr-series > h3:first-child { margin-top: 0; }
   .orr-json { background: var(--_orr-panel); border-radius: var(--_orr-radius); padding: var(--_orr-gap); font: 14px/1.65 ui-monospace, monospace; }
-  .orr-json b { color: light-dark(#145981, #8acffa); font-weight: 600; }
+  .orr-json b { color: var(--_orr-brand); font-weight: 600; }
   .orr-json span { color: var(--_orr-up); }
   .orr-json i { color: var(--_orr-down); font-style: normal; }
   .orr-filters { gap: var(--_orr-gap); margin-block: var(--_orr-gap); }
@@ -315,7 +330,7 @@
   @container orr-view (max-width: 34rem) {
     .orr-tw { --_orr-pad: var(--orr-cell-padding, var(--_orr-cell, .55em .52em)); }
     .orr-board .orr-t .orr-identity { position: sticky; left: 0; background: var(--_orr-bg); box-shadow: 1px 0 var(--_orr-border); }
-    .orr-board .orr-t th.orr-identity { background: var(--_orr-panel); }
+    .orr-board .orr-t thead th.orr-identity { background: var(--_orr-panel); }
   }
 
   /* Rating observations, axes and the optional selection control. */
@@ -378,7 +393,7 @@
   .orr-p-awards li { gap: .25em; border-top: 2px solid var(--_orr-ink); padding: .75em 0; }
   .orr-p-awards small { font-size: .9em; }
   .orr-p-grid .orr-board-tools { margin: 0; }
-  .orr-p-grid .orr-t td:first-child { font-weight: 620; }
+  .orr-p-grid .orr-t tbody :is(th,td):first-child { font-weight: 620; }
   .orr-p-grid .orr-t .orr-note { margin-top: .25em; line-height: 1.35; }
   @container orr-view (max-width: 42em) {
     .orr-p-header { gap: .35em .85em; }
@@ -391,7 +406,7 @@
       background: var(--_orr-bg);
       box-shadow: 1px 0 var(--_orr-border);
     }
-    .orr-p-grid .orr-t th:first-child { background: var(--_orr-panel); }
+    .orr-p-grid .orr-t thead th:first-child { background: var(--_orr-panel); }
   }
   @media (forced-colors: active) {
     .orr-ph-grid { stroke: GrayText; }
@@ -772,6 +787,8 @@
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g,ch =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+  const DIRECTIONAL = /[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
+  const nameText = value => DIRECTIONAL.test(value ?? "") ? "<bdi>" + esc(value) + "</bdi>" : esc(value);
   const num = value => Number.isFinite(value) ? value : null;
   const delta = n => n == null ? "" : (n > 0 ? "+" : "") + esc(n);
   const reading = (v,u) => esc(v) + (u && v != null ? (u === "%" ? "" : " ") + esc(u) : "");
@@ -792,8 +809,8 @@
     return url ? '<a href="' + url + '" rel="noreferrer">' + html + '</a>' : html;
   }
   function display(p) {
-    return esc(p.name || p.callsign) + (p.name && p.callsign && p.callsign !== p.name ?
-      ' <span class="orr-p-handle">' + esc(p.callsign) + '</span>' : "");
+    return nameText(p.name || p.callsign) + (p.name && p.callsign && p.callsign !== p.name ?
+      ' <span class="orr-p-handle">' + nameText(p.callsign) + '</span>' : "");
   }
   function identityCard({participant:p,bio,links,photo,as_of},options) {
     const initials = String(p.name || p.callsign).trim().split(/\s+/).slice(0,2).map(s => Array.from(s)[0]).join("");
@@ -804,8 +821,8 @@
     const social = links.filter(l => safeURL(l.url)).map(l => link(l.url,esc(l.label))).join(" · ");
     return '<header class="orr-p-header"><div class="orr-p-avatar" aria-hidden="true">' + avatar + '</div>' +
       '<div><h2>' + display(p) + '</h2>' +
-      (meta.length ? '<p>' + meta.map(esc).join(" · ") + '</p>' : "") +
-      (p.members?.length ? '<p>Members · ' + p.members.map(esc).join(", ") + '</p>' : "") +
+      (meta.length ? '<p>' + meta.map(nameText).join(" · ") + '</p>' : "") +
+      (p.members?.length ? '<p>Members · ' + p.members.map(nameText).join(", ") + '</p>' : "") +
       (aliases ? '<p>Also known as ' + aliases + '</p>' : "") + '</div>' +
       (as_of ? '<span class="orr-p-date">As of ' + esc(as_of) + '</span>' : "") + '</header>' +
       (bio ? '<p class="orr-p-bio">' + esc(bio) + '</p>' : "") +
@@ -853,15 +870,16 @@
       if (showPosition && Number.isSafeInteger(row.position) && row.position > 0)
         attrs += ' data-position="' + row.position + '"';
       if (showStatus && row.status) attrs += ' data-status="' + esc(row.status) + '"';
-      return '<tr' + attrs + '>' + fields.map(([key,,render]) => {
+      return '<tr' + attrs + '>' + fields.map(([key,,render],i) => {
         const value = row[key];
         const text = render ? render(row) : esc(value);
         let attr = column(key);
         if (hooks && key === "position") attr += ' class="orr-position"';
         if (hooks && key === "change" && num(value) != null)
           attr += ' class="orr-delta" data-direction="' + (value > 0 ? "up" : value < 0 ? "down" : "same") + '"';
-        return '<td' + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
-          '>' + (text || "—") + '</td>';
+        const tag = options.rowHeaders && !i ? 'th' : 'td';
+        return '<' + tag + (tag === 'th' ? ' scope="row"' : "") + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
+          '>' + (text || "—") + '</' + tag + '>';
       }).join("") + '</tr>';
     }).join("");
     const tools = !enhanced || rows.length < 5 ? "" : '<div class="orr-board-tools" hidden><label>Find <input type="search" aria-label="Search ' +
@@ -1312,6 +1330,10 @@
   function esc(s) {
     return String(s == null ? "" : s).replace(/[&<>"]/g, function (c) { return {"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]; });
   }
+  // A right-to-left name or a direction control must not reorder the text
+  // around it. Other names keep plain markup.
+  const DIRECTIONAL = /[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
+  function nameText(s) { return DIRECTIONAL.test(s ?? "") ? "<bdi>" + esc(s) + "</bdi>" : esc(s); }
   function num(v) { return typeof v === "number" && isFinite(v) ? v : null; }
   function secs(s) {
     s = num(s); if (s == null) return "";
@@ -1371,7 +1393,7 @@
     (doc.organizations || []).forEach(function (g) { orgs[g.id] = g; });
     function lookup(pid) { return parts[pid] || o.participant?.(pid) || {id:pid}; }
     function label(p) {
-      return esc(p.callsign || p.name || p.ref || ("Unknown participant (" + p.id + ")"));
+      return nameText(p.callsign || p.name || p.ref || ("Unknown participant (" + p.id + ")"));
     }
     var who = function (pid) {
       var p = lookup(pid);
@@ -1379,14 +1401,14 @@
       var h = o.name ? o.name(p) : null;
       if (h == null) {
         h = label(p);
-        if (p.callsign && p.name && p.name !== p.callsign) h += ' <span class="orr-sub">' + esc(p.name) + "</span>";
+        if (p.callsign && p.name && p.name !== p.callsign) h += ' <span class="orr-sub">' + nameText(p.name) + "</span>";
       }
       var u = o.href ? o.href(p) : null;
       return anchor(u,h);
     };
     who.options = o;
     who.unnamed = pid => lookup(pid).unnamed === true;
-    who.org = function (id) { var g = orgs[id] || {}; return esc(g.name || id); };
+    who.org = function (id) { var g = orgs[id] || {}; return nameText(g.name || id); };
     who.short = function (pid) {
       var p = lookup(pid);
       if (p.unnamed) return "Unknown pilot";
@@ -1438,7 +1460,7 @@
   }
 
   function headingLink(o, target, name) {
-    return anchor(o.link && o.link(target), esc(name));
+    return anchor(o.link && o.link(target), nameText(name));
   }
 
   function classAttr(...names) {
@@ -1507,7 +1529,9 @@
           // Callbacks belong to the host, never to the document. The return
           // value is trusted HTML. Preserve the original sort value and scope.
           const body = cell.custom?.(row,{html,key:cell.key,index:i,kind}) ?? html;
-          return '<td' + attr + '>' + body + '</td>';
+          // Host styles may select td, so a row header is the host's choice.
+          return o.rowHeaders && cell.key === "racer" ? '<th scope="row"' + attr + '>' + body + '</th>' :
+            '<td' + attr + '>' + body + '</td>';
         }).join("") + '</tr>';
       }).join("") + '</tbody></table></div>';
   }
@@ -1922,7 +1946,7 @@
     var sideLabel = shared && title.toLowerCase().indexOf(shared.toLowerCase()) < 0 ? shared : "";
     var h = '<details class="orr-s orr-k-' + esc(s.kind || "x") + '"' +
       (view.primary ? ' id="' + link("session",s.id) + '" data-orr-target' : "") + (open ? " open" : "") +
-      (view.primary && o.openSession && s.id === o.openSession ? " data-orr-current" : "") + "><summary><b>" + esc(title) +
+      (view.primary && o.openSession && s.id === o.openSession ? " data-orr-current" : "") + "><summary><b>" + nameText(title) +
       '</b> <span class="orr-m">' + [n > 1 ? n + " heats" : "", sideLabel, fmt !== "heats" && fmt, s.date]
         .filter(Boolean).map(function (x) { return "· " + esc(x); }).join(" ") + "</span></summary>";
     if (view.primary && draw) h += detail(draw[1]);
@@ -2619,7 +2643,7 @@
     const scope = options.seriesId == null ? null : doc.series?.find?.(s => s.id === options.seriesId);
     const title = scope?.name || (doc.kind === "leaderboard" && doc.name) || doc.season?.name || doc.event?.name;
     const heading = title && !options.omit?.includes("header") ?
-      '<header class="orr-head"><h2>' + esc(title) + "</h2></header>" : "";
+      '<header class="orr-head"><h2>' + nameText(title) + "</h2></header>" : "";
     return '<div class="orr">' + heading + body + "</div>";
   }
 
@@ -2636,6 +2660,13 @@
     const frames = Array.from(section.querySelectorAll("[data-orr-frame]"));
     const count = tools?.querySelector("output");
     const collator = new Intl.Collator(undefined,{numeric:true,sensitivity:"base"});
+    // Sorting moves rows without moving focus, so say the new order aloud.
+    // The styles are set here because a host may not load the ORR stylesheet.
+    const status = section.ownerDocument.createElement("div");
+    status.setAttribute("role","status");
+    for (const [key,value] of [["position","absolute"],["width","1px"],["height","1px"],["overflow","hidden"],
+      ["clip-path","inset(50%)"],["white-space","nowrap"]]) status.style.setProperty(key,value);
+    section.appendChild(status);
     function compare(a,b,sign) {
       if (a == null || b == null) return Number(a == null) - Number(b == null);
       if (Array.isArray(a) && Array.isArray(b)) return sign*(a[0]-b[0]) || compare(a[1],b[1],-sign);
@@ -2652,9 +2683,10 @@
         const first = cell.dataset.orrOrder;
         if (!first) continue;
         const button = section.ownerDocument.createElement("button");
+        const label = cell.textContent;
         button.type = "button";
-        button.textContent = cell.textContent;
-        button.setAttribute("aria-label",cell.textContent);
+        button.textContent = label;
+        button.setAttribute("aria-label",label);
         cell.replaceChildren(button);
         button.addEventListener("click", () => {
           const previous = cell.getAttribute("aria-sort");
@@ -2669,6 +2701,7 @@
           });
           ordered.sort((a,b) => compare(a.value,b.value,direction === "ascending" ? 1 : -1));
           for (const item of ordered) body.appendChild(item.row);
+          status.textContent = "Sorted by " + label + ", " + direction;
         });
       }
       return rows;
@@ -3272,6 +3305,9 @@
       if (options?.view != null && options.view !== "event") throw new RangeError("Expected an event view");
       return eventHTML(doc, options || {});
     }
+    // Registrations hold private details, and the other kinds are not results.
+    if (["entries","changes","history","collection"].includes(doc?.kind))
+      return '<div class="orr"><p class="orr-m" data-orr-empty>There is no page view for an ORR ' + doc.kind + ' file.</p></div>';
     doc = expandFinish(doc);
     if (options?.view === "leaderboard" || (doc.kind === "leaderboard" && options?.view == null))
       return renderLeaderboard(doc,options);
@@ -3322,7 +3358,7 @@
         const display = [ev.date_end && ev.date_end !== ev.date ? (ev.date ? ev.date + " to " : "Ended ") + ev.date_end : ev.date,
           ev.venue && (ev.venue.name || ev.venue), ev.country].filter(Boolean).map(esc);
         if (!multi && classes[0].name && classes[0].name !== ev.name) display.push(className(classes[0]));
-        h += '<header class="orr-head"><h2>' + esc(ev.name || ev.id || "") + "</h2>" +
+        h += '<header class="orr-head"><h2>' + nameText(ev.name || ev.id || "") + "</h2>" +
           (display.length ? '<p class="orr-m">' + display.join(" · ") + "</p>" : "") +
           fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
       }
@@ -3346,6 +3382,8 @@
           (board.detail ? '<div data-orr-detail>' + board.detail + "</div>" : "") + "</section>";
       }
       if (overall.detail) body += '<div data-orr-detail data-orr-shared>' + overall.detail + "</div>";
+      if (full && !o.omit.includes("results") && !body.replace(/<[^>]*>/g,"").trim())
+        body = '<p class="orr-m" data-orr-empty>No results recorded.</p>';
       if (!body) continue;
       const title = (multi || o.classId != null || o.view === "division") && (c.name || c.id !== "_");
       h += '<section class="orr-class" id="' + link("class",c.id) + '" data-orr-class data-orr-target tabindex="-1">' +
@@ -3380,6 +3418,48 @@
     return o;
   }
 
+  // Name each table after the headings above it, so a list of tables makes
+  // sense to a screen reader. A label or caption from the host always wins.
+  function nameTables(el) {
+    const path = [];
+    for (const node of el.querySelectorAll("h2, h3, h4, summary, .orr-t")) {
+      if (node.localName !== "table") {
+        const depth = node.localName === "summary" ? 3 : Number(node.localName[1]);
+        path.length = Math.min(path.length,depth);
+        path[depth] = node.textContent.replace(/\s+/g," ").trim();
+      } else if (!node.caption && !node.hasAttribute("aria-label") && !node.hasAttribute("aria-labelledby")) {
+        const label = path.filter(Boolean).slice(-2).join(", ");
+        if (label) node.setAttribute("aria-label",label);
+      }
+    }
+  }
+
+  // Only a table wider than its frame needs a keyboard stop. Check again
+  // whenever the frame or the table changes size.
+  const watched = new WeakSet();
+  function enableScrolling(el) {
+    const Observer = el.ownerDocument?.defaultView?.ResizeObserver;
+    if (!Observer) return;
+    const observer = new Observer(entries => {
+      for (const {target} of entries) {
+        const frame = target.matches(".orr-tw") ? target : target.parentElement;
+        if (!frame) continue;
+        if (frame.scrollWidth > frame.clientWidth + 1) {
+          const label = frame.querySelector("table")?.getAttribute("aria-label");
+          frame.tabIndex = 0;
+          frame.setAttribute("role","group");
+          if (label) frame.setAttribute("aria-label",label + ", scrolls sideways");
+        } else for (const name of ["tabindex","role","aria-label"]) frame.removeAttribute(name);
+      }
+    });
+    for (const frame of el.querySelectorAll(".orr-tw")) {
+      if (watched.has(frame) || !frame.firstElementChild) continue;
+      watched.add(frame);
+      observer.observe(frame);
+      observer.observe(frame.firstElementChild);
+    }
+  }
+
   const expanded = new WeakSet();
   function enhance(el) {
     if (!el || !el.querySelectorAll) return;
@@ -3393,6 +3473,8 @@
     el.querySelectorAll(".orr-filters").forEach(enableSearch);
     el.querySelectorAll(".orr-board").forEach(enhanceLeaderboard);
     profiles?.enhance(el);
+    nameTables(el);
+    enableScrolling(el);
   }
 
   // Explicit assignments also expose named imports from the viewer subpath.
@@ -3472,6 +3554,43 @@
     const {customElements,HTMLElement} = scope;
     if (!customElements || !HTMLElement) return;
     let instance = 0;
+
+    // A new record redraws the view. Carry over what the reader had typed,
+    // chosen or closed when the same controls come back.
+    const controls = root => Array.from(root.querySelectorAll("input, select"));
+    const sections = root => Array.from(root.querySelectorAll("details"));
+    const caption = details => details.querySelector("summary")?.textContent;
+    function remember(root) {
+      const active = root.ownerDocument.activeElement;
+      const fields = controls(root).map(el => ({tag:el.localName,type:el.type,value:el.value,checked:el.checked,
+        // A reader on the latest round stays on the latest round.
+        latest:el.localName === "select" && el.selectedIndex === el.options.length - 1,
+        focused:el === active,range:el === active && el.type === "search" ? [el.selectionStart,el.selectionEnd] : null}));
+      return {fields,closed:sections(root).map(el => [caption(el),el.open])};
+    }
+    function restore(root, {fields,closed}) {
+      const next = controls(root);
+      sections(root).forEach((el,i) => { if (closed[i]?.[0] === caption(el)) el.open = closed[i][1]; });
+      if (next.length !== fields.length) return;
+      next.forEach((el,i) => {
+        const old = fields[i];
+        if (el.localName !== old.tag || el.type !== old.type) return;
+        if (el.type === "checkbox") {
+          if (el.checked !== old.checked) {
+            el.checked = old.checked;
+            el.dispatchEvent(new scope.Event("change",{bubbles:true}));
+          }
+        } else if (el.type === "search" || el.localName === "select") {
+          const before = el.value;
+          if (el.localName !== "select") el.value = old.value;
+          else if (!old.latest && Array.from(el.options).some(option => option.value === old.value)) el.value = old.value;
+          if (el.value !== before) el.dispatchEvent(new scope.Event(el.localName === "select" ? "change" : "input",{bubbles:true}));
+        }
+        if (!old.focused) return;
+        el.focus({preventScroll:true});
+        if (old.range) el.setSelectionRange(...old.range);
+      });
+    }
 
     class ORRElement extends HTMLElement {
       static observedAttributes = ["src","columns",...selectors];
@@ -3596,6 +3715,7 @@
           return;
         }
         this.#dirty = false;
+        let kept;
         try {
           if (this.record !== null) {
             this.#dynamic = true;
@@ -3605,7 +3725,9 @@
               if (this.hasAttribute(name))
                 options[name.replace(/-([a-z])/g,(_,letter) => letter.toUpperCase())] = this.getAttribute(name);
             }
-            this.innerHTML = content(this.localName,this.record,options);
+            const html = content(this.localName,this.record,options);
+            kept = this.firstElementChild && remember(this);
+            this.innerHTML = html;
           } else if (this.src) {
             this.#dynamic = true;
             this.#dirty = true;
@@ -3616,6 +3738,7 @@
             return;
           } else if (!this.firstElementChild) return;
           viewer.enhance(this);
+          if (kept) restore(this,kept);
           this.dispatchEvent(new scope.CustomEvent("orr-ready",{bubbles:true}));
         } catch (error) {
           this.#fail(error);
@@ -4920,7 +5043,8 @@ const ORRFile = (() => {
   const preview = {
     renderHTML(doc, options) {
       if (doc.kind === "event") return ORRView.renderHTML(doc,options);
-      const config = {...options, link:target => "#" + target.id};
+      // A log of 70 laps would push the next racer off a phone screen.
+      const config = {compactLaps:true, rowHeaders:true, ...options, link:target => "#" + target.id};
       const kind = doc.kind || (doc.event || doc.results ? "race" : null);
       if (typeof ORRElements !== "undefined" && ["race","profile","leaderboard"].includes(kind))
         return ORRElements.renderComponent("orr-" + kind,doc,config);

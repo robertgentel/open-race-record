@@ -57,6 +57,43 @@
     if (!customElements || !HTMLElement) return;
     let instance = 0;
 
+    // A new record redraws the view. Carry over what the reader had typed,
+    // chosen or closed when the same controls come back.
+    const controls = root => Array.from(root.querySelectorAll("input, select"));
+    const sections = root => Array.from(root.querySelectorAll("details"));
+    const caption = details => details.querySelector("summary")?.textContent;
+    function remember(root) {
+      const active = root.ownerDocument.activeElement;
+      const fields = controls(root).map(el => ({tag:el.localName,type:el.type,value:el.value,checked:el.checked,
+        // A reader on the latest round stays on the latest round.
+        latest:el.localName === "select" && el.selectedIndex === el.options.length - 1,
+        focused:el === active,range:el === active && el.type === "search" ? [el.selectionStart,el.selectionEnd] : null}));
+      return {fields,closed:sections(root).map(el => [caption(el),el.open])};
+    }
+    function restore(root, {fields,closed}) {
+      const next = controls(root);
+      sections(root).forEach((el,i) => { if (closed[i]?.[0] === caption(el)) el.open = closed[i][1]; });
+      if (next.length !== fields.length) return;
+      next.forEach((el,i) => {
+        const old = fields[i];
+        if (el.localName !== old.tag || el.type !== old.type) return;
+        if (el.type === "checkbox") {
+          if (el.checked !== old.checked) {
+            el.checked = old.checked;
+            el.dispatchEvent(new scope.Event("change",{bubbles:true}));
+          }
+        } else if (el.type === "search" || el.localName === "select") {
+          const before = el.value;
+          if (el.localName !== "select") el.value = old.value;
+          else if (!old.latest && Array.from(el.options).some(option => option.value === old.value)) el.value = old.value;
+          if (el.value !== before) el.dispatchEvent(new scope.Event(el.localName === "select" ? "change" : "input",{bubbles:true}));
+        }
+        if (!old.focused) return;
+        el.focus({preventScroll:true});
+        if (old.range) el.setSelectionRange(...old.range);
+      });
+    }
+
     class ORRElement extends HTMLElement {
       static observedAttributes = ["src","columns",...selectors];
       #prefix = "orr" + (++instance);
@@ -180,6 +217,7 @@
           return;
         }
         this.#dirty = false;
+        let kept;
         try {
           if (this.record !== null) {
             this.#dynamic = true;
@@ -189,7 +227,9 @@
               if (this.hasAttribute(name))
                 options[name.replace(/-([a-z])/g,(_,letter) => letter.toUpperCase())] = this.getAttribute(name);
             }
-            this.innerHTML = content(this.localName,this.record,options);
+            const html = content(this.localName,this.record,options);
+            kept = this.firstElementChild && remember(this);
+            this.innerHTML = html;
           } else if (this.src) {
             this.#dynamic = true;
             this.#dirty = true;
@@ -200,6 +240,7 @@
             return;
           } else if (!this.firstElementChild) return;
           viewer.enhance(this);
+          if (kept) restore(this,kept);
           this.dispatchEvent(new scope.CustomEvent("orr-ready",{bubbles:true}));
         } catch (error) {
           this.#fail(error);
