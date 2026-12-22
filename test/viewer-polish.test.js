@@ -47,3 +47,15 @@ test("stint lap numbers from an unchecked file are escaped", () => {
   assert.equal(html.includes("<img"), false);
   assert.ok(html.includes("&lt;img"));
 });
+
+test("racer cells become row headers only when asked", () => {
+  const participants = [{id:"a",name:"<b>Ada"}];
+  for (const kind of ["finish","heat","racers"]) {
+    const entries = kind === "racers" ? participants : [{participant:"a",position:1}];
+    const plain = viewer.renderTable({kind,entries}, {participants});
+    const marked = viewer.renderTable({kind,entries}, {participants,rowHeaders:true});
+    assert.equal(plain.includes('scope="row"'), false);
+    assert.match(marked, /<th scope="row"[^>]*>.*&lt;b&gt;Ada.*<\/th>/);
+    assert.equal(marked.replace(/<th scope="row"(.*?)<\/th>/g, "<td$1</td>"), plain);
+  }
+});
