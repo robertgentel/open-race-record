@@ -1,5 +1,5 @@
 {
-  "orr": "0.8",
+  "orr": "0.11",
   "kind": "catalogue",
   "id": "mistwood-2026",
   "name": "Mistwood archive review",
@@ -18,7 +18,7 @@
         },
         "name": "Mistwood Spring Open",
         "date": "2026-04-11",
-        "fingerprint": "9afbe19e987dbbc30c2335416905391efde5a4620f60565e1259d5e31065ceb0",
+        "fingerprint": "4c23a5fd78680bb97fe6c8a948185e090b522fde45014d5ae7b33b582c463154",
         "participants": 2,
         "sessions": 4,
         "heats": 1,
@@ -44,9 +44,13 @@
         "ids": {
           "livefpv": "001234"
         },
+        "classes": [
+          "Open",
+          "Micro"
+        ],
         "name": "Mistwood Spring Open timing import",
         "date": "2026-04-11",
-        "fingerprint": "74b07a801d12a25676ca59445ab78366ef3886ea606ff97907c0d7a94bcd998c",
+        "fingerprint": "0a2980d95eef69c38f1a2bea0fd981ea7185bb46d664fe718a737a63ce060f7a",
         "participants": 1,
         "sessions": 1,
         "heats": 0,
@@ -63,7 +67,7 @@
         "event": "mistwood-summer-2026",
         "name": "Mistwood Summer Sprint",
         "date": "2026-07-11",
-        "fingerprint": "faf8d73e25c0397c1257a97e1de92063454ba2748e9478bf4bdb738960ce8744",
+        "fingerprint": "1c4be815b74fdd1e4ea473daea999e5681e5d5696a6f34239b0b0336c43bf898",
         "participants": 0,
         "sessions": 0,
         "heats": 0,

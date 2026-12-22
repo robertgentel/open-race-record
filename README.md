@@ -22,6 +22,7 @@ Each example includes the data, code and a working HTML download.
 
 **[Open your own file](https://robertgentel.github.io/open-race-record/demo/)** ·
 [Format reference](https://robertgentel.github.io/open-race-record/spec/orr.html) ·
+[Core requirements](https://robertgentel.github.io/open-race-record/spec/core.html) ·
 [JavaScript API](https://robertgentel.github.io/open-race-record/spec/javascript.html) ·
 [JSON schemas](https://github.com/robertgentel/open-race-record/tree/main/schema) ·
 [GitHub repository](https://github.com/robertgentel/open-race-record)
