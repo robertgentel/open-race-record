@@ -8,7 +8,7 @@
 <style>
   :root{color-scheme:light dark}
   body{margin:0 auto;max-width:1200px;padding:0 clamp(16px,4vw,46px);color:#182434;font:16px/1.5 system-ui,sans-serif}
-  header.controls{margin-top:1rem;display:flex;align-items:center;gap:.75em;flex-wrap:wrap;border-bottom:1px solid #d6dfe7;padding:.75em 0}
+  div.controls{margin-top:1rem;display:flex;align-items:center;gap:.75em;flex-wrap:wrap;border-bottom:1px solid #d6dfe7;padding:.75em 0}
   h1{margin:0 auto 0 0;font-size:1.65em;letter-spacing:-.035em}
   .controls button{font:inherit;cursor:pointer;color:#183d5b;background:#fff;border-radius:6px;border:1px solid #b8c4ce;padding:.45em .9em}
   .controls button[aria-pressed=true],#open{background:#173854;color:white;border-color:#173854}
@@ -18,8 +18,8 @@
   .samples div{display:flex;flex-wrap:wrap;gap:.65rem 1.1rem}
   .samples a{color:#145981;font-size:.95rem;text-underline-offset:.2em}
   @media(max-width:510px){
-    header.controls{justify-content:space-between;row-gap:.55em}
-    header.controls h1{width:100%}
+    div.controls{justify-content:space-between;row-gap:.55em}
+    div.controls h1{width:100%}
   }
   @media(prefers-color-scheme:dark){
     body{background:#121923;color:#edf3fa}
@@ -27,7 +27,7 @@
     .controls button[aria-pressed=true],#open{background:#edf3fa;color:#162437}
     #file{color:#acbbcd}
     .samples{background:#202c3b}.samples a{color:#a6d3f5}
-    header.controls{border-color:#35455a}
+    div.controls{border-color:#35455a}
   }
 </style>
 <style>/* Site navigation. Embedded components never load this stylesheet. */
@@ -130,7 +130,7 @@
     <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 13 13 3M4 3h9v9"/></svg>
   </a>
 </header>
-<header class="controls">
+<div class="controls">
   <h1>File viewer</h1>
   <div id="switch" role="group" aria-label="View" hidden>
     <button id="preview" aria-pressed="true" aria-controls="out">Preview</button>
@@ -138,7 +138,7 @@
   </div>
   <button id="open">Open file</button>
   <input id="pick" type="file" accept=".json,.zip,application/json,application/zip" hidden>
-</header>
+</div>
 <main>
   <p id="file" role="status">Drop a JSON file, meet ZIP, racer registry ZIP or single-record history ZIP here. Your files stay in your browser.</p>
   <div id="out"></div>

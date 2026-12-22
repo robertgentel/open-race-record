@@ -1,0 +1,46 @@
+"use strict";
+
+const test = require("node:test");
+const assert = require("node:assert/strict");
+const viewer = require("open-race-record/viewer");
+const profile = require("../examples/riverside.profile.orr.json");
+
+const race = more => ({orr:"0.11", event:{id:"r",name:"Dock Sprint"}, participants:[{id:"a",callsign:"Kite",name:"Kit Rowe"}], ...more});
+const finish = [{id:"f",kind:"finish",published:true,entries:[{participant:"a",position:1}]}];
+
+test("right-to-left names and direction controls are isolated from the text around them", () => {
+  for (const callsign of ["محمد", "דניאל", "\u202eevil", "a\u2066b"]) {
+    const html = viewer.renderHTML(race({event:{id:"r",name:callsign}, participants:[{id:"a",callsign,name:"Kit Rowe"}], classifications:finish}));
+    assert.ok(html.includes("<h2><bdi>" + callsign + "</bdi></h2>"), callsign);
+    assert.ok(html.includes("<bdi>" + callsign + "</bdi> <span class=\"orr-sub\">Kit Rowe</span>"), callsign);
+  }
+  for (const callsign of ["Kite", "Žofie", "佐藤", "สมชาย", "🚁 Zoom"])
+    assert.equal(viewer.renderHTML(race({participants:[{id:"a",callsign}], classifications:finish})).includes("<bdi>"), false, callsign);
+  const person = structuredClone(profile);
+  person.participant = {...person.participant, name:"محمد", callsign:"Kite"};
+  assert.match(viewer.renderProfile(person), /<h2><bdi>محمد<\/bdi> <span class="orr-p-handle">Kite/);
+  assert.ok(viewer.renderHTML(race({participants:[{id:"a",callsign:"\u202e<b>"}], classifications:finish})).includes("<bdi>\u202e&lt;b&gt;</bdi>"));
+});
+
+test("a race or class without results says so", () => {
+  const message = /data-orr-empty>No results recorded\./g;
+  assert.equal(viewer.renderHTML(race()).match(message).length, 1);
+  const two = race({classes:[{id:"open",name:"Open"},{id:"spec",name:"Spec"}], classifications:[{...finish[0], class:"open"}]});
+  assert.equal(viewer.renderHTML(two).match(message).length, 1);
+  assert.equal(viewer.renderHTML(race({classifications:finish})).match(message), null);
+  assert.equal(viewer.renderHTML(race(), {omit:["results"]}).match(message), null);
+  assert.equal(viewer.renderHTML(race(), {view:"finish"}).match(message), null);
+});
+
+test("files that are not pages are refused with a clear message", () => {
+  for (const kind of ["entries","changes","history","collection"])
+    assert.throws(() => viewer.renderHTML({orr:"0.11", kind}), new RegExp("Cannot display an ORR " + kind));
+});
+
+test("stint lap numbers from an unchecked file are escaped", () => {
+  const bad = "<img src=x>";
+  const html = viewer.renderHTML(race({sessions:[{id:"s",kind:"race",heats:[{id:"h",entries:[
+    {participant:"a",stints:[{member:"a",lap_from:bad,lap_to:bad + "2"}]}]}]}]}));
+  assert.equal(html.includes("<img"), false);
+  assert.ok(html.includes("&lt;img"));
+});

@@ -12,6 +12,9 @@ Open Race Record versions, newest first.
   handle revision bundles through 0.10. See [migration](spec/migration.md).
 - The data entry point stays independent of the viewer. Existing embeds
   continue to work during [viewer extraction](docs/viewer-extraction.md).
+  The [viewer](viewer/README.md) isolates right-to-left names, names tables for screen readers,
+  keeps rows short on phones, says when a race has no results, prints whole tables and keeps
+  a reader's search and focus when the record updates. It refuses files that are not result pages.
 - [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
 
 ## 0.10.0 development changes
