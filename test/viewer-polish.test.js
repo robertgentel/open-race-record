@@ -32,9 +32,12 @@ test("a race or class without results says so", () => {
   assert.equal(viewer.renderHTML(race(), {view:"finish"}).match(message), null);
 });
 
-test("files that are not pages are refused with a clear message", () => {
-  for (const kind of ["entries","changes","history","collection"])
-    assert.throws(() => viewer.renderHTML({orr:"0.11", kind}), new RegExp("Cannot display an ORR " + kind));
+test("files that are not pages show a message and none of their contents", () => {
+  for (const kind of ["entries","changes","history","collection"]) {
+    const html = viewer.renderHTML({orr:"0.11", kind, reason:"private", entries:[{participant:"private"}]});
+    assert.match(html, new RegExp("no page view for an ORR " + kind));
+    assert.equal(html.includes("private"), false);
+  }
 });
 
 test("stint lap numbers from an unchecked file are escaped", () => {
