@@ -2740,7 +2740,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-033 | warning |  | a racer appears once in a heat |
 | ORR-034 | warning | consistent | a racer appears once in a standings table |
 | ORR-035 | warning | consistent | a racer appears once in a classification |
-| ORR-036 | warning | consistent | positions in an order never go backwards |
+| ORR-036 | warning |  | positions in an order never go backwards |
 | ORR-037 | warning | consistent | positions are whole numbers |
 | ORR-038 | warning | consistent | recorded laps and their numbers agree with the declared coverage |
 | ORR-040 | error | valid | a season or leaderboard rating's after_round is a round in scope |
