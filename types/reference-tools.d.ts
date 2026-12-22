@@ -20,6 +20,22 @@ export function auditCollection(input: CollectionInput): Promise<{
   evidence: Array<{path: string; visibility: "public" | "private"}>;
   warnings: string[];
 }>;
+/** Check the links between records in a store. No file count or size limit. */
+export function auditRecords(
+  records: Iterable<readonly [path: string, record: unknown]> | AsyncIterable<readonly [path: string, record: unknown]>,
+  options?: {
+    /** Skip validation for records the caller has just validated. */
+    validated?: boolean;
+    /** Source files held beside the records. Leave out to skip checking local citations. */
+    evidence?: Iterable<readonly [path: string, file?: {sha256?: string}]>;
+  }
+): Promise<{
+  /** Records that took part. Invalid ones are listed in issues instead. */
+  checked: number;
+  issues: string[];
+  inputs: Array<CalculationInput & {path: string; status: "current" | "historical" | "unresolved" | "missing" | "ambiguous"}>;
+  warnings: string[];
+}>;
 export function verifyCollection(input: CollectionInput): Promise<{
   manifest: CollectionManifest; records: Map<string, DocumentRecord>; warnings: string[];
 }>;

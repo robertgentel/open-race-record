@@ -100,6 +100,29 @@ the exact selection in its configuration. A declared extension can describe
 a reusable eligibility list if the competition needs one. Membership alone
 never awards points or changes the published order.
 
+### Check records in a store
+
+`auditCollection` reads a package and stops at 4,096 files or 64 MiB. For a larger archive, or one kept in a database,
+`auditRecords` checks the same links between records with no such limit.
+
+```js
+import { validate } from "open-race-record/data";
+import { auditRecords } from "open-race-record/tools";
+
+const race = { orr: "0.11", event: { id: "dock" }, participants: [] };
+const season = { orr: "0.11", kind: "season", calendar: { id: "cup", name: "Cup" }, season: { id: "2026" },
+  rounds: [{ id: "r1", event: "dock" }, { id: "r2", event: "pier" }] };
+const records = new Map([["dock.orr.json", race], ["cup.season.orr.json", season]]);
+const ready = [...records.values()].every(record => validate(record).valid);
+const { issues } = await auditRecords(records, { validated: ready });
+console.log(issues);
+```
+
+It lists every problem it finds, including each invalid record, and leaves invalid records out of the link checks. A record
+that points at one of those is then reported as missing it. Set `validated: true` only for records you have just validated.
+Paths resolve links in a catalogue. Pass `evidence` with `[path, {sha256}]` pairs to check citations of local files.
+A saved calculation that names an earlier revision needs `auditCollection`, because the store has no history bundle.
+
 ## Carry the source files
 
 In a generic collection using ORR 0.10 or later, an optional manifest member of kind `evidence`
