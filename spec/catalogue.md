@@ -14,7 +14,7 @@ lists the files inside one package and their checksums. Each works independently
 
 ```json
 {
-  "orr": "0.9",
+  "orr": "0.11",
   "kind": "catalogue",
   "races": [
     {

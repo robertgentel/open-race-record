@@ -10,6 +10,13 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
 - [Changes and History](spec/changes.md) support guarded edits across records,
   lap and result corrections, merges, splits and self-contained replay.
   Use the JavaScript API or the `orr changes` and `orr history` commands.
+- Collection manifests have a [schema](schema/collection.schema.json). `validate()` and
+  `orr validate` accept them and `orr collection verify` reports manifest problems as warnings.
+- New warnings for unknown keys in an interpretation, registry ratings that break the rules for other
+  rating tables, repeated JSON keys in a file and stints that leave the last laps uncovered.
+  Nothing that validated before is refused. Extreme nesting is an error where it used to throw.
+- Schemas compile on first use, so importing the library is about ten times faster.
+- The [conformance suite](conformance/README.md) covers every validation code.
 - Breaking change for correction trails. New histories contain originals
   and ordered changes. The [legacy tools](spec/legacy-history.md) still
   handle revision bundles through 0.10 and refuse a 0.11 record. See [migration](spec/migration.md).

@@ -14,7 +14,7 @@ try {
   const [pkg] = JSON.parse(npm(["pack","--json","--pack-destination",tmp]));
   const paths = pkg.files.map(f=>f.path);
   assert(!paths.some(p=>/\.(entries|history)\.orr\.json$|\.zip$/.test(p)));
-  for (const p of ["schema/changes.schema.json","schema/history.schema.json","lib/changes.js",
+  for (const p of ["schema/collection.schema.json","schema/changes.schema.json","schema/history.schema.json","lib/changes.js",
     "spec/changes.md","spec/legacy-history.md","docs/viewer-extraction.md","examples/ridge-trail.orr.json",
     "spec/portable-archives.md","spec/sporting-context.md","examples/harbor-archive/evidence/finish.txt",
     "spec/events.md","schema/event.schema.json","examples/harbor-festival/festival.event.orr.json","schema/format-presets.json","lib/formats.js","spec/formats.md","schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",

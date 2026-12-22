@@ -1,6 +1,7 @@
 # Open Race Record 1.0 roadmap
 
-[Format reference](orr.md) · [Migration guide](migration.md) · [Conformance](../conformance/)
+[Format reference](orr.md) · [Migration guide](migration.md) · [Conformance](../conformance/) ·
+[Needed](#needed-for-10) · [Decisions](#needs-a-decision)
 
 ## Freeze the core
 
@@ -57,14 +58,97 @@ archive findings in the consuming projects.
 After 1.0, keep running the compatibility tests. A compatible addition must
 never require a coordinated archive rewrite.
 
-## Still open
+## Versioning and compatibility
 
-- Identify scoring profiles with independent implementations and add fixtures
-  that demonstrate equivalent standings.
-- Grow the legacy fixture set when a draft syntax or historical edge case is
-  missing. Record the evidence and the intended conversion with each fixture.
-- Exercise declared extensions and public-copy behavior in independent readers.
-  Document any ambiguous field or reference before freezing its semantics.
+Two numbers move separately.
+
+| Number | Where | Rule |
+|---|---|---|
+| Format version | `"orr"` in each file | Names the vocabulary the file uses. It never changes because a tool changed. Compare its parts as numbers, because 0.10 follows 0.9. |
+| Package version | `package.json` | Semantic versioning for the JavaScript library, schemas and viewer. Before 1.0 a minor release may break an API and the changelog says so. A patch never does. |
+
+- A reader accepts every earlier format version and keeps the version it read.
+  Only `upgrade()` changes the marker.
+- A record that is valid today stays valid. A stricter check starts as a warning that an
+  application can choose to refuse. It becomes an error only in a new format version.
+- An error code such as `ORR-003` keeps its meaning. A retired code is never reused.
+- A new warning can appear in any release. Warnings never make a record invalid.
+
+What changed in each version and how to convert:
+
+| From | To | Notes |
+|---|---|---|
+| 0.2, 0.3 | 0.11 | [Early archives](migration.md#import-a-02-or-03-archive), through `upgrade()` only |
+| 0.4 | 0.5 | [Field map](migration.md#keep-existing-records-readable) for calendar, series and rules |
+| 0.5 | 0.6 | [Divisions, contests and compact results](migration.md#historical-from-05-to-06) |
+| 0.6 | 0.7 | [Bracket and division terms](migration.md#from-06-to-07) |
+| 0.7 to 0.10 | 0.11 | [Additions only](migration.md#from-supported-records-to-011), no renamed fields |
+| Revision bundles | Changes and History | [Correction trails](migration.md#moving-correction-trails-to-011) |
+
+## Needed for 1.0
+
+Done in 0.11:
+
+- [x] A schema and checks for collection manifests.
+- [x] Unknown keys in an interpretation are reported. They stay warnings, because readers have always accepted them.
+- [x] A portable case for every validation code, including seven nothing had exercised.
+- [x] Registry ratings, uncovered final laps, repeated JSON keys and extreme nesting are checked.
+- [x] The compatibility policy above and conversion notes between every pair of versions.
+- [x] A worked example for every kind of file, in `examples/` or the format reference.
+
+Still to do, with no decision needed:
+
+- [ ] Work through the [presentation investigations](../docs/TODO.md). Each one ends as a fixture
+  or a named gap.
+- [ ] Have a second implementation, in another language, pass the conformance suite.
+  This is the main remaining risk. One reader can't show that the specification is clear.
+- [ ] Grow the legacy fixtures when a draft syntax or historical edge case is missing,
+  with the evidence and the intended conversion.
+
+## Needs a decision
+
+Each has a recommendation. Robert decides.
+
+1. **What does a later file look like to a 1.0 reader?** The roadmap promises that additions stay
+   usable with unmodified readers, but readers refuse unknown versions and unknown keys.
+   *Recommended:* the marker stays `"1.0"` for good, and later additions are `x-` extensions only.
+   That is the simplest rule that keeps the promise. The alternative is to accept any `1.x` and
+   turn unknown keys into warnings, which hides typing mistakes.
+2. **Do the scoring profiles freeze with the core?** `season-points-v1` and the others carry their
+   own version. *Recommended:* freeze the core alone. Let each profile become stable once a second
+   implementation reproduces its standings.
+3. **Should `seeds`, `win` and `advance` in session rules stay open?** They accept any key, unlike the
+   rest of the format. *Recommended:* refuse unknown keys from 1.0, as `x-` covers local additions.
+4. **Validators without generated code.** Ajv builds its validators with `new Function`. A page
+   with a strict content security policy, or a worker that forbids `eval`, can import the library
+   but can't call `validate()`. Shipping prebuilt validators fixes that and adds about 2.3 MB of
+   source (245 KB compressed). Inline extension schemas would still need Ajv.
+   *Recommended:* add them as a separate entry point if one of the consuming applications needs it.
+5. **A shared pilot correction record.** Changes can now edit a registry with evidence, author and
+   date. *Recommended:* close the [proposal](../docs/proposals-1.0.md) as covered by Changes.
+6. **Crossing IDs and alternate timing views.** No two providers agree on their scope.
+   *Recommended:* leave both to extensions and out of 1.0.
+7. **Shared class definitions across races and seasons.** *Recommended:* leave out of 1.0.
+   Repeating a class in each file keeps every file readable alone.
+8. **When do the 0.7 compatibility exports go?** The legacy history API and the viewer functions on
+   the package root are both candidates. *Recommended:* keep reading old bundles for good, stop
+   documenting the writers at 1.0 and move the viewer exports when it gets
+   [its own package](../docs/viewer-extraction.md).
+9. **Fixtures from real events.** Three early-format fixtures in `test/fixtures/early` keep real lap
+   and result values with changed names, and two conformance files hold public World Games podiums.
+   *Recommended:* replace the first three with invented values and keep the podiums, which test
+   published names and sources.
+10. **Links to one site.** The README and viewer guide present FPVRank as a live example.
+    *Recommended:* keep one link in the README and remove the rest.
+
+## Nice to have
+
+- A `description` on every schema property. About 800 lack one, though the format reference covers most.
+- Warnings for a repeated season standings table, champion, leaderboard snapshot or profile row.
+- An error from `read()` for a repeated JSON key. Today only the file checks report it.
+- A reference database schema for SQLite and PostgreSQL with a tested round trip.
+- An example from an independent organizer or timing system for each supported format.
+- A portable profile for stacking divisions and one for bracket placement.
 
 ## Race presentation
 
