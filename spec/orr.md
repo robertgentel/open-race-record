@@ -2419,8 +2419,8 @@ file, so it is also how old races with only a partial record get in. A ranking c
 
 - `about`: what it interprets: `race` (a race file's event `id`), or `season` (a season file's `calendar` and
   `season` ids), or, when there is no file, `name`, `date` and where (`venue`, `country`).
-  Any object can carry a `note` or an `x-` extension. Other keys are an error from ORR 0.11
-  and were ignored in earlier files.
+  Any object can carry a `note` or an `x-` extension. Any other key is ignored and
+  reported as a warning.
 - `orders`: each with `kind` (`finish`, `speed`, `qualifying`, `standings` for a season table), `class`, `method`
   (how it was read or decided, in words), `complete` (false when only part of the field is known) and `entries`
   (`position`, and `racer` from a racers file or `participant` from the race file or just a `name`; `mark` and
@@ -2787,6 +2787,9 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-104 | error | sporting context uses valid organizations and attribution |
 | ORR-105 | error | a calculation lists unique typed inputs and never cites itself |
 | ORR-106 | error | a collection manifest lists safe, unique paths and consistent histories, evidence and missing races |
+| ORR-118 | warning | an interpretation has only the keys the format defines, and x- extensions |
+| ORR-119 | warning | a rating in a racer registry follows the rules for every other rating table |
+| ORR-120 | warning | a JSON object never repeats a key |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them
