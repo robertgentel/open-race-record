@@ -39,3 +39,50 @@ for (const mode of ["numbers", "text", "identifiers"]) {
     assert.ok(rendered > files.length, rendered + " of " + files.length * 2);
   });
 }
+
+// A field can also hold a value of another type. Try each field on its own,
+// because a record with every value replaced is refused before it is displayed.
+test("a value of an unexpected type cannot add markup", () => {
+  const shapes = [{length:payload}, [payload], {name:payload,value:payload,id:payload}, {[payload]:1}];
+  const seen = new Set();
+  let rendered = 0;
+  const visit = (doc, node, path, file) => {
+    for (const key of Object.keys(node)) {
+      const original = node[key], where = Array.isArray(node) ? path + "[]" : path + "/" + key;
+      if (!seen.has(where)) {
+        seen.add(where);
+        for (const shape of shapes) {
+          node[key] = shape;
+          let html = "";
+          try { html = viewer.renderHTML(doc); rendered++; } catch { /* Refusing it is fine. */ }
+          assert.equal(html.includes("<b data-injected"), false, file + " " + where);
+        }
+        node[key] = original;
+      }
+      if (original && typeof original === "object") visit(doc, original, where, file);
+    }
+  };
+  for (const file of files) {
+    const doc = JSON.parse(fs.readFileSync(file, "utf8"));
+    visit(doc, doc, doc.kind ?? "race", file);
+  }
+  assert.ok(seen.size > 500 && rendered > seen.size, rendered + " of " + seen.size);
+});
+
+const people = [{id:"a", callsign:"Kite"}];
+
+test("the stop count needs a list of stops", () => {
+  const heat = pit_stops => viewer.renderTable({kind:"heat", entries:[{participant:"a", position:1, pit_stops}]}, {participants:people});
+  assert.match(heat([{lap:1}, {lap:3}]), /data-orr-column="stops"[^>]*>2</);
+  for (const value of [{length:payload}, {length:2}, "text", []]) assert.equal(heat(value).includes("stops"), false);
+});
+
+test("a long measure label renders quickly and a short one loses its unit", () => {
+  const page = measure_label => viewer.renderHTML({orr:"0.11", event:{id:"e"}, participants:people, classifications:[
+    {id:"q", kind:"qualifying", measure_label, entries:[{participant:"a", position:1, mark:9}]},
+    {id:"f", kind:"finish", entries:[{participant:"a", position:1}]}]});
+  assert.match(page("best lap (seconds)"), />Best lap</);
+  const started = performance.now();
+  page(" (".repeat(100000));
+  assert.ok(performance.now() - started < 2000);
+});

@@ -42,6 +42,7 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
 - [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
 - Viewer: stint lap numbers are now escaped when displayed, as other values already were. This concerns
   displaying records that have not been validated. Records that pass validation were never affected.
+  Values of an unexpected type are displayed as text, and long measure labels are shortened quickly.
   Updating from 0.7.0 or earlier is recommended.
 - TypeScript declarations cover the viewer, components and file entry points.
 
