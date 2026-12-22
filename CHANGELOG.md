@@ -9,6 +9,8 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
 
 - [Changes and History](spec/changes.md) support guarded edits across records,
   lap and result corrections, merges, splits and self-contained replay.
+  A value JSON can't hold, such as `NaN`, is refused instead of becoming `null`.
+  `orr changes create` accepts `--by`, `--at` and `--id`.
   Use the JavaScript API or the `orr changes` and `orr history` commands.
 - Collection manifests have a [schema](schema/collection.schema.json). `validate()` and
   `orr validate` accept them and `orr collection verify` reports manifest problems as warnings.
