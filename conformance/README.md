@@ -38,8 +38,8 @@ its own calculation to check its standings against the same expected outputs.
 
 `inputs/checks.json` holds one small record for each check a single document can
 trigger, with the sorted `errors` and `warnings` codes to expect. A few valid records
-sit alongside them. Two checks need files on disk. ORR-037 depends on how a
-number is spelled in the text and ORR-061 compares a registration file with its race.
+sit alongside them. Three checks need files on disk. ORR-037 and ORR-120 depend on
+the text itself and ORR-061 compares a registration file with its race.
 Other cases in `expected.json` cover checks that compare several records.
 
 ### Two levels

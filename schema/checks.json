@@ -382,5 +382,20 @@
     "kind": "warning",
     "level": "consistent",
     "description": "a progression leads to a different session or heat"
+  },
+  "ORR-118": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "an interpretation has only the keys the format defines, and x- extensions"
+  },
+  "ORR-119": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a rating in a racer registry follows the rules for every other rating table"
+  },
+  "ORR-120": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a JSON object never repeats a key"
   }
 }
