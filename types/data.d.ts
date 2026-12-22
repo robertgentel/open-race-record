@@ -177,7 +177,9 @@ export type ResultRow = {
   | { participant: null; unnamed: true; placeKey: string }
 );
 
-export function validate(document: unknown): Validation;
+/** "consistent" also refuses a record whose own facts contradict each other. */
+export type ConformanceLevel = "valid" | "consistent";
+export function validate(document: unknown, options?: {level?: ConformanceLevel}): Validation;
 export function inspect(document: unknown): Inspection;
 export function normalize(document: unknown): DocumentRecord;
 export function resultRows(document: unknown, classificationId: string): ResultRow[];
