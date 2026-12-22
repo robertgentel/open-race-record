@@ -2953,12 +2953,14 @@
               {
                 "participant": "p1",
                 "position": 1,
-                "total_time": 90
+                "total_time": 90,
+                "lap_count": 9
               },
               {
                 "participant": "p2",
                 "position": 2,
-                "total_time": 80
+                "total_time": 80,
+                "lap_count": 9
               }
             ]
           }
@@ -3296,6 +3298,45 @@
       "warnings": [
         "ORR-119"
       ]
+    },
+    "shorter-time-without-lap-counts": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "total_time": 90
+              },
+              {
+                "participant": "p2",
+                "position": 2,
+                "total_time": 80
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
     }
   }
 }

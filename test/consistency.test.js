@@ -54,15 +54,23 @@ test("ages allow for an unknown birthday and laps for a missing one", () => {
   assert.deepEqual(codes(run({laps:[20,20], total_time:55, holeshot:1})), ["ORR-114"]);
 });
 
+test("patterns common in real timing exports stay plain warnings", () => {
+  for (const name of ["racer-twice-in-heat", "second-place-has-shorter-time"]) {
+    const {record} = vectors[name];
+    assert.equal(inspect(record).warnings.length > 0, true, name);
+    assert.deepEqual(strict(record), {valid:true, errors:[]}, name);
+  }
+});
+
 test("files can be checked at either level", async t => {
   const dir = fs.mkdtempSync(join(tmpdir(), "orr-level-"));
   t.after(() => fs.rmSync(dir, {recursive:true, force:true}));
   const file = join(dir, "race.orr.json");
-  fs.writeFileSync(file, JSON.stringify(vectors["second-place-has-shorter-time"].record));
+  fs.writeFileSync(file, JSON.stringify(vectors["total-time-shorter-than-laps"].record));
   assert.equal((await checkFiles([file]))[0].valid, true);
   const [result] = await checkFiles([file], {level:"consistent"});
   assert.equal(result.valid, false);
-  assert.match(result.errors[0], /ORR-115/);
+  assert.match(result.errors[0], /ORR-114/);
   assert.deepEqual(result.warnings, []);
   const run = (...args) => spawnSync(process.execPath, ["tools/orr.js", "validate", ...args, file]).status;
   assert.deepEqual([run(), run("--consistent")], [0, 1]);

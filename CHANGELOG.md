@@ -14,7 +14,7 @@ Open Race Record versions, newest first.
   Nothing that validated before is refused. Extreme nesting is an error where it used to throw.
 - Schemas compile on first use, so importing the library is about ten times faster.
 - A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
-  such as an impossible date or a second place with a shorter time. Use `validate(record, {level: "consistent"})` or
+  such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
 - A first [normative text](spec/core.md) for exchanging race records.
 - The [conformance suite](conformance/README.md) covers every validation code.

@@ -113,8 +113,7 @@
   },
   "ORR-033": {
     "kind": "warning",
-    "description": "a racer appears once in a heat",
-    "level": "consistent"
+    "description": "a racer appears once in a heat"
   },
   "ORR-034": {
     "kind": "warning",
@@ -370,8 +369,7 @@
   },
   "ORR-115": {
     "kind": "warning",
-    "level": "consistent",
-    "description": "places in one heat, or in a race without several heats, follow total times unless a reason is recorded"
+    "description": "with equal recorded lap counts, places follow total times unless a reason is recorded"
   },
   "ORR-116": {
     "kind": "warning",

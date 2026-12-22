@@ -46,8 +46,9 @@ Other cases in `expected.json` cover checks that compare several records.
 
 A **valid** record passes the schema and every check marked `error`. A **consistent** record also
 has none of the warnings marked `"level": "consistent"` in `schema/checks.json`. Those find facts
-that contradict each other, such as a second place with a shorter time and no recorded reason.
-Say which level your reader applies. Published results can be wrong, so an archive should accept valid
+that contradict each other, such as a total time shorter than its own laps.
+A pattern that real timing exports produce for good reasons, such as one racer
+in two start slots, stays a plain warning. Say which level your reader applies. Published results can be wrong, so an archive should accept valid
 records and show the contradictions. An application that writes new records should reach the consistent level.
 
 ## Changes and History vectors
