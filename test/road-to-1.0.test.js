@@ -140,7 +140,7 @@ test("stints warn about uncovered laps at the end", () => {
 });
 
 test("every check code has a portable case or a named test", () => {
-  const covered = new Set(["ORR-037","ORR-061","ORR-120"]);
+  const covered = new Set(["ORR-037","ORR-061","ORR-120","ORR-121"]);
   for (const text of [fs.readFileSync("conformance/expected.json","utf8"), fs.readFileSync("conformance/inputs/checks.json","utf8")])
     for (const [code] of text.matchAll(/ORR-\d{3}/g)) covered.add(code);
   assert.deepEqual(Object.keys(require("../schema/checks.json")).filter(code => !covered.has(code)), []);

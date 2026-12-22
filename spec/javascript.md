@@ -220,6 +220,15 @@ the root data by default, or the first context if the root has no sections.
 The [viewer guide](../viewer/README.md#racer-profiles) covers the browser scripts,
 section order and rating selectors.
 
+## Pages and workers without generated code
+
+`open-race-record/data` builds its validators on first use, which a strict content security policy or some workers forbid.
+Import the same functions from `open-race-record/data/precompiled` there. Its validators are ready made.
+
+The entry point adds about 2 MB of source, or 250 KB compressed, so use it only where you need it. It never
+generates code, and a bundle made from it leaves the schema compiler out. A schema written inside a record's `extensions` is
+therefore not applied. The rest of the record is checked and `inspect` reports ORR-121. In a checkout, run `npm run precompile` first.
+
 ## Show problems in an editor
 
 `diagnose(record)` returns the findings of `inspect` as data. Each issue has a `code`, a `severity` and an English

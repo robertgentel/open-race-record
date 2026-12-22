@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const test = require("node:test");
-const {normalize} = require("../lib/records.js");
+const {normalize} = require("../lib/data.js");
 const {ruleReference} = require("../lib/rules.js");
 const {offlineLinks} = require("../lib/offline-links.js");
 const edition = require("../examples/hillside.rules.orr.json");
