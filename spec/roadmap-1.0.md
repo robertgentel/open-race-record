@@ -94,7 +94,7 @@ Done in 0.11:
 - [x] A portable case for every validation code, including seven nothing had exercised.
 - [x] Registry ratings, uncovered final laps, repeated JSON keys and extreme nesting are checked.
 - [x] The compatibility policy above and conversion notes between every pair of versions.
-- [x] An example for every kind of file a reader can open.
+- [x] A worked example for every kind of file, in `examples/` or the format reference.
 
 Still to do, with no decision needed:
 
