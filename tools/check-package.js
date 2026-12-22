@@ -22,7 +22,7 @@ try {
     "viewer/orr-base.css","viewer/orr-theme.css","viewer/orr.css","viewer/orr-components.js","viewer/components.html","viewer/orr-elements.js","demo/index.html",
     "viewer/orr-profile.js","schema/profile.schema.json","spec/profiles.md","examples/riverside.profile.orr.json",
     "spec/presentation.md","tools/race-demo.js","tools/race-demo.css","assets/race-demo.png","examples/pacific-cup.orr.json",
-    "tools/validate.js","tools/orr.js","types/index.d.ts","types/data.d.ts","spec/roadmap-1.0.md",
+    "tools/validate.js","tools/orr.js","types/index.d.ts","types/data.d.ts","types/viewer.d.ts","types/components.d.ts","types/files.d.ts","spec/roadmap-1.0.md",
     "schema/checks.json","schema/legacy-fields.json","examples/harbor.season.orr.json"]) assert(paths.includes(p),p);
   fs.writeFileSync(join(tmp,"package.json"),JSON.stringify({private:true}));
   npm(["install","--ignore-scripts","--no-audit","--no-fund",join(tmp,pkg.filename)],tmp);
