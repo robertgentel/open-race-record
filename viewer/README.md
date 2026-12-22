@@ -141,6 +141,8 @@ Return HTML from trusted application code. The default `html` already includes
 escaping. Escape any additional record text you interpolate yourself. Returning
 `null` or `undefined` keeps the default cell. Use [extra columns](#embed-a-race)
 to supply new values. A real change of record or options redraws the view.
+A new record keeps the reader’s search text, focus, chosen round and closed sections when
+the same controls come back. A reader on the latest round moves to the new latest round.
 Reconnecting the same element preserves its current controls. Listen for
 `orr-ready` after rendering and `orr-error` on failure. Both events bubble.
 Use the [record reader](../spec/javascript.md#records-and-extensions) when you need full validation.
@@ -307,6 +309,13 @@ unknown class returns a short message. Unknown views, incomplete heat references
 incompatible selectors throw `RangeError`. A class view keeps a mixed heat together.
 A division view includes only heats raced separately by that division.
 
+A race or class with nothing to show reads “No results recorded”. The element carries
+`data-orr-empty` for your own wording or style. `renderHTML` throws a `RangeError` for
+registration, Changes, History and collection files, which are not result pages.
+
+Right-to-left names and names with direction controls are wrapped in `<bdi>`, so they
+never reorder the text beside them. In a `name(person)` callback, do the same yourself.
+
 Use `idPrefix` when placing several views on one page. A `link(target)` callback can
 return a URL for a class, division or heat heading. It receives `kind`, the generated
 `id` and the applicable record identifiers (`classId`, `division`, `sessionId`,
@@ -362,6 +371,11 @@ Both renderers support these table options.
   `tq`, `members`, `laps` and individual keys under `columns`.
 - `lapNumbers: true` labels every lap. `showExcludedTimes: false` shows “Excluded”
   for invalid laps. `compactLaps: true` folds logs longer than 20 laps.
+
+Call `enhance(container)` on any static table too. It names each table after the
+headings above it for screen readers and gives a tab stop to a table wide enough to
+scroll. Your own `ariaLabel` or caption is kept. Long endurance logs read best with
+`compactLaps: true`, which the standalone viewer uses.
 
 Choose public fields before rendering. A view or column selection controls display
 only. Anyone receiving the source record can read its contents.

@@ -62,7 +62,7 @@
   .orr a { color: inherit; text-decoration: underline; text-decoration-color: var(--_orr-brand); text-underline-offset: .2em; }
   .orr a:hover { color: var(--_orr-brand); }
   .orr-m, .orr-sub, .orr-note { color: var(--_orr-soft); font-weight: 400; }
-  .orr-sub { margin-left: .3em; }
+  .orr-sub { margin-inline-start: .3em; }
   .orr-note { font-size: .87em; }
   .orr-two { gap: calc(1.5 * var(--_orr-gap)); }
 
@@ -120,7 +120,7 @@
   .orr-series { margin-block: calc(1.6 * var(--_orr-gap)); }
   .orr-series > h3:first-child { margin-top: 0; }
   .orr-json { background: var(--_orr-panel); border-radius: var(--_orr-radius); padding: var(--_orr-gap); font: 14px/1.65 ui-monospace, monospace; }
-  .orr-json b { color: light-dark(#145981, #8acffa); font-weight: 600; }
+  .orr-json b { color: var(--_orr-brand); font-weight: 600; }
   .orr-json span { color: var(--_orr-up); }
   .orr-json i { color: var(--_orr-down); font-style: normal; }
   .orr-filters { gap: var(--_orr-gap); margin-block: var(--_orr-gap); }

@@ -2,7 +2,7 @@
 const fs = require("fs"), path = require("path"), V = require("../orr-view.js");
 const ex = path.join(__dirname, "../../examples");
 const files = process.argv.slice(2).length ? process.argv.slice(2) :
-  fs.readdirSync(ex).filter(f => f.endsWith(".orr.json") && !f.includes(".season.") && !f.includes(".entries.")).map(f => path.join(ex, f));
+  fs.readdirSync(ex).filter(f => f.endsWith(".orr.json") && !f.includes(".season.") && !f.includes(".entries.") && !/\.changes\.|-trail\./.test(f)).map(f => path.join(ex, f));
 let bad = 0;
 for (const f of files) {
   const doc = JSON.parse(fs.readFileSync(f, "utf8")), h = V.renderHTML(doc);

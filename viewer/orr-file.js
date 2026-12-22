@@ -151,7 +151,8 @@ const ORRFile = (() => {
   const preview = {
     renderHTML(doc, options) {
       if (doc.kind === "event") return ORRView.renderHTML(doc,options);
-      const config = {...options, link:target => "#" + target.id};
+      // A log of 70 laps would push the next racer off a phone screen.
+      const config = {compactLaps:true, ...options, link:target => "#" + target.id};
       const kind = doc.kind || (doc.event || doc.results ? "race" : null);
       if (typeof ORRElements !== "undefined" && ["race","profile","leaderboard"].includes(kind))
         return ORRElements.renderComponent("orr-" + kind,doc,config);

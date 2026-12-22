@@ -45,6 +45,8 @@
 
   const esc = value => String(value ?? "").replace(/[&<>"']/g,ch =>
     ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+  const DIRECTIONAL = /[\u0590-\u08ff\u200e\u200f\u202a-\u202e\u2066-\u2069\ufb1d-\ufdff\ufe70-\ufeff\u{10800}-\u{10fff}\u{1e800}-\u{1efff}]/u;
+  const nameText = value => DIRECTIONAL.test(value ?? "") ? "<bdi>" + esc(value) + "</bdi>" : esc(value);
   const num = value => Number.isFinite(value) ? value : null;
   const delta = n => n == null ? "" : (n > 0 ? "+" : "") + esc(n);
   const reading = (v,u) => esc(v) + (u && v != null ? (u === "%" ? "" : " ") + esc(u) : "");
@@ -65,8 +67,8 @@
     return url ? '<a href="' + url + '" rel="noreferrer">' + html + '</a>' : html;
   }
   function display(p) {
-    return esc(p.name || p.callsign) + (p.name && p.callsign && p.callsign !== p.name ?
-      ' <span class="orr-p-handle">' + esc(p.callsign) + '</span>' : "");
+    return nameText(p.name || p.callsign) + (p.name && p.callsign && p.callsign !== p.name ?
+      ' <span class="orr-p-handle">' + nameText(p.callsign) + '</span>' : "");
   }
   function identityCard({participant:p,bio,links,photo,as_of},options) {
     const initials = String(p.name || p.callsign).trim().split(/\s+/).slice(0,2).map(s => Array.from(s)[0]).join("");
@@ -77,8 +79,8 @@
     const social = links.filter(l => safeURL(l.url)).map(l => link(l.url,esc(l.label))).join(" · ");
     return '<header class="orr-p-header"><div class="orr-p-avatar" aria-hidden="true">' + avatar + '</div>' +
       '<div><h2>' + display(p) + '</h2>' +
-      (meta.length ? '<p>' + meta.map(esc).join(" · ") + '</p>' : "") +
-      (p.members?.length ? '<p>Members · ' + p.members.map(esc).join(", ") + '</p>' : "") +
+      (meta.length ? '<p>' + meta.map(nameText).join(" · ") + '</p>' : "") +
+      (p.members?.length ? '<p>Members · ' + p.members.map(nameText).join(", ") + '</p>' : "") +
       (aliases ? '<p>Also known as ' + aliases + '</p>' : "") + '</div>' +
       (as_of ? '<span class="orr-p-date">As of ' + esc(as_of) + '</span>' : "") + '</header>' +
       (bio ? '<p class="orr-p-bio">' + esc(bio) + '</p>' : "") +
