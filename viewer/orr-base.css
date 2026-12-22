@@ -37,8 +37,11 @@
   .orr-t [data-orr-column="racer"] { min-width: 8.5em; overflow-wrap: anywhere; }
   .orr-t :is(.orr-adjust, .orr-note, .orr-sub) { overflow-wrap: anywhere; }
   .orr-t .orr-identity { overflow-wrap: anywhere; }
-  .orr-t :is(th,td) { text-align: left; vertical-align: top; }
-  .orr-t .orr-n { text-align: right; white-space: nowrap; }
+  .orr-t :is(th,td) { text-align: start; vertical-align: top; }
+  .orr-t .orr-n { text-align: end; white-space: nowrap; }
+  /* Keep a few laps per line. Otherwise a narrow frame stacks them out of sight. */
+  .orr-t th:is([data-orr-column="laps"], [data-orr-column="stints"], [data-orr-column="stops"]) { min-width: 17em; }
+  .orr-t th { white-space: nowrap; }
   .orr-tq, .orr-series th { white-space: nowrap; }
   .orr-catalogue .orr-t { min-width: 42em; }
   .orr-catalogue .orr-t th:is(:nth-child(2),:nth-child(3)) { width: 27%; }
@@ -52,7 +55,7 @@
   .orr-board .orr-sub .orr-sub { display: inline; }
   .orr-board .orr-t th button { white-space: nowrap; text-align: inherit; }
   .orr-board .orr-identity { min-width: 9em; }
-  .orr-board .orr-adjust { min-width: 10em; }
+  .orr-board .orr-adjust { min-width: 16em; }
   .orr-rating-history .orr-t td:nth-child(2) { min-width: 6em; }
   .orr-rating-history svg { display: block; width: 100%; max-width: 44em; }
   @container orr-view (min-width: 34rem) {
@@ -144,4 +147,15 @@
   /* Controls are only revealed once their interaction has been installed. */
   :where(.orr, .orr-json, .orr *)[hidden] { display: none; }
   .orr :focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .orr-tw:focus-visible { outline-offset: -2px; }
+  .orr :is(button, select, input[type=search], input[type=range], summary) { min-block-size: 24px; }
+  .orr input[type=checkbox] { inline-size: 24px; block-size: 24px; }
+
+  /* Paper can't scroll or open a section. */
+  @media print {
+    .orr-tw, .orr-ph-table { overflow: visible; max-block-size: none; }
+    .orr :is(.orr-board-tools, .orr-filters, .orr-race-nav, .orr-ph-tools, .orr-ph-range) { display: none; }
+    .orr-t tr { break-inside: avoid; }
+    .orr :is(h2,h3,h4,summary) { break-after: avoid; }
+  }
 }
