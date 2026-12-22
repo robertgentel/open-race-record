@@ -6,6 +6,8 @@ Open Race Record versions, newest first.
 
 - [Changes and History](spec/changes.md) support guarded edits across records,
   lap and result corrections, merges, splits and self-contained replay.
+  A value JSON can't hold, such as `NaN`, is refused instead of becoming `null`.
+  `orr changes create` accepts `--by`, `--at` and `--id`.
   Use the JavaScript API or the `orr changes` and `orr history` commands.
 - Breaking change for correction trails. New histories contain originals
   and ordered changes. The [legacy tools](spec/legacy-history.md) still

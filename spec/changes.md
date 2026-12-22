@@ -165,6 +165,29 @@ means that operation already has its requested effect. Never silently skip it
 or infer that the rest succeeded. A missing target for removal can also mean
 the wrong base was supplied.
 
+### What to rely on
+
+These properties hold for every accepted group. The reference tests check them
+against hundreds of generated corrections, and another implementation should too.
+
+| Question | Answer |
+|---|---|
+| Can a group be sent twice? | Yes. The second attempt fails with `already-applied`, `missing`, `stale` or `identity` and changes nothing. A sender can retry after a lost reply. |
+| Does the inverse always work? | Yes, against the exact result. After a later edit to the same value it fails and needs review. |
+| Does the order of two groups matter? | Two edits to different values reach the same records in either order. Edits to the same value conflict, so the second one fails. Merges and splits depend on earlier decisions. Keep their order. |
+| Do timestamps change the replay? | Never. A history applies in array order. |
+| What about values JSON can't hold? | The JavaScript API reads its input as a file would hold it. An undefined member counts as absent and a date becomes text. `NaN` or an infinity is an `invalid` error, because JSON would write it as `null`. |
+
+| Conflict code | Meaning | What to do |
+|---|---|---|
+| `stale` | The target exists with a value other than `before` | Show both values and ask |
+| `already-applied` | The target already has the proposed value | Usually nothing. Check the rest of the group. |
+| `missing` | The record, row or field isn't there | Check that the right records were supplied |
+| `ambiguous` | A selector or ID matches more than once | Use a narrower selector or fix the duplicate |
+| `identity` | The edit would change a record ID or give one racer two places in a race | Review the racer registry |
+| `invalid` | The patch, a supplied record or the result breaks the format | Fix the message's cause. The group as written can't apply. |
+| `unchanged` | The group has no net effect | Nothing to record |
+
 [History](../schema/history.schema.json) contains `orr`, `kind: "history"`,
 optional `id`, an `originals` array (possibly empty) and a nonempty `changes`
 array. Each element is a full Changes document with `by` and `at` required.
@@ -191,5 +214,8 @@ node tools/orr.js changes apply examples/ridge-original.orr.json examples/ridge.
 node tools/orr.js changes reverse examples/ridge-original.orr.json examples/ridge.changes.orr.json
 node tools/orr.js history replay examples/ridge-trail.orr.json
 ```
+
+Add `--by`, `--at` and `--id` to `create` for a patch that will join a history,
+which requires an author and a time.
 
 [JavaScript API](javascript.md#changes-and-history) · [Portable cases](../conformance/README.md) · [Migration](migration.md) · [Text syntax proposal](../docs/patch-proposal.md)
