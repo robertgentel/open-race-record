@@ -26,6 +26,9 @@
     "kind": {
       "const": "interpretation"
     },
+    "id": {
+      "description": "text, a stable ID that tells several readings of one race apart. Not enforced, because earlier files could hold any value here"
+    },
     "by": {
       "$ref": "#/$defs/text"
     },

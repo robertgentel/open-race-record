@@ -2427,6 +2427,8 @@ file, so it is also how old races with only a partial record get in. A ranking c
   (`position`, and `racer` from a racers file or `participant` from the race file or just a `name`; `mark` and
   `points` when given).
 - `by` identifies the author. `date` records when they made the interpretation.
+- `id` is an optional stable ID. Give one to each of several readings of the same race. Without it, a
+  collection can list the file with no `id` or under the race ID in `about.race`.
   `sources` can identify the documents behind the reading.
 - For a division order, include the original `division` as well as the class.
 - If the same class ran more than one contest, use the original `field` on each
