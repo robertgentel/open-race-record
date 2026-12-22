@@ -1,6 +1,8 @@
 import type { DocumentRecord } from "./data";
 
 type Row = Record<string, any>;
+// Editors suggest the named options. Code written against looser types still compiles.
+type Loose<T> = T | object;
 /** HTML from trusted application code. Escape any record text you add. */
 export type TrustedHTML = string;
 
@@ -118,25 +120,23 @@ export interface ProfileModel {
 }
 
 export const version: string;
-export function renderHTML(record: object, options?: RenderOptions): string;
-export function renderTable(board: {kind: string; entries: readonly object[]; [member: string]: unknown}, options?: TableOptions): string;
-export function renderLeaderboard(record: object, options?: LeaderboardOptions): string;
-export function leaderboardRows(board: object, options?: Pick<LeaderboardOptions, "participants" | "participantId">):
+export function renderHTML(record: unknown, options?: Loose<RenderOptions>): string;
+export function renderTable(board: unknown, options?: Loose<TableOptions>): string;
+export function renderLeaderboard(record: unknown, options?: Loose<LeaderboardOptions>): string;
+export function leaderboardRows(board: unknown, options?: Loose<Pick<LeaderboardOptions, "participants" | "participantId">>):
   Array<{entry: Row; cells: Record<string, any>}>;
-export function renderRacerSummary(record: object, options?: SummaryOptions): string;
-export function renderRatingHistory(record: object, options?: SummaryOptions): string;
-export function profileModel(profile: object, options?: Pick<ProfileOptions, "contextId" | "system">): ProfileModel;
-export function renderProfileParts(model: ProfileModel,
-  components: Partial<Record<keyof ProfileModel, (part: any, model: ProfileModel) => TrustedHTML | null | undefined>>,
-  order?: ReadonlyArray<keyof ProfileModel>): string;
-export function renderProfileSection(profile: object, section: string, options?: ProfileOptions): string;
-export function renderProfile(profile: object, options?: ProfileOptions): string;
+export function renderRacerSummary(record: unknown, options?: Loose<SummaryOptions>): string;
+export function renderRatingHistory(record: unknown, options?: Loose<SummaryOptions>): string;
+export function profileModel(profile: unknown, options?: Loose<Pick<ProfileOptions, "contextId" | "system">>): ProfileModel;
+export function renderProfileParts(model: ProfileModel | object,
+  components: Loose<Partial<Record<keyof ProfileModel, (part: any, model: ProfileModel) => TrustedHTML | null | undefined>>>,
+  order?: readonly string[]): string;
+export function renderProfileSection(profile: unknown, section: string, options?: Loose<ProfileOptions>): string;
+export function renderProfile(profile: unknown, options?: Loose<ProfileOptions>): string;
 /** Turn on search, sorting and chart controls in markup already on the page. */
-export function enhance(root: ParentNodeLike): void;
-export function measureText(name: string): string;
+export function enhance(root: unknown): void;
+export function measureText(name: unknown): string;
 /** @internal */
 export function _secs(value: unknown): string;
 
-/** Structural, so server code needs no DOM library. Any Element or Document fits. */
-export interface ParentNodeLike { querySelectorAll(selectors: string): any }
 export type { DocumentRecord };
