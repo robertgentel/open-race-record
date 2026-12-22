@@ -70,6 +70,7 @@ const newText = write(converted);
 ```
 
 [The reference command](javascript.md) can write the same conversion to a new file.
+Pass `{to: "0.9"}` to `upgrade` if some readers can't read 0.11 yet.
 Upgrade preserves the available evidence and existing results. Use the new fields
 as the sources provide the facts:
 
