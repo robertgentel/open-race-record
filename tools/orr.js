@@ -21,7 +21,7 @@ const usage = `Usage:
   orr collection verify ZIP_OR_DIRECTORY
   orr racers merge REGISTRY DECISION [OUTPUT]
   orr racers split REGISTRY DECISION [OUTPUT]
-  orr changes create BEFORE AFTER --reason TEXT [OUTPUT]
+  orr changes create BEFORE AFTER --reason TEXT [--by NAME] [--at TIME] [--id ID] [OUTPUT]
   orr changes apply BASE PATCH [OUTPUT]
   orr changes reverse BASE PATCH [OUTPUT]
   orr history replay HISTORY [OUTPUT]
@@ -77,9 +77,10 @@ async function main([group, ...argv]) {
   }
   const [command, ...rest] = argv;
   if (group === "changes" && command === "create") {
-    const {positionals:[before, after, out], values} = args(rest, 2, 3, {reason:{type:"string"}});
+    const {positionals:[before, after, out], values} = args(rest, 2, 3, {
+      reason:{type:"string"}, by:{type:"string"}, at:{type:"string"}, id:{type:"string"}});
     if (values.reason === undefined) throw new UsageError("Missing required --reason TEXT");
-    return output(JSON.stringify(data.createChanges(await records(before), await records(after), {reason:values.reason}), null, 2) + "\n", out);
+    return output(JSON.stringify(data.createChanges(await records(before), await records(after), {...values}), null, 2) + "\n", out);
   }
   if (group === "changes" && (command === "apply" || command === "reverse")) {
     const {positionals:[base, patch, out]} = args(rest, 2, 3);
