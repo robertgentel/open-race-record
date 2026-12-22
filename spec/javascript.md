@@ -3,7 +3,7 @@
 See [portable archives](portable-archives.md) for `packCollection` with evidence,
 `verifyCollection` and `auditCollection` from the Node-only tools entry point.
 
-[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to 0.7](migration.md)
+[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to ORR 0.11](migration.md)
 
 Use Node.js 22.12 or newer. The examples use ES modules. CommonJS users can load the
 same functions with `require("open-race-record")`. Each example runs in its own `.mjs` file.
@@ -85,7 +85,7 @@ const final = sessionFromFormat(ace, "f");
 final.rules.repeat.max_heats = 5;
 final.rules.repeat.rank = ["position-sum", "last"];
 
-const race = {orr:"0.7", event:{id:"summer"}, participants:[], sessions:[final]};
+const race = {orr:"0.11", event:{id:"summer"}, participants:[], sessions:[final]};
 console.log(write(race));
 ```
 
@@ -133,7 +133,7 @@ provide a loader for a directory, or use `writeRegistry` to share a ZIP.
 import { splitRegistry, openRegistry, writeRegistry } from "open-race-record/data";
 
 const record = {
-  orr: "0.7",
+  orr: "0.11",
   kind: "racers",
   racers: [
     { id: "club:1", callsigns: [{ callsign: "Kite" }] },
@@ -327,7 +327,7 @@ import { read, ruleReference, resolveRules, writeSeason } from "open-race-record
 const root = import.meta.resolve("open-race-record/package.json");
 const rule = read(await readFile(new URL("examples/hillside.rules.orr.json", root)));
 const season = {
-  orr: "0.7", kind: "season", calendar: {id: "cup", name: "Cup"},
+  orr: "0.11", kind: "season", calendar: {id: "cup", name: "Cup"},
   season: {id: "2026"}, rounds: [], "rule_ref": await ruleReference(rule)
 };
 const [{path, rule: edition}] = await resolveRules([season], [rule]);
@@ -454,7 +454,7 @@ round with a known gap, keep the event ID and explain why the file is absent.
 import { readSeason, writeSeason } from "open-race-record";
 
 const season = {
-  orr: "0.7",
+  orr: "0.11",
   kind: "season",
   calendar: { id: "club", name: "Club Series" },
   season: { id: "spring" },

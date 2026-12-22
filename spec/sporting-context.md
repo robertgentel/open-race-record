@@ -33,7 +33,7 @@ roles or designations to the program's races.
 
 ```json
 {
-  "orr": "0.10",
+  "orr": "0.11",
   "event": {
     "id": "headland-open",
     "name": "Headland Open",

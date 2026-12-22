@@ -184,7 +184,7 @@ old values before changing anything. A race file needs no history of its own.
 | [rules](spec/rules.md) | A rule edition with sources and worked tests | Schema, readers and viewer |
 | [interpretation](spec/orr.md#interpretation-files) | An attributed reading of a race or season | Schema, readers and viewer |
 | [entries](spec/orr.md#entering-and-registration) | Private registration, payment and check-in records | Schema and readers. Keep private. |
-| [collection](spec/orr.md#collections-many-files-as-one) | A manifest of related files | Season, meet and collection ZIP helpers |
+| [collection](spec/orr.md#collections-many-files-as-one) | A manifest of related files | Schema, readers and season, meet and collection ZIP helpers |
 | [racers](spec/orr.md#racers-files) | Racer identities, merges and splits | Schema, readers and identity checks |
 | [changes](spec/changes.md) | One atomic correction across records | Generate, validate, apply and reverse |
 | [history](spec/changes.md#validation-reversal-and-history) | Original records and applied changes | Validate and replay offline |
@@ -205,14 +205,9 @@ validation messages. Remove private registration details and unpublished history
 
 ### Road to 1.0
 
-- Add schema validation for standalone collection manifests.
-- Test the [rules specification](spec/rules.md) against more formats and independent implementations.
-- Let races and seasons reference shared class definitions.
-- Provide an optional reference schema for SQLite and PostgreSQL, with JavaScript tools for schema
-  migrations, import and export. Test that ORR records survive a database round trip with IDs,
-  ordering, extensions and revision history intact.
-- Build converters for timing systems and results pages in separate repositories.
-- Cover every supported format with an example, including files from independent organizers or timing systems.
+The [1.0 roadmap](spec/roadmap-1.0.md) lists what is done, what is still needed and which
+decisions are open. Converters for timing systems and results pages belong in separate
+repositories, such as [CSV to ORR](https://github.com/robertgentel/csv-to-orr).
 
 ## Licence
 

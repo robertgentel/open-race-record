@@ -34,13 +34,16 @@ return module.exports;})();
       const parse=function parse(input, warnings) {
   const text = typeof input === "string" ? input : new TextDecoder("utf-8", {fatal:true}).decode(input);
   // The numeric spelling of a position is only available at parse time.
-  return JSON.parse(text, function (key, value, context) {
+  const doc = JSON.parse(text, function (key, value, context) {
     if (typeof value === "number" && !Number.isFinite(value)) throw new TypeError("Expected finite numbers");
     if (warnings && key === "position" && context.source?.includes(".")) {
       warnings.push("ORR-037 Position written as a decimal: " + context.source);
     }
     return value;
   });
+  const repeated = warnings && repeatedKey(text);
+  if (repeated !== undefined) throw new TypeError("Repeated JSON key " + JSON.stringify(repeated));
+  return doc;
 };
       return {parse,read:parse,write:JSON.stringify};
     }

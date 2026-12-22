@@ -25,7 +25,7 @@ penalty. The published totals already include both decisions.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "leaderboard",
   "name": "Evening Cup",
   "participants": [

@@ -213,7 +213,7 @@
   },
   "ORR-080": {
     "kind": "error",
-    "description": "a rule reference names an exact edition and its content digest"
+    "description": "rule references and stages are unambiguous and appear only where they apply"
   },
   "ORR-081": {
     "kind": "error",
@@ -310,5 +310,9 @@
   "ORR-105": {
     "kind": "error",
     "description": "a calculation lists unique typed inputs and never cites itself"
+  },
+  "ORR-106": {
+    "kind": "error",
+    "description": "a collection manifest lists safe, unique paths and consistent histories, evidence and missing races"
   }
 }
