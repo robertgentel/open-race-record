@@ -17,15 +17,15 @@
       "types": "./types/data.d.ts",
       "default": "./lib/data.js"
     },
-    "./data/precompiled": {
-      "types": "./types/data.d.ts",
-      "default": "./lib/data-precompiled.js"
-    },
     "./files": "./lib/files.js",
     "./components": "./viewer/orr-elements.js",
     "./orr.css": "./viewer/orr.css",
     "./orr-base.css": "./viewer/orr-base.css",
     "./orr-theme.css": "./viewer/orr-theme.css",
+    "./data/precompiled": {
+      "types": "./types/data.d.ts",
+      "default": "./lib/data-precompiled.js"
+    },
     "./tools": {
       "types": "./types/reference-tools.d.ts",
       "default": "./lib/reference-tools.js"
