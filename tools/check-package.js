@@ -14,7 +14,7 @@ try {
   const [pkg] = JSON.parse(npm(["pack","--json","--pack-destination",tmp]));
   const paths = pkg.files.map(f=>f.path);
   assert(!paths.some(p=>/\.(entries|history)\.orr\.json$|\.zip$/.test(p)));
-  for (const p of ["schema/collection.schema.json","spec/core.md","schema/changes.schema.json","schema/history.schema.json","lib/changes.js",
+  for (const p of ["schema/collection.schema.json","lib/precompiled.js","spec/core.md","schema/changes.schema.json","schema/history.schema.json","lib/changes.js",
     "spec/changes.md","spec/legacy-history.md","docs/viewer-extraction.md","examples/ridge-trail.orr.json",
     "spec/portable-archives.md","spec/sporting-context.md","examples/harbor-archive/evidence/finish.txt",
     "spec/events.md","schema/event.schema.json","examples/harbor-festival/festival.event.orr.json","schema/format-presets.json","lib/formats.js","spec/formats.md","schema/racers.schema.json","examples/valley.racers.orr.json","spec/catalogue.md","schema/catalogue.schema.json","schema/evidence.schema.json","examples/valley.catalogue.orr.json","spec/guide.md","spec/javascript.md","spec/seasons.md","spec/migration.md","viewer/viewer.html","viewer/orr-file.js",
@@ -78,6 +78,9 @@ try {
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});
+  execFileSync(process.execPath,["--disallow-code-generation-from-strings","--input-type=module","-e",`
+    import {validate} from "open-race-record/data/precompiled";
+    if (!validate({orr:"0.11",event:{id:"a"},participants:[]}).valid) throw Error("Expected a valid race");`],{cwd:tmp,stdio:"inherit"});
   // Exercise the published instructions verbatim, including their relative paths.
   for (const path of ["README.md", "spec/javascript.md", "spec/meet.md"]) {
     const doc = fs.readFileSync(join(tmp, "node_modules/open-race-record", path), "utf8");

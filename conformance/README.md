@@ -40,7 +40,8 @@ its own calculation to check its standings against the same expected outputs.
 trigger, with the sorted `errors` and `warnings` codes to expect. A few valid records
 sit alongside them. Three checks need files on disk. ORR-037 and ORR-120 depend on
 the text itself and ORR-061 compares a registration file with its race.
-Other cases in `expected.json` cover checks that compare several records.
+ORR-121 needs
+an environment that forbids generated code. Other cases in `expected.json` cover checks that compare several records.
 
 ### Two levels
 
