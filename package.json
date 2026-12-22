@@ -10,15 +10,24 @@
     },
     "./viewer/orr-view.css": "./viewer/orr.css",
     "./schema/*": "./schema/*",
-    "./viewer": "./viewer/orr-view.js",
+    "./viewer": {
+      "types": "./types/viewer.d.ts",
+      "default": "./viewer/orr-view.js"
+    },
     "./viewer/*": "./viewer/*",
     "./package.json": "./package.json",
     "./data": {
       "types": "./types/data.d.ts",
       "default": "./lib/data.js"
     },
-    "./files": "./lib/files.js",
-    "./components": "./viewer/orr-elements.js",
+    "./files": {
+      "types": "./types/files.d.ts",
+      "default": "./lib/files.js"
+    },
+    "./components": {
+      "types": "./types/components.d.ts",
+      "default": "./viewer/orr-elements.js"
+    },
     "./orr.css": "./viewer/orr.css",
     "./orr-base.css": "./viewer/orr-base.css",
     "./orr-theme.css": "./viewer/orr-theme.css",

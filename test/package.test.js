@@ -91,3 +91,23 @@ test("interpretations preserve independent attribution and partial results", () 
   assert.equal(orr.validate({...doc,by:""}).valid,false);
   assert.equal(orr.validate({...doc,orders:[{...doc.orders[0],entries:[{position:1}]}]}).valid,false);
 });
+
+test("every entry point has declarations naming exactly its exports", () => {
+  const {exports:entries} = require("../package.json");
+  const names = file => {
+    const found = new Set();
+    const text = fs.readFileSync(file, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    for (const [, name] of text.matchAll(/^export (?:declare )?(?:async )?(?:function|const|class) (\w+)/gm)) found.add(name);
+    for (const [, list] of text.matchAll(/^export \{([^}]*)\}/gm))
+      for (const name of list.split(",").map(s => s.trim()).filter(Boolean)) found.add(name);
+    for (const [, from] of text.matchAll(/^export \* from "\.\/([\w-]+)"/gm))
+      for (const name of names("types/" + from + ".d.ts")) found.add(name);
+    return found;
+  };
+  const paths = Object.keys(entries).filter(path => typeof entries[path] === "object");
+  assert.ok(["./viewer", "./components", "./files"].every(path => paths.includes(path)));
+  for (const path of paths) {
+    const api = require("open-race-record" + path.slice(1));
+    assert.deepEqual([...names(entries[path].types)].sort(), Object.keys(api).sort(), path);
+  }
+});

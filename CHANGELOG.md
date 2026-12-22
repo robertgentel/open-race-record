@@ -2,19 +2,25 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased · 0.11.0
+## 0.11.0
+
+The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes below.
+[Upgrade from 0.7](spec/migration.md#from-the-07-package-to-011).
 
 - [Changes and History](spec/changes.md) support guarded edits across records,
   lap and result corrections, merges, splits and self-contained replay.
   Use the JavaScript API or the `orr changes` and `orr history` commands.
 - Breaking change for correction trails. New histories contain originals
   and ordered changes. The [legacy tools](spec/legacy-history.md) still
-  handle revision bundles through 0.10. See [migration](spec/migration.md).
+  handle revision bundles through 0.10 and refuse a 0.11 record. See [migration](spec/migration.md).
 - The data entry point stays independent of the viewer. Existing embeds
   continue to work during [viewer extraction](docs/viewer-extraction.md).
+- TypeScript declarations cover the viewer, components and file entry points.
 - [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
 
-## 0.10.0 development changes
+## 0.10.0
+
+Never published to npm.
 
 - Keep [calculated results](spec/portable-archives.md) alongside the official
   record. Audit saved inputs against current and historical revisions, verify
@@ -37,6 +43,8 @@ Open Race Record versions, newest first.
 
 ## 0.9.0
 
+Never published to npm.
+
 - The [viewer](viewer/README.md#reading-a-race) shows reported field sizes, links
   evidence and highlights the affected records in warnings. Unnamed places
   stay in the result order and have no profile link or leaderboard row.
@@ -53,6 +61,8 @@ Open Race Record versions, newest first.
 - [Review open questions for 1.0](docs/proposals-1.0.md).
 
 ## 0.8.0
+
+Never published to npm.
 
 - Record [event IDs by timing and organizer system](spec/orr.md#external-event-ids).
   Catalogue snapshots keep them for offline duplicate checks.
