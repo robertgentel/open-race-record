@@ -181,10 +181,27 @@ export type ResultRow = {
 export type ConformanceLevel = "valid" | "consistent";
 export function validate(document: unknown, options?: {level?: ConformanceLevel}): Validation;
 export function inspect(document: unknown): Inspection;
+export interface Issue {
+  /** A check such as "ORR-003", "schema" for a structural rule, or "record" when the document can't be read at all. */
+  code: string;
+  severity: "error" | "warning";
+  /** Present when the consistent level refuses this warning. */
+  level?: "consistent";
+  /** English text. Translate from the code, keyword and params. */
+  message: string;
+  /** JSON Pointer to the value, for a schema issue. */
+  path?: string;
+  /** The JSON Schema rule that failed and its details. */
+  keyword?: string;
+  params?: Record<string, unknown>;
+}
+/** The findings of inspect() as data, for an editor or a translation. */
+export function diagnose(document: unknown): {valid: boolean; issues: Issue[]};
 export function normalize(document: unknown): DocumentRecord;
 export function resultRows(document: unknown, classificationId: string): ResultRow[];
 export function read(input: string | Uint8Array): DocumentRecord;
-export function upgrade(document: unknown): DocumentRecord;
+/** Converts to the newest version, or to an earlier one that readers you support accept. */
+export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11"}): DocumentRecord;
 export function write(document: unknown): string;
 export function fingerprint(value: unknown): Promise<string>;
 export function inspectRaces(records: Supplied<unknown>): Promise<{ warnings: string[] }>;
