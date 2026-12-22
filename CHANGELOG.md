@@ -21,6 +21,7 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
 - A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
   such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
+  Software that shows every warning from `inspect()` will show the new ones too. Filter by code to choose which appear.
 - [`open-race-record/data/precompiled`](spec/javascript.md#pages-and-workers-without-generated-code) validates where
   generated code is forbidden, such as a page with a strict content security policy.
 - [`auditRecords()`](spec/portable-archives.md#check-records-in-a-store) checks the links in an archive of any size without a package.
