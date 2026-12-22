@@ -24,6 +24,9 @@ The first npm release since 0.7.0. It also carries the 0.8, 0.9 and 0.10 changes
   handle revision bundles through 0.10 and refuse a 0.11 record. See [migration](spec/migration.md).
 - The data entry point stays independent of the viewer. Existing embeds
   continue to work during [viewer extraction](docs/viewer-extraction.md).
+  The [viewer](viewer/README.md) isolates right-to-left names, names tables for screen readers,
+  keeps rows short on phones, says when a race has no results, prints whole tables and keeps
+  a reader's search and focus when the record updates. Files that are not result pages show a short message.
 - [Scope review](docs/scope-review.md) and [text patch proposal](docs/patch-proposal.md).
 - Security: the viewer escapes stint lap numbers. In 0.7.0 and earlier an invalid race file
   could insert markup in a page that displays it without validating it first.
