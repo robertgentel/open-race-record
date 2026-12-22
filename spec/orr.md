@@ -2737,7 +2737,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-030 | warning | consistent | lap_count matches the laps listed |
 | ORR-031 | warning | consistent | a best_N_consecutive mark matches the laps listed |
 | ORR-032 | warning | consistent | points add up from by_heat, less dropped heats |
-| ORR-033 | warning | consistent | a racer appears once in a heat |
+| ORR-033 | warning |  | a racer appears once in a heat |
 | ORR-034 | warning | consistent | a racer appears once in a standings table |
 | ORR-035 | warning | consistent | a racer appears once in a classification |
 | ORR-036 | warning | consistent | positions in an order never go backwards |
@@ -2797,7 +2797,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-112 | warning | consistent | a non-starter has no laps or time, and no DNS or DQ is placed first |
 | ORR-113 | warning | consistent | a best lap matches the recorded laps |
 | ORR-114 | warning | consistent | a total time matches its recorded laps |
-| ORR-115 | warning | consistent | places in one heat, or in a race without several heats, follow total times unless a reason is recorded |
+| ORR-115 | warning |  | with equal recorded lap counts, places follow total times unless a reason is recorded |
 | ORR-116 | warning | consistent | session dates are within a month of the event |
 | ORR-117 | warning | consistent | a progression leads to a different session or heat |
 | ORR-118 | warning | consistent | an interpretation has only the keys the format defines, and x- extensions |
