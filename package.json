@@ -22,6 +22,10 @@
     "./orr.css": "./viewer/orr.css",
     "./orr-base.css": "./viewer/orr-base.css",
     "./orr-theme.css": "./viewer/orr-theme.css",
+    "./data/precompiled": {
+      "types": "./types/data.d.ts",
+      "default": "./lib/data-precompiled.js"
+    },
     "./tools": {
       "types": "./types/reference-tools.d.ts",
       "default": "./lib/reference-tools.js"
@@ -91,6 +95,9 @@
     "types/"
   ],
   "scripts": {
+    "precompile": "node tools/build-validators.js",
+    "pretest": "npm run --silent precompile",
+    "prepack": "node tools/build-validators.js",
     "demo": "node tools/build-demo.js",
     "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js && node conformance/run.js",
     "check:components": "node --test viewer/test/components.test.js",

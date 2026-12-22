@@ -12,11 +12,13 @@ Open Race Record versions, newest first.
 - New warnings for unknown keys in an interpretation, registry ratings that break the rules for other
   rating tables, repeated JSON keys in a file and stints that leave the last laps uncovered.
   Nothing that validated before is refused. Extreme nesting is an error where it used to throw.
-- Schemas compile on first use, so importing the library is about ten times faster.
+- Schemas compile on first use. Importing the library is quick and the first validation does the work.
 - A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
   such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
   Software that shows every warning from `inspect()` will show the new ones too. Filter by code to choose which appear.
+- [`open-race-record/data/precompiled`](spec/javascript.md#pages-and-workers-without-generated-code) validates where
+  generated code is forbidden, such as a page with a strict content security policy.
 - `diagnose()` returns validation problems as [codes, paths and rules](spec/javascript.md#show-problems-in-an-editor) for
   editors and translations. `upgrade(record, {to: "0.9"})` stops at a chosen version. The browser code no longer needs `node:util`.
 - A first [normative text](spec/core.md) for exchanging race records.

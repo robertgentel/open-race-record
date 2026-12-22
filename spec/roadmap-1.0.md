@@ -96,6 +96,7 @@ Done in 0.11:
 - [x] Two [conformance levels](core.md#6-conformance-levels). A valid record can still contradict itself, and the
   consistent level finds that. Every example and fixture reaches both.
 - [x] A first [normative text](core.md) for the parts nobody disputes.
+- [x] [Validation without generated code](javascript.md#pages-and-workers-without-generated-code) as a separate entry point.
 - [x] The compatibility policy above and conversion notes between every pair of versions.
 - [x] A worked example for every kind of file, in `examples/` or the format reference.
 
@@ -187,10 +188,6 @@ evidence, author and date.
 **A media type and live results?** *Recommended:* register `application/orr+json` after 1.0. Leave streaming to a separate profile.
 
 ### Package and project
-
-**Validators without generated code?** Ajv builds its validators with `new Function`. A page with a strict content security policy,
-or a worker that forbids `eval`, can import the library but can't call `validate()`. Prebuilt validators fix that and
-add about 2.3 MB of source (245 KB compressed). *Recommended:* add them as a separate entry point if a consuming application needs it.
 
 **When do the 0.7 compatibility exports go?** The legacy history API and the viewer functions on the package root are candidates.
 *Recommended:* read old bundles for good, stop documenting the writers at 1.0, and move the viewer to
