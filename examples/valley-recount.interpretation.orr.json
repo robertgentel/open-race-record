@@ -1,0 +1,32 @@
+{
+  "orr": "0.11",
+  "kind": "interpretation",
+  "by": "Harbor results desk",
+  "date": "2026-06-14",
+  "about": {
+    "race": "valley-open",
+    "name": "Valley Open"
+  },
+  "orders": [
+    {
+      "kind": "speed",
+      "method": "Best 3 consecutive laps with the refunded first run counted",
+      "complete": true,
+      "entries": [
+        {
+          "position": 1,
+          "participant": "a",
+          "name": "River",
+          "mark": 27
+        },
+        {
+          "position": 2,
+          "participant": "b",
+          "name": "Finch",
+          "mark": 32
+        }
+      ]
+    }
+  ],
+  "note": "A second reading for comparison. The organizer's ruling still stands."
+}

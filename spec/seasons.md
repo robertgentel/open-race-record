@@ -55,7 +55,7 @@ its event ID later. The season can end when the club announces a final.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "season",
   "calendar": {
     "id": "club-nights",
@@ -107,6 +107,9 @@ The following rules define the optional fields on a season file. The
 - `league` needs an `id` and `name`. Reuse a stable league ID across editions of the same league.
   Its optional `operators` list can record successive or joint operators. Each interval uses optional
   inclusive dates `from` and `until`. The last day cannot precede the first. Overlap is allowed.
+- `scoring.eligibility` records who the published rules let count: `min_rounds` started,
+  `members_only`, `residents_only` (the region belongs in `note`) and a required `licence`.
+  It describes the rule. No reader removes a racer from a published table because of it.
 - `calendar.organizer` can retain the original printed credit. A label alone does not establish a
   relationship to an organization. The host of one event can differ from the league operator.
 
