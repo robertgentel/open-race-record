@@ -21,13 +21,14 @@ test("identity decisions have explicit targets, unambiguous links and terminatin
 });
 
 test("registry history replays and undoes a merge without changing race files", async () => {
-  const start = await orr.startHistory({...registry,merges:[]});
+  const old = {...registry,orr:"0.10"};
+  const start = await orr.startHistory({...old,merges:[]});
   const meta = {by:"Registrar",reason:"Account confirmed",action:"merge",at:"2026-01-02T00:00:00Z",expectedHead:start.head};
-  const next = await orr.appendRevision(start,registry,meta);
+  const next = await orr.appendRevision(start,old,meta);
   const restored = await orr.readHistory(await orr.writeHistory(next));
   assert.deepEqual(await orr.atRevision(restored,start.head),start.record);
   assert.deepEqual((await orr.undoRevision(restored,next.head,{...meta,expectedHead:next.head})).record,start.record);
-  await assert.rejects(orr.appendRevision(start,{...registry,id:"other"},meta),/identity/);
-  await assert.rejects(orr.startHistory({...registry,id:undefined}),/identity/);
-  assert.doesNotMatch(orr.renderHTML(registry),/club:1|timing:7/);
+  await assert.rejects(orr.appendRevision(start,{...old,id:"other"},meta),/identity/);
+  await assert.rejects(orr.startHistory({...old,id:undefined}),/identity/);
+  assert.doesNotMatch(orr.renderHTML(old),/club:1|timing:7/);
 });

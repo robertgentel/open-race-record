@@ -1,6 +1,6 @@
 # Reusable competition rules
 
-Open Race Record 0.7 · [Main specification](orr.md) · [Schema](../schema/rules.schema.json)
+Open Race Record 0.11 · [Main specification](orr.md) · [Schema](../schema/rules.schema.json)
 
 A club can publish one points table for a whole series. Each season supplies its own calendar and round weights.
 A qualifying rule can be shared by several sessions. The sessions supply the attempts and timing evidence.
