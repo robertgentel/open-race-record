@@ -24,7 +24,7 @@ export function verifyCollection(input: CollectionInput): Promise<{
   manifest: CollectionManifest; records: Map<string, DocumentRecord>; warnings: string[];
 }>;
 export function refreshCatalogueFile(path: string): Promise<Catalogue>;
-export function checkFiles(paths: Array<string | URL>): Promise<Array<Inspection & {path: string | URL; kind: string}>>;
+export function checkFiles(paths: Array<string | URL>, options?: {level?: "valid" | "consistent"}): Promise<Array<Inspection & {path: string | URL; kind: string}>>;
 
 export interface RacerDecision {
   from: string;

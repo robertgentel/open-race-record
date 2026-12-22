@@ -89,7 +89,8 @@
   },
   "ORR-026": {
     "kind": "warning",
-    "description": "a stint's time matches its laps"
+    "description": "a stint's time matches its laps",
+    "level": "consistent"
   },
   "ORR-027": {
     "kind": "error",
@@ -97,39 +98,48 @@
   },
   "ORR-030": {
     "kind": "warning",
-    "description": "lap_count matches the laps listed"
+    "description": "lap_count matches the laps listed",
+    "level": "consistent"
   },
   "ORR-031": {
     "kind": "warning",
-    "description": "a best_N_consecutive mark matches the laps listed"
+    "description": "a best_N_consecutive mark matches the laps listed",
+    "level": "consistent"
   },
   "ORR-032": {
     "kind": "warning",
-    "description": "points add up from by_heat, less dropped heats"
+    "description": "points add up from by_heat, less dropped heats",
+    "level": "consistent"
   },
   "ORR-033": {
     "kind": "warning",
-    "description": "a racer appears once in a heat"
+    "description": "a racer appears once in a heat",
+    "level": "consistent"
   },
   "ORR-034": {
     "kind": "warning",
-    "description": "a racer appears once in a standings table"
+    "description": "a racer appears once in a standings table",
+    "level": "consistent"
   },
   "ORR-035": {
     "kind": "warning",
-    "description": "a racer appears once in a classification"
+    "description": "a racer appears once in a classification",
+    "level": "consistent"
   },
   "ORR-036": {
     "kind": "warning",
-    "description": "positions in an order never go backwards"
+    "description": "positions in an order never go backwards",
+    "level": "consistent"
   },
   "ORR-037": {
     "kind": "warning",
-    "description": "positions are whole numbers"
+    "description": "positions are whole numbers",
+    "level": "consistent"
   },
   "ORR-038": {
     "kind": "warning",
-    "description": "recorded laps and their numbers agree with the declared coverage"
+    "description": "recorded laps and their numbers agree with the declared coverage",
+    "level": "consistent"
   },
   "ORR-040": {
     "kind": "error",
@@ -161,7 +171,8 @@
   },
   "ORR-047": {
     "kind": "warning",
-    "description": "a racer appears once in a rating table"
+    "description": "a racer appears once in a rating table",
+    "level": "consistent"
   },
   "ORR-050": {
     "kind": "error",
@@ -169,7 +180,8 @@
   },
   "ORR-051": {
     "kind": "warning",
-    "description": "standings points add up from by_round, less dropped rounds, plus signed adjustments"
+    "description": "standings points add up from by_round, less dropped rounds, plus signed adjustments",
+    "level": "consistent"
   },
   "ORR-052": {
     "kind": "error",
@@ -193,7 +205,8 @@
   },
   "ORR-062": {
     "kind": "warning",
-    "description": "paid_at only on a paid entry"
+    "description": "paid_at only on a paid entry",
+    "level": "consistent"
   },
   "ORR-070": {
     "kind": "warning",
@@ -314,5 +327,60 @@
   "ORR-106": {
     "kind": "error",
     "description": "a collection manifest lists safe, unique paths and consistent histories, evidence and missing races"
+  },
+  "ORR-107": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "dates and times exist on the calendar and clock"
+  },
+  "ORR-108": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a timestamp carries Z or a UTC offset"
+  },
+  "ORR-109": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "no two participants share a ref"
+  },
+  "ORR-110": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a team lists other participants once each"
+  },
+  "ORR-111": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "an age fits the birth date"
+  },
+  "ORR-112": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a non-starter has no laps or time, and no DNS or DQ is placed first"
+  },
+  "ORR-113": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a best lap matches the recorded laps"
+  },
+  "ORR-114": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a total time matches its recorded laps"
+  },
+  "ORR-115": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "places in one heat, or in a race without several heats, follow total times unless a reason is recorded"
+  },
+  "ORR-116": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "session dates are within a month of the event"
+  },
+  "ORR-117": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a progression leads to a different session or heat"
   }
 }

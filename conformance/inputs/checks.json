@@ -2590,6 +2590,661 @@
       },
       "errors": [],
       "warnings": []
+    },
+    "impossible-start-time": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "race",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1
+                  }
+                ],
+                "start_time": "2026-02-30T10:00:00Z"
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-107"
+      ]
+    },
+    "start-time-without-offset": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "race",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1
+                  }
+                ],
+                "start_time": "2026-02-20T10:00:00"
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-108"
+      ]
+    },
+    "two-participants-one-ref": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite",
+            "ref": "club:1"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren",
+            "ref": "club:1"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-109"
+      ]
+    },
+    "team-repeats-a-member": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite",
+            "type": "team",
+            "members": [
+              "p2",
+              "p2"
+            ]
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-110"
+      ]
+    },
+    "age-does-not-fit-birth-date": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1",
+          "date": "2026-06-01"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite",
+            "birth_date": "2009-07-01",
+            "age": 3
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-111"
+      ]
+    },
+    "non-starter-placed-first": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "status": "dns"
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-112"
+      ]
+    },
+    "best-lap-slower-than-recorded-lap": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "race",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1,
+                    "laps": [
+                      20.5,
+                      20.1
+                    ],
+                    "marks": {
+                      "best_lap": 30
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-113"
+      ]
+    },
+    "total-time-shorter-than-laps": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "race",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1,
+                    "laps": [
+                      20,
+                      20
+                    ],
+                    "total_time": 30
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-114"
+      ]
+    },
+    "second-place-has-shorter-time": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "total_time": 90
+              },
+              {
+                "participant": "p2",
+                "position": 2,
+                "total_time": 80
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-115"
+      ]
+    },
+    "session-far-from-event": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1",
+          "date": "2026-06-01"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "practice",
+            "date": "1850-01-01"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-116"
+      ]
+    },
+    "progression-to-itself": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "race",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "progressions": [
+          {
+            "participant": "p1",
+            "reason": "advance",
+            "from": {
+              "session": "s1",
+              "heat": "h1"
+            },
+            "to": {
+              "session": "s1",
+              "heat": "h1"
+            }
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-117"
+      ]
+    },
+    "penalty-explains-order": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1,
+                "total_time": 90
+              },
+              {
+                "participant": "p2",
+                "position": 2,
+                "total_time": 80,
+                "penalties": [
+                  {
+                    "what": "Cut a corner",
+                    "time_s": 15
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "total-time-includes-start": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "race",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1,
+                    "holeshot": 1.2,
+                    "laps": [
+                      20,
+                      20
+                    ],
+                    "total_time": 41.2
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "a-main-non-starter-ahead-of-b-main": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Wren"
+          },
+          {
+            "id": "p3",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "mains",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "a",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "status": "dns"
+                  }
+                ]
+              },
+              {
+                "id": "b",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "position": 1
+                  }
+                ]
+              }
+            ]
+          }
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p3",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2,
+                "status": "dns"
+              },
+              {
+                "participant": "p2",
+                "position": 3
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
     }
   }
 }
