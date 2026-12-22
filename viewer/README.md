@@ -310,8 +310,8 @@ incompatible selectors throw `RangeError`. A class view keeps a mixed heat toget
 A division view includes only heats raced separately by that division.
 
 A race or class with nothing to show reads “No results recorded”. The element carries
-`data-orr-empty` for your own wording or style. `renderHTML` throws a `RangeError` for
-registration, Changes, History and collection files, which are not result pages.
+`data-orr-empty` for your own wording or style. Registration, Changes, History and
+collection files are not result pages. `renderHTML` returns a short message for them and none of their contents.
 
 Right-to-left names and names with direction controls are wrapped in `<bdi>`, so they
 never reorder the text beside them. In a `name(person)` callback, do the same yourself.

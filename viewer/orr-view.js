@@ -2016,7 +2016,7 @@
     }
     // Registrations hold private details, and the other kinds are not results.
     if (["entries","changes","history","collection"].includes(doc?.kind))
-      throw new RangeError("Cannot display an ORR " + doc.kind + " file as a page");
+      return '<div class="orr"><p class="orr-m" data-orr-empty>There is no page view for an ORR ' + doc.kind + ' file.</p></div>';
     doc = expandFinish(doc);
     if (options?.view === "leaderboard" || (doc.kind === "leaderboard" && options?.view == null))
       return renderLeaderboard(doc,options);
