@@ -254,7 +254,7 @@ shows how to cite the result and record more racers.
 
 ```json
 {
-  "orr": "0.9",
+  "orr": "0.11",
   "kind": "race",
   "event": {
     "id": "dock-sprint"
@@ -1394,7 +1394,7 @@ details, so publishing it can never leak them.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "entries",
   "event": "example-valley-open-2026",
   "updated": "2026-05-14T18:00:00Z",
@@ -1875,7 +1875,7 @@ omit both fields.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "season",
   "calendar": {
     "id": "valley",
@@ -2226,7 +2226,7 @@ racers is that tool's own rule, as with any use of the data.
 
 ```json
 {
-  "orr": "0.9",
+  "orr": "0.11",
   "kind": "racers",
   "by": "example-ranking",
   "date": "2026-12-13",
@@ -2373,13 +2373,13 @@ assembled record. Changing only the layout preserves that fingerprint.
 
 ## Interpretation files
 
-Someone's own reading of a race or a season, done their way: a finish order rebuilt by hand, a podium remembered from
+[Example](../examples/valley-recount.interpretation.orr.json). Someone's own reading of a race or a season, done their way: a finish order rebuilt by hand, a podium remembered from
 a forum post, a season table recounted under other rules. It need not follow anyone else's rules, and it needs no race
 file, so it is also how old races with only a partial record get in. A ranking chooses which interpretations it uses.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "interpretation",
   "by": "Jonas Berg",
   "date": "2026-12-13",
@@ -2419,6 +2419,8 @@ file, so it is also how old races with only a partial record get in. A ranking c
 
 - `about`: what it interprets: `race` (a race file's event `id`), or `season` (a season file's `calendar` and
   `season` ids), or, when there is no file, `name`, `date` and where (`venue`, `country`).
+  Any object can carry a `note` or an `x-` extension. Any other key is ignored and
+  reported as a warning.
 - `orders`: each with `kind` (`finish`, `speed`, `qualifying`, `standings` for a season table), `class`, `method`
   (how it was read or decided, in words), `complete` (false when only part of the field is known) and `entries`
   (`position`, and `racer` from a racers file or `participant` from the race file or just a `name`; `mark` and
@@ -2508,7 +2510,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "collection",
   "id": "valley-2021",
   "name": "Valley League 2021, all races",
@@ -2521,25 +2523,25 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
       "path": "valley-2021.season.orr.json",
       "kind": "season",
       "id": "valley/2021",
-      "sha256": "..."
+      "sha256": "a09b8f1cf4ceaed203deb839dd205d7c6e5fe4b9dfc9d5f7dd8f597e094e55fc"
     },
     {
       "path": "races/valley-2021-02-07-open.orr.json",
       "kind": "race",
       "id": "valley-2021-02-07-open",
-      "sha256": "..."
+      "sha256": "228b48a56dbc2ecf10393227ac9c9dc943881fd7a55452e12a09107476bef2b2"
     },
     {
       "path": "racers.orr.json",
       "kind": "racers",
-      "sha256": "..."
+      "sha256": "5fb1679e08674059b72e271d8902c11a127bb5301b055dc77fa03932ada56a56"
     },
     {
       "path": "rules/valley.rules.orr.json",
       "kind": "rules",
       "id": "valley",
       "version": "1",
-      "sha256": "..."
+      "sha256": "caeba612263ca03e34528e7f142933623fc42c0ac65790ba09e1a4e37aad15c1"
     }
   ],
   "note": "..."
@@ -2549,6 +2551,8 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 - `files`: every file in the set, with its `path` inside the folder, `kind`, `id` (the race's event id, the season's
   `calendar.id/season.id`, or the rules ID with a separate `version`), and `sha256` so a reader can tell a file was not changed. A file kept elsewhere has a `url`
   instead of a path inside the folder.
+- `validate()` and `orr validate collection.orr.json` check a manifest against its
+  [schema](../schema/collection.schema.json). Use `orr collection verify` to compare it with the files it lists.
 - `by`, `date`, `licence` (an SPDX id, or the terms in words), `url` (where the official copy of the collection is),
   `note`. A collection can list another collection as a file, so a big archive can be made of seasons.
 - A single file is enough to share one race.
@@ -2585,7 +2589,7 @@ This is a complete race file with one qualifying result and one final. See [more
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "race",
   "event": {
     "id": "example-valley-open-2026",
@@ -2757,7 +2761,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-071 | error | an x- value matches the schema its declaration gives |
 | ORR-078 | error | a ruling identifies the decision, authority, reason, scope and any earlier ruling it replaces |
 | ORR-079 | error | field names match the declared ORR version |
-| ORR-080 | error | a rule reference names an exact edition and its content digest |
+| ORR-080 | error | rule references and stages are unambiguous and appear only where they apply |
 | ORR-081 | error | test names and attempt IDs are unique in scope, expected rows cover the field and expected attempts are eligible |
 | ORR-082 | error | a rules file identifies its edition, source, profile and tests |
 | ORR-083 | error | catalogue keys and record locations are unique, and each audit matches the indexed content and revision |
@@ -2782,6 +2786,10 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-103 | error | each event reference resolves to a unique record of its kind in a collection |
 | ORR-104 | error | sporting context uses valid organizations and attribution |
 | ORR-105 | error | a calculation lists unique typed inputs and never cites itself |
+| ORR-106 | error | a collection manifest lists safe, unique paths and consistent histories, evidence and missing races |
+| ORR-118 | warning | an interpretation has only the keys the format defines, and x- extensions |
+| ORR-119 | warning | a rating in a racer registry follows the rules for every other rating table |
+| ORR-120 | warning | a JSON object never repeats a key |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

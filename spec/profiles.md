@@ -17,7 +17,7 @@ and a `participant` with a public name or callsign.
 
 ```json
 {
-  "orr": "0.7",
+  "orr": "0.11",
   "kind": "profile",
   "participant": {
     "callsign": "Finch"

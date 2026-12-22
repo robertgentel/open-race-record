@@ -34,6 +34,14 @@ round, points beyond the table, a missing appearance, a zero-weight round and sh
 positions. The bundled calculation is a fixture runner. A consuming application supplies
 its own calculation to check its standings against the same expected outputs.
 
+## Validation vectors
+
+`inputs/checks.json` holds one small record for each check a single document can
+trigger, with the sorted `errors` and `warnings` codes to expect. A few valid records
+sit alongside them. Three checks need files on disk. ORR-037 and ORR-120 depend on
+the text itself and ORR-061 compares a registration file with its race.
+Other cases in `expected.json` cover checks that compare several records.
+
 ## Changes and History vectors
 
 `inputs/changes.json` contains complete fictional records, patch documents and expected

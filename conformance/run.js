@@ -5,6 +5,7 @@ const tools = require("../lib/reference-tools.js");
 const {validateRuleInput, validate, createChanges, applyChanges, replayHistory} = require("../lib/data.js");
 const {calculateStandings} = require("./standings.js");
 const {changeCases} = require("./changes.js");
+const checkVectors = require("./inputs/checks.json").cases;
 const expected = require("./expected.json");
 const earlyRace = require("./inputs/early-race.orr.json");
 const earlySeason = require("./inputs/early-season.orr.json");
@@ -202,6 +203,10 @@ const cases = {
   "standings-shared-with-zero-weight": api => standings(api, "shared"),
 };
 
+// One record per validation code, with the exact diagnostics to expect.
+const checkCases = Object.entries(checkVectors).map(([name, {record, errors, warnings}]) =>
+  ["check-" + name, api => inspect(api, record), {valid:!errors.length, errors, warnings}]);
+
 async function runConformance(overrides = {}) {
   const api = {...tools, validateRuleInput, calculateStandings, validate, createChanges, applyChanges, replayHistory,
     ...overrides};
@@ -209,7 +214,7 @@ async function runConformance(overrides = {}) {
       Object.keys(cases).some(name => !Object.hasOwn(expected, name))) throw Error("Conformance cases and expected outputs differ");
   const checks = Object.entries(cases).map(([name, check]) => [name, check, expected[name]]);
   const results = [];
-  for (const [name, check, want] of [...checks, ...changeCases]) {
+  for (const [name, check, want] of [...checks, ...checkCases, ...changeCases]) {
     try {
       const actual = await check(api);
       const ok = isDeepStrictEqual(actual, want);
