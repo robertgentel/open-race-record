@@ -17,6 +17,8 @@ Open Race Record versions, newest first.
   such as an impossible date or a total time shorter than its laps. Use `validate(record, {level: "consistent"})` or
   `orr validate --consistent`. Ordinary validation reports them as warnings.
   Software that shows every warning from `inspect()` will show the new ones too. Filter by code to choose which appear.
+- `diagnose()` returns validation problems as [codes, paths and rules](spec/javascript.md#show-problems-in-an-editor) for
+  editors and translations. `upgrade(record, {to: "0.9"})` stops at a chosen version. The browser code no longer needs `node:util`.
 - A first [normative text](spec/core.md) for exchanging race records.
 - The [conformance suite](conformance/README.md) covers every validation code.
 - Breaking change for correction trails. New histories contain originals

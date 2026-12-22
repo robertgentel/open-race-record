@@ -220,6 +220,23 @@ the root data by default, or the first context if the root has no sections.
 The [viewer guide](../viewer/README.md#racer-profiles) covers the browser scripts,
 section order and rating selectors.
 
+## Show problems in an editor
+
+`diagnose(record)` returns the findings of `inspect` as data. Each issue has a `code`, a `severity` and an English
+`message`. A `schema` issue adds the `path` as a JSON Pointer, the `keyword` that failed and its `params`. Translate from those
+and keep the message as a fallback. The other codes are listed in [checks.json](../schema/checks.json) and never change meaning.
+
+```js
+import { diagnose, upgrade } from "open-race-record/data";
+
+const { valid, issues } = diagnose({ orr: "0.11", event: { id: "dock" }, participants: "none" });
+console.log(valid, issues[0].path, issues[0].params.type);
+console.log(upgrade({ orr: "0.7", event: { id: "dock" }, participants: [] }, { to: "0.9" }).orr);
+```
+
+`upgrade(record, {to: "0.9"})` converts to an earlier version than the newest, for readers that have yet to update.
+It accepts 0.7 and later, and never takes a record back.
+
 ## Check files
 
 Pass `{level: "consistent"}` to `validate` or `checkFiles`, or `--consistent` on the command line, to refuse a record whose
