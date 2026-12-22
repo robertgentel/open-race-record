@@ -1,5 +1,6 @@
 "use strict";
 
+require("./lib/compiler.js");
 const records = require("./lib/records.js");
 const archives = require("./lib/archives.js");
 

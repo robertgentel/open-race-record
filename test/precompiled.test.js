@@ -56,6 +56,20 @@ test("a record with an inline schema stays valid where the schema can't run", ()
   assert.match(result.warnings.join(), /^ORR-121 x-club/);
 });
 
+test("the precompiled entry point leaves the compiler out and wins when both are loaded", () => {
+  const code = order => `
+    for (const name of ${JSON.stringify(order)}) require("open-race-record/" + name);
+    const {validate} = require("open-race-record/data");
+    const valid = validate({orr:"0.11", event:{id:"r"}, participants:[]}).valid;
+    const loaded = Object.keys(require.cache).filter(file => /node_modules.(ajv.dist.(2020|core|compile)|fast-uri)/.test(file)).length;
+    console.log(JSON.stringify([valid, loaded]));`;
+  const run = (order, script = code(order)) => JSON.parse(execFileSync(process.execPath,
+    ["--disallow-code-generation-from-strings", "-e", script], {encoding:"utf8"}));
+  for (const order of [["data/precompiled","data"], ["data","data/precompiled"]]) assert.equal(run(order)[0], true, order.join());
+  const alone = code(["data/precompiled"]).replace('"open-race-record/data"', '"open-race-record/data/precompiled"');
+  assert.deepEqual(run([], alone), [true, 0]);
+});
+
 test("the prebuilt file stays out of the repository", () => {
   assert.match(readFileSync(".gitignore", "utf8"), /^lib\/precompiled\.js$/m);
   assert.ok(readdirSync("lib").includes("precompiled.js"));

@@ -398,6 +398,6 @@
   },
   "ORR-121": {
     "kind": "warning",
-    "description": "an inline extension schema could be checked in this environment"
+    "description": "an inline extension schema was applied, which needs generated code"
   }
 }

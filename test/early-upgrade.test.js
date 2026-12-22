@@ -2,7 +2,7 @@
 
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const {upgrade, read, write, validate} = require("../lib/records.js");
+const {upgrade, read, write, validate} = require("../lib/data.js");
 const timed = require("./fixtures/early/timed-heat-0.2.orr.json");
 const points = require("./fixtures/early/points-tie-0.3.orr.json");
 const tiers = require("./fixtures/early/skill-tiers-0.3.orr.json");
