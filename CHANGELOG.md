@@ -14,6 +14,10 @@ Open Race Record versions, newest first.
 - `orr validate` refuses a file with a repeated JSON key. Validation warns when stints
   leave the last laps uncovered and reports extreme nesting as an error.
 - Schemas compile on first use, so importing the library is about ten times faster.
+- A stricter [consistent level](conformance/README.md#two-levels) refuses records whose own facts contradict each other,
+  such as an impossible date or a second place with a shorter time. Use `validate(record, {level: "consistent"})` or
+  `orr validate --consistent`. Ordinary validation reports them as warnings.
+- A first [normative text](spec/core.md) for exchanging race records.
 - The [conformance suite](conformance/README.md) covers every validation code.
 - Breaking change for correction trails. New histories contain originals
   and ordered changes. The [legacy tools](spec/legacy-history.md) still

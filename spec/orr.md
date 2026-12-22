@@ -51,6 +51,7 @@ Keep private registration information in a separate entries file.
 ## Versions, required keys and extensions
 
 Use `"orr": "0.11"` and one of the following values for `kind` in new records.
+The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
@@ -2570,6 +2571,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ## Canonical content fingerprints
 
+This is the [JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785) (RFC 8785).
 Compute a content fingerprint as lowercase hexadecimal SHA-256 of compact UTF-8
 JSON. Sort object keys recursively in UTF-16 code unit order, keep array order
 and use ECMAScript primitive serialization. Use interoperable JSON values and

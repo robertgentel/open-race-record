@@ -59,7 +59,7 @@ test("meet ZIP is repeatable, with identical SDK and offline viewer assembly",as
 });
 
 test("contest IDs and partial evidence survive reversible revisions",async()=>{
-  const race=orr.normalize({...simple,id:"dock"});
+  const race=orr.normalize({...simple,id:"dock",orr:"0.7"});
   const table=race.classifications[0];
   table.field="morning";
   table.evidence={results:{coverage:"partial"}};
