@@ -5,7 +5,7 @@
 const fs = require("node:fs");
 const path = require("node:path");
 const standalone = require("ajv/dist/standalone").default;
-const {createAjv, targets} = require("../lib/validators.js");
+const {createAjv, targets} = require("../lib/compiler.js");
 
 // Shared parts become functions instead of being repeated where they are used.
 const ajv = createAjv({inlineRefs:false, loopRequired:1, loopEnum:1, code:{source:true, optimize:2}});
