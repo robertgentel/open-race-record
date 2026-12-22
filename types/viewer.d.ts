@@ -45,6 +45,8 @@ export interface TableOptions {
   /** A rating snapshot whose participant IDs match the table. */
   rating?: object;
   ariaLabel?: string;
+  /** Write the racer cell as a row header, so screen readers say whose row it is. */
+  rowHeaders?: boolean;
   /** Omit the stable data attributes and class names on result rows. */
   hooks?: boolean;
   lapNumbers?: boolean;
@@ -72,6 +74,8 @@ export type RaceView = "race" | "summary" | "class" | "division" | "finish" | "q
   "grid" | "sessions" | "bracket" | "heat" | "laps" | "racers" | "rulings";
 
 export interface ProfileOptions {
+  /** Write the first cell of each table row as a row header. */
+  rowHeaders?: boolean;
   contextId?: string;
   system?: string;
   dimension?: string;
