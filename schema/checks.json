@@ -395,5 +395,9 @@
     "kind": "warning",
     "level": "consistent",
     "description": "a JSON object never repeats a key"
+  },
+  "ORR-121": {
+    "kind": "warning",
+    "description": "an inline extension schema could be checked in this environment"
   }
 }
