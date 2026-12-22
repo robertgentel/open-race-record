@@ -66,7 +66,8 @@ How a 1.0 reader treats a later version is an open decision.
 5. Software claiming conformance MUST name its level and format versions, and MUST pass the matching
    [conformance cases](../conformance/README.md).
 
-A check code keeps its meaning. New warnings may be added in any release.
+A check code keeps its meaning. New warnings may be added in any release. A record that is valid under one format version MUST
+stay valid under every later reader. A stricter rule starts as a warning, and becomes an error only in a new format version.
 
 ## 7. Fingerprints
 
@@ -80,7 +81,8 @@ A check code keeps its meaning. New warnings may be added in any release.
 2. `replace`, `remove` and `test` MUST compare the current value with `before` and stop when they differ.
 3. Comparison is by JSON value. Object member order is ignored. Array order, type and a missing member are significant.
 4. A row selector MUST match exactly one row. An implementation MUST NOT select a row by index.
-5. A path, `before` or `value` containing an integer outside the range in 1.3 MUST be refused as `invalid`.
+5. A group with an integer outside the range in 1.3 in a path, `before` or `value` MUST be refused as `invalid` when it is
+   created or applied. A history that already holds one still replays.
 6. The group MUST be refused if any resulting record is not valid.
 7. A refused group MUST leave every record as it was and MUST report a code from this table.
 

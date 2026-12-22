@@ -34,8 +34,8 @@ test("contradictions stay valid, are reported and fail only the consistent level
     assert.equal(validate(record).valid, !errors.length, name);
     assert.equal(strict(record).valid, !errors.length && !found.length, name);
   }
-  // ORR-037 depends on how a number is spelled in a file.
-  assert.deepEqual(Object.keys(checks).filter(code => checks[code].level === "consistent" && !seen.has(code)), ["ORR-037"]);
+  // These two depend on the text of a file.
+  assert.deepEqual(Object.keys(checks).filter(code => checks[code].level === "consistent" && !seen.has(code)), ["ORR-037","ORR-120"]);
   assert.throws(() => validate({}, {level:"strict"}), RangeError);
   assert.equal([vectors["valid-race"].record].map(validate)[0].valid, true);
 });

@@ -3672,7 +3672,7 @@ return module.exports;})();
     return value;
   });
   const repeated = warnings && repeatedKey(text);
-  if (repeated !== undefined) throw new TypeError("Repeated JSON key " + JSON.stringify(repeated));
+  if (repeated !== undefined) warnings.push("ORR-120 Repeated JSON key " + JSON.stringify(repeated));
   return doc;
 };
       return {parse,read:parse,write:JSON.stringify};
