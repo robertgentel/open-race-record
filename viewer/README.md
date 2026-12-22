@@ -371,10 +371,13 @@ Both renderers support these table options.
   `tq`, `members`, `laps` and individual keys under `columns`.
 - `lapNumbers: true` labels every lap. `showExcludedTimes: false` shows “Excluded”
   for invalid laps. `compactLaps: true` folds logs longer than 20 laps.
+- `rowHeaders: true` writes the racer cell as `<th scope="row">`, so a screen reader says whose row
+  it is reading. Profile tables use their first column. It is off by default because your CSS may
+  select `td`. The ORR stylesheet supports both, and the standalone viewer turns it on.
 
 Call `enhance(container)` on any static table too. It names each table after the
 headings above it for screen readers and gives a tab stop to a table wide enough to
-scroll. Your own `ariaLabel` or caption is kept. Long endurance logs read best with
+scroll. Sorting a table announces the new order. Your own `ariaLabel` or caption is kept. Long endurance logs read best with
 `compactLaps: true`, which the standalone viewer uses.
 
 Choose public fields before rendering. A view or column selection controls display

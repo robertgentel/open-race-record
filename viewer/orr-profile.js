@@ -128,15 +128,16 @@
       if (showPosition && Number.isSafeInteger(row.position) && row.position > 0)
         attrs += ' data-position="' + row.position + '"';
       if (showStatus && row.status) attrs += ' data-status="' + esc(row.status) + '"';
-      return '<tr' + attrs + '>' + fields.map(([key,,render]) => {
+      return '<tr' + attrs + '>' + fields.map(([key,,render],i) => {
         const value = row[key];
         const text = render ? render(row) : esc(value);
         let attr = column(key);
         if (hooks && key === "position") attr += ' class="orr-position"';
         if (hooks && key === "change" && num(value) != null)
           attr += ' class="orr-delta" data-direction="' + (value > 0 ? "up" : value < 0 ? "down" : "same") + '"';
-        return '<td' + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
-          '>' + (text || "—") + '</td>';
+        const tag = options.rowHeaders && !i ? 'th' : 'td';
+        return '<' + tag + (tag === 'th' ? ' scope="row"' : "") + attr + (enhanced && typeof value !== "object" ? ' data-orr-value="' + esc(JSON.stringify(value ?? null)) + '"' : "") +
+          '>' + (text || "—") + '</' + tag + '>';
       }).join("") + '</tr>';
     }).join("");
     const tools = !enhanced || rows.length < 5 ? "" : '<div class="orr-board-tools" hidden><label>Find <input type="search" aria-label="Search ' +
