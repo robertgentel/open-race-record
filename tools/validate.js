@@ -10,6 +10,7 @@ const usage = [
   "  --list-checks  Print the ORR checks beyond JSON Schema",
   "  --summary      Count issues by check across files",
   "  --warnings     Include warning details",
+  "  --consistent   Refuse files whose own facts contradict each other",
   "  --quiet        Print one line per file",
   "  --max N        Limit details per severity and file (default 12)",
   "  --help         Show this help"
@@ -18,14 +19,14 @@ const usage = [
 async function main() {
   const flag = {type:"boolean"};
   const {values, positionals} = parseArgs({allowPositionals:true, options:{
-    "list-checks":flag, summary:flag, warnings:flag, quiet:flag, help:{...flag, short:"h"},
+    "list-checks":flag, summary:flag, warnings:flag, quiet:flag, consistent:flag, help:{...flag, short:"h"},
     max:{type:"string", default:"12"}
   }});
   if (values.help) return console.log(usage);
   if (values["list-checks"]) return console.log(checksMarkdown());
   const limit = Number(values.max);
   if (!positionals.length || !Number.isSafeInteger(limit) || limit < 0) throw Error(usage);
-  const results = await checkFiles(positionals);
+  const results = await checkFiles(positionals, {level:values.consistent ? "consistent" : "valid"});
   const counts = new Map();
   for (const {path, kind, valid, errors, warnings} of results) {
     console.log((valid ? "PASS " : "FAIL ") + path + " (" + kind + "): " +

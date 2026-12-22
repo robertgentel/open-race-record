@@ -66,7 +66,7 @@ test("record IDs, content, attribution and ordering are checked",async()=>{
 });
 
 test("seasons can be versioned independently and null differs from absence",async()=>{
-  const season=require("../examples/example-league-2026.season.orr.json");
+  const season={...require("../examples/example-league-2026.season.orr.json"),orr:"0.5"};
   const base=await orr.startHistory({...season,"x-original":null});
   const edit=await orr.appendRevision(base,{...season,"x-added":null},meta(base));
   const loaded=await orr.readHistory(await orr.writeHistory(edit));
@@ -108,7 +108,7 @@ test("season bundles attach history only to edited races and reuse the current r
 });
 
 test("a calculation selects exact revisions and omits the private change log",async()=>{
-  const season=require("../examples/example-league-2026.season.orr.json");
+  const season={...require("../examples/example-league-2026.season.orr.json"),orr:"0.5"};
   const base=await orr.startHistory(race);
   const {history,head}=await orr.appendRevision(base,split,meta(base));
   const source={season,races:[split],histories:[{kind:"race",id:"club",history,head}]};

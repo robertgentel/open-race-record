@@ -51,6 +51,7 @@ Keep private registration information in a separate entries file.
 ## Versions, required keys and extensions
 
 Use `"orr": "0.11"` and one of the following values for `kind` in new records.
+The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
@@ -2570,6 +2571,7 @@ same folder as a `.zip`) with a manifest, `collection.orr.json`, at its top:
 
 ## Canonical content fingerprints
 
+This is the [JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785) (RFC 8785).
 Compute a content fingerprint as lowercase hexadecimal SHA-256 of compact UTF-8
 JSON. Sort object keys recursively in UTF-16 code unit order, keep array order
 and use ECMAScript primitive serialization. Use interoperable JSON values and
@@ -2706,90 +2708,101 @@ recorded results. Planned, cancelled and postponed activities are excluded from
 the no-results warning. See the [race archive review examples](../examples/mistwood.catalogue.orr.json).
 
 <!-- checks:begin (made by tools/sync.js from schema/checks.json) -->
-| Code | Kind | Check |
-|---|---|---|
-| ORR-001 | error | ids are unique: participants, classes, courses, sessions, classifications, ratings; heat ids within a session |
-| ORR-002 | warning | ids have no spaces |
-| ORR-003 | error | every racer named anywhere is in participants (or, in a season, is a participant or a ref) |
-| ORR-004 | error | every class named is in classes |
-| ORR-005 | error | when a race has several classes, a session with results must specify its class |
-| ORR-006 | error | every session named (in a progression, bracket, seeding, cut or advance) is in the file |
-| ORR-007 | error | every heat named is in its session |
-| ORR-008 | error | every course named is in courses |
-| ORR-009 | error | every bracket named is in brackets |
-| ORR-010 | error | every organization named is in organizations |
-| ORR-011 | error | a classification supersedes one that is in the file |
-| ORR-012 | error | a protest that names a heat also names its session |
-| ORR-013 | warning | a participant has a name, callsign or reference when known |
-| ORR-014 | error | a classification cannot replace itself, directly or through other classifications |
-| ORR-015 | error | a classification has at most one direct replacement, in the same class, division, field, kind and scope |
-| ORR-016 | error | each participant or racer ID occurs at most once in an interpretation order |
-| ORR-020 | warning | a team entry lists its members |
-| ORR-021 | error | each stint's racer is a member of the team |
-| ORR-022 | error | a stint does not end before it starts |
-| ORR-023 | error | stints do not overlap and are in lap order |
-| ORR-024 | warning | stints leave no laps uncovered |
-| ORR-025 | error | no stint runs past the entry's last lap |
-| ORR-026 | warning | a stint's time matches its laps |
-| ORR-027 | error | no pit stop comes after the entry's last lap |
-| ORR-030 | warning | lap_count matches the laps listed |
-| ORR-031 | warning | a best_N_consecutive mark matches the laps listed |
-| ORR-032 | warning | points add up from by_heat, less dropped heats |
-| ORR-033 | warning | a racer appears once in a heat |
-| ORR-034 | warning | a racer appears once in a standings table |
-| ORR-035 | warning | a racer appears once in a classification |
-| ORR-036 | warning | positions in an order never go backwards |
-| ORR-037 | warning | positions are whole numbers |
-| ORR-038 | warning | recorded laps and their numbers agree with the declared coverage |
-| ORR-040 | error | a season or leaderboard rating's after_round is a round in scope |
-| ORR-041 | error | a rating's class is in classes |
-| ORR-042 | error | a dimension's parent is another dimension of the same rating |
-| ORR-043 | error | a rating's primary is one of its dimensions |
-| ORR-044 | error | strength-of-field figures name a dimension of the rating |
-| ORR-045 | error | each value is for a dimension the rating declares |
-| ORR-046 | error | a rank is not larger than the pool it is out of |
-| ORR-047 | warning | a racer appears once in a rating table |
-| ORR-050 | error | every round named in standings is a round in scope |
-| ORR-051 | warning | standings points add up from by_round, less dropped rounds, plus signed adjustments |
-| ORR-052 | error | a fractional drop is less than one |
-| ORR-053 | error | round selections cover every listed class and do not repeat a class and division pair or reuse a result |
-| ORR-054 | error | season and operator dates are ordered, operators are known and each series selects calendar rounds, classes and earlier series |
-| ORR-060 | error | a racer has at most one registration per class in an entries file |
-| ORR-061 | error | with its race file: each entry is one of the race's participants |
-| ORR-062 | warning | paid_at only on a paid entry |
-| ORR-070 | warning | an x- key a file declares extensions for is declared |
-| ORR-071 | error | an x- value matches the schema its declaration gives |
-| ORR-078 | error | a ruling identifies the decision, authority, reason, scope and any earlier ruling it replaces |
-| ORR-079 | error | field names match the declared ORR version |
-| ORR-080 | error | rule references and stages are unambiguous and appear only where they apply |
-| ORR-081 | error | test names and attempt IDs are unique in scope, expected rows cover the field and expected attempts are eligible |
-| ORR-082 | error | a rules file identifies its edition, source, profile and tests |
-| ORR-083 | error | catalogue keys and record locations are unique, and each audit matches the indexed content and revision |
-| ORR-084 | error | racer IDs and entry links are unambiguous, redirects terminate and split decisions identify specific entries |
-| ORR-085 | error | a division belongs to the specified class and agrees with its declared divisions and direct session references |
-| ORR-086 | error | standalone leaderboard entries are unique in each table and match its participant or organization scope |
-| ORR-087 | error | profile links are usable absolute web URLs without credentials, and profile photos use HTTPS |
-| ORR-088 | warning | canonical race fingerprints repeat, or a provider event ID repeats with overlapping or unspecified classes |
-| ORR-089 | warning | a classification's result rows are identical to a classification in a different class |
-| ORR-090 | warning | a race or session lists participants but no recorded results |
-| ORR-091 | error | a stated field size has participant evidence or a field size citation |
-| ORR-092 | error | a replacement date belongs to a postponement, and a cancelled or postponed activity has no results |
-| ORR-094 | error | an archived source URL uses HTTP or HTTPS without credentials |
-| ORR-095 | error | an event timezone is an IANA name |
-| ORR-096 | warning | an empty session has no assigned class in a race with several classes |
-| ORR-097 | error | a reported field covers all known result holders and has consistent evidence |
-| ORR-098 | error | each unnamed place has a distinct local participant without a racer identity |
-| ORR-099 | warning | a replacement classification and its predecessor specify different courses |
-| ORR-100 | error | an event ends on or after its first day |
-| ORR-101 | error | event membership has no cycles |
-| ORR-102 | error | each member occurs only once under an event, including nested paths |
-| ORR-103 | error | each event reference resolves to a unique record of its kind in a collection |
-| ORR-104 | error | sporting context uses valid organizations and attribution |
-| ORR-105 | error | a calculation lists unique typed inputs and never cites itself |
-| ORR-106 | error | a collection manifest lists safe, unique paths and consistent histories, evidence and missing races |
-| ORR-118 | warning | an interpretation has only the keys the format defines, and x- extensions |
-| ORR-119 | warning | a rating in a racer registry follows the rules for every other rating table |
-| ORR-120 | warning | a JSON object never repeats a key |
+| Code | Kind | Level | Check |
+|---|---|---|---|
+| ORR-001 | error | valid | ids are unique: participants, classes, courses, sessions, classifications, ratings; heat ids within a session |
+| ORR-002 | warning |  | ids have no spaces |
+| ORR-003 | error | valid | every racer named anywhere is in participants (or, in a season, is a participant or a ref) |
+| ORR-004 | error | valid | every class named is in classes |
+| ORR-005 | error | valid | when a race has several classes, a session with results must specify its class |
+| ORR-006 | error | valid | every session named (in a progression, bracket, seeding, cut or advance) is in the file |
+| ORR-007 | error | valid | every heat named is in its session |
+| ORR-008 | error | valid | every course named is in courses |
+| ORR-009 | error | valid | every bracket named is in brackets |
+| ORR-010 | error | valid | every organization named is in organizations |
+| ORR-011 | error | valid | a classification supersedes one that is in the file |
+| ORR-012 | error | valid | a protest that names a heat also names its session |
+| ORR-013 | warning |  | a participant has a name, callsign or reference when known |
+| ORR-014 | error | valid | a classification cannot replace itself, directly or through other classifications |
+| ORR-015 | error | valid | a classification has at most one direct replacement, in the same class, division, field, kind and scope |
+| ORR-016 | error | valid | each participant or racer ID occurs at most once in an interpretation order |
+| ORR-020 | warning |  | a team entry lists its members |
+| ORR-021 | error | valid | each stint's racer is a member of the team |
+| ORR-022 | error | valid | a stint does not end before it starts |
+| ORR-023 | error | valid | stints do not overlap and are in lap order |
+| ORR-024 | warning |  | stints leave no laps uncovered |
+| ORR-025 | error | valid | no stint runs past the entry's last lap |
+| ORR-026 | warning | consistent | a stint's time matches its laps |
+| ORR-027 | error | valid | no pit stop comes after the entry's last lap |
+| ORR-030 | warning | consistent | lap_count matches the laps listed |
+| ORR-031 | warning | consistent | a best_N_consecutive mark matches the laps listed |
+| ORR-032 | warning | consistent | points add up from by_heat, less dropped heats |
+| ORR-033 | warning | consistent | a racer appears once in a heat |
+| ORR-034 | warning | consistent | a racer appears once in a standings table |
+| ORR-035 | warning | consistent | a racer appears once in a classification |
+| ORR-036 | warning | consistent | positions in an order never go backwards |
+| ORR-037 | warning | consistent | positions are whole numbers |
+| ORR-038 | warning | consistent | recorded laps and their numbers agree with the declared coverage |
+| ORR-040 | error | valid | a season or leaderboard rating's after_round is a round in scope |
+| ORR-041 | error | valid | a rating's class is in classes |
+| ORR-042 | error | valid | a dimension's parent is another dimension of the same rating |
+| ORR-043 | error | valid | a rating's primary is one of its dimensions |
+| ORR-044 | error | valid | strength-of-field figures name a dimension of the rating |
+| ORR-045 | error | valid | each value is for a dimension the rating declares |
+| ORR-046 | error | valid | a rank is not larger than the pool it is out of |
+| ORR-047 | warning | consistent | a racer appears once in a rating table |
+| ORR-050 | error | valid | every round named in standings is a round in scope |
+| ORR-051 | warning | consistent | standings points add up from by_round, less dropped rounds, plus signed adjustments |
+| ORR-052 | error | valid | a fractional drop is less than one |
+| ORR-053 | error | valid | round selections cover every listed class and do not repeat a class and division pair or reuse a result |
+| ORR-054 | error | valid | season and operator dates are ordered, operators are known and each series selects calendar rounds, classes and earlier series |
+| ORR-060 | error | valid | a racer has at most one registration per class in an entries file |
+| ORR-061 | error | valid | with its race file: each entry is one of the race's participants |
+| ORR-062 | warning | consistent | paid_at only on a paid entry |
+| ORR-070 | warning |  | an x- key a file declares extensions for is declared |
+| ORR-071 | error | valid | an x- value matches the schema its declaration gives |
+| ORR-078 | error | valid | a ruling identifies the decision, authority, reason, scope and any earlier ruling it replaces |
+| ORR-079 | error | valid | field names match the declared ORR version |
+| ORR-080 | error | valid | rule references and stages are unambiguous and appear only where they apply |
+| ORR-081 | error | valid | test names and attempt IDs are unique in scope, expected rows cover the field and expected attempts are eligible |
+| ORR-082 | error | valid | a rules file identifies its edition, source, profile and tests |
+| ORR-083 | error | valid | catalogue keys and record locations are unique, and each audit matches the indexed content and revision |
+| ORR-084 | error | valid | racer IDs and entry links are unambiguous, redirects terminate and split decisions identify specific entries |
+| ORR-085 | error | valid | a division belongs to the specified class and agrees with its declared divisions and direct session references |
+| ORR-086 | error | valid | standalone leaderboard entries are unique in each table and match its participant or organization scope |
+| ORR-087 | error | valid | profile links are usable absolute web URLs without credentials, and profile photos use HTTPS |
+| ORR-088 | warning |  | canonical race fingerprints repeat, or a provider event ID repeats with overlapping or unspecified classes |
+| ORR-089 | warning |  | a classification's result rows are identical to a classification in a different class |
+| ORR-090 | warning |  | a race or session lists participants but no recorded results |
+| ORR-091 | error | valid | a stated field size has participant evidence or a field size citation |
+| ORR-092 | error | valid | a replacement date belongs to a postponement, and a cancelled or postponed activity has no results |
+| ORR-094 | error | valid | an archived source URL uses HTTP or HTTPS without credentials |
+| ORR-095 | error | valid | an event timezone is an IANA name |
+| ORR-096 | warning |  | an empty session has no assigned class in a race with several classes |
+| ORR-097 | error | valid | a reported field covers all known result holders and has consistent evidence |
+| ORR-098 | error | valid | each unnamed place has a distinct local participant without a racer identity |
+| ORR-099 | warning |  | a replacement classification and its predecessor specify different courses |
+| ORR-100 | error | valid | an event ends on or after its first day |
+| ORR-101 | error | valid | event membership has no cycles |
+| ORR-102 | error | valid | each member occurs only once under an event, including nested paths |
+| ORR-103 | error | valid | each event reference resolves to a unique record of its kind in a collection |
+| ORR-104 | error | valid | sporting context uses valid organizations and attribution |
+| ORR-105 | error | valid | a calculation lists unique typed inputs and never cites itself |
+| ORR-106 | error | valid | a collection manifest lists safe, unique paths and consistent histories, evidence and missing races |
+| ORR-107 | warning | consistent | dates and times exist on the calendar and clock |
+| ORR-108 | warning | consistent | a timestamp carries Z or a UTC offset |
+| ORR-109 | warning | consistent | no two participants share a ref |
+| ORR-110 | warning | consistent | a team lists other participants once each |
+| ORR-111 | warning | consistent | an age fits the birth date |
+| ORR-112 | warning | consistent | a non-starter has no laps or time, and no DNS or DQ is placed first |
+| ORR-113 | warning | consistent | a best lap matches the recorded laps |
+| ORR-114 | warning | consistent | a total time matches its recorded laps |
+| ORR-115 | warning | consistent | places in one heat, or in a race without several heats, follow total times unless a reason is recorded |
+| ORR-116 | warning | consistent | session dates are within a month of the event |
+| ORR-117 | warning | consistent | a progression leads to a different session or heat |
+| ORR-118 | warning | consistent | an interpretation has only the keys the format defines, and x- extensions |
+| ORR-119 | warning | consistent | a rating in a racer registry follows the rules for every other rating table |
+| ORR-120 | warning | consistent | a JSON object never repeats a key |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them
