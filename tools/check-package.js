@@ -82,7 +82,7 @@ try {
     import {validate} from "open-race-record/data/precompiled";
     if (!validate({orr:"0.11",event:{id:"a"},participants:[]}).valid) throw Error("Expected a valid race");`],{cwd:tmp,stdio:"inherit"});
   // Exercise the published instructions verbatim, including their relative paths.
-  for (const path of ["README.md", "spec/javascript.md", "spec/meet.md"]) {
+  for (const path of ["README.md", "spec/javascript.md", "spec/meet.md", "spec/portable-archives.md"]) {
     const doc = fs.readFileSync(join(tmp, "node_modules/open-race-record", path), "utf8");
     const snippets = [...doc.matchAll(/```js\n([\s\S]*?)\n```/g)];
     assert(snippets.length, path);
