@@ -99,13 +99,13 @@
           "format": "date"
         },
         "venue": {
-          "$ref": "#/$defs/text"
+          "description": "where the race was held, when there is no race file. Any value is accepted, because earlier versions did not check it."
         },
         "country": {
-          "$ref": "#/$defs/text"
+          "description": "the country, when there is no race file. Any value is accepted, because earlier versions did not check it."
         },
         "note": {
-          "$ref": "race.schema.json#/$defs/note"
+          "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
         }
       },
       "not": {
@@ -213,7 +213,7 @@
                   "type": "number"
                 },
                 "note": {
-                  "$ref": "race.schema.json#/$defs/note"
+                  "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
                 }
               },
               "not": {
@@ -225,7 +225,7 @@
             }
           },
           "note": {
-            "$ref": "race.schema.json#/$defs/note"
+            "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
           }
         }
       }
@@ -237,10 +237,10 @@
       "const": false
     },
     "note": {
-      "$ref": "race.schema.json#/$defs/note"
+      "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
     },
     "extensions": {
-      "$ref": "race.schema.json#/properties/extensions"
+      "description": "declares the x- extensions this file uses. Any value is accepted, because earlier versions did not check it."
     }
   },
   "$defs": {
