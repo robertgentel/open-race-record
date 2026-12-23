@@ -2617,8 +2617,8 @@ Take the race record and make this copy of it:
 
 1. **Leave out the `orr` member and every member of the record itself whose name starts with `x-`.**
    The version number and extension members on the record aren't part of the result.
-2. **Reduce each item of `participants` to these members, where present:** `id`, `ref`, `type`, `members`,
-   `divisions`, `class_divisions` and `handicap`. These are its IDs and what decides where it races. Every other
+2. **Reduce each item of `participants` to these members, where present:** `id`, `type`, `members`,
+   `divisions`, `class_divisions` and `handicap`. These are its ID in this record and what decides where it races. Every other
    member is left out, including any `x-` member and any member a later version adds.
 3. **Put every string and member name in Unicode Normalization Form C (NFC).** If two member names of one object
    become the same text, refuse the record.
@@ -2626,20 +2626,25 @@ Take the race record and make this copy of it:
 
 The fingerprint without names is the content fingerprint of that copy.
 
-What step 2 leaves out of a participant in this version: `name`, `callsign`, `aliases`, `unnamed`, `team`, `club`,
+What step 2 leaves out of a participant in this version: `ref`, `name`, `callsign`, `aliases`, `unnamed`, `team`, `club`,
 `sponsors`, `orgs`, `country`, `representing_country`, `hometown`, `gender`, `birth_date`, `age`, `age_date`, `licence`,
 `national_licence`, `ids`, `number`, `transponder`, `vehicle`, `equipment`, `url`, `as_published`, `source` and `note`.
 
-A participant is told apart by its `id`, which every race record must have, and by `ref` where it has one. So:
+A participant is told apart only by its `id` in this record, which every race record must have. `ref`, the identity
+that links a participant to the same racer in other records, is left out, so nothing the fingerprint covers
+connects one race to another. So:
 
-- **An ID or `ref` SHOULD NOT be made from a name.** If the ID is `tomas-lindqvist`, leaving the name out hides nothing,
+- **It does not say who a participant is.** If a participant is pointed at a different person and every position stays
+  the same, this fingerprint stays the same. The content fingerprint changes. Use the content fingerprint, or a
+  separate statement, where that matters.
+- **An ID MUST stay the same from one version of a record to the next** if the fingerprint is to be compared between
+  them. A writer that numbers participants afresh on each export, or after removing an entrant, produces a new
+  fingerprint with no result changed.
+- **An ID SHOULD NOT be made from a name.** If the ID is `tomas-lindqvist`, leaving the name out hides nothing,
   and correcting the spelling in the ID changes the fingerprint. Use IDs that say nothing, such as `p1`.
-- **IDs SHOULD stay the same from one version of a record to the next.** A writer that numbers participants afresh on each
-  export produces a new fingerprint each time.
 - **Text outside the participant list still counts.** A note, a printed cell in `as_published`, a title or a web address that
   spells a racer's name is covered like any other member. Refer to a participant by ID in such text if the fingerprint
   must survive a change to the name.
-- A changed `ref` changes the fingerprint, because it says the result belongs to someone else.
 
 `withoutNames(record)` returns the copy and `fingerprintWithoutNames(record)` its fingerprint.
 
