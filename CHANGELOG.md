@@ -4,6 +4,12 @@ Open Race Record versions, newest first.
 
 ## Unreleased
 
+- The [content fingerprint](spec/orr.md#canonical-content-fingerprints) has a full written rule and
+  [test vectors](conformance/README.md#fingerprint-vectors). No fingerprint changes. `canonical()` returns the exact
+  text that is hashed. `open-race-record/fingerprint` is a new entry point that loads nothing else.
+- New and optional: a [fingerprint without names](spec/orr.md#fingerprint-without-names),
+  `fingerprintWithoutNames()`. It stays the same when a participant's name is corrected, hidden or added and
+  changes when a result does. `withoutNames()` shows what it covers.
 - [Changes and History](spec/changes.md) identify an interpretation by its `id` when it has one, so an archive
   can hold several readings of one race. Existing groups that name the race still apply when one reading matches.
   ORR 0.11.0 answers `missing` to a group that names an interpretation by its own `id`.

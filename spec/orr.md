@@ -2580,6 +2580,82 @@ JSON. Sort object keys recursively in UTF-16 code unit order, keep array order
 and use ECMAScript primitive serialization. Use interoperable JSON values and
 unique object keys. A collection's file checksum covers the exact file bytes.
 
+The text that is hashed is the **canonical form**. In full:
+
+- **Objects.** `{`, the members in order of their names, `}`. Names are compared by UTF-16 code unit, so `"10"` comes
+  before `"2"`, `"Z"` before `"a"`, and a name written with a surrogate pair before one starting at U+E000 or above.
+  A member is `"name":value`. Members are separated by `,`. There is no space or line break anywhere.
+- **Arrays.** `[`, the items in their own order separated by `,`, `]`.
+- **Numbers.** As ECMAScript writes them: `1.0` is `1`, `-0` is `0`, `1e21` is `1e+21`, `0.0000001` is `1e-7`.
+  A file is read as IEEE 754 double precision first, so write no number that a double can't hold exactly.
+- **Strings and names.** Between `"` marks. Only `"`, `\` and the control characters below U+0020 are escaped:
+  `\"`, `\\`, `\b`, `\t`, `\n`, `\f`, `\r`, and `\u` with four lowercase hexadecimal digits for the rest.
+  Every other character is written as itself in UTF-8, including `/`, U+007F and all text outside ASCII.
+  Text is not normalized. The same letters in another Unicode form give another fingerprint.
+- **`true`, `false` and `null`** as written.
+- **Nothing is left out.** The fingerprint covers every member of the value, including the `orr` version, names and `x-` members.
+- **Refused.** A value JSON can't hold, such as `NaN`, an infinity or a missing value. A string with half of a surrogate pair
+  has no UTF-8 form, so never fingerprint one.
+
+`canonical(value)` returns that text and `fingerprint(value)` its SHA-256. Both are also in
+`open-race-record/fingerprint`, a file that loads nothing else. The
+[fingerprint vectors](../conformance/README.md#fingerprint-vectors) give values, their canonical text and
+their fingerprints, for an implementation in any language to check itself against.
+
+### Fingerprint without names
+
+**New and optional.** The content fingerprint above is unchanged and remains the fingerprint wherever this
+specification says "fingerprint" without saying more.
+
+A content fingerprint changes when anything changes, including the spelling of a racer's name. The fingerprint
+without names covers what happened in a race and leaves out who the people are. It stays the same when a
+participant's name is corrected, removed or added. It changes when a position, time, lap, status, penalty, date,
+class or division changes, and when a result moves to another participant. It is defined for race records only.
+The rule is named `orr-without-names-1`. Keep that name beside a stored fingerprint, so a later rule can be told apart.
+
+Take the race record and make this copy of it:
+
+1. **Leave out the `orr` member and every member of the record itself whose name starts with `x-`.**
+   The version number and extension members on the record aren't part of the result.
+2. **Reduce each item of `participants` to these members, where present:** `id`, `ref`, `type`, `members`,
+   `divisions`, `class_divisions` and `handicap`. These are its IDs and what decides where it races. Every other
+   member is left out, including any `x-` member and any member a later version adds.
+3. **Put every string and member name in Unicode Normalization Form C (NFC).** If two member names of one object
+   become the same text, refuse the record.
+4. **Change nothing else.** Array order is kept, and the order of `participants` counts.
+
+The fingerprint without names is the content fingerprint of that copy.
+
+What step 2 leaves out of a participant in this version: `name`, `callsign`, `aliases`, `unnamed`, `team`, `club`,
+`sponsors`, `orgs`, `country`, `representing_country`, `hometown`, `gender`, `birth_date`, `age`, `age_date`, `licence`,
+`national_licence`, `ids`, `number`, `transponder`, `vehicle`, `equipment`, `url`, `as_published`, `source` and `note`.
+
+A participant is told apart by its `id`, which every race record must have, and by `ref` where it has one. So:
+
+- **An ID or `ref` SHOULD NOT be made from a name.** If the ID is `tomas-lindqvist`, leaving the name out hides nothing,
+  and correcting the spelling in the ID changes the fingerprint. Use IDs that say nothing, such as `p1`.
+- **IDs SHOULD stay the same from one version of a record to the next.** A writer that numbers participants afresh on each
+  export produces a new fingerprint each time.
+- **Text outside the participant list still counts.** A note, a printed cell in `as_published`, a title or a web address that
+  spells a racer's name is covered like any other member. Refer to a participant by ID in such text if the fingerprint
+  must survive a change to the name.
+- A changed `ref` changes the fingerprint, because it says the result belongs to someone else.
+
+`withoutNames(record)` returns the copy and `fingerprintWithoutNames(record)` its fingerprint.
+
+```js
+import {fingerprint, fingerprintWithoutNames} from "open-race-record/fingerprint";
+
+const before = {orr:"0.11", kind:"race", event:{id:"quarry-sprint-2031", date:"2031-05-17"},
+  participants:[{id:"p1", name:"Tomas Lindqvist"}],
+  classifications:[{id:"overall", kind:"official", published:true, entries:[{participant:"p1", position:1}]}]};
+const corrected = structuredClone(before);
+corrected.participants[0].name = "Tomas Lindquist";
+
+await fingerprint(before) === await fingerprint(corrected);                            // false
+await fingerprintWithoutNames(before) === await fingerprintWithoutNames(corrected);    // true
+```
+
 ## Changes and History
 
 [ORR Changes](changes.md) describes edits to one or more records as a separate JSON

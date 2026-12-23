@@ -1,0 +1,205 @@
+{
+  "about": "Fingerprint vectors. Every record is fictional. 'canonical' is the exact text that is hashed as UTF-8; 'fingerprint' is its lowercase hexadecimal SHA-256.",
+  "values": [
+    {
+      "name": "empty object",
+      "value": {},
+      "canonical": "{}",
+      "fingerprint": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "name": "empty array",
+      "value": [],
+      "canonical": "[]",
+      "fingerprint": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    {
+      "name": "null",
+      "value": null,
+      "canonical": "null",
+      "fingerprint": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    {
+      "name": "member names sorted, array order kept",
+      "value": {"b":[3,1,2],"a":{"d":false,"c":true}},
+      "canonical": "{\"a\":{\"c\":true,\"d\":false},\"b\":[3,1,2]}",
+      "fingerprint": "4e4234ebbc7a7c92d58e4b78f7e2642881a09c5abf965170aec0727cbfe51fe6"
+    },
+    {
+      "name": "integer-like member names sort as text",
+      "value": {"1":"one","2":"two","10":"ten","01":"zero one","a":1},
+      "canonical": "{\"01\":\"zero one\",\"1\":\"one\",\"10\":\"ten\",\"2\":\"two\",\"a\":1}",
+      "fingerprint": "cc421d951d55f06914e69bfe89112283fce10f4460b40ac37f59d19cb50ed38f"
+    },
+    {
+      "name": "member names sort by UTF-16 code unit",
+      "value": {"é":1,"é":2,"z":3,"Z":4,"🏁":5,"Ａ":6,"":0},
+      "canonical": "{\"\":0,\"Z\":4,\"é\":2,\"z\":3,\"é\":1,\"🏁\":5,\"Ａ\":6}",
+      "fingerprint": "c9a2881bd23348df6bf060f4f62fcee6d3f0a6a5003896dabd16a457b3537100"
+    },
+    {
+      "name": "numbers in ECMAScript form",
+      "value": [0,0,1,-1.5,95.412,0.1,1e+21,1e-7,123456789012345680000,0.000001,4.5e-10,9007199254740991],
+      "canonical": "[0,0,1,-1.5,95.412,0.1,1e+21,1e-7,123456789012345680000,0.000001,4.5e-10,9007199254740991]",
+      "fingerprint": "272e7421e5cbea759d17141a85f89033ac71bc10050abd5c8e40a70159f624f1"
+    },
+    {
+      "name": "strings escaped as JSON.stringify does",
+      "value": ["plain","quote \" backslash \\ slash /","line\nbreak\ttab","\u0000\u001f","Renée","Renée","東京","🏁","  "],
+      "canonical": "[\"plain\",\"quote \\\" backslash \\\\ slash /\",\"line\\nbreak\\ttab\",\"\\u0000\\u001f\",\"Renée\",\"Renée\",\"東京\",\"🏁\",\"  \"]",
+      "fingerprint": "fb18fbbf00eb8b131bd48c6b9e6f4b02d3d2deb0c5bfe240e73bcb2fdd2a44d5"
+    },
+    {
+      "name": "nested values",
+      "value": {"event":{"id":"quarry-sprint-2031","date":"2031-05-17"},"laps":[[31.9,31.702],[32.4]],"none":null},
+      "canonical": "{\"event\":{\"date\":\"2031-05-17\",\"id\":\"quarry-sprint-2031\"},\"laps\":[[31.9,31.702],[32.4]],\"none\":null}",
+      "fingerprint": "09b74c93227b2116b57dd8e6965ec643ee29e87a07deee90c9c3a6b10afce0f2"
+    }
+  ],
+  "files": [
+    {
+      "file": "examples/valley-open.orr.json",
+      "fingerprint": "8566daa8b8b0d4a0e62dc7483dd3aeab487e3621fa2baa8bd64f11a64a931397"
+    },
+    {
+      "file": "examples/fpv-team-relay.orr.json",
+      "fingerprint": "65aa74ab23c03eaf1d1f81bad8529ce416a472aea7ea7e172e3578e011443f73"
+    },
+    {
+      "file": "examples/harbor.season.orr.json",
+      "fingerprint": "74be9a07fdf1938cee27663343e0cefe5851cd76c78caa246f588f41d99fc60d"
+    },
+    {
+      "file": "examples/mistwood.racers.orr.json",
+      "fingerprint": "4b1d9a89c777d831e9febafd60b9c5634a65ca000d6842e6fd2252914e47bf27"
+    },
+    {
+      "file": "conformance/inputs/archive.orr.json",
+      "fingerprint": "12d0ac2229cfc338edd0188a236745f01d9a0ca827a4ed5694a083001c08e4d8"
+    }
+  ],
+  "without_names": {
+    "rule": "orr-without-names-1",
+    "base": {
+      "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+      "covered": {"classes":[{"id":"open","name":"Open"}],"classifications":[{"class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}],"id":"overall","kind":"official","name":"Overall","published":true}],"event":{"date":"2031-05-17","id":"quarry-sprint-2031","name":"Quarry Sprint"},"kind":"race","participants":[{"divisions":["junior"],"id":"p1","ref":"quarry:r-104"},{"id":"p2","ref":"quarry:r-219"},{"id":"p3"}],"sessions":[{"class":"open","heats":[{"entries":[{"lap_count":3,"laps":[31.9,31.702,31.81],"participant":"p1","position":1,"total_time":95.412},{"lap_count":3,"laps":[32.4,32.33,32.3],"participant":"p2","position":2,"total_time":97.03},{"lap_count":2,"participant":"p3","position":3,"status":"dnf"}],"id":"a","status":"run"}],"id":"final","kind":"final","name":"Final"}]},
+      "canonical": "{\"classes\":[{\"id\":\"open\",\"name\":\"Open\"}],\"classifications\":[{\"class\":\"open\",\"entries\":[{\"participant\":\"p1\",\"position\":1},{\"participant\":\"p2\",\"position\":2},{\"participant\":\"p3\",\"position\":3}],\"id\":\"overall\",\"kind\":\"official\",\"name\":\"Overall\",\"published\":true}],\"event\":{\"date\":\"2031-05-17\",\"id\":\"quarry-sprint-2031\",\"name\":\"Quarry Sprint\"},\"kind\":\"race\",\"participants\":[{\"divisions\":[\"junior\"],\"id\":\"p1\",\"ref\":\"quarry:r-104\"},{\"id\":\"p2\",\"ref\":\"quarry:r-219\"},{\"id\":\"p3\"}],\"sessions\":[{\"class\":\"open\",\"heats\":[{\"entries\":[{\"lap_count\":3,\"laps\":[31.9,31.702,31.81],\"participant\":\"p1\",\"position\":1,\"total_time\":95.412},{\"lap_count\":3,\"laps\":[32.4,32.33,32.3],\"participant\":\"p2\",\"position\":2,\"total_time\":97.03},{\"lap_count\":2,\"participant\":\"p3\",\"position\":3,\"status\":\"dnf\"}],\"id\":\"a\",\"status\":\"run\"}],\"id\":\"final\",\"kind\":\"final\",\"name\":\"Final\"}]}",
+      "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d",
+      "whole_fingerprint": "49aa502fc3a3ffadcf1e8f5771d61b57855ba69f25e1d5c18deeb9f9d986092a"
+    },
+    "same": [
+      {
+        "name": "a name corrected",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindquist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "one participant's name, callsign and aliases removed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "every name and callsign removed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","note":"Entered late."},{"id":"p3"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "a callsign changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren2"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "an alias added",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"],"aliases":[{"name":"R. Okafor"}]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "a country, team, number and note changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren","country":"NZ","team":"Quarry Juniors","number":"12","note":"Fictional."}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "an extension member added to the record and to a participant",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"],"x-example":1},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}],"x-example-review":{"checked":true}},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "the format version number alone changed",
+        "record": {"orr":"0.10","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "the same text in decomposed Unicode form",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      },
+      {
+        "name": "members written in another order",
+        "record": {"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"classes":[{"id":"open","name":"Open"}],"event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"kind":"race","orr":"0.11"},
+        "fingerprint": "87ad1203cb6674494409f67f37573a3495242b2832a0a649ea9d0a87266d107d"
+      }
+    ],
+    "different": [
+      {
+        "name": "two positions swapped",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":2},{"participant":"p2","position":1},{"participant":"p3","position":3}]}]},
+        "fingerprint": "ef126756f989efaa8934ced0c19b8f904cc2507edcb58ca848be1e49de12e48a"
+      },
+      {
+        "name": "a time changed by a thousandth of a second",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.413,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "bfee44b62c70405a1da7fed5470686e473763053b6918ff6c6c206c31293fea6"
+      },
+      {
+        "name": "a lap count changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":3,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "882127491f7cc087e4b7d8deda407adc781ea258aa18f6a08efe795063a3cd20"
+      },
+      {
+        "name": "a status changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3],"status":"dq"},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "619d2f3bb08e27efb41913f7ae1df418ac46db117c550a4a649d20b8cbd10fea"
+      },
+      {
+        "name": "the date changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-18"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "69e50a5fa227bb51ba0e0004e0244383e77570404ea65f3ba36a1281ef021f5a"
+      },
+      {
+        "name": "a class changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"sport","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"sport","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"sport","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "46132a7e2e1d051b498b5739995e446cf887c39dc1ad815e03e62aa5703a4fc4"
+      },
+      {
+        "name": "a division changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["senior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "8215abf4496552b03e3b41ca85aa598353e0d021b346ed882465e5d7a4192781"
+      },
+      {
+        "name": "a result moved to another participant",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p3","position":1},{"participant":"p2","position":2},{"participant":"p1","position":3}]}]},
+        "fingerprint": "52ff80bfc3b9523b2e50c35e7ab1b75f12ebe146c27d59e2e7bb0fd325b59966"
+      },
+      {
+        "name": "a participant's ID changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p9","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p9","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p9","position":3}]}]},
+        "fingerprint": "299df495516ae1fcc5a7eb4a7d96009a2b167e3e82f28a177c099a0b2af88080"
+      },
+      {
+        "name": "a participant's identity reference changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-220","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "640dac3e419d950af427fc88b2959f52d707f04011cd84f58514015c432d41af"
+      },
+      {
+        "name": "the participant list in another order",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p3","callsign":"Wren"},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}]},
+        "fingerprint": "268d3b86b0972aba75e347559615881f11c37222467e2d0a0f1bf482d4efbf82"
+      },
+      {
+        "name": "a note outside the participant list changed",
+        "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}],"note":"Shortened after rain."},
+        "fingerprint": "afc4154ff887157a1afdbb640a91c378593476de1c961492583635933a8a2b87"
+      }
+    ]
+  }
+}

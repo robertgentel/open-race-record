@@ -449,7 +449,10 @@ revision IDs in `revisions`, and a content fingerprint. Any `missingRaces` relev
 the selected season travel with their exact reasons and contribute to the fingerprint.
 The result omits the history logs.
 A selected document can still contain personal information. Check it before sharing.
-Use `await fingerprint(record)` for the canonical digest of a single JSON document.
+Use `await fingerprint(record)` for the canonical digest of a single JSON document and `canonical(record)` for the
+exact text it is made from. `await fingerprintWithoutNames(race)` is the
+[fingerprint that ignores who the participants are](orr.md#fingerprint-without-names), and `withoutNames(race)` shows
+what it covers. All four are also in `open-race-record/fingerprint`, which loads nothing else.
 Use `write(edited.record)` to export only the latest JSON.
 
 ## Season ZIPs

@@ -39,6 +39,10 @@
       "types": "./types/reference-tools.d.ts",
       "default": "./lib/reference-tools.js"
     },
+    "./fingerprint": {
+      "types": "./types/fingerprint.d.ts",
+      "default": "./lib/fingerprint.js"
+    },
     "./conformance": {
       "types": "./types/conformance.d.ts",
       "default": "./conformance/run.js"

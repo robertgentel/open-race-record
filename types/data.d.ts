@@ -203,7 +203,7 @@ export function read(input: string | Uint8Array): DocumentRecord;
 /** Converts to the newest version, or to an earlier one that readers you support accept. */
 export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11"}): DocumentRecord;
 export function write(document: unknown): string;
-export function fingerprint(value: unknown): Promise<string>;
+export { canonical, fingerprint, withoutNames, fingerprintWithoutNames } from "./fingerprint";
 export function inspectRaces(records: Supplied<unknown>): Promise<{ warnings: string[] }>;
 export function catalogueSnapshot(record: unknown, options?: { revision?: string }): Promise<CatalogueSnapshot>;
 export function refreshCatalogue(catalogue: Catalogue, records: Supplied<{record: unknown; revision?: string}>,
