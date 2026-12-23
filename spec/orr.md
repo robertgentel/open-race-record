@@ -531,7 +531,27 @@ use the order and any difference between known results and the reported field.
 - `ids`: every identifier the sources give the racer, by system, as printed. One place for all of them, so a racer
   can be matched across races without guessing. The writer names each system: lower-case, with `_` between words
   (`valley_league`, `acme_timing`), the same name every time. Public registries use their own name (`wikidata`).
-  `ref` stays the one identity a ranking uses.
+  `ref` stays the one identity a ranking uses. Another system's identifier for the racer, and an ID that a match with
+  another archive turned up, belong here and never in `ref`.
+
+#### IDs that say nothing
+
+A participant has three kinds of identifier, and each has one job.
+
+- `id` tells participants apart inside this record. It SHOULD stay the same in every later version of the record.
+- `ref` is the racer's lasting identity with the publisher of the record: a prefix the publisher chose, a colon and
+  an ID. The publisher makes it once, stores it and uses it in every record for that racer. It MUST NOT be worked out
+  again from the name or any other detail of the person, because those details change and the identity must not.
+- `ids` holds what other systems call the racer.
+
+An `id` or `ref` SHOULD NOT be made from the racer's name or callsign. A name can be misspelt, changed or withheld, and
+an ID made from it then has to change everywhere it is used, or goes on spelling a name that was meant to be left out.
+Finding that two refs are the same person is recorded as a link between them, such as a merge in a
+[racers file](#racers-files), and changes neither ref.
+
+`newId()` returns 20 random characters for this purpose, so a ref can be `"example:" + newId()`. Short local IDs such as
+`p1` are just as good inside one record. `idsFromNames(record)` lists the participants and racers whose `id` or `ref` spells
+their own name or callsign. It is not part of validation: no record becomes invalid and `inspect()` reports nothing new.
 - `divisions` lists the participant's event-wide memberships. `class_divisions` adds memberships
   specific to a class. Use the organizer's [division names](#divisions) as printed.
 - `gender`: `f`, `m` or `x` (another category the source prints), as the source publishes it: a gender or sex
@@ -1903,7 +1923,7 @@ omit both fields.
   "participants": [
     {
       "id": "ana",
-      "ref": "example:ana-ruiz",
+      "ref": "example:r-2041",
       "name": "Ana Ruiz"
     }
   ],

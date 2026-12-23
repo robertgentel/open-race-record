@@ -928,7 +928,7 @@
     "participant_key": {
       "type": "string",
       "minLength": 1,
-      "description": "a season participant id, or a ref such as example:ana-ruiz"
+      "description": "a season participant id, or a ref such as example:r-2041"
     },
     "text": {
       "type": "string",
