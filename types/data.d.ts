@@ -204,6 +204,10 @@ export function read(input: string | Uint8Array): DocumentRecord;
 export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11"}): DocumentRecord;
 export function write(document: unknown): string;
 export { canonical, fingerprint, withoutNames, fingerprintWithoutNames } from "./fingerprint";
+/** A new ID that says nothing about what it names: 20 random characters. Make it once and store it. */
+export function newId(): string;
+/** Participants and racers whose `id` or `ref` spells their own name or callsign. Not part of validation. */
+export function idsFromNames(record: unknown): Array<{list: "participants" | "racers"; id: unknown; member: "id" | "ref"; from: "name" | "callsign"}>;
 export function inspectRaces(records: Supplied<unknown>): Promise<{ warnings: string[] }>;
 export function catalogueSnapshot(record: unknown, options?: { revision?: string }): Promise<CatalogueSnapshot>;
 export function refreshCatalogue(catalogue: Catalogue, records: Supplied<{record: unknown; revision?: string}>,

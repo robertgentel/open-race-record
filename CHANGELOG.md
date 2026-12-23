@@ -10,6 +10,9 @@ Open Race Record versions, newest first.
 - New and optional: a [fingerprint without names](spec/orr.md#fingerprint-without-names),
   `fingerprintWithoutNames()`. It stays the same when a participant's name is corrected, hidden or added and
   changes when a result does. `withoutNames()` shows what it covers.
+- [IDs that say nothing](spec/orr.md#ids-that-say-nothing): what `id`, `ref` and `ids` are each for, and advice not to
+  make an ID from a name. `newId()` makes a random one and `idsFromNames()` lists IDs that spell a name. Neither is part
+  of validation. The examples no longer use a ref made from a name.
 - [Changes and History](spec/changes.md) identify an interpretation by its `id` when it has one, so an archive
   can hold several readings of one race. Existing groups that name the race still apply when one reading matches.
   ORR 0.11.0 answers `missing` to a group that names an interpretation by its own `id`.

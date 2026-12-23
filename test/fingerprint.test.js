@@ -85,3 +85,37 @@ test("the fingerprint without names leaves its input alone and refuses other rec
   }
   assert.throws(() => hashes.withoutNames({kind:"race", event:{"\u00e9":1, "e\u0301":2}}), /same text/);
 });
+
+test("new IDs are random, plain and usable as an identity reference", () => {
+  const {newId} = require("../lib/ids.js");
+  const made = new Set(Array.from({length:500}, newId));
+  assert.equal(made.size, 500);
+  for (const id of made) assert.match(id, /^[0-9a-hjkmnp-tv-z]{20}$/);
+  assert.match("example:" + newId(), new RegExp(require("../schema/race.schema.json").$defs.identity_ref.pattern));
+});
+
+test("IDs that spell a name are listed, and only those", () => {
+  const {idsFromNames} = require("../lib/ids.js");
+  const record = {kind:"race", participants:[
+    {id:"p1", ref:"example:r-2041", name:"Tomas Lindqvist", callsign:"Gravel"},
+    {id:"tomas-lindqvist", ref:"example:Gravel_T", name:"Tom\u00e1s Lindqvist", callsign:"Gravel T"},
+    {id:"wren", callsign:"Wren", aliases:[{name:"Ren\u00e9e Okafor"}], ref:"example:renee.okafor"},
+    {id:"ana", name:"Ana"}, {id:"p5"}, null]};
+  assert.deepEqual(idsFromNames(record), [
+    {list:"participants", id:"tomas-lindqvist", member:"id", from:"name"},
+    {list:"participants", id:"tomas-lindqvist", member:"ref", from:"callsign"},
+    {list:"participants", id:"wren", member:"id", from:"callsign"},
+    {list:"participants", id:"wren", member:"ref", from:"name"}]);
+  assert.deepEqual(idsFromNames({kind:"racers", racers:[{id:"example:tomas-lindqvist", name:"Tomas Lindqvist"}]}),
+    [{list:"racers", id:"example:tomas-lindqvist", member:"id", from:"name"}]);
+  for (const other of [null, "race", {}, {participants:"p1"}]) assert.deepEqual(idsFromNames(other), []);
+  assert.doesNotMatch(fs.readFileSync(path.join(__dirname, "../lib/ids.js"), "utf8"), /require\(/);
+});
+
+test("the examples follow the advice about identity references", () => {
+  const {idsFromNames} = require("../lib/ids.js");
+  for (const file of ["example-league-2026.season.orr.json", "drone-qualifying-double-elim.orr.json"]) {
+    const found = idsFromNames(require("../examples/" + file)).filter(({member}) => member === "ref");
+    assert.deepEqual(found, [], file);
+  }
+});
