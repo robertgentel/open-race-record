@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.12 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
+ORR 0.13 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -50,7 +50,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.12"` and one of the following values for `kind` in new records.
+Use `"orr": "0.13"` and one of the following values for `kind` in new records.
 The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
@@ -369,7 +369,7 @@ linking them. Each warning leaves the records intact.
 calendar dates. Omit a date when it is unknown. Set `event.timezone` to a known
 IANA name such as `Europe/Madrid`. It supplies the event's local time zone for
 interpreting and displaying timestamps. Timestamp fields such as `start_time`
-still carry an explicit UTC offset or `Z`.
+still carry an explicit UTC offset or `Z` when it is known.
 
 Set `status` on an event or a session when the source identifies one of these
 activities. A session can also use its existing `planned`, `run` and `changed`
@@ -381,6 +381,32 @@ statuses. Omit a status when none was supplied.
 | `exhibition` | Preserve display results or runs. Exclude the activity from ratings and standings. |
 | `cancelled` | Keep the calendar entry. It has no results. |
 | `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no results. |
+
+#### Start and finish times
+
+| Member | On | Meaning |
+|---|---|---|
+| `start_time` | event, session, heat | When it started. |
+| `end_time` | session, heat | When it finished. |
+
+- **A start can be a recorded one or the announced one.** Use what the source gives. A reader MUST NOT treat `start_time`
+  as a measurement to the second.
+- **Keep a finish as a finish.** When a source gives only the time a heat was completed, write `end_time` and omit
+  `start_time`. Do not work one out from the other.
+- Give the time as precisely as the source does: `2026-06-13T14:05+02:00` is enough.
+- When only the day is known, use `date` and omit both.
+- When the source names no time zone and it is not otherwise known, omit the offset. Do not guess one. The time is then
+  local to the event, ORR-108 points it out, and it can only be compared with others from the same place.
+- An event's `start_time` and any `end_time` need ORR 0.13. Sessions and heats have had `start_time` since before.
+
+```json
+{
+  "id": "h3",
+  "name": "Heat 3",
+  "end_time": "2026-06-13T14:16",
+  "entries": []
+}
+```
 
 #### What kind of event it was
 
@@ -740,13 +766,14 @@ structure needs a `class`. An empty session without those links can omit
 - `status`: `planned`, `run`, `changed`, `practice`, `exhibition`, `cancelled`, `postponed`.
   See [dates and status](#dates-and-status) for `postponed_to` and inclusion in standings.
 - `bracket`: the bracket, ladder or mains ladder the session belongs to (see brackets).
-- Optional: `start_time` (ISO date-time with offset, `2026-06-13T14:05:00+02:00`), `conditions`, `videos`.
+- Optional: `start_time` and `end_time` (ISO date-time with offset, `2026-06-13T14:05:00+02:00`, see
+  [start and finish times](#start-and-finish-times)), `conditions`, `videos`.
 
 **heats**: `id`, `name` (as published, e.g. "Heat 3", "Race 12"), `side` (`winners` or `elimination` in double
 elimination; `final` for the grand final where both sides meet), `bracket` (when one session holds heats of two
 brackets or ladders), `run` (1, 2, 3… when the same heat is run again: a final raced three times, Chase the Ace),
 `status` (also `void`: run, but replaced and not counted), `replaces` (the heat ID this one was run instead of),
-`start_time`, `conditions`, `videos` (the heat's video, and racers' own onboard videos with `participant`),
+`start_time`, `end_time`, `conditions`, `videos` (the heat's video, and racers' own onboard videos with `participant`),
 `race_control`, `sprints` and `eliminations` (see below), `source`, `note`, and `entries`.
 
 ### entries

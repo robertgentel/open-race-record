@@ -164,6 +164,6 @@ test("an event's activity, level and championship need ORR 0.12 and are covered 
     assert.equal(orr.validate({...race, event:{...race.event, [member]:"other"}}).valid, false, member);
   }
   const older = {orr:"0.11", event:{id:"a", status:"practice"}, participants:[]};
-  assert.deepEqual(orr.upgrade(older), {...older, orr:"0.12"});
+  assert.deepEqual(orr.upgrade(older), {...older, orr:"0.13"});
   assert.equal(await hashes.fingerprintWithoutNames(orr.upgrade(older)), await hashes.fingerprintWithoutNames(older));
 });
