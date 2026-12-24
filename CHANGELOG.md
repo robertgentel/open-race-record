@@ -4,6 +4,22 @@ Open Race Record versions, newest first.
 
 ## Unreleased
 
+- **Format 0.12.** A race's event can say [what kind of event it was](spec/orr.md#what-kind-of-event-it-was):
+  `activity` (race, practice, exhibition, test), `level` (local to world) and `championship` (none, round, final).
+  All three are optional and are the publisher's own statement. `practice` and `exhibition` in `status` stay valid;
+  ORR-122 warns when `activity` and such a status disagree. Every 0.11 record is a valid 0.12 record, and `upgrade()`
+  changes only `orr`. [Migration](spec/migration.md#from-011-to-012).
+- The [content fingerprint](spec/orr.md#canonical-content-fingerprints) has a full written rule and
+  [test vectors](conformance/README.md#fingerprint-vectors). No fingerprint changes. `canonical()` returns the exact
+  text that is hashed. `open-race-record/fingerprint` is a new entry point that loads nothing else. The rule is named
+  `orr-whole-1`. `parseStrict()` reads a file and refuses what would let two different files share a fingerprint:
+  a repeated member name, an integer beyond 9007199254740991 and half of a surrogate pair.
+- New and optional: a [fingerprint without names](spec/orr.md#fingerprint-without-names),
+  `fingerprintWithoutNames()`. It stays the same when a participant's name is corrected, hidden or added and
+  changes when a result does. `withoutNames()` shows what it covers.
+- [IDs that say nothing](spec/orr.md#ids-that-say-nothing): what `id`, `ref` and `ids` are each for, and advice not to
+  make an ID from a name. `newId()` makes a random one and `idsFromNames()` lists IDs that spell a name. Neither is part
+  of validation. The examples no longer use a ref made from a name.
 - [Changes and History](spec/changes.md) identify an interpretation by its `id` when it has one, so an archive
   can hold several readings of one race. Existing groups that name the race still apply when one reading matches.
   ORR 0.11.0 answers `missing` to a group that names an interpretation by its own `id`.

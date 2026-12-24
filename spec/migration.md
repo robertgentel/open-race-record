@@ -7,6 +7,19 @@ records from 0.4 through 0.11 and preserves their version and contents. Keep an 
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
 validated 0.11 copy. Issued rules keep their original version and exact edition.
 
+## From 0.11 to 0.12
+
+ORR 0.12 adds three optional members to a race's `event`: [`activity`, `level` and `championship`](orr.md#what-kind-of-event-it-was).
+Nothing else changes, and every 0.11 record is a valid 0.12 record once its `orr` says so.
+
+- `upgrade()` changes `orr` and nothing else. It does not move a `practice` or `exhibition` `status` into `activity`,
+  because only the publisher can say that is what was meant. Both spellings stay valid.
+- A record that uses any of the three members MUST say `"orr": "0.12"`. A 0.11 reader refuses it, as it refuses any
+  member it does not know.
+- Changes and History documents may say 0.11 or 0.12. Their format has not changed.
+- Adding a member changes the record's [fingerprints](orr.md#canonical-content-fingerprints). Fill them in before
+  publishing a fingerprint, or accept that the record has a new one.
+
 ## From the 0.7 package to 0.11
 
 The npm package went from 0.7.0 straight to 0.11.0. Every function exported by

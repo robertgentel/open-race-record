@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.11 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
+ORR 0.12 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -50,7 +50,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.11"` and one of the following values for `kind` in new records.
+Use `"orr": "0.12"` and one of the following values for `kind` in new records.
 The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
@@ -382,6 +382,48 @@ statuses. Omit a status when none was supplied.
 | `cancelled` | Keep the calendar entry. It has no results. |
 | `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no results. |
 
+#### What kind of event it was
+
+From ORR 0.12 an event can say three more things about itself. Each is optional and each is a short fixed list.
+
+| Member | Values | Meaning |
+|---|---|---|
+| `activity` | `race`, `practice`, `exhibition`, `test` | What the event was. A `test` is not a real event: a dry run, a timing check or sample data. A fun day with no competition is an `exhibition`. |
+| `level` | `local`, `regional`, `national`, `continental`, `world` | How wide a field the event was for. |
+| `championship` | `none`, `round`, `final` | Whether it was part of a championship: one `round` of it, or the `final` that decided it. `none` says it was not. Name the championship in `series`. |
+
+```json
+{
+  "orr": "0.12",
+  "event": {
+    "id": "quarry-nationals-2031",
+    "name": "Quarry Nationals",
+    "date": "2031-08-09",
+    "series": "National Drone Series",
+    "activity": "race",
+    "level": "national",
+    "championship": "final"
+  },
+  "participants": []
+}
+```
+
+[The same event with results](../examples/quarry-nationals.orr.json).
+
+- **These are the publisher's own statement.** They say what the organizer or the archive calls the event. A reader MAY
+  hold another view, for example that a "world" event had a local field, and record it in an
+  [interpretation](#interpretation-files) or a ranking's own rules without changing the record.
+- **An absent member says nothing.** It does not mean `race` or `none`. A reader that needs a decision can treat an
+  event with no `activity` and no practice or exhibition `status` as a race, as before 0.12. A reader SHOULD NOT count a
+  `test` in a ranking, a standing or a statistic.
+- **`activity` and `status` say different things.** `activity` is what the event was. `status` is what happened to it:
+  `cancelled` or `postponed`. A cancelled practice has `"activity": "practice", "status": "cancelled"`.
+- **`practice` and `exhibition` in `status` remain valid** and mean what they always did. In a new record, prefer
+  `activity`. When a record has both, `activity` decides, and ORR-122 warns if they disagree.
+- A session keeps its own `kind` and `status`. These three members are for the event only.
+- All three are covered by both [fingerprints](#canonical-content-fingerprints). Adding one to a record changes its
+  fingerprints. A record without them keeps the fingerprints it had.
+
 For a postponed session, put `postponed_to` on that session. A replacement date
 belongs to a postponement and cannot precede the original date. Use the completed
 activity's actual date and results when recording the run that eventually takes place.
@@ -531,7 +573,27 @@ use the order and any difference between known results and the reported field.
 - `ids`: every identifier the sources give the racer, by system, as printed. One place for all of them, so a racer
   can be matched across races without guessing. The writer names each system: lower-case, with `_` between words
   (`valley_league`, `acme_timing`), the same name every time. Public registries use their own name (`wikidata`).
-  `ref` stays the one identity a ranking uses.
+  `ref` stays the one identity a ranking uses. Another system's identifier for the racer, and an ID that a match with
+  another archive turned up, belong here and never in `ref`.
+
+#### IDs that say nothing
+
+A participant has three kinds of identifier, and each has one job.
+
+- `id` tells participants apart inside this record. It SHOULD stay the same in every later version of the record.
+- `ref` is the racer's lasting identity with the publisher of the record: a prefix the publisher chose, a colon and
+  an ID. The publisher makes it once, stores it and uses it in every record for that racer. It MUST NOT be worked out
+  again from the name or any other detail of the person, because those details change and the identity must not.
+- `ids` holds what other systems call the racer.
+
+An `id` or `ref` SHOULD NOT be made from the racer's name or callsign. A name can be misspelt, changed or withheld, and
+an ID made from it then has to change everywhere it is used, or goes on spelling a name that was meant to be left out.
+Finding that two refs are the same person is recorded as a link between them, such as a merge in a
+[racers file](#racers-files), and changes neither ref.
+
+`newId()` returns 20 random characters for this purpose, so a ref can be `"example:" + newId()`. Short local IDs such as
+`p1` are just as good inside one record. `idsFromNames(record)` lists the participants and racers whose `id` or `ref` spells
+their own name or callsign. It is not part of validation: no record becomes invalid and `inspect()` reports nothing new.
 - `divisions` lists the participant's event-wide memberships. `class_divisions` adds memberships
   specific to a class. Use the organizer's [division names](#divisions) as printed.
 - `gender`: `f`, `m` or `x` (another category the source prints), as the source publishes it: a gender or sex
@@ -1903,7 +1965,7 @@ omit both fields.
   "participants": [
     {
       "id": "ana",
-      "ref": "example:ana-ruiz",
+      "ref": "example:r-2041",
       "name": "Ana Ruiz"
     }
   ],
@@ -2580,6 +2642,114 @@ JSON. Sort object keys recursively in UTF-16 code unit order, keep array order
 and use ECMAScript primitive serialization. Use interoperable JSON values and
 unique object keys. A collection's file checksum covers the exact file bytes.
 
+The text that is hashed is the **canonical form**. In full:
+
+- **Objects.** `{`, the members in order of their names, `}`. Names are compared by UTF-16 code unit, so `"10"` comes
+  before `"2"`, `"Z"` before `"a"`, and a name written with a surrogate pair before one starting at U+E000 or above.
+  A member is `"name":value`. Members are separated by `,`. There is no space or line break anywhere.
+- **Arrays.** `[`, the items in their own order separated by `,`, `]`.
+- **Numbers.** As ECMAScript writes them: `1.0` is `1`, `-0` is `0`, `1e21` is `1e+21`, `0.0000001` is `1e-7`.
+  A file is read as IEEE 754 double precision first, so write no number that a double can't hold exactly.
+- **Strings and names.** Between `"` marks. Only `"`, `\` and the control characters below U+0020 are escaped:
+  `\"`, `\\`, `\b`, `\t`, `\n`, `\f`, `\r`, and `\u` with four lowercase hexadecimal digits for the rest.
+  Every other character is written as itself in UTF-8, including `/`, U+007F and all text outside ASCII.
+  Text is not normalized. The same letters in another Unicode form give another fingerprint.
+- **`true`, `false` and `null`** as written.
+- **Nothing is left out.** The fingerprint covers every member of the value, including the `orr` version, names and `x-` members.
+- **Refused.** A value JSON can't hold, such as `NaN`, an infinity or a missing value.
+- **The result** is the SHA-256 of that text as UTF-8, written as 64 lowercase hexadecimal characters.
+
+For every value RFC 8785 accepts, this text is the text RFC 8785 gives, so any tested implementation of that standard
+can be used. The standard leaves three things to the reader of the file, and they decide whether two files
+that differ can share a fingerprint:
+
+- **A repeated member name.** A JSON reader usually keeps the last one without saying so. A file with a repeated name
+  MUST be refused before fingerprinting.
+- **Numbers.** A number is the IEEE 754 double nearest to what is written, as RFC 8785 requires. `95.412`, `95.4120` and
+  `9.5412e1` are one number and give one fingerprint. A decimal of up to 15 significant digits always comes back as
+  written, which covers every lap time. An integer beyond 9007199254740991 in either direction is not exact and MUST
+  be refused; write a longer ID as a string.
+- **Half of a surrogate pair** in a string or member name is not Unicode and has no UTF-8 form. RFC 8785 refuses it and
+  so MUST an implementation.
+
+`parseStrict(text)` reads JSON text or UTF-8 bytes and refuses all three. `fingerprint(value)` takes a value that has
+already been read. It does not see a repeated name, and it writes half of a surrogate pair as an escape where
+RFC 8785 refuses, so read a file with `parseStrict` first.
+
+**The rule has a name, `orr-whole-1`**, exported as `WHOLE_RULE`. Store the name beside a fingerprint wherever one is
+kept. A released rule never changes. A different rule gets a different name, and software MUST go on computing the old
+one for as long as fingerprints made with it are in use. The fingerprint is taken of the record as it stands. It is not
+upgraded first, and it covers the `orr` member, so [upgrading](migration.md) a record to a later format version gives it
+a new fingerprint.
+
+`canonical(value)` returns that text and `fingerprint(value)` its SHA-256. Both are also in
+`open-race-record/fingerprint`, a file that loads nothing else. The
+[fingerprint vectors](../conformance/README.md#fingerprint-vectors) give values and file texts, their canonical text and
+their fingerprints, and texts that must be refused, for an implementation in any language to check itself against.
+
+### Fingerprint without names
+
+**New and optional.** The content fingerprint above is unchanged and remains the fingerprint wherever this
+specification says "fingerprint" without saying more.
+
+A content fingerprint changes when anything changes, including the spelling of a racer's name. The fingerprint
+without names covers what happened in a race and leaves out who the people are. It stays the same when a
+participant's name is corrected, removed or added. It changes when a position, time, lap, status, penalty, date,
+class or division changes, and when a result moves to another participant. It is defined for race records only.
+The rule is named `orr-without-names-1`. Keep that name beside a stored fingerprint, so a later rule can be told apart.
+
+Take the race record and make this copy of it:
+
+1. **Leave out the `orr` member and every member of the record itself whose name starts with `x-`.**
+   The version number and extension members on the record aren't part of the result.
+2. **Reduce each item of `participants` to these members, where present:** `id`, `type`, `members`,
+   `divisions`, `class_divisions` and `handicap`. These are its ID in this record and what decides where it races. Every other
+   member is left out, including any `x-` member and any member a later version adds.
+3. **Put every string and member name in Unicode Normalization Form C (NFC).** If two member names of one object
+   become the same text, refuse the record. Refuse it too if any string or member name holds half of a surrogate pair.
+4. **Change nothing else.** Array order is kept, and the order of `participants` counts.
+
+The fingerprint without names is the content fingerprint of that copy.
+
+What step 2 leaves out of a participant in this version: `ref`, `name`, `callsign`, `aliases`, `unnamed`, `team`, `club`,
+`sponsors`, `orgs`, `country`, `representing_country`, `hometown`, `gender`, `birth_date`, `age`, `age_date`, `licence`,
+`national_licence`, `ids`, `number`, `transponder`, `vehicle`, `equipment`, `url`, `as_published`, `source` and `note`.
+
+A participant is told apart only by its `id` in this record, which every race record must have. `ref`, the identity
+that links a participant to the same racer in other records, is left out, so nothing the fingerprint covers
+connects one race to another. So:
+
+- **It does not say who a participant is.** If a participant is pointed at a different person and every position stays
+  the same, this fingerprint stays the same. The content fingerprint changes. Use the content fingerprint, or a
+  separate statement, where that matters.
+- **An ID MUST stay the same from one version of a record to the next** if the fingerprint is to be compared between
+  them. A writer that numbers participants afresh on each export, or after removing an entrant, produces a new
+  fingerprint with no result changed.
+- **An ID SHOULD NOT be made from a name.** If the ID is `tomas-lindqvist`, leaving the name out hides nothing,
+  and correcting the spelling in the ID changes the fingerprint. Use IDs that say nothing, such as `p1`.
+- **Text outside the participant list still counts.** A note, a printed cell in `as_published`, a title or a web address that
+  spells a racer's name is covered like any other member. Refer to a participant by ID in such text if the fingerprint
+  must survive a change to the name.
+
+The record is taken as it stands and is not upgraded first. Because step 1 leaves `orr` out, an
+[upgrade](migration.md) that changes nothing else keeps this fingerprint, and one that rewrites any other member changes it.
+The rule's name is exported as `WITHOUT_NAMES_RULE`. As with `orr-whole-1`, the rule never changes once released.
+
+`withoutNames(record)` returns the copy and `fingerprintWithoutNames(record)` its fingerprint.
+
+```js
+import {fingerprint, fingerprintWithoutNames} from "open-race-record/fingerprint";
+
+const before = {orr:"0.11", kind:"race", event:{id:"quarry-sprint-2031", date:"2031-05-17"},
+  participants:[{id:"p1", name:"Tomas Lindqvist"}],
+  classifications:[{id:"overall", kind:"official", published:true, entries:[{participant:"p1", position:1}]}]};
+const corrected = structuredClone(before);
+corrected.participants[0].name = "Tomas Lindquist";
+
+await fingerprint(before) === await fingerprint(corrected);                            // false
+await fingerprintWithoutNames(before) === await fingerprintWithoutNames(corrected);    // true
+```
+
 ## Changes and History
 
 [ORR Changes](changes.md) describes edits to one or more records as a separate JSON
@@ -2807,6 +2977,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-119 | warning | consistent | a rating in a racer registry follows the rules for every other rating table |
 | ORR-120 | warning | consistent | a JSON object never repeats a key |
 | ORR-121 | warning |  | an inline extension schema was applied, which needs generated code |
+| ORR-122 | warning | consistent | an event's activity agrees with a practice or exhibition status |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them
