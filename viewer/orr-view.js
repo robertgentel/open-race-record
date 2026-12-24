@@ -18,7 +18,7 @@
 (function (root) {
   "use strict";
   const profiles = typeof module === "object" && module.exports ? require("./orr-profile.js") : root.ORRProfile;
-  var VERSION = "0.13.0";
+  var VERSION = "0.14.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -26,7 +26,7 @@
   var CONTROL = {"safety-car": "Safety car", "virtual-safety-car": "Virtual safety car", "full-course-yellow": "Full-course yellow", "false-start": "False start",
     "yellow": "Yellow flag", "red-flag": "Red flag", "restart": "Restart", "rerun": "Run again", "shortened": "Shortened",
     "abandoned": "Abandoned", "other": ""};
-  var STATUS = {dns: "DNS", dnf: "DNF", dq: "DQ", nc: "NC"};
+  var STATUS = {dns: "DNS", dnf: "DNF", dq: "DQ", nc: "NC", dnq: "DNQ"};
   /* measures:begin (made by tools/sync.js from schema/measures.json) */
   var MEASURES = [
     ["best_lap", "fastest lap"],
@@ -69,6 +69,12 @@
     if (s < 60) return s.toFixed(3);
     var hr = Math.floor(s / 3600), m = Math.floor((s - hr * 3600) / 60), r = s - hr * 3600 - m * 60;
     return (hr ? hr + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r.toFixed(3);
+  }
+  // A printed gap to the leader stands where the time would, when there is no time.
+  function timeText(e) {
+    const laps = num(e.gap?.laps), behind = num(e.gap?.time);
+    return secs(e.total_time) || [laps != null && "+" + laps + (laps === 1 ? " lap" : " laps"),
+      behind != null && "+" + secs(behind)].filter(Boolean).join(" ");
   }
   function fragmentPart(s) {
     return Array.from(String(s), function (c) {
@@ -306,7 +312,7 @@
     if (divisions.some(Boolean)) cols.push(["division","Division",0,(_,i) => divisions[i]]);
     if (E.some(e => e.lap_count != null)) cols.push(["count","Laps",1,e => esc(e.lap_count)]);
     if (hasMark) cols.push(["mark",timeLabel || cap(measureLabel(c)) || "Time",1,e => markOf(e,c)]);
-    if (E.some(e => num(e.total_time) != null)) cols.push(["time","Time",1,e => secs(e.total_time)]);
+    if (E.some(e => timeText(e) !== "")) cols.push(["time","Time",1,timeText]);
     if (E.some(e => num(e.points) != null)) cols.push(["points","Points",1,e => esc(num(e.points))]);
     if (!c.measure) {
       const other = new Set();
@@ -475,7 +481,7 @@
       return a ? esc(a.sequence) + " · " + esc(a.status) + detail(a.reason) : "";
     }]);
     if (E.some(e => e.lap_count != null)) cols.push(["count","Laps",1,e => esc(e.lap_count)]);
-    if (E.some(e => num(e.total_time) != null)) cols.push(["time","Time",1,e => secs(e.total_time)]);
+    if (E.some(e => timeText(e) !== "")) cols.push(["time","Time",1,timeText]);
     if (best.some(x => x != null)) cols.push(["best","Best recorded lap",1,(_,i) => secs(best[i])]);
     if (E.some(e => e.points != null)) cols.push(["points","Pts",1,e => esc(e.points)]);
     const stops = e => Array.isArray(e.pit_stops) && e.pit_stops.length || "";
@@ -1618,7 +1624,7 @@
   /* archive:begin */
   function resultRow(row) {
     return row.position !== undefined || row.status !== undefined || row.points !== undefined ||
-      row.lap_count > 0 || row.total_time !== undefined || row.holeshot !== undefined ||
+      row.lap_count > 0 || row.total_time !== undefined || row.gap !== undefined || row.interval !== undefined || row.holeshot !== undefined ||
       row.laps?.length > 0 || row.best_laps?.length > 0 || Object.keys(row.marks ?? {}).length > 0 ||
       Object.keys(row.by_heat ?? {}).length > 0 || Object.keys(row.by_session ?? {}).length > 0;
   }
@@ -1843,7 +1849,7 @@
 
   /* finish:begin */
   function expandFinish(doc) {
-    if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|1[01])$/.test(doc.orr)) return doc;
+    if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|[1-9]\d)$/.test(doc.orr)) return doc;
     if ((doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
     function keys(row, allowed, label) {
       if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
@@ -1857,7 +1863,7 @@
     const participants = [], refs = new Set();
     const entries = doc.results.map((row, index) => {
       const label = "Result " + (index + 1);
-      keys(row, ["name","callsign","ref","position","status","lap_count","total_time","points","note"], label);
+      keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","interval","points","note"], label);
       const {name, callsign, ref, ...result} = row;
       if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
       if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");

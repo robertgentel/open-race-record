@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12" | "0.13";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12" | "0.13" | "0.14";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -61,11 +61,31 @@ export interface Calculation {
   inputs: CalculationInput[];
 }
 
+/** A year, a year and month, or a full day: "1998", "1998-07" or "1998-07-14". Partial since ORR 0.14. */
+export type PartialDate = string;
+
+/** The first and last day a date could mean, for comparing. Null when the text isn't a date. */
+export function dateRange(text: unknown): {first: string; last: string} | null;
+
+/** How far behind the first-placed entry of the same list, as printed. At least one of the two. ORR 0.14. */
+export type Gap = { time: number; laps?: number } | { time?: number; laps: number };
+
+/** Facts worked out rather than stated by the source: field name to the reason. ORR 0.14. */
+export type Inferred<Field extends string> = Partial<Record<Field, string>>;
+
+export interface Penalty {
+  time_s?: number;
+  /** Whether the published time already includes time_s. Absent when not known. ORR 0.14. */
+  included?: boolean;
+  [member: string]: unknown;
+}
+
 export interface RaceEvent extends SportingContext {
   id: string;
   name?: string;
-  date?: string;
-  date_end?: string;
+  date?: PartialDate;
+  date_end?: PartialDate;
+  inferred?: Inferred<"date" | "date_end" | "start_time" | "timezone" | "venue" | "city" | "country">;
   /** When the event started, as recorded or as announced. ORR 0.13. */
   start_time?: string;
   ids?: SystemIds;
@@ -85,6 +105,7 @@ export interface RaceEvent extends SportingContext {
 export interface Session {
   id: string;
   kind: string;
+  date?: PartialDate;
   status?: ActivityStatus | "planned" | "run" | "changed";
   postponed_to?: string;
   [member: string]: unknown;
@@ -105,12 +126,13 @@ export interface DocumentRecord {
 }
 
 export interface EventRecord extends DocumentRecord, SportingContext {
-  orr: "0.10" | "0.11" | "0.12" | "0.13";
+  orr: "0.10" | "0.11" | "0.12" | "0.13" | "0.14";
   kind: "event";
   id: string;
   name: string;
-  date?: string;
-  date_end?: string;
+  date?: PartialDate;
+  date_end?: PartialDate;
+  inferred?: Inferred<"date" | "date_end" | "timezone" | "venue" | "city" | "country">;
   timezone?: string;
   members?: Array<{kind: "race" | "event"; id: string; name?: string}>;
   sources?: Source[];
@@ -151,7 +173,7 @@ export interface CatalogueSnapshot {
   ids?: SystemIds;
   classes?: string[];
   name?: string;
-  date?: string;
+  date?: PartialDate;
   fingerprint: string;
   revision?: string;
   participants: number;
@@ -179,7 +201,7 @@ export type Supplied<T> = Iterable<readonly [string, T]> | AsyncIterable<readonl
 
 export type ResultRow = {
   position?: number;
-  status?: "finished" | "dnf" | "dns" | "dq" | "nc";
+  status?: "finished" | "dnf" | "dns" | "dnq" | "dq" | "nc";
 } & (
   | { participant: string; unnamed?: never; placeKey?: never }
   | { participant: null; unnamed: true; placeKey: string }
@@ -209,7 +231,7 @@ export function normalize(document: unknown): DocumentRecord;
 export function resultRows(document: unknown, classificationId: string): ResultRow[];
 export function read(input: string | Uint8Array): DocumentRecord;
 /** Converts to the newest version, or to an earlier one that readers you support accept. */
-export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12" | "0.13"}): DocumentRecord;
+export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12" | "0.13" | "0.14"}): DocumentRecord;
 export function write(document: unknown): string;
 export { canonical, fingerprint, withoutNames, fingerprintWithoutNames } from "./fingerprint";
 /** A new ID that says nothing about what it names: 20 random characters. Make it once and store it. */

@@ -1,11 +1,30 @@
-# Moving to ORR 0.11
+# Moving to ORR 0.14
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.11"`** for new files. The ordinary reader accepts sporting
-records from 0.4 through 0.11 and preserves their version and contents. Keep an existing
+Use **`"orr": "0.14"`** for new files. The ordinary reader accepts sporting
+records from 0.4 through 0.14 and preserves their version and contents. Keep an existing
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
-validated 0.11 copy. Issued rules keep their original version and exact edition.
+validated 0.14 copy. Issued rules keep their original version and exact edition.
+
+## From 0.13 to 0.14
+
+ORR 0.14 adds these, all optional:
+
+- [Partial dates](orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
+- The status `dnq`, did not qualify, also in season scoring.
+- [`gap` and `interval`](orr.md#gap-and-interval) on a result row: behind the leader and behind the racer ahead.
+- [`included`](orr.md#is-the-penalty-in-the-time) on a penalty with `time_s`.
+- [`inferred`](orr.md#worked-out-not-stated) for facts the publisher worked out.
+
+Every 0.13 record is a valid 0.14 record once its `orr` says so.
+
+- `upgrade()` changes `orr` and nothing else.
+- A record that uses anything above MUST say `"orr": "0.14"`. A 0.13 reader refuses it.
+- Changes and History documents may say 0.11 through 0.14. Their format has not changed.
+- Adding any of these changes the record's [fingerprints](orr.md#canonical-content-fingerprints).
+- Schemas now have [permanent addresses](orr.md#schema-addresses). Update a tool that names a schema by its `$id`.
+- Compact finish boards saying 0.12 or 0.13 were wrongly refused by the reference reader. It accepts them now.
 
 ## From 0.12 to 0.13
 

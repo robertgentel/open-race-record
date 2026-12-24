@@ -81,6 +81,8 @@ when the operator changes. **`series`** is an optional list of named series
 *inside* this season. The current reader can also open earlier files. A league with just one calendar
 can use the same name for the league and calendar.
 
+A season's `start` and `end` and a round's `date` can be [a year or a month alone](orr.md#partial-dates) from ORR 0.14.
+
 | Situation | What to record |
 |---|---|
 | One standalone race | A race file. No league, season or series is required. |

@@ -38,7 +38,8 @@ Readers released before catalogue support can still read the individual races.
 - Give each row a unique, stable `id` within this list and at least one of `name` or
   `record`. The local key can stay the same when a file moves or a race gets its first event ID.
   Two seasons may reuse an event ID. Never join races by name or date alone.
-- Use `date` for an exact calendar date or `when` for a description such as “before May”.
+- Use `date` for a day, month or year ([partial dates](orr.md#partial-dates) need ORR 0.14) or `when` for a description
+  such as “before May”.
   Leave both out if unknown. Use `source` for a citation and `note` for a note or list of notes.
 - The catalogue itself can have an `id`, `name`, `scope`, `note` and `coverage`.
   Coverage here describes the list within its stated scope. Use `complete`, `partial` or

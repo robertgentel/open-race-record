@@ -38,11 +38,14 @@ How a 1.0 reader treats a later version is an open decision.
 2. Those IDs are local. A reader MUST NOT match racers in different records by local ID or by name.
 3. `ref` identifies a racer outside the record. No two participants in one race SHOULD share one.
 4. `event.id` identifies a race within the set of records being exchanged. It is not known to be globally unique.
+   A publisher SHOULD NOT use one ID for two races. A reader that combines archives SHOULD keep the publisher with each ID.
 
 ## 4. Values
 
 1. Durations are seconds, written as JSON numbers.
-2. A calendar date MUST be `YYYY-MM-DD`, MUST exist, and is local to the event.
+2. A calendar date MUST be `YYYY-MM-DD`, MUST exist, and is local to the event. From ORR 0.14 the dates of events,
+   sessions and rounds can be `YYYY` or `YYYY-MM` ([partial dates](orr.md#partial-dates)). A writer MUST NOT add a
+   day or month the source doesn't give.
 3. A timestamp SHOULD carry `Z` or a UTC offset. A reader MUST NOT assume an offset that is missing.
 4. A position is an integer from 1. Entries that tie share it, and the next position is not renumbered.
 
@@ -52,6 +55,7 @@ How a 1.0 reader treats a later version is an open decision.
    or correct it, even when it disagrees with the recorded laps.
 2. An order worked out by anyone else MUST carry `published: false` or be a separate interpretation.
 3. A correction by the organizer SHOULD be a new classification whose `supersedes` names the old one. The old one stays.
+   An order with `published: false` SHOULD NOT name a published one in `supersedes`. List it beside the published order.
 4. A `supersedes` link MUST stay within one contest and MUST NOT form a cycle.
 5. A reader showing one result SHOULD show the one that nothing supersedes.
 

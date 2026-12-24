@@ -30,6 +30,7 @@ return module.exports;})();
     if (name==="./zip.js") return zip;
     if (name==="./fingerprint.js") return hashes;
     if (name==="./parts.js") return parts;
+    if (name==="./dates.js") return dates;
     if (name==="./records.js") {
       const parse=function parse(input, warnings) {
   const text = typeof input === "string" ? input : new TextDecoder("utf-8", {fatal:true}).decode(input);
@@ -52,7 +53,7 @@ return module.exports;})();
   const numbers=(function(){const module={exports:{}},exports=module.exports;
 "use strict";
 
-const versions = Object.freeze(["0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11", "0.12", "0.13"]);
+const versions = Object.freeze(["0.4", "0.5", "0.6", "0.7", "0.8", "0.9", "0.10", "0.11", "0.12", "0.13", "0.14"]);
 const latest = versions.at(-1);
 
 function minor(version) {
@@ -64,6 +65,31 @@ function supports(version, since = 4) {
 }
 
 module.exports = {versions, latest, minor, supports};
+
+return module.exports;})();
+  const dates=(function(){const module={exports:{}},exports=module.exports;
+"use strict";
+
+// A date is a year, a year and month, or a full day, as exact as its source.
+// dateRange gives the first and last day it could mean, to compare with. Neither
+// is a date to show or store.
+function dateRange(text) {
+  const match = typeof text === "string" && /^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$/.exec(text);
+  if (!match) return null;
+  const [year, month, day] = match.slice(1).map(part => part === undefined ? undefined : Number(part));
+  if (month !== undefined && (month < 1 || month > 12)) return null;
+  // Date.UTC would read the years 0 to 99 as 1900 to 1999. Day 0 is the last of the month before.
+  const at = (month, day) => {
+    const date = new Date(0);
+    date.setUTCFullYear(year, month, day);
+    return date.toISOString().slice(0, 10);
+  };
+  if (month === undefined) return {first:at(0, 1), last:at(11, 31)};
+  if (day === undefined) return {first:at(month - 1, 1), last:at(month, 0)};
+  return at(month - 1, day) === text ? {first:text, last:text} : null;
+}
+
+module.exports = {dateRange};
 
 return module.exports;})();
   const zip=(function(){const module={exports:{}},exports=module.exports;
@@ -1011,10 +1037,14 @@ return module.exports;})();
   const {eventGraph,eventChecks}=(function(){const module={exports:{}},exports=module.exports;
 "use strict";
 
+const {dateRange} = require("./dates.js");
+
 // A race's event.id still identifies that race. Event documents have their
 // own namespace. File names and provider IDs never participate in lookups.
 function eventChecks(doc, report) {
-  if (doc.date_end && doc.date_end < doc.date) report(100, "Event " + doc.id + " ends before its start");
+  // A partial date is a period. Only report an end that is before every possible start.
+  const start = dateRange(doc.date), end = dateRange(doc.date_end);
+  if (start && end && end.last < start.first) report(100, "Event " + doc.id + " ends before its start");
   const seen = new Set();
   for (const {kind, id} of doc.members ?? []) {
     const key = kind + ":" + id;
@@ -1081,7 +1111,7 @@ return module.exports;})();
 
 // Embedded verbatim in the offline viewer by tools/sync.js.
 function expandFinish(doc) {
-  if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|1[01])$/.test(doc.orr)) return doc;
+  if (typeof doc?.orr !== "string" || !/^0\.(?:[6-9]|[1-9]\d)$/.test(doc.orr)) return doc;
   if ((doc.kind ?? "race") !== "race" || !Object.hasOwn(doc,"results")) return doc;
   function keys(row, allowed, label) {
     if (!row || typeof row !== "object" || Array.isArray(row)) throw Error("Expected " + label);
@@ -1095,7 +1125,7 @@ function expandFinish(doc) {
   const participants = [], refs = new Set();
   const entries = doc.results.map((row, index) => {
     const label = "Result " + (index + 1);
-    keys(row, ["name","callsign","ref","position","status","lap_count","total_time","points","note"], label);
+    keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","interval","points","note"], label);
     const {name, callsign, ref, ...result} = row;
     if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
     if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");

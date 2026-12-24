@@ -1,0 +1,21 @@
+{
+  "0.14": {
+    "catalogue.schema.json": "a4e5ad35136fca10b48e569a52e983e3f37eae1acdba4d8fabb6670f03e30503",
+    "changes.schema.json": "e0de228e4c2284a682bbd9b629e8f1b29ac6a267ce71dd15816858446752ec8c",
+    "collection.schema.json": "b603785210d5d1aa670a818bd2affd32581f64ff38bb0efdc8221410a1ac5f7f",
+    "competition.schema.json": "ce382228632c8e2e84dffd8707d33894850ecbd1db28a391cd468382dd620e8d",
+    "entries.schema.json": "cade0c4bfb3f9c3d40fbf2a9bbb0ef862281d7a5a4d08b03f633417d33b03360",
+    "event.schema.json": "300845dc4f947cbec01d502a1b6e5355c39994dc432ba65103de25154aaa91eb",
+    "evidence.schema.json": "4c42fff777a9e0fe39f0245c6972fd01ef5f09246d1d36858430e22e30aab615",
+    "finish.schema.json": "fc59fdcd0d0a3038ec13e0bedc06209f50f3699af0c0a35ebac1db15d07f62cf",
+    "history.schema.json": "01d155b79333468e5f9d02fe1736810cf63cef5450aecaea61cbe15021325ecb",
+    "interpretation.schema.json": "1a9fd84775f1ef910ddac874b1cf3c12fe4b2f48d5d4d8d2ccb184eb2fdeaaa1",
+    "leaderboard.schema.json": "387dfbf59f29ff98b6972da06ead7f04529132fdc5d3386b1042519da9e0cdfc",
+    "orr.schema.json": "816e38a6f4f0943d5d4260d827b55063a8c41d2e474bcd26e118eed237ae47f1",
+    "profile.schema.json": "34227154e617a77e6ee4fd4123c1275caa77193c2db748abb1ac7f9061a4964a",
+    "race.schema.json": "0ba43af31109a97059861ac32b58e81e1c60e843ce162679972806aa4afa6c33",
+    "racers.schema.json": "f6470249c048064fd898f7c3da41db3e9b848e768287eff2084a0f56323f5699",
+    "rules.schema.json": "65d535ae2c77930930cd33e32c045d62a2d4205495e41ff677fbc12fd6135e34",
+    "season.schema.json": "c28e49b6446301f5d1c04dbe8cd0ae1ab0e6c4077a45bd83a7267b2acdbafe84"
+  }
+}

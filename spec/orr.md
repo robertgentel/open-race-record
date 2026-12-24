@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.13 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
+ORR 0.14 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -38,7 +38,8 @@ Keep private registration information in a separate entries file.
 - **IDs are local to the file**, short, stable and without spaces (`p12`, `q1`, `q1h3`). Participant, session,
   bracket and classification IDs are unique in the file; heat IDs are unique within their session (unique in the
   file is better). A participant's identity outside the file goes in `ref` (for a ranking, its racer ID).
-- **Units and types:** times are seconds as numbers (`41.23`, never `"0:41.23"`). Dates are ISO (`2026-06-13`).
+- **Units and types:** times are seconds as numbers (`41.23`, never `"0:41.23"`). Dates are ISO (`2026-06-13`), and
+  some can be [a year or a month alone](#partial-dates).
   Positions are whole numbers from 1; tied racers share a position.
 - **Unknown means absent.** Keep every known fact even when other details are lost. Omit unknown values.
   Keep recorded zeroes and `false`. Never substitute an empty string, `null` or an invented label for missing data.
@@ -50,7 +51,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.13"` and one of the following values for `kind` in new records.
+Use `"orr": "0.14"` and one of the following values for `kind` in new records.
 The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
@@ -255,7 +256,7 @@ shows how to cite the result and record more racers.
 
 ```json
 {
-  "orr": "0.11",
+  "orr": "0.14",
   "kind": "race",
   "event": {
     "id": "dock-sprint"
@@ -288,6 +289,19 @@ links a qualifying session, a final and a finish order.
 
 The following JSON snippets show individual objects or fields to place in a record.
 A complete file includes `orr` at the top level.
+
+### Schema addresses
+
+From ORR 0.14 the schemas of each version have a permanent address, which is their `$id`:
+
+```
+https://robertgentel.github.io/open-race-record/schema/0.14/race.schema.json
+```
+
+- **A published address never changes.** Once a version is released, the files under its number are not edited, moved
+  or removed. A correction goes into a new version.
+- Point a tool that must keep giving the same answer at a numbered address.
+- The files at `schema/` in the repository follow `main` and change with it. Their old addresses keep working.
 
 ### event
 
@@ -363,6 +377,11 @@ for a class with no name. Refresh a 0.9 catalogue to include those labels. IDs i
 in `races[].snapshot.ids` so the check works offline. Review the records before
 linking them. Each warning leaves the records intact.
 
+**Race IDs from several publishers.** An `event.id` is unique only within its publisher, so two publishers can both have
+a `spring-open`. When you combine archives, keep the publisher with each ID. A [collection](#collections-many-files-as-one)
+names its publisher in `by` and `url`. The same race can also have a different ID at each publisher. Match those by a
+shared `event.ids` value from the timing system, never by name or date alone.
+
 #### Dates and status
 
 `event.date`, `event.date_end`, session dates and replacement dates are local
@@ -381,6 +400,74 @@ statuses. Omit a status when none was supplied.
 | `exhibition` | Preserve display results or runs. Exclude the activity from ratings and standings. |
 | `cancelled` | Keep the calendar entry. It has no results. |
 | `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no results. |
+
+#### Partial dates
+
+From ORR 0.14 some dates can be a year or a month alone: `1998`, `1998-07` or `1998-07-14`. These are:
+
+- a race's `event.date` and `event.date_end`, and a session's `date`
+- an [event file's](events.md) `date` and `date_end`, and the `date` of a compact finish board
+- a [catalogue](catalogue.md) entry's `date` and `snapshot.date`
+- a season's `season.start`, `season.end` and round `date`, and a leaderboard round's `date`
+
+Every other date, such as `postponed_to` or `retrieved`, is still a full day.
+
+- **A date is as exact as the source.** Never fill in a missing day or month. When the source gives only the year,
+  write the year.
+- Rough extra knowledge, such as "probably in spring", goes in `note`.
+- **Don't use `date` and `date_end` to express doubt.** Together they say the event lasted from one to the other.
+- A check reports a contradiction between dates only when no day they could mean would fit.
+
+When a reader puts events in order:
+
+- If the two periods don't overlap, it SHOULD order by them: `1998-07` comes before `1998-09-02`.
+- If they overlap, as `1998` and `1998-07-14` do, it SHOULD use other evidence, such as a round number.
+- Without other evidence it SHOULD place each by the last day it could mean, for sorting only. It MUST NOT show or
+  store that day as the date.
+
+[`dateRange()`](javascript.md#dates) gives the first and last day a date could mean.
+
+#### Worked out, not stated
+
+From ORR 0.14 `inferred` marks a fact that the publisher of the record worked out, because the source doesn't state
+it. It sits next to the fact. Each key is the name of a member of the same object and each value is the reason.
+
+```json
+{
+  "id": "spring-sprint",
+  "date": "2026-04-11",
+  "country": "US",
+  "inferred": {
+    "country": "organizer's current address on the timing site"
+  }
+}
+```
+
+A result's `status` works the same way. A racer below a known cut in a complete qualifying order did not qualify, even if
+the source never says so. A racer who is only missing from the final may have left early, so that alone is no reason:
+
+```json
+{
+  "participant": "p24",
+  "position": 24,
+  "status": "dnq",
+  "inferred": {
+    "status": "24th in qualifying, top 16 advanced"
+  }
+}
+```
+
+| On | Keys |
+|---|---|
+| a race's `event` | `date`, `date_end`, `start_time`, `timezone`, `venue`, `city`, `country` |
+| an event file | `date`, `date_end`, `timezone`, `venue`, `city`, `country` |
+| a heat entry, standings row or classification entry | `status` |
+
+- **The mark is for a well-founded conclusion, not a guess.** Without a good reason, leave the fact out.
+- A key whose member is absent is an error.
+- A reader SHOULD show the difference between a marked fact and a stated one, or keep it when it passes the fact on.
+- This is about facts copied into the record by its publisher. A third party's reading of someone else's record stays
+  an [interpretation file](#interpretation-files).
 
 #### Start and finish times
 
@@ -823,8 +910,12 @@ One shape for a racer's result, used in heat `entries`, session `standings` and 
 ```
 
 - `position`: the place as published. `status`: `finished`, `dnf` (started, did not finish), `dns` (entered or
-  listed, did not start), `dq` (disqualified), `nc` (listed without a place). A position with `status: "dns"` means
+  listed, did not start), `dnq` (did not qualify), `dq` (disqualified), `nc` (listed without a place). A position with `status: "dns"` means
   the source placed a racer who did not race (see "Listed but did not start").
+- `dnq` (from ORR 0.14): the racer took part in qualifying and did not make the cut for the later part. It can carry
+  a `position` when the source places those racers too. A `dns` never started. An `nc` is listed without a place.
+- `gap` (from ORR 0.14): behind the leader, and `interval`: behind the racer ahead. See [gap and interval](#gap-and-interval).
+- `inferred`: marks a `status` the source doesn't state (see [worked out, not stated](#worked-out-not-stated)).
 - `start`: start position, grid slot or lane. `seed`: the seed number as printed (what it refers to goes in the
   session's `rules.seeding`). `channel`: video channel or band as printed (`R1`, `Raceband 1`);
   `frequency_mhz`: the frequency as a number, when printed.
@@ -842,11 +933,75 @@ One shape for a racer's result, used in heat `entries`, session `standings` and 
   and no marks says only that the racer was in this session (a sheet that marks "X: selected for this round").
 - **Classifications only:** `mark`: the value in the classification's `measure`.
 - `penalties`: `what` (the offence or reason, as published), `effect` ("+1 lap", "+3 s", "disqualified from the
-  heat"), `count`, `time_s` (seconds added), `rule` (the rule cited), `by` (who gave it), `note`.
+  heat"), `count`, `time_s` (seconds added), `included` (see below), `rule` (the rule cited), `by` (who gave it),
+  `note`.
 - `stints` and `pit_stops`: see "Teams, legs and stints". `reaction_s`, `dial_in_s` and `speed`: see "Head to head
   and reaction times". `handicap`: see "Handicaps". `by_session`: see "Stages added up". `laps_gained`: see
   "Elimination and points races".
 - `as_published`, `withheld`, `note`, `source`: see "Keeping the source as published".
+
+#### Gap and interval
+
+Timing sheets often print how far behind a racer was, with or without the racer's own time. There are two different
+numbers, and many sheets print both. From ORR 0.14 each has its own member.
+
+| Member | Behind whom |
+|---|---|
+| `gap` | the first-placed entry of the same list |
+| `interval` | the entry one place ahead in the same list |
+
+```json
+{
+  "participant": "p4",
+  "position": 4,
+  "gap": {
+    "laps": 1
+  },
+  "interval": {
+    "time": 3.2
+  }
+}
+```
+
+- `time` is in seconds and `laps` is in whole laps, at least 1. Give one or both, as printed.
+- **It belongs to its own list, in what that list measures.** The same racer can have one gap in a heat's finishing
+  times, another in the qualifying order and another in the speed order. In a classification with the `measure`
+  `best_3_consecutive`, a `gap.time` of 0.4 means that the racer's best three consecutive laps took 0.4 seconds longer
+  than the leader's. Put each gap on the entry of the order it was printed in.
+- Heat entries, session standings, classification entries and compact finish board rows can have both.
+- If the source doesn't make clear which of the two it prints, keep the number in `as_published`.
+- Write them when the source prints them. A reader with both times can work out a gap, so don't store one you
+  computed. It would be wrong as soon as a time is corrected.
+- A reader MAY work out a missing time from a gap to show or compare it. It MUST NOT write that time into the record
+  as `total_time` or `mark`.
+
+#### Is the penalty in the time?
+
+From ORR 0.14 a penalty with `time_s` can say whether the published time already includes those seconds. Take a
+run of 60 s with a 3 s penalty.
+
+| `included` | Published `total_time` | Meaning |
+|---|---|---|
+| `true` | 63 | The time already includes the 3 s. |
+| `false` | 60 | The time doesn't include the 3 s. |
+| absent | as printed | Not known. |
+
+```json
+{
+  "participant": "p2",
+  "position": 2,
+  "total_time": 63,
+  "penalties": [
+    {
+      "what": "missed gate 4",
+      "time_s": 3,
+      "included": true
+    }
+  ]
+}
+```
+
+When `included` is absent, a reader MUST NOT add the seconds to the time or subtract them from it.
 
 ### standings
 
@@ -2103,7 +2258,7 @@ omit both fields.
 
 - **Rounds:** `status` is `run`, `planned`, `cancelled` or `moved`; `event` is the race file's event ID. The
   season's own `sources` (the organizer's standings page) go in a top-level `sources` list, as in a race file.
-- **Points:** `by_position` from 1st down; everyone past the table gets `beyond`; `dnf`, `dns`, `dq` give their own
+- **Points:** `by_position` from 1st down; everyone past the table gets `beyond`; `dnf`, `dns`, `dq` and, from ORR 0.14, `dnq` give their own
   points when the rule says so. `from` is `finish` (the race's finish order), `official`, `session:ID` (one
   session's order, e.g. `session:final`) or `each-heat` (points per heat, summed).
 - **Drops** (`counting`): `best` N of the rounds, or `drop_worst` K, optionally only once `drops_after` N rounds
@@ -2195,7 +2350,7 @@ Example `scoring` for one point per participant beaten, one point for participat
   same field. Add the participation amount and the bonus at the printed position, with zero bonus beyond
   the list. Tied racers do not beat one another. For places 1, 2, 2, 4 the example awards 9, 5, 5, 1.
   A gap unexplained by ties needs review. A partial order cannot establish field size.
-- `use_position` scores a listed status (`dns`, `dnf`, `dq`) by an explicit position. Never infer a
+- `use_position` scores a listed status (`dns`, `dnf`, `dq`, `dnq`) by an explicit position. Never infer a
   missing place. A status cannot also have a fixed points value. Fixed-status rows are outside the
   placed field. Awarding a place to a nonstarter does not make that result a start.
 - `drop_fraction` replaces `best` and `drop_worst`. Multiply the number of rounds run in the class
@@ -3005,6 +3160,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-120 | warning | consistent | a JSON object never repeats a key |
 | ORR-121 | warning |  | an inline extension schema was applied, which needs generated code |
 | ORR-122 | warning | consistent | an event's activity agrees with a practice or exhibition status |
+| ORR-123 | warning | consistent | a calculated order doesn't replace a published one |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

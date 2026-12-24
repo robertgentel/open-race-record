@@ -3552,6 +3552,1138 @@
         "ORR-079"
       ],
       "warnings": []
+    },
+    "partial-dates": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998",
+          "date_end": "1998-07"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "date": "1998-07-14",
+            "status": "planned"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "partial-date-no-such-month": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-13"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "partial-date-one-digit-month": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-7"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "full-date-no-such-day": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-02-30"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "partial-date-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1",
+          "date": "1998"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "partial-session-date-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "date": "1998-07"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "overlapping-partial-dates": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-07-14",
+          "date_end": "1998"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "date": "1998",
+            "status": "planned"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "session-month-far-from-event": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-07-14"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "date": "1998-03",
+            "status": "planned"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-116"
+      ]
+    },
+    "session-month-near-event": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-07-14"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "date": "1998-06",
+            "status": "planned"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "event-partial-end-may-follow-start": {
+      "record": {
+        "orr": "0.14",
+        "kind": "event",
+        "id": "e1",
+        "name": "Cup",
+        "date": "1998-07-14",
+        "date_end": "1998-07"
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "event-partial-end-before-start": {
+      "record": {
+        "orr": "0.14",
+        "kind": "event",
+        "id": "e1",
+        "name": "Cup",
+        "date": "1998-07-14",
+        "date_end": "1998-06"
+      },
+      "errors": [
+        "ORR-100"
+      ],
+      "warnings": []
+    },
+    "did-not-qualify-and-gap": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          },
+          {
+            "id": "p3",
+            "callsign": "Wren"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p1",
+                    "position": 1,
+                    "total_time": 60
+                  },
+                  {
+                    "participant": "p2",
+                    "position": 2,
+                    "gap": {
+                      "time": 3.2
+                    }
+                  },
+                  {
+                    "participant": "p3",
+                    "gap": {
+                      "laps": 1,
+                      "time": 0,
+                      "x-printed": "+1L"
+                    },
+                    "status": "dnq"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "did-not-qualify-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "status": "dnq"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "gap-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "gap": {
+                      "time": 3.2
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "gap-empty": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "gap": {}
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema",
+        "schema",
+        "schema"
+      ],
+      "warnings": []
+    },
+    "gap-negative-time": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "gap": {
+                      "time": -1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "gap-no-laps": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "gap": {
+                      "laps": 0
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "gap-unknown-member": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "gap": {
+                      "interval": 1
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema",
+        "schema",
+        "schema"
+      ],
+      "warnings": []
+    },
+    "penalty-included": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "position": 1,
+                    "penalties": [
+                      {
+                        "what": "cut gate",
+                        "time_s": 3,
+                        "included": true
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "penalty-included-without-seconds": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "position": 1,
+                    "penalties": [
+                      {
+                        "what": "cut gate",
+                        "included": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "penalty-included-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "position": 1,
+                    "penalties": [
+                      {
+                        "what": "cut gate",
+                        "time_s": 3,
+                        "included": false
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "inferred-event-facts": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "date": "1998-07",
+          "date_end": "1998-07",
+          "start_time": "1998-07-14T10:00Z",
+          "timezone": "UTC",
+          "venue": "Field",
+          "city": "Austin",
+          "country": "US",
+          "inferred": {
+            "date": "the organizer's page for the day",
+            "date_end": "the organizer's page for the day",
+            "start_time": "the organizer's page for the day",
+            "timezone": "the organizer's page for the day",
+            "venue": "the organizer's page for the day",
+            "city": "the organizer's page for the day",
+            "country": "the organizer's page for the day"
+          }
+        },
+        "participants": []
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "inferred-fact-absent": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "inferred": {
+            "country": "the organizer's address"
+          }
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "inferred-unknown-field": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "name": "Cup",
+          "inferred": {
+            "name": "guess"
+          }
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "inferred-empty": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "inferred": {}
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "inferred-blank-reason": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1",
+          "country": "US",
+          "inferred": {
+            "country": " "
+          }
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "inferred-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1",
+          "country": "US",
+          "inferred": {
+            "country": "address"
+          }
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "inferred-status": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "status": "dnf",
+                    "inferred": {
+                      "status": "no laps after the second"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "inferred-status-absent": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "entries": [
+                  {
+                    "participant": "p2",
+                    "position": 1,
+                    "inferred": {
+                      "status": "no laps"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "event-file-inferred-fact-absent": {
+      "record": {
+        "orr": "0.14",
+        "kind": "event",
+        "id": "e1",
+        "name": "Cup",
+        "inferred": {
+          "city": "the club's address"
+        }
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "finish-board-partial-date-gap-dnq": {
+      "record": {
+        "orr": "0.14",
+        "date": "1998",
+        "results": [
+          {
+            "callsign": "Kite",
+            "position": 1,
+            "total_time": 60
+          },
+          {
+            "callsign": "Finch",
+            "position": 2,
+            "gap": {
+              "laps": 1
+            }
+          },
+          {
+            "callsign": "Wren",
+            "status": "dnq"
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "finish-board-gap-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "results": [
+          {
+            "callsign": "Kite",
+            "position": 1,
+            "gap": {
+              "time": 1
+            }
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "finish-board-partial-date-before-0.14": {
+      "record": {
+        "orr": "0.13",
+        "date": "1998",
+        "results": [
+          {
+            "callsign": "Kite",
+            "position": 1
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "calculated-order-replaces-published": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "official",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          },
+          {
+            "id": "ours",
+            "kind": "finish",
+            "published": false,
+            "supersedes": "official",
+            "entries": [
+              {
+                "participant": "p2",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-123"
+      ]
+    },
+    "published-correction": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "official",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          },
+          {
+            "id": "corrected",
+            "kind": "finish",
+            "published": true,
+            "supersedes": "official",
+            "entries": [
+              {
+                "participant": "p2",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "gap-and-interval-in-a-speed-order": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "speed",
+            "kind": "speed",
+            "published": true,
+            "measure": "best_3_consecutive",
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2,
+                "gap": {
+                  "laps": 1
+                },
+                "interval": {
+                  "time": 3.2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
     }
   }
 }

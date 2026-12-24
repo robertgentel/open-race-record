@@ -9,7 +9,7 @@ A club has the order on the noticeboard and no lap data. Save this as
 
 ```json
 {
-  "orr": "0.11",
+  "orr": "0.14",
   "name": "Dock Sprint",
   "date": "2026-12-12",
   "published": true,

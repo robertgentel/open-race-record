@@ -96,7 +96,7 @@ season standings and ratings and the existing race classifications.
 
 - Use local IDs for participants, organizations, classes and rounds. Include
   the directories you reference. Each round needs an `id` and may have a `name`
-  and `date`. The order of `rounds` is the competition order.
+  and `date`, which can be [a year or a month alone](orr.md#partial-dates). The order of `rounds` is the competition order.
 - An entrant appears once per table. Tied entrants keep the same place. Record
   any gaps in the positions as supplied by the organizer.
 - A team that races as a unit can be a participant with members. For a table

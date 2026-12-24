@@ -24,8 +24,9 @@ function racePage(doc, viewer, hash = "") {
   const unique = list => list.length === 1 ? list[0] : undefined;
   const options = {participants, classes, organizations:doc.organizations, empty:"—", labels:{racer:"Pilot"}};
   const heading = active?.name ? event.name + " · " + active.name : event.name;
-  const date = event.date && new Date(event.date + "T00:00Z");
-  const when = Number.isFinite(date?.valueOf()) ? date.toLocaleDateString("en-GB",
+  // A year or a month alone is shown as written, never as a day.
+  const date = event.date?.length === 10 && new Date(event.date + "T00:00Z");
+  const when = Number.isFinite(date && date.valueOf()) ? date.toLocaleDateString("en-GB",
     {day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}) : event.date;
   const meta = [when, event.venue].filter(Boolean).map(esc).join(" · ");
   const title = '<header class="cup-head">' +

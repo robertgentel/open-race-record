@@ -1,0 +1,396 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/changes.schema.json",
+  "title": "Open Race Record (ORR) 0.14: changes file",
+  "type": "object",
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
+    },
+    "kind": {
+      "const": "changes",
+      "description": "marks the file as a group of edits"
+    },
+    "id": {
+      "$ref": "#/$defs/id",
+      "description": "ID of this change, unique within a history"
+    },
+    "reason": {
+      "$ref": "#/$defs/id",
+      "description": "why the correction is made"
+    },
+    "by": {
+      "$ref": "#/$defs/id",
+      "description": "who made the correction"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "date and time of the correction, with offset"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/source"
+      },
+      "description": "evidence for the correction"
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/edit"
+          },
+          {
+            "$ref": "#/$defs/reorder"
+          },
+          {
+            "$ref": "#/$defs/merge"
+          },
+          {
+            "$ref": "#/$defs/split"
+          }
+        ]
+      },
+      "description": "edits applied in order, all or none"
+    }
+  },
+  "required": [
+    "orr",
+    "kind",
+    "reason",
+    "operations"
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "racer": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+:.+"
+    },
+    "order": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "race",
+            "racers",
+            "event",
+            "season",
+            "profile",
+            "leaderboard",
+            "interpretation",
+            "catalogue",
+            "entries"
+          ],
+          "description": "kind of record to edit"
+        },
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "identifier of that record, such as its `event.id`"
+        }
+      },
+      "additionalProperties": false
+    },
+    "selector": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/selector"
+          }
+        ]
+      }
+    },
+    "edit": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "remove",
+            "replace",
+            "test"
+          ],
+          "description": "what to do at `path`"
+        },
+        "race": {
+          "$ref": "#/$defs/id",
+          "description": "`event.id` of the race to edit"
+        },
+        "racers": {
+          "$ref": "#/$defs/id",
+          "description": "`id` of the racers file to edit"
+        },
+        "record": {
+          "$ref": "#/$defs/record",
+          "description": "record to edit, for any supported kind"
+        },
+        "path": {
+          "$ref": "#/$defs/path",
+          "description": "where in the record; empty or absent means the whole record"
+        },
+        "before": {
+          "description": "current value that must match before the edit"
+        },
+        "value": {
+          "description": "new value to write"
+        },
+        "insert_before": {
+          "$ref": "#/$defs/selector",
+          "description": "selector of the row to insert the new row before"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "race"
+          ]
+        },
+        {
+          "required": [
+            "racers"
+          ]
+        },
+        {
+          "required": [
+            "record"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "add"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "before"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "before"
+            ],
+            "not": {
+              "required": [
+                "insert_before"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "insert_before"
+            ]
+          },
+          "then": {
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ],
+      "description": "one add, remove, replace or test operation"
+    },
+    "reorder": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "reorder",
+          "description": "marks the operation as a reorder"
+        },
+        "race": {
+          "$ref": "#/$defs/id",
+          "description": "`event.id` of the race to edit"
+        },
+        "classification": {
+          "$ref": "#/$defs/id",
+          "description": "`id` of the classification to reorder"
+        },
+        "before": {
+          "$ref": "#/$defs/order",
+          "description": "participant IDs in the current published row order"
+        },
+        "value": {
+          "$ref": "#/$defs/order",
+          "description": "the same participant IDs in the new order"
+        }
+      },
+      "required": [
+        "op",
+        "race",
+        "classification",
+        "before",
+        "value"
+      ],
+      "additionalProperties": false,
+      "description": "puts the rows of one classification in a new order"
+    },
+    "merge": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "merge",
+          "description": "marks the operation as a merge"
+        },
+        "racers": {
+          "$ref": "#/$defs/id",
+          "description": "`id` of the racers file to edit"
+        },
+        "from": {
+          "$ref": "#/$defs/racer",
+          "description": "racer ID being merged away"
+        },
+        "into": {
+          "$ref": "#/$defs/racer",
+          "description": "racer ID that keeps the identity"
+        }
+      },
+      "required": [
+        "op",
+        "racers",
+        "from",
+        "into"
+      ],
+      "additionalProperties": false,
+      "description": "joins one racer identity into another"
+    },
+    "split": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "split",
+          "description": "marks the operation as a split"
+        },
+        "racers": {
+          "$ref": "#/$defs/id",
+          "description": "`id` of the racers file to edit"
+        },
+        "from": {
+          "$ref": "#/$defs/racer",
+          "description": "racer ID the entries are moved from"
+        },
+        "into": {
+          "$ref": "#/$defs/racer",
+          "description": "racer ID the entries are moved to"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "race": {
+                "$ref": "#/$defs/id",
+                "description": "`event.id` of the race"
+              },
+              "participant": {
+                "$ref": "#/$defs/id",
+                "description": "participant `id` within that race"
+              }
+            },
+            "required": [
+              "race",
+              "participant"
+            ],
+            "additionalProperties": false
+          },
+          "description": "the race entries to move"
+        }
+      },
+      "required": [
+        "op",
+        "racers",
+        "from",
+        "into",
+        "entries"
+      ],
+      "additionalProperties": false,
+      "description": "moves some race entries from one racer to another"
+    }
+  }
+}

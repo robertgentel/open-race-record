@@ -1,0 +1,153 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/finish.schema.json",
+  "title": "Compact finish board",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "orr",
+    "results"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
+    },
+    "kind": {
+      "const": "race",
+      "description": "marks the file as a race"
+    },
+    "id": {
+      "$ref": "race.schema.json#/$defs/event/properties/id",
+      "description": "stable ID of this race"
+    },
+    "name": {
+      "$ref": "race.schema.json#/$defs/event/properties/name",
+      "description": "name of the race"
+    },
+    "date": {
+      "$ref": "race.schema.json#/$defs/event/properties/date",
+      "description": "race date: day, month or year"
+    },
+    "sport": {
+      "$ref": "race.schema.json#/$defs/event/properties/sport",
+      "description": "sport code, such as `fpv-drone` or `karting`"
+    },
+    "sources": {
+      "$ref": "race.schema.json#/$defs/event/properties/sources",
+      "description": "citations for where the result was read"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/event/properties/note",
+      "description": "plain English notes about the race"
+    },
+    "published": {
+      "type": "boolean",
+      "description": "true only when an organizer issued this order"
+    },
+    "evidence": {
+      "$ref": "evidence.schema.json",
+      "description": "how much of the race evidence survives, by part"
+    },
+    "results": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "$ref": "race.schema.json#/$defs/participant/properties/name",
+            "description": "racer's name as printed"
+          },
+          "callsign": {
+            "$ref": "race.schema.json#/$defs/participant/properties/callsign",
+            "description": "racer's callsign as printed"
+          },
+          "ref": {
+            "$ref": "race.schema.json#/$defs/participant/properties/ref",
+            "description": "racer's lasting ID, such as `example:valley:100001`"
+          },
+          "position": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/position",
+            "description": "finishing place from 1; equal places are ties"
+          },
+          "status": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/status",
+            "description": "outcome such as `finished`, `dnf`, `dns`, `dnq`, `dq` or `nc`"
+          },
+          "lap_count": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/lap_count",
+            "description": "number of laps completed"
+          },
+          "total_time": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/total_time",
+            "description": "the run's time in seconds, such as `43.13`"
+          },
+          "gap": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/gap",
+            "description": "how far behind the first-placed row, as printed"
+          },
+          "points": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/points",
+            "description": "points scored"
+          },
+          "note": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/note",
+            "description": "plain English note about this row"
+          },
+          "interval": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/interval",
+            "description": "how far behind the row one place ahead, as printed"
+          }
+        },
+        "allOf": [
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "name"
+                ]
+              },
+              {
+                "required": [
+                  "callsign"
+                ]
+              },
+              {
+                "required": [
+                  "ref"
+                ]
+              }
+            ]
+          },
+          {
+            "anyOf": [
+              {
+                "required": [
+                  "position"
+                ]
+              },
+              {
+                "required": [
+                  "status"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "description": "finish board rows: who placed where"
+    }
+  }
+}

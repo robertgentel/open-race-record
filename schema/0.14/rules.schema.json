@@ -1,0 +1,641 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/rules.schema.json",
+  "title": "Open Race Record 0.5 reusable competition rules",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "id",
+    "version",
+    "name",
+    "source",
+    "profile",
+    "parameters",
+    "tests"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
+    },
+    "kind": {
+      "const": "rules",
+      "description": "marks the file as one edition of a rule"
+    },
+    "id": {
+      "$ref": "#/$defs/id",
+      "description": "stable ID of the rule family, without spaces"
+    },
+    "version": {
+      "$ref": "#/$defs/id",
+      "description": "exact edition, chosen by the author, such as `2026.1`"
+    },
+    "name": {
+      "$ref": "#/$defs/text",
+      "description": "human-readable title of the rule"
+    },
+    "url": {
+      "$ref": "#/$defs/text",
+      "description": "where the rules file's official copy is published"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "status",
+        "reference"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "published",
+            "proposal",
+            "interpretation",
+            "reconstruction"
+          ],
+          "description": "whether published, proposed, interpreted or reconstructed"
+        },
+        "reference": {
+          "$ref": "#/$defs/text",
+          "description": "citation to the rulebook, section, briefing or other evidence"
+        }
+      },
+      "additionalProperties": false,
+      "description": "the evidence the rule comes from"
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      ],
+      "description": "plain English notes about the rule"
+    },
+    "profile": {
+      "oneOf": [
+        {
+          "$ref": "competition.schema.json#/properties/profile"
+        },
+        {
+          "enum": [
+            "season-points-v1",
+            "qualifying-attempts-v1"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*-v[1-9][0-9]*$"
+        }
+      ],
+      "description": "named calculation and its version, such as `season-points-v1`"
+    },
+    "parameters": {
+      "type": "object",
+      "description": "settings for the calculation in `profile`"
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "input",
+          "expected"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text",
+            "description": "name of the test, unique within this edition"
+          },
+          "input": {
+            "type": "object",
+            "description": "input data for the calculation"
+          },
+          "expected": {
+            "type": "object",
+            "description": "result the calculation must return"
+          }
+        },
+        "additionalProperties": false
+      },
+      "description": "worked examples that a calculator must reproduce"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "$ref": "competition.schema.json#/properties/profile"
+          }
+        }
+      },
+      "then": {
+        "$ref": "competition.schema.json"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "season-points-v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "$ref": "#/$defs/season",
+            "description": "settings for `season-points-v1`"
+          },
+          "tests": {
+            "items": {
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "rounds"
+                  ],
+                  "properties": {
+                    "rounds": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "$ref": "#/$defs/round"
+                      },
+                      "description": "completed rounds in calendar order"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "input data: the completed rounds"
+                },
+                "expected": {
+                  "type": "object",
+                  "required": [
+                    "standings"
+                  ],
+                  "properties": {
+                    "standings": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "$ref": "#/$defs/row"
+                      },
+                      "description": "the standings the calculation must return"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "result the calculation must return"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "qualifying-attempts-v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "required": [
+              "limit",
+              "duration",
+              "laps"
+            ],
+            "properties": {
+              "limit": {
+                "$ref": "#/$defs/positive",
+                "description": "number of attempts that count at most"
+              },
+              "duration": {
+                "$ref": "#/$defs/time",
+                "description": "seconds in which a counted lap must start"
+              },
+              "laps": {
+                "$ref": "#/$defs/positive",
+                "description": "number of consecutive valid laps scored"
+              }
+            },
+            "additionalProperties": false,
+            "description": "settings for `qualifying-attempts-v1`"
+          },
+          "tests": {
+            "items": {
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "attempts"
+                  ],
+                  "properties": {
+                    "attempts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/attempt"
+                      },
+                      "description": "attempts in adjudicated order"
+                    }
+                  },
+                  "additionalProperties": false,
+                  "description": "input data: one participant's attempts"
+                },
+                "expected": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "no-mark",
+                          "description": "no eligible run was found"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "attempt",
+                        "mark"
+                      ],
+                      "properties": {
+                        "attempt": {
+                          "$ref": "#/$defs/id",
+                          "description": "`id` of the winning attempt"
+                        },
+                        "mark": {
+                          "$ref": "#/$defs/time",
+                          "description": "winning time in seconds"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ],
+                  "description": "result the calculation must return"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "points": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "time": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule_ref"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id",
+            "description": "ID of the stage, unique in this file"
+          },
+          "rule_ref": {
+            "$ref": "#/$defs/reference",
+            "description": "exact rules edition the stage uses"
+          },
+          "uses": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "description": "IDs of earlier stages whose results are inputs"
+          },
+          "note": {
+            "$ref": "#/$defs/text",
+            "description": "scope or required evidence"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "`id` of the rules file"
+        },
+        "version": {
+          "$ref": "#/$defs/id",
+          "description": "`version` of that rules edition"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 content fingerprint of the whole rules file"
+        }
+      },
+      "additionalProperties": false
+    },
+    "season": {
+      "type": "object",
+      "required": [
+        "points"
+      ],
+      "properties": {
+        "points": {
+          "type": "object",
+          "required": [
+            "from",
+            "by_position",
+            "beyond"
+          ],
+          "properties": {
+            "from": {
+              "enum": [
+                "finish",
+                "official"
+              ],
+              "description": "which race order to score"
+            },
+            "by_position": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/points"
+              },
+              "description": "points for 1st place, 2nd place and so on"
+            },
+            "beyond": {
+              "$ref": "#/$defs/points",
+              "description": "points for every place past the list"
+            }
+          },
+          "additionalProperties": false,
+          "description": "how finishing places become points"
+        }
+      },
+      "additionalProperties": false
+    },
+    "round": {
+      "type": "object",
+      "required": [
+        "order"
+      ],
+      "properties": {
+        "weight": {
+          "$ref": "#/$defs/points",
+          "description": "multiplier for the round's points, default 1"
+        },
+        "order": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "participant IDs from first to last"
+        }
+      },
+      "additionalProperties": false,
+      "description": "one completed round in a test input"
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "participant",
+        "position",
+        "points"
+      ],
+      "properties": {
+        "participant": {
+          "$ref": "#/$defs/id",
+          "description": "participant ID"
+        },
+        "position": {
+          "$ref": "#/$defs/positive",
+          "description": "place; equal totals share a place"
+        },
+        "points": {
+          "$ref": "#/$defs/points",
+          "description": "total points"
+        }
+      },
+      "additionalProperties": false,
+      "description": "one expected standings row"
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "sequence",
+        "status"
+      ],
+      "properties": {
+        "sequence": {
+          "$ref": "#/$defs/positive",
+          "description": "order of the participant's attempts in the session, from 1"
+        },
+        "status": {
+          "$ref": "#/$defs/attempt/properties/status",
+          "description": "whether the attempt was flown, refunded, void and so on"
+        },
+        "reason": {
+          "$ref": "#/$defs/text",
+          "description": "why, required for a refund or void"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "refunded",
+              "void"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "unique ID of the attempt, such as its heat ID"
+        },
+        "status": {
+          "enum": [
+            "flown",
+            "practice",
+            "scheduled",
+            "refunded",
+            "void",
+            "forfeit"
+          ],
+          "description": "whether the attempt was flown, refunded, void and so on"
+        },
+        "reason": {
+          "$ref": "#/$defs/text",
+          "description": "why the attempt was refunded or voided"
+        },
+        "entry": {
+          "type": "object",
+          "required": [
+            "holeshot",
+            "laps"
+          ],
+          "properties": {
+            "holeshot": {
+              "type": "number",
+              "minimum": 0,
+              "description": "seconds from the start to the first crossing"
+            },
+            "laps": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/time"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "time"
+                    ],
+                    "properties": {
+                      "time": {
+                        "$ref": "#/$defs/time",
+                        "description": "lap time in seconds"
+                      },
+                      "valid": {
+                        "type": "boolean",
+                        "description": "false for an invalid lap; default true"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              },
+              "description": "timed laps after the first crossing, in order"
+            }
+          },
+          "additionalProperties": false,
+          "description": "timing of a flown attempt"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "flown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "entry"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "entry"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "refunded",
+                  "void"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false,
+      "description": "one qualifying attempt given to a calculation"
+    }
+  }
+}
