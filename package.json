@@ -112,7 +112,7 @@
     "pretest": "npm run --silent precompile",
     "prepack": "node tools/build-validators.js",
     "demo": "node tools/build-demo.js",
-    "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js && node conformance/run.js",
+    "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node tools/build-schema.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js && node conformance/run.js",
     "check:components": "node --test viewer/test/components.test.js viewer/test/access.test.js",
     "check:package": "node tools/check-package.js",
     "conformance": "node conformance/run.js",
