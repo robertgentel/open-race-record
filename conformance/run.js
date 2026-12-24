@@ -5,6 +5,8 @@ const tools = require("../lib/reference-tools.js");
 const {validateRuleInput, validate, createChanges, applyChanges, replayHistory} = require("../lib/data.js");
 const {calculateStandings} = require("./standings.js");
 const {changeCases} = require("./changes.js");
+const hashes = require("../lib/fingerprint.js");
+const fingerprintVectors = require("./inputs/fingerprints.json");
 const checkVectors = require("./inputs/checks.json").cases;
 const expected = require("./expected.json");
 const earlyRace = require("./inputs/early-race.orr.json");
@@ -207,14 +209,38 @@ const cases = {
 const checkCases = Object.entries(checkVectors).map(([name, {record, errors, warnings}]) =>
   ["check-" + name, api => inspect(api, record), {valid:!errors.length, errors, warnings}]);
 
+// The exact text and fingerprint of plain values, then the fingerprint without names of whole records.
+const fingerprintCases = [
+  ...fingerprintVectors.values.map(({name, value, canonical, fingerprint}) =>
+    ["fingerprint-" + name, async api => ({canonical:await api.canonical(value), fingerprint:await api.fingerprint(value)}),
+      {canonical, fingerprint}]),
+  ...fingerprintVectors.texts.map(({name, text, strict, canonical, fingerprint}) =>
+    ["fingerprint-text-" + name, async api => {
+      const value = strict ? await api.parseStrict(text) : JSON.parse(text);
+      return {canonical:await api.canonical(value), fingerprint:await api.fingerprint(value)};
+    }, {canonical, fingerprint}]),
+  ...fingerprintVectors.refused.map(({name, text}) =>
+    ["fingerprint-refused-" + name, async api => { try { await api.parseStrict(text); return "read"; } catch { return "refused"; } },
+      "refused"]),
+  ...fingerprintVectors.without_names.refused.map(({name, text}) =>
+    ["fingerprint-without-names-refused-" + name, async api => {
+      try { await api.fingerprintWithoutNames(JSON.parse(text)); return "fingerprinted"; } catch { return "refused"; }
+    }, "refused"]),
+  ...[fingerprintVectors.without_names.base, ...fingerprintVectors.without_names.same,
+    ...fingerprintVectors.without_names.different].map(({name = "base", record, fingerprint}) =>
+    ["fingerprint-without-names-" + name, api => api.fingerprintWithoutNames(structuredClone(record)), fingerprint]),
+];
+
 async function runConformance(overrides = {}) {
   const api = {...tools, validateRuleInput, calculateStandings, validate, createChanges, applyChanges, replayHistory,
+    canonical:hashes.canonical, fingerprint:hashes.fingerprint, fingerprintWithoutNames:hashes.fingerprintWithoutNames,
+    parseStrict:hashes.parseStrict,
     ...overrides};
   if (Object.keys(expected).length !== Object.keys(cases).length ||
       Object.keys(cases).some(name => !Object.hasOwn(expected, name))) throw Error("Conformance cases and expected outputs differ");
   const checks = Object.entries(cases).map(([name, check]) => [name, check, expected[name]]);
   const results = [];
-  for (const [name, check, want] of [...checks, ...checkCases, ...changeCases]) {
+  for (const [name, check, want] of [...checks, ...checkCases, ...changeCases, ...fingerprintCases]) {
     try {
       const actual = await check(api);
       const ok = isDeepStrictEqual(actual, want);

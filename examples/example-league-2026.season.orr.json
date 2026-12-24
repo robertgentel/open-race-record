@@ -22,32 +22,32 @@
   "participants": [
     {
       "id": "ana",
-      "ref": "example:ana-ruiz",
+      "ref": "example:r-2041",
       "name": "Ana Ruiz"
     },
     {
       "id": "jonas",
-      "ref": "example:jonas-berg",
+      "ref": "example:r-2042",
       "name": "Jonas Berg"
     },
     {
       "id": "min",
-      "ref": "example:min-park",
+      "ref": "example:r-2044",
       "name": "PARK Min"
     },
     {
       "id": "luca",
-      "ref": "example:luca-moretti",
+      "ref": "example:r-2043",
       "name": "Luca Moretti"
     },
     {
       "id": "sara",
-      "ref": "example:sara-novak",
+      "ref": "example:r-2045",
       "name": "Sara Novak"
     },
     {
       "id": "tom",
-      "ref": "example:tom-hale",
+      "ref": "example:r-2046",
       "name": "Tom Hale"
     }
   ],

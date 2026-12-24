@@ -17,7 +17,7 @@ test("a 0.4 round trip preserves identity and source, and upgrades only owned fi
   const before=await orr.fingerprint(oldSeason);
   const read=orr.read(orr.write(oldSeason));
   const doc=orr.upgrade(read);
-  assert.equal(doc.orr,"0.11");
+  assert.equal(doc.orr,"0.12");
   assert.deepEqual(doc.calendar,oldSeason.series);
   assert.deepEqual(doc.series,oldSeason["x-orr-series"]);
   assert.equal(doc.league.name,"League");
@@ -170,7 +170,7 @@ test("historical elimination terms remain part of the original race and its revi
     assert.equal(orr.validate(race).valid,true);
     assert.deepEqual(orr.read(orr.write(race)),before);
     const upgraded=orr.upgrade(race);
-    assert.equal(upgraded.orr,"0.11");
+    assert.equal(upgraded.orr,"0.12");
     const expected=structuredClone(before);
     expected.orr=upgraded.orr;
     expected.sessions[0].heats[0].side="elimination";
@@ -205,7 +205,7 @@ test("a 0.6 upgrade keeps existing extension contracts separate from archived se
   const copy = structuredClone(old);
   const next = orr.upgrade(old);
   assert.deepEqual(old,copy);
-  assert.equal(next.orr,"0.11");
+  assert.equal(next.orr,"0.12");
   assert.deepEqual(next.extensions["x-orr-legacy-setup"],old.extensions["x-orr-legacy-setup"]);
   assert.deepEqual(next.event["x-orr-legacy-setup-2"],{sim:old.event.sim});
   assert.deepEqual(orr.upgrade(next),next);
