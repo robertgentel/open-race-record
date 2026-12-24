@@ -1,28 +1,33 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/history.schema.json",
-  "title": "Open Race Record (ORR) 0.13: history file",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/history.schema.json",
+  "title": "Open Race Record (ORR) 0.14: history file",
   "type": "object",
   "properties": {
     "orr": {
       "enum": [
         "0.11",
         "0.12",
-        "0.13"
-      ]
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
     },
     "kind": {
-      "const": "history"
+      "const": "history",
+      "description": "marks the file as a correction history"
     },
     "id": {
       "type": "string",
-      "pattern": "\\S"
+      "pattern": "\\S",
+      "description": "ID of this history"
     },
     "originals": {
       "type": "array",
       "items": {
         "type": "object"
-      }
+      },
+      "description": "the records as they were before any change"
     },
     "changes": {
       "type": "array",
@@ -39,7 +44,8 @@
             ]
           }
         ]
-      }
+      },
+      "description": "change documents applied in array order"
     }
   },
   "required": [

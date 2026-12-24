@@ -1,29 +1,36 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/evidence.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/evidence.schema.json",
   "title": "Evidence available at one scope",
   "type": "object",
   "properties": {
     "participants": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the participant list survives"
     },
     "qualifying": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the qualifying evidence survives"
     },
     "finish": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the finish order evidence survives"
     },
     "results": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the recorded results survives"
     },
     "laps": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the lap timing survives"
     },
     "standings": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the points tables survives"
     },
     "original": {
-      "$ref": "#/$defs/claim"
+      "$ref": "#/$defs/claim",
+      "description": "how much of the source record before corrections survives"
     }
   },
   "patternProperties": {
@@ -46,7 +53,8 @@
             "lost",
             "unknown",
             "not-applicable"
-          ]
+          ],
+          "description": "how much of the expected evidence survives"
         },
         "origin": {
           "enum": [
@@ -55,11 +63,13 @@
             "corrected",
             "reconstructed",
             "mixed"
-          ]
+          ],
+          "description": "how the evidence was obtained or prepared"
         },
         "source": {
           "type": "string",
-          "pattern": "\\S"
+          "pattern": "\\S",
+          "description": "what the assessment or evidence comes from"
         },
         "note": {
           "oneOf": [
@@ -73,7 +83,8 @@
               },
               "minItems": 1
             }
-          ]
+          ],
+          "description": "plain English explanation of the assessment"
         }
       },
       "patternProperties": {
@@ -83,7 +94,8 @@
     },
     "text": {
       "type": "string",
-      "pattern": "\\S"
+      "pattern": "\\S",
+      "description": "a nonblank string"
     }
   }
 }

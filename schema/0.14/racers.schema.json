@@ -1,0 +1,652 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/racers.schema.json",
+  "title": "Open Race Record racer identities",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "racers"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
+    },
+    "kind": {
+      "const": "racers",
+      "description": "marks the file as a registry of racer identities"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "stable ID of this registry"
+    },
+    "by": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "who maintains the registry"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date",
+      "description": "date of this edition of the registry"
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      ],
+      "description": "plain English notes, a string or a list of strings"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
+      "propertyNames": {
+        "pattern": "^x-"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "about"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "what the extension holds"
+          },
+          "by": {
+            "type": "string",
+            "description": "who declares the extension, such as `acme-timing`"
+          },
+          "version": {
+            "type": "string",
+            "description": "version of the extension, such as `4.1`"
+          },
+          "url": {
+            "type": "string",
+            "description": "web address about the extension"
+          },
+          "on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "objects it may appear on, such as `event` or `heat`"
+          },
+          "schema": {
+            "type": [
+              "object",
+              "string",
+              "boolean"
+            ],
+            "description": "JSON Schema for the value, inline or by URL"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "racers": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/racer"
+      },
+      "description": "the known people, each with links to race entries"
+    },
+    "merges": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/merge"
+      },
+      "description": "decisions that two racer IDs are one person"
+    },
+    "splits": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/split"
+      },
+      "description": "decisions that move entries to a different racer"
+    },
+    "ratings": {
+      "type": "array",
+      "items": {
+        "$ref": "race.schema.json#/$defs/rating"
+      },
+      "description": "rating tables whose `participant` is a racer `id`"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "racer": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+",
+          "description": "lasting racer ID, never reused, such as `example:racer:p-0001`"
+        },
+        "names": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "name"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "a name the racer has used"
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "first date this name was used"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "last date this name was used"
+              },
+              "basis": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "why this name is recorded for the racer"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "citation for this name"
+              },
+              "note": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/text"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "minItems": 1
+                  }
+                ],
+                "description": "plain English note about this name"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "real names used over time"
+        },
+        "callsigns": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "callsign"
+            ],
+            "properties": {
+              "callsign": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "a callsign the racer has used"
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "first date this callsign was used"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "last date this callsign was used"
+              },
+              "basis": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "why this callsign is recorded for the racer"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "citation for this callsign"
+              },
+              "note": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/text"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "minItems": 1
+                  }
+                ],
+                "description": "plain English note about this callsign"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "callsigns used over time"
+        },
+        "countries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "country"
+            ],
+            "properties": {
+              "country": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "country of the racer for this period"
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "first date of this country record"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "last date of this country record"
+              },
+              "basis": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "why this country is recorded"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "citation for this country"
+              },
+              "note": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/text"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "minItems": 1
+                  }
+                ],
+                "description": "plain English note about this country record"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "dated country records"
+        },
+        "ids": {
+          "type": "object",
+          "propertyNames": {
+            "pattern": "^[a-z0-9_]+$"
+          },
+          "additionalProperties": {
+            "type": [
+              "string",
+              "integer"
+            ]
+          },
+          "description": "the racer's identifiers in other systems, by system name"
+        },
+        "transponders": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "system"
+            ],
+            "properties": {
+              "system": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "timing system name, such as `acme`"
+              },
+              "id": {
+                "type": [
+                  "string",
+                  "integer"
+                ],
+                "description": "tag number, node or lane as the timer knows it"
+              },
+              "from": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "first date of use"
+              },
+              "to": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "format": "date",
+                "description": "last date of use"
+              },
+              "basis": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "why this transponder is linked to the racer"
+              },
+              "source": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "citation for this transponder"
+              },
+              "note": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/text"
+                  },
+                  {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "minItems": 1
+                  }
+                ],
+                "description": "plain English note about this transponder"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "transponders the racer used over time"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          },
+          "description": "race participants that are this racer"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "plain English notes about this racer"
+        },
+        "name": {
+          "$ref": "#/$defs/text",
+          "description": "preferred spelling of the real name"
+        },
+        "callsign": {
+          "$ref": "#/$defs/text",
+          "description": "preferred spelling of the callsign"
+        },
+        "private": {
+          "type": "boolean",
+          "description": "true tells public readers to withhold this racer"
+        },
+        "title_form": {
+          "enum": [
+            "feminine",
+            "masculine"
+          ],
+          "description": "title form, only when the racer states it"
+        },
+        "title_form_source": {
+          "$ref": "#/$defs/text",
+          "description": "citation for the racer's statement"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "title_form_source": [
+          "title_form"
+        ]
+      },
+      "description": "one person across many race files"
+    },
+    "entry": {
+      "type": "object",
+      "required": [
+        "race",
+        "participant"
+      ],
+      "properties": {
+        "race": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "`event.id` of the race"
+        },
+        "participant": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "participant `id` within that race"
+        },
+        "basis": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "evidence for the link, such as `same callsign and country`"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "citation for the link"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "plain English note about the link"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "link from a race participant to a racer"
+    },
+    "merge": {
+      "type": "object",
+      "required": [
+        "from",
+        "into",
+        "reason"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+",
+          "description": "racer ID that is redirected"
+        },
+        "into": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+",
+          "description": "racer ID it now means"
+        },
+        "by": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "who made the decision"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "format": "date",
+          "description": "date of the decision"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "why the two are one person"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "citation for the decision"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "plain English note about the merge"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "one racer ID redirected to another"
+    },
+    "split": {
+      "type": "object",
+      "required": [
+        "from",
+        "into",
+        "reason",
+        "entries"
+      ],
+      "properties": {
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+",
+          "description": "racer ID the entries are moved from"
+        },
+        "into": {
+          "type": "string",
+          "pattern": "^[a-z0-9_-]+:.+",
+          "description": "racer ID the entries are moved to"
+        },
+        "by": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "who made the decision"
+        },
+        "date": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "format": "date",
+          "description": "date of the decision"
+        },
+        "reason": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "why the entries belong to another racer"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "citation for the decision"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "plain English note about the split"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/entry"
+          },
+          "minItems": 1,
+          "description": "the race entries to move"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "some entries moved from one racer to another"
+    }
+  }
+}

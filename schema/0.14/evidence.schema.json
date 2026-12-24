@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/evidence.schema.json",
+  "title": "Evidence available at one scope",
+  "type": "object",
+  "properties": {
+    "participants": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the participant list survives"
+    },
+    "qualifying": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the qualifying evidence survives"
+    },
+    "finish": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the finish order evidence survives"
+    },
+    "results": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the recorded results survives"
+    },
+    "laps": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the lap timing survives"
+    },
+    "standings": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the points tables survives"
+    },
+    "original": {
+      "$ref": "#/$defs/claim",
+      "description": "how much of the source record before corrections survives"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "minProperties": 1,
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": [
+        "coverage"
+      ],
+      "properties": {
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "missing",
+            "lost",
+            "unknown",
+            "not-applicable"
+          ],
+          "description": "how much of the expected evidence survives"
+        },
+        "origin": {
+          "enum": [
+            "recorded",
+            "transcribed",
+            "corrected",
+            "reconstructed",
+            "mixed"
+          ],
+          "description": "how the evidence was obtained or prepared"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "what the assessment or evidence comes from"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "plain English explanation of the assessment"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "a nonblank string"
+    }
+  }
+}

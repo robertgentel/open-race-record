@@ -17,6 +17,7 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 | Publish or embed a racer or team profile | [renderProfile, renderProfileSection, profileModel](#build-a-racer-profile) |
 | Check a record, expand a finish board or upgrade it | [read, write, normalize, validate, upgrade](#records-and-extensions) |
 | Read an order with unnamed places | [resultRows](#result-rows) |
+| Compare dates, including a year or a month alone | [dateRange](#dates) |
 | Load one heat or session, or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
 | Look up a racer by ID or share a registry | [splitRegistry, openRegistry, writeRegistry](#read-one-racer) |
 | Check a batch or save a record | [inspect, checkFiles, writeFile](#check-files) |
@@ -43,6 +44,17 @@ classification. Use the key to keep rows for unnamed places distinct in the tabl
 
 Import `resultRows` from `open-race-record/data`, or run
 `orr results INPUT CLASSIFICATION` to write the same array as JSON to stdout.
+
+## Dates
+
+`dateRange(text)` returns the `first` and `last` day a date could mean, as full ISO dates, or `null` when the text
+isn't a date. Use it to compare [partial dates](orr.md#partial-dates). Show the date as written, never one of these days.
+
+```js
+import {dateRange} from "open-race-record/data";
+
+console.log(dateRange("1998-07")); // { first: '1998-07-01', last: '1998-07-31' }
+```
 
 ## Official qualifying
 

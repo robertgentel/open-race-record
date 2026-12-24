@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/entries.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/entries.schema.json",
   "title": "Open Race Record entries file (ORR 0.5)",
   "description": "Who entered a race, and where each entry stands: registered, paid (yes or no), checked in, checks passed. Private: kept by the organizer, never published with the race file.",
   "type": "object",
@@ -21,11 +21,14 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
-      ]
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
     },
     "kind": {
-      "const": "entries"
+      "const": "entries",
+      "description": "marks the file as private entries, never published"
     },
     "event": {
       "type": "string",
@@ -39,10 +42,12 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/entry"
-      }
+      },
+      "description": "one row per racer and class registered"
     },
     "note": {
-      "$ref": "#/$defs/note"
+      "$ref": "#/$defs/note",
+      "description": "plain English notes, a string or a list of strings"
     },
     "extensions": {
       "type": "object",
@@ -57,29 +62,35 @@
         ],
         "properties": {
           "about": {
-            "type": "string"
+            "type": "string",
+            "description": "what the extension holds"
           },
           "by": {
-            "type": "string"
+            "type": "string",
+            "description": "who declares the extension, such as `acme-timing`"
           },
           "version": {
-            "type": "string"
+            "type": "string",
+            "description": "version of the extension, such as `4.1`"
           },
           "url": {
-            "type": "string"
+            "type": "string",
+            "description": "web address about the extension"
           },
           "on": {
             "type": "array",
             "items": {
               "type": "string"
-            }
+            },
+            "description": "objects it may appear on, such as `event` or `heat`"
           },
           "schema": {
             "type": [
               "object",
               "string",
               "boolean"
-            ]
+            ],
+            "description": "JSON Schema for the value, inline or by URL"
           }
         },
         "patternProperties": {
@@ -130,19 +141,24 @@
             "confirmed",
             "withdrawn",
             "cancelled"
-          ]
+          ],
+          "description": "state of the registration"
         },
         "registered_at": {
-          "type": "string"
+          "type": "string",
+          "description": "date or time the racer registered"
         },
         "checked_in": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "whether the racer has checked in"
         },
         "checked_in_at": {
-          "type": "string"
+          "type": "string",
+          "description": "date or time of check-in"
         },
         "paid": {
-          "type": "boolean"
+          "type": "boolean",
+          "description": "whether the fee is paid; never amounts or card data"
         },
         "checks": {
           "type": "array",
@@ -150,19 +166,24 @@
             "type": "object",
             "properties": {
               "what": {
-                "$ref": "#/$defs/text"
+                "$ref": "#/$defs/text",
+                "description": "what was checked, such as `licence`"
               },
               "passed": {
-                "type": "boolean"
+                "type": "boolean",
+                "description": "whether the check was passed"
               },
               "at": {
-                "type": "string"
+                "type": "string",
+                "description": "date or time of the check"
               },
               "by": {
-                "$ref": "#/$defs/text"
+                "$ref": "#/$defs/text",
+                "description": "who made the check"
               },
               "note": {
-                "$ref": "#/$defs/note"
+                "$ref": "#/$defs/note",
+                "description": "plain English note about this check"
               },
               "url": {
                 "type": "string",
@@ -176,36 +197,44 @@
             "required": [
               "what"
             ]
-          }
+          },
+          "description": "checks made on the racer, such as tech inspection"
         },
         "class": {
-          "$ref": "#/$defs/id"
+          "$ref": "#/$defs/id",
+          "description": "class `id` in the race file this registration is for"
         },
         "divisions": {
-          "$ref": "race.schema.json#/$defs/divisions"
+          "$ref": "race.schema.json#/$defs/divisions",
+          "description": "divisions entered in that class"
         },
         "note": {
-          "$ref": "#/$defs/note"
+          "$ref": "#/$defs/note",
+          "description": "plain English note about this registration"
         },
         "url": {
           "type": "string",
           "description": "where this thing's own official copy is published"
         },
         "paid_at": {
-          "type": "string"
+          "type": "string",
+          "description": "date or time of payment"
         },
         "contact": {
           "type": "object",
           "description": "how to reach the racer: personal data, never published",
           "properties": {
             "email": {
-              "type": "string"
+              "type": "string",
+              "description": "racer's private email address"
             },
             "phone": {
-              "type": "string"
+              "type": "string",
+              "description": "racer's private phone number"
             },
             "note": {
-              "$ref": "#/$defs/note"
+              "$ref": "#/$defs/note",
+              "description": "plain English note about contacting the racer"
             }
           },
           "patternProperties": {

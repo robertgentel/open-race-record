@@ -31,6 +31,7 @@ const ORRHistory = (function(){
     if (name==="./zip.js") return zip;
     if (name==="./fingerprint.js") return hashes;
     if (name==="./parts.js") return parts;
+    if (name==="./dates.js") return dates;
     if (name==="./records.js") {
       const parse=${require("../lib/records.js").parse.toString()};
       return {parse,read:parse,write:JSON.stringify};
@@ -38,6 +39,7 @@ const ORRHistory = (function(){
     throw Error("Unknown viewer dependency");
   }
   const numbers=${wrap("lib/version-numbers.js")};
+  const dates=${wrap("lib/dates.js")};
   const zip=${wrap("lib/zip.js")};
   const hashes=${wrap("lib/fingerprint.js")};
   const {reverse,readHistory}=${wrap("lib/legacy-history.js")};

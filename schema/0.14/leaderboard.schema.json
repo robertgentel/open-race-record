@@ -1,0 +1,288 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/leaderboard.schema.json",
+  "title": "Open Race Record (ORR) 0.14: leaderboard file",
+  "description": "Published standings, ratings or other recorded orders with their local directory and optional round references.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "name",
+    "participants"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
+    },
+    "kind": {
+      "const": "leaderboard",
+      "description": "marks the file as a standalone leaderboard"
+    },
+    "id": {
+      "$ref": "#/$defs/local_id",
+      "description": "ID of this leaderboard, required with `calculation`"
+    },
+    "name": {
+      "$ref": "race.schema.json#/$defs/text",
+      "pattern": "\\S",
+      "description": "name of the leaderboard"
+    },
+    "participants": {
+      "$ref": "race.schema.json#/properties/participants",
+      "items": {
+        "$ref": "#/$defs/identified"
+      },
+      "description": "the entrants that the tables refer to"
+    },
+    "organizations": {
+      "$ref": "race.schema.json#/properties/organizations",
+      "items": {
+        "$ref": "#/$defs/identified"
+      },
+      "description": "teams, makers or clubs that the tables refer to"
+    },
+    "classes": {
+      "$ref": "race.schema.json#/properties/classes",
+      "items": {
+        "$ref": "#/$defs/identified"
+      },
+      "description": "the classes that the tables refer to"
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/round"
+      },
+      "description": "competition rounds, in competition order"
+    },
+    "standings": {
+      "$ref": "season.schema.json#/properties/standings",
+      "description": "points tables"
+    },
+    "ratings": {
+      "$ref": "season.schema.json#/properties/ratings",
+      "items": {
+        "$ref": "#/$defs/identified",
+        "properties": {
+          "class": {
+            "$ref": "#/$defs/local_id",
+            "description": "`id` of a class in `classes`"
+          },
+          "after_round": {
+            "$ref": "#/$defs/local_id",
+            "description": "`id` of the round this rating table follows"
+          }
+        }
+      },
+      "description": "rating tables, each from a named system at a date"
+    },
+    "classifications": {
+      "$ref": "race.schema.json#/properties/classifications",
+      "items": {
+        "$ref": "#/$defs/identified"
+      },
+      "description": "orders such as qualifying or speed"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note",
+      "description": "plain English notes, a string or a list of strings"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions",
+      "description": "declarations of the `x-` keys used in this file"
+    },
+    "calculation": {
+      "$ref": "#/$defs/calculation",
+      "description": "which engine, settings and inputs produced these tables"
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "standings"
+      ],
+      "properties": {
+        "standings": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "ratings"
+      ],
+      "properties": {
+        "ratings": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "classifications"
+      ],
+      "properties": {
+        "classifications": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "local_id": {
+      "$ref": "race.schema.json#/$defs/id",
+      "pattern": "^\\S+$"
+    },
+    "identified": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id",
+          "description": "ID that other parts of this file refer to"
+        }
+      },
+      "description": "an entry that must carry an ID"
+    },
+    "round": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id",
+          "description": "ID of the round, used by `by_round` and `after_round`"
+        },
+        "name": {
+          "$ref": "race.schema.json#/$defs/text",
+          "description": "display name of the round"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/partial_date",
+          "description": "round date: day, month or year"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "one round of the competition"
+    },
+    "calculation": {
+      "$comment": "One saved calculation for every table in this file.",
+      "type": "object",
+      "required": [
+        "engine",
+        "inputs"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "name or stable identifier of the producing system"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "exact edition of the engine"
+        },
+        "calculated_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "date and time of the run, with offset"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "field, competitions, classes or period covered"
+        },
+        "configuration": {
+          "type": "object",
+          "description": "Portable JSON settings. Never execute this data."
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "rules.schema.json#/$defs/reference"
+          },
+          "description": "exact rules editions used"
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "id",
+              "fingerprint"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "race",
+                  "event",
+                  "season",
+                  "racers",
+                  "interpretation",
+                  "leaderboard"
+                ],
+                "description": "kind of input record"
+              },
+              "id": {
+                "type": "string",
+                "pattern": "\\S",
+                "description": "ID of the input record"
+              },
+              "fingerprint": {
+                "$ref": "rules.schema.json#/$defs/reference/properties/content",
+                "description": "canonical content fingerprint of the input"
+              },
+              "revision": {
+                "$ref": "rules.schema.json#/$defs/reference/properties/content",
+                "description": "legacy revision ID of the input"
+              }
+            },
+            "additionalProperties": false
+          },
+          "description": "records actually used, in input order"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "dependentSchemas": {
+    "calculation": {
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "orr": {
+          "enum": [
+            "0.10",
+            "0.11",
+            "0.12",
+            "0.13",
+            "0.14"
+          ]
+        }
+      }
+    }
+  }
+}
