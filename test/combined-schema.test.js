@@ -54,7 +54,7 @@ test("the combined schema reads a race without a kind, a finish board and a coll
   assert(any({orr:"0.13", results:[{name:"Kite", position:1}]}));
   assert(!any({orr:"0.13", results:[{name:"Kite"}]}));
   assert(!any({orr:"0.13", kind:"seson"}));
-  const collection = {orr:"0.13", kind:"collection", id:"set", files:[{path:"a.orr.json", role:"race", for:"r"}]};
+  const collection = {orr:"0.13", kind:"collection", id:"set", files:[{path:"a.orr.json", kind:"race", sha256:"0".repeat(64)}]};
   assert(alone(collection));
   assert(any(collection));
   assert.equal(any({...collection, files:7}), false);
