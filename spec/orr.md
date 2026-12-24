@@ -377,10 +377,40 @@ for a class with no name. Refresh a 0.9 catalogue to include those labels. IDs i
 in `races[].snapshot.ids` so the check works offline. Review the records before
 linking them. Each warning leaves the records intact.
 
-**Race IDs from several publishers.** An `event.id` is unique only within its publisher, so two publishers can both have
-a `spring-open`. When you combine archives, keep the publisher with each ID. A [collection](#collections-many-files-as-one)
-names its publisher in `by` and `url`. The same race can also have a different ID at each publisher. Match those by a
-shared `event.ids` value from the timing system, never by name or date alone.
+#### Race IDs
+
+An `event.id` has one job: to stay the same in every later version of the record. Seasons, corrections and event
+programs refer to it. Anything readable in it can become wrong when a race is renamed or gets a new date.
+
+For a new race, a publisher SHOULD use a random ID such as `newId()`, make it once and store it. Two publishers then
+practically never choose the same one. What people read and search has its own members:
+
+| Member | Holds |
+|---|---|
+| `event.name`, `event.date` | what the race was called and when it was |
+| `event.url` | its readable address, which may change |
+| [`event.ids`](#external-event-ids) | its number in the timing or organizer system |
+
+```json
+{
+  "id": "7mq2xk9d4trw8hzc5vbn",
+  "name": "Spring Open",
+  "date": "2026-04-11",
+  "url": "https://example.org/races/spring-open-2026/",
+  "ids": {
+    "livefpv": "001234"
+  }
+}
+```
+
+- **Readable IDs stay valid.** An ID such as `spring-open-2026` is unique only within its publisher, and two publishers
+  can both have one. A reader that combines archives SHOULD keep the publisher with each ID and MUST NOT treat two records
+  as one race only because their IDs match. A [collection](#collections-many-files-as-one) names its publisher in `by` and
+  `url`.
+- **Changing an existing ID** changes the record's fingerprints and every reference to it. Do it at most once, change the
+  references in the same step and keep a list from old to new.
+- **The same race at two publishers** has two IDs. A shared number in `event.ids` is good evidence that it is one race. A
+  name or a date alone is not.
 
 #### Dates and status
 
