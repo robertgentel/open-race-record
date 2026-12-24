@@ -77,13 +77,11 @@
   "$defs": {
     "id": {
       "type": "string",
-      "pattern": "\\S",
-      "description": "a nonblank string"
+      "pattern": "\\S"
     },
     "racer": {
       "type": "string",
-      "pattern": "^[a-z0-9_-]+:.+",
-      "description": "a racer ID with prefix, such as `example:racer:p-1`"
+      "pattern": "^[a-z0-9_-]+:.+"
     },
     "order": {
       "type": "array",
@@ -91,8 +89,7 @@
       "uniqueItems": true,
       "items": {
         "$ref": "#/$defs/id"
-      },
-      "description": "participant IDs in order"
+      }
     },
     "record": {
       "type": "object",
@@ -120,8 +117,7 @@
           "description": "identifier of that record, such as its `event.id`"
         }
       },
-      "additionalProperties": false,
-      "description": "the record an operation targets, by kind and ID"
+      "additionalProperties": false
     },
     "selector": {
       "type": "object",
@@ -133,8 +129,7 @@
           "boolean",
           "null"
         ]
-      },
-      "description": "fields that pick exactly one array row, such as `{\"id\": \"a\"}`"
+      }
     },
     "path": {
       "type": "array",
@@ -147,8 +142,7 @@
             "$ref": "#/$defs/selector"
           }
         ]
-      },
-      "description": "steps to the value: member names and row selectors"
+      }
     },
     "edit": {
       "type": "object",

@@ -212,13 +212,11 @@
   "$defs": {
     "text": {
       "type": "string",
-      "pattern": "\\S",
-      "description": "a nonblank string"
+      "pattern": "\\S"
     },
     "sha256": {
       "type": "string",
-      "pattern": "^[0-9a-f]{64}$",
-      "description": "SHA-256 of the file bytes, 64 lowercase hex characters"
+      "pattern": "^[0-9a-f]{64}$"
     },
     "member": {
       "type": "object",

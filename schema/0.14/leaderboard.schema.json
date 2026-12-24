@@ -146,8 +146,7 @@
   "$defs": {
     "local_id": {
       "$ref": "race.schema.json#/$defs/id",
-      "pattern": "^\\S+$",
-      "description": "an ID local to this file, without spaces"
+      "pattern": "^\\S+$"
     },
     "identified": {
       "properties": {
@@ -184,8 +183,8 @@
       "description": "one round of the competition"
     },
     "calculation": {
+      "$comment": "One saved calculation for every table in this file.",
       "type": "object",
-      "description": "One saved calculation for every table in this file.",
       "required": [
         "engine",
         "inputs"
