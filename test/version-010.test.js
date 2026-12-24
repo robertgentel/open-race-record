@@ -22,7 +22,7 @@ test("ORR 0.10 retains the 0.8 and 0.9 race semantics", () => {
   assert.ok(orr.validate(invalid).errors.some(message => message.startsWith("ORR-097 ")));
   assert.equal(orr.validate({...doc, orr:"0.8"}).valid, false);
   assert.equal(orr.validate({...doc, orr:"0.010"}).valid, false);
-  assert.equal(orr.validate({...doc, orr:"0.13"}).valid, false);
+  assert.equal(orr.validate({...doc, orr:"0.14"}).valid, false);
 });
 
 test("ORR 0.11 upgrades events and calculated leaderboards while preserving their data", () => {
@@ -31,7 +31,7 @@ test("ORR 0.11 upgrades events and calculated leaderboards while preserving thei
     require("../examples/harbor-archive/ratings.leaderboard.orr.json")
   ];
   for (const original of records) {
-    const upgraded = {...original, orr:"0.12"};
+    const upgraded = {...original, orr:"0.13"};
     assert.deepEqual(orr.upgrade(original), upgraded);
     assert.deepEqual(orr.read(orr.write(upgraded)), upgraded);
     assert.deepEqual(orr.read(orr.write(original)), original);
@@ -98,4 +98,15 @@ test("ORR 0.10 split meets and racer registries retain their version", async () 
     const restored = await (await open(parts)).assemble();
     assert.equal(restored.orr, "0.10");
   }
+});
+
+test("start and finish times need ORR 0.13, and upgrading adds nothing", () => {
+  const at = "2026-06-13T14:16+02:00";
+  const timed = {orr:"0.13", event:{id:"r", start_time:at}, participants:[],
+    sessions:[{id:"s", kind:"main", start_time:at, end_time:at, heats:[{id:"h", end_time:"2026-06-13T14:16", entries:[]}]}]};
+  assert.deepEqual(orr.read(orr.write(timed)), timed);
+  assert.equal(orr.validate({...timed, orr:"0.12"}).valid, false);
+  const {start_time, ...event} = timed.event;
+  const older = {...timed, orr:"0.12", event, sessions:[{id:"s", kind:"main", start_time:at, heats:[]}]};
+  assert.deepEqual(orr.upgrade(older), {...older, orr:"0.13"});
 });

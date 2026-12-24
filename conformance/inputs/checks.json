@@ -3420,6 +3420,138 @@
         "ORR-079"
       ],
       "warnings": []
+    },
+    "start-and-finish-times": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1",
+          "start_time": "2026-06-13T14:16+02:00"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "end_time": "2026-06-13T14:16+02:00",
+            "heats": [
+              {
+                "id": "h1",
+                "end_time": "2026-06-13T14:16+02:00",
+                "entries": []
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "finish-time-without-offset": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "end_time": "2026-06-13T14:16",
+                "entries": []
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-108"
+      ]
+    },
+    "event-start-no-such-time": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1",
+          "start_time": "2026-06-13T25:16Z"
+        },
+        "participants": []
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-107"
+      ]
+    },
+    "finish-time-not-a-time": {
+      "record": {
+        "orr": "0.13",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "end_time": "2:16pm",
+                "entries": []
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "finish-time-before-0.13": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [],
+        "sessions": [
+          {
+            "id": "s1",
+            "kind": "main",
+            "heats": [
+              {
+                "id": "h1",
+                "end_time": "2026-06-13T14:16+02:00",
+                "entries": []
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
+    },
+    "event-start-before-0.13": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1",
+          "start_time": "2026-06-13T14:16+02:00"
+        },
+        "participants": []
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
     }
   }
 }

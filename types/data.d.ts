@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12" | "0.13";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -66,6 +66,8 @@ export interface RaceEvent extends SportingContext {
   name?: string;
   date?: string;
   date_end?: string;
+  /** When the event started, as recorded or as announced. ORR 0.13. */
+  start_time?: string;
   ids?: SystemIds;
   timezone?: string;
   status?: ActivityStatus;
@@ -103,7 +105,7 @@ export interface DocumentRecord {
 }
 
 export interface EventRecord extends DocumentRecord, SportingContext {
-  orr: "0.10" | "0.11" | "0.12";
+  orr: "0.10" | "0.11" | "0.12" | "0.13";
   kind: "event";
   id: string;
   name: string;
@@ -207,7 +209,7 @@ export function normalize(document: unknown): DocumentRecord;
 export function resultRows(document: unknown, classificationId: string): ResultRow[];
 export function read(input: string | Uint8Array): DocumentRecord;
 /** Converts to the newest version, or to an earlier one that readers you support accept. */
-export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12"}): DocumentRecord;
+export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12" | "0.13"}): DocumentRecord;
 export function write(document: unknown): string;
 export { canonical, fingerprint, withoutNames, fingerprintWithoutNames } from "./fingerprint";
 /** A new ID that says nothing about what it names: 20 random characters. Make it once and store it. */

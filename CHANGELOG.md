@@ -2,6 +2,13 @@
 
 Open Race Record versions, newest first.
 
+## 0.13.0
+
+- **Format 0.13.** [Start and finish times](spec/orr.md#start-and-finish-times): `end_time` on a session or heat, for
+  sources that say only when a heat was completed, and `start_time` on a race's event. A `start_time` may be the
+  announced start. Both are optional. Every 0.12 record is a valid 0.13 record, and `upgrade()` changes only `orr`.
+  [Migration](spec/migration.md#from-012-to-013).
+
 ## 0.12.0
 
 - **Format 0.12.** A race's event can say [what kind of event it was](spec/orr.md#what-kind-of-event-it-was):
