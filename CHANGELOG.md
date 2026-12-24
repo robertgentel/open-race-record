@@ -7,7 +7,7 @@ Open Race Record versions, newest first.
 - **Format 0.14.** All additions are optional. Every 0.13 record is a valid 0.14 record, and `upgrade()` changes only
   `orr`. [Migration](spec/migration.md#from-013-to-014).
   - [Partial dates](spec/orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
-  - The status `dnq`, did not qualify.
+  - The status `dnq`, did not qualify. Season scoring can give it points or use its listed position.
   - [`gap` and `interval`](spec/orr.md#gap-and-interval): behind the leader and behind the racer ahead, in seconds or laps.
   - [`included`](spec/orr.md#is-the-penalty-in-the-time) says whether a published time includes a penalty.
   - [`inferred`](spec/orr.md#worked-out-not-stated) marks facts that were worked out and not stated.

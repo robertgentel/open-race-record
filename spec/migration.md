@@ -12,7 +12,7 @@ validated 0.14 copy. Issued rules keep their original version and exact edition.
 ORR 0.14 adds these, all optional:
 
 - [Partial dates](orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
-- The status `dnq`, did not qualify.
+- The status `dnq`, did not qualify, also in season scoring.
 - [`gap` and `interval`](orr.md#gap-and-interval) on a result row: behind the leader and behind the racer ahead.
 - [`included`](orr.md#is-the-penalty-in-the-time) on a penalty with `time_s`.
 - [`inferred`](orr.md#worked-out-not-stated) for facts the publisher worked out.

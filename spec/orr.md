@@ -2253,7 +2253,7 @@ omit both fields.
 
 - **Rounds:** `status` is `run`, `planned`, `cancelled` or `moved`; `event` is the race file's event ID. The
   season's own `sources` (the organizer's standings page) go in a top-level `sources` list, as in a race file.
-- **Points:** `by_position` from 1st down; everyone past the table gets `beyond`; `dnf`, `dns`, `dq` give their own
+- **Points:** `by_position` from 1st down; everyone past the table gets `beyond`; `dnf`, `dns`, `dq` and, from ORR 0.14, `dnq` give their own
   points when the rule says so. `from` is `finish` (the race's finish order), `official`, `session:ID` (one
   session's order, e.g. `session:final`) or `each-heat` (points per heat, summed).
 - **Drops** (`counting`): `best` N of the rounds, or `drop_worst` K, optionally only once `drops_after` N rounds
@@ -2345,7 +2345,7 @@ Example `scoring` for one point per participant beaten, one point for participat
   same field. Add the participation amount and the bonus at the printed position, with zero bonus beyond
   the list. Tied racers do not beat one another. For places 1, 2, 2, 4 the example awards 9, 5, 5, 1.
   A gap unexplained by ties needs review. A partial order cannot establish field size.
-- `use_position` scores a listed status (`dns`, `dnf`, `dq`) by an explicit position. Never infer a
+- `use_position` scores a listed status (`dns`, `dnf`, `dq`, `dnq`) by an explicit position. Never infer a
   missing place. A status cannot also have a fixed points value. Fixed-status rows are outside the
   placed field. Awarding a place to a nonstarter does not make that result a start.
 - `drop_fraction` replaces `best` and `drop_worst`. Multiply the number of rounds run in the class

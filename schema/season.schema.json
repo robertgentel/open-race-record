@@ -452,7 +452,8 @@
                 "enum": [
                   "dns",
                   "dnf",
-                  "dq"
+                  "dq",
+                  "dnq"
                 ]
               },
               "description": "statuses that score by their listed position"
@@ -475,6 +476,10 @@
             "dns": {
               "type": "number",
               "description": "points for did not start"
+            },
+            "dnq": {
+              "type": "number",
+              "description": "points for did not qualify"
             },
             "dq": {
               "type": "number",
@@ -543,6 +548,19 @@
                   "use_position": {
                     "contains": {
                       "const": "dq"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dnq"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dnq"
                     }
                   }
                 }
