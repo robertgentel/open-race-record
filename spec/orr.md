@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.11 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
+ORR 0.12 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -50,7 +50,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.11"` and one of the following values for `kind` in new records.
+Use `"orr": "0.12"` and one of the following values for `kind` in new records.
 The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
@@ -381,6 +381,48 @@ statuses. Omit a status when none was supplied.
 | `exhibition` | Preserve display results or runs. Exclude the activity from ratings and standings. |
 | `cancelled` | Keep the calendar entry. It has no results. |
 | `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no results. |
+
+#### What kind of event it was
+
+From ORR 0.12 an event can say three more things about itself. Each is optional and each is a short fixed list.
+
+| Member | Values | Meaning |
+|---|---|---|
+| `activity` | `race`, `practice`, `exhibition`, `test` | What the event was. A `test` is not a real event: a dry run, a timing check or sample data. A fun day with no competition is an `exhibition`. |
+| `level` | `local`, `regional`, `national`, `continental`, `world` | How wide a field the event was for. |
+| `championship` | `none`, `round`, `final` | Whether it was part of a championship: one `round` of it, or the `final` that decided it. `none` says it was not. Name the championship in `series`. |
+
+```json
+{
+  "orr": "0.12",
+  "event": {
+    "id": "quarry-nationals-2031",
+    "name": "Quarry Nationals",
+    "date": "2031-08-09",
+    "series": "National Drone Series",
+    "activity": "race",
+    "level": "national",
+    "championship": "final"
+  },
+  "participants": []
+}
+```
+
+[The same event with results](../examples/quarry-nationals.orr.json).
+
+- **These are the publisher's own statement.** They say what the organizer or the archive calls the event. A reader MAY
+  hold another view, for example that a "world" event had a local field, and record it in an
+  [interpretation](#interpretation-files) or a ranking's own rules without changing the record.
+- **An absent member says nothing.** It does not mean `race` or `none`. A reader that needs a decision can treat an
+  event with no `activity` and no practice or exhibition `status` as a race, as before 0.12. A reader SHOULD NOT count a
+  `test` in a ranking, a standing or a statistic.
+- **`activity` and `status` say different things.** `activity` is what the event was. `status` is what happened to it:
+  `cancelled` or `postponed`. A cancelled practice has `"activity": "practice", "status": "cancelled"`.
+- **`practice` and `exhibition` in `status` remain valid** and mean what they always did. In a new record, prefer
+  `activity`. When a record has both, `activity` decides, and ORR-122 warns if they disagree.
+- A session keeps its own `kind` and `status`. These three members are for the event only.
+- All three are covered by both [fingerprints](#canonical-content-fingerprints). Adding one to a record changes its
+  fingerprints. A record without them keeps the fingerprints it had.
 
 For a postponed session, put `postponed_to` on that session. A replacement date
 belongs to a postponement and cannot precede the original date. Use the completed
@@ -2935,6 +2977,7 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-119 | warning | consistent | a rating in a racer registry follows the rules for every other rating table |
 | ORR-120 | warning | consistent | a JSON object never repeats a key |
 | ORR-121 | warning |  | an inline extension schema was applied, which needs generated code |
+| ORR-122 | warning | consistent | an event's activity agrees with a practice or exhibition status |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

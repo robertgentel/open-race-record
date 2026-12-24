@@ -150,3 +150,20 @@ test("every example and conformance file is read by the strict reader, apart fro
   }
   assert.deepEqual(large.sort(), ["changes.json", "fingerprints.json"]);
 });
+
+test("an event's activity, level and championship need ORR 0.12 and are covered by both fingerprints", async () => {
+  const orr = require("../index.js");
+  const race = require("../examples/quarry-nationals.orr.json");
+  assert.deepEqual(await orr.inspect(structuredClone(race)), {valid:true, errors:[], warnings:[]});
+  assert.equal(orr.validate({...race, orr:"0.11"}).valid, false);
+  for (const member of ["activity", "level", "championship"]) {
+    const without = structuredClone(race);
+    delete without.event[member];
+    assert.notEqual(await hashes.fingerprint(without), await hashes.fingerprint(race), member);
+    assert.notEqual(await hashes.fingerprintWithoutNames(without), await hashes.fingerprintWithoutNames(race), member);
+    assert.equal(orr.validate({...race, event:{...race.event, [member]:"other"}}).valid, false, member);
+  }
+  const older = {orr:"0.11", event:{id:"a", status:"practice"}, participants:[]};
+  assert.deepEqual(orr.upgrade(older), {...older, orr:"0.12"});
+  assert.equal(await hashes.fingerprintWithoutNames(orr.upgrade(older)), await hashes.fingerprintWithoutNames(older));
+});

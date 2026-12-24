@@ -3337,6 +3337,89 @@
       },
       "errors": [],
       "warnings": []
+    },
+    "event-activity-level-championship": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1",
+          "activity": "race",
+          "level": "national",
+          "championship": "final"
+        },
+        "participants": []
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "event-cancelled-practice": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1",
+          "activity": "practice",
+          "status": "cancelled"
+        },
+        "participants": []
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "event-activity-and-status-agree": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1",
+          "activity": "exhibition",
+          "status": "exhibition"
+        },
+        "participants": []
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "event-activity-and-status-disagree": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1",
+          "activity": "race",
+          "status": "practice"
+        },
+        "participants": []
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-122"
+      ]
+    },
+    "event-activity-unknown-value": {
+      "record": {
+        "orr": "0.12",
+        "event": {
+          "id": "r1",
+          "activity": "fun-fly"
+        },
+        "participants": []
+      },
+      "errors": [
+        "schema"
+      ],
+      "warnings": []
+    },
+    "event-level-before-0.12": {
+      "record": {
+        "orr": "0.11",
+        "event": {
+          "id": "r1",
+          "level": "local"
+        },
+        "participants": []
+      },
+      "errors": [
+        "ORR-079"
+      ],
+      "warnings": []
     }
   }
 }
