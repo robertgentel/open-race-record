@@ -10,20 +10,24 @@
         "0.12",
         "0.13",
         "0.14"
-      ]
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
     },
     "kind": {
-      "const": "history"
+      "const": "history",
+      "description": "marks the file as a correction history"
     },
     "id": {
       "type": "string",
-      "pattern": "\\S"
+      "pattern": "\\S",
+      "description": "ID of this history"
     },
     "originals": {
       "type": "array",
       "items": {
         "type": "object"
-      }
+      },
+      "description": "the records as they were before any change"
     },
     "changes": {
       "type": "array",
@@ -40,7 +44,8 @@
             ]
           }
         ]
-      }
+      },
+      "description": "change documents applied in array order"
     }
   },
   "required": [
