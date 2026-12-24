@@ -144,8 +144,8 @@ data licence.
 changes with one placeholder, and records who redacted what kind of field, when and why, but never the old value or a hash of
 it, since a name is easy to guess from a hash. The trail still replays. Earlier fingerprints stop matching, which is the point.
 
-**Do records need globally unique IDs?** Decided on 24 December 2026: no rule, but the reference recommends a
-[random race ID](orr.md#race-ids), with the readable parts in their own members. Local readable IDs stay valid.
+**Do records need globally unique IDs?** Decided on 24 December 2026: no. A [race ID](orr.md#race-ids) is unique within
+its publisher, and the publisher picks how to make it. Readers keep the publisher with each ID.
 
 **Does 1.0 wait for a second implementation?** *Recommended:* yes. A small validator and Changes engine in another language,
 written from the [core requirements](core.md) and vectors alone, would show whether the specification is clear.

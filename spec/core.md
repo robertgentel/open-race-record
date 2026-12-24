@@ -38,7 +38,7 @@ How a 1.0 reader treats a later version is an open decision.
 2. Those IDs are local. A reader MUST NOT match racers in different records by local ID or by name.
 3. `ref` identifies a racer outside the record. No two participants in one race SHOULD share one.
 4. `event.id` identifies a race within the set of records being exchanged. It is not known to be globally unique.
-   A publisher SHOULD NOT use one ID for two races. A new one SHOULD be [random](orr.md#race-ids). A reader that combines archives SHOULD keep the publisher with each ID.
+   A publisher SHOULD NOT use one ID for two races. [Any numbering or naming will do](orr.md#race-ids). A reader that combines archives SHOULD keep the publisher with each ID.
 
 ## 4. Values
 

@@ -379,38 +379,24 @@ linking them. Each warning leaves the records intact.
 
 #### Race IDs
 
-An `event.id` has one job: to stay the same in every later version of the record. Seasons, corrections and event
-programs refer to it. Anything readable in it can become wrong when a race is renamed or gets a new date.
+An `event.id` has to be unique within its publisher. It SHOULD never change and SHOULD NOT be used again for another
+race, because seasons, corrections and event programs refer to it.
 
-For a new race, a publisher SHOULD use a random ID such as `newId()`, make it once and store it. Two publishers then
-practically never choose the same one. What people read and search has its own members:
+Anything that does this is fine:
 
-| Member | Holds |
-|---|---|
-| `event.name`, `event.date` | what the race was called and when it was |
-| `event.url` | its readable address, which may change |
-| [`event.ids`](#external-event-ids) | its number in the timing or organizer system |
+- a number from the publisher's own sequence, such as `"1042"`;
+- the race's number in the timing system, when one system numbers all of the publisher's races;
+- a readable name, such as `"spring-open-2026"`. Keep it when the race is renamed or moved to another date.
 
-```json
-{
-  "id": "7mq2xk9d4trw8hzc5vbn",
-  "name": "Spring Open",
-  "date": "2026-04-11",
-  "url": "https://example.org/races/spring-open-2026/",
-  "ids": {
-    "livefpv": "001234"
-  }
-}
-```
+A publisher with no numbering of its own can use `newId()`, which returns 20 random characters and needs no counter.
 
-- **Readable IDs stay valid.** An ID such as `spring-open-2026` is unique only within its publisher, and two publishers
-  can both have one. A reader that combines archives SHOULD keep the publisher with each ID and MUST NOT treat two records
-  as one race only because their IDs match. A [collection](#collections-many-files-as-one) names its publisher in `by` and
-  `url`.
-- **Changing an existing ID** changes the record's fingerprints and every reference to it. Do it at most once, change the
-  references in the same step and keep a list from old to new.
-- **The same race at two publishers** has two IDs. A shared number in `event.ids` is good evidence that it is one race. A
-  name or a date alone is not.
+- **Combining publishers.** Two publishers can both have a race `1042`. A reader that combines archives SHOULD keep the
+  publisher with each ID and MUST NOT treat two records as one race only because their IDs match. A
+  [collection](#collections-many-files-as-one) names its publisher in `by` and `url`.
+- **The same race at two publishers** usually has two IDs. A shared number from the same system in
+  [`event.ids`](#external-event-ids) is good evidence that it is one race. A name or a date alone is not.
+- **Replacing an ID anyway** changes the record's fingerprints and every reference to it. Change the references in the
+  same step and keep a list from old to new.
 
 #### Dates and status
 
