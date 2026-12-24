@@ -377,26 +377,10 @@ for a class with no name. Refresh a 0.9 catalogue to include those labels. IDs i
 in `races[].snapshot.ids` so the check works offline. Review the records before
 linking them. Each warning leaves the records intact.
 
-#### Race IDs
-
-An `event.id` has to be unique within whoever issues it: an organizer, a club, a website or anyone else. It SHOULD never
-change and SHOULD NOT be used again for another race, because seasons, corrections and event programs refer to it.
-
-Anything that does this is fine:
-
-- a number from the issuer's own sequence, such as `"1042"`;
-- the race's number in the timing system, when one system numbers all of the issuer's races;
-- a readable name, such as `"spring-open-2026"`. Keep it when the race is renamed or moved to another date.
-
-An issuer with no numbering of its own can use `newId()`, which returns 20 random characters and needs no counter.
-
-- **Combining races from several issuers.** Two issuers can both have a race `1042`. The event's `organizer` or `url`, or
-  the `by` and `url` of a [collection](#collections-many-files-as-one), can show whose ID it is. A reader that combines
-  archives SHOULD keep the issuer with each ID and MUST NOT treat two records as one race only because their IDs match.
-- **The same race from two issuers** usually has two IDs. A shared number from the same system in
-  [`event.ids`](#external-event-ids) is good evidence that it is one race. A name or a date alone is not.
-- **Replacing an ID anyway** changes the record's fingerprints and every reference to it. Change the references in the
-  same step and keep a list from old to new.
+**Race IDs.** An `event.id` only has to be unique within whoever issues it: an organizer, a club, a website or anyone else.
+They can make it however they like, such as `1042` or `spring-open-2026`. Two issuers can therefore have the same ID for
+different races, so when you combine archives, keep the issuer with each ID. The same race can also have a different ID
+from each issuer. Match those by a shared `event.ids` value from the timing system, never by name or date alone.
 
 #### Dates and status
 
