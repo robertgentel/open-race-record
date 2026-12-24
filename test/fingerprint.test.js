@@ -119,3 +119,34 @@ test("the examples follow the advice about identity references", () => {
     assert.deepEqual(found, [], file);
   }
 });
+
+test("file texts give the listed canonical text, and the strict reader refuses the listed ones", async () => {
+  assert.deepEqual(vectors.rules, {whole:hashes.WHOLE_RULE, without_names:hashes.WITHOUT_NAMES_RULE});
+  for (const {name, text, strict, canonical, fingerprint} of vectors.texts) {
+    assert.equal(hashes.canonical(JSON.parse(text)), canonical, name);
+    assert.equal(await hashes.fingerprint(JSON.parse(text)), fingerprint, name);
+    assert.match(fingerprint, /^[0-9a-f]{64}$/);
+    if (strict) assert.equal(hashes.canonical(hashes.parseStrict(new TextEncoder().encode(text))), canonical, name);
+    else assert.throws(() => hashes.parseStrict(text), name);
+  }
+  for (const {name, text} of vectors.refused) assert.throws(() => hashes.parseStrict(text), name);
+  for (const {name, text} of vectors.without_names.refused) assert.throws(() => hashes.withoutNames(JSON.parse(text)), name);
+  assert.throws(() => hashes.parseStrict(new Uint8Array([0x22, 0xff, 0x22])));
+  assert.deepEqual(hashes.parseStrict('{"note":"{\\"a\\":1,\\"a\\":2}","a":{"b":1},"c":{"b":1}}'),
+    {note:'{"a":1,"a":2}', a:{b:1}, c:{b:1}});
+});
+
+test("every example and conformance file is read by the strict reader, apart from the two that test large integers", () => {
+  const root = path.join(__dirname, "..");
+  const large = [];
+  for (const folder of ["examples", "examples/rules", "examples/harbor-festival", "examples/harbor-archive", "conformance/inputs"]) {
+    for (const file of fs.readdirSync(path.join(root, folder)).filter(name => name.endsWith(".json"))) {
+      const text = fs.readFileSync(path.join(root, folder, file), "utf8");
+      try { assert.deepEqual(hashes.parseStrict(text), JSON.parse(text)); } catch (error) {
+        assert.match(error.message, /outside the range/, file);
+        large.push(file);
+      }
+    }
+  }
+  assert.deepEqual(large.sort(), ["changes.json", "fingerprints.json"]);
+});

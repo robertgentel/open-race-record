@@ -2614,13 +2614,36 @@ The text that is hashed is the **canonical form**. In full:
   Text is not normalized. The same letters in another Unicode form give another fingerprint.
 - **`true`, `false` and `null`** as written.
 - **Nothing is left out.** The fingerprint covers every member of the value, including the `orr` version, names and `x-` members.
-- **Refused.** A value JSON can't hold, such as `NaN`, an infinity or a missing value. A string with half of a surrogate pair
-  has no UTF-8 form, so never fingerprint one.
+- **Refused.** A value JSON can't hold, such as `NaN`, an infinity or a missing value.
+- **The result** is the SHA-256 of that text as UTF-8, written as 64 lowercase hexadecimal characters.
+
+For every value RFC 8785 accepts, this text is the text RFC 8785 gives, so any tested implementation of that standard
+can be used. The standard leaves three things to the reader of the file, and they decide whether two files
+that differ can share a fingerprint:
+
+- **A repeated member name.** A JSON reader usually keeps the last one without saying so. A file with a repeated name
+  MUST be refused before fingerprinting.
+- **Numbers.** A number is the IEEE 754 double nearest to what is written, as RFC 8785 requires. `95.412`, `95.4120` and
+  `9.5412e1` are one number and give one fingerprint. A decimal of up to 15 significant digits always comes back as
+  written, which covers every lap time. An integer beyond 9007199254740991 in either direction is not exact and MUST
+  be refused; write a longer ID as a string.
+- **Half of a surrogate pair** in a string or member name is not Unicode and has no UTF-8 form. RFC 8785 refuses it and
+  so MUST an implementation.
+
+`parseStrict(text)` reads JSON text or UTF-8 bytes and refuses all three. `fingerprint(value)` takes a value that has
+already been read. It does not see a repeated name, and it writes half of a surrogate pair as an escape where
+RFC 8785 refuses, so read a file with `parseStrict` first.
+
+**The rule has a name, `orr-whole-1`**, exported as `WHOLE_RULE`. Store the name beside a fingerprint wherever one is
+kept. A released rule never changes. A different rule gets a different name, and software MUST go on computing the old
+one for as long as fingerprints made with it are in use. The fingerprint is taken of the record as it stands. It is not
+upgraded first, and it covers the `orr` member, so [upgrading](migration.md) a record to a later format version gives it
+a new fingerprint.
 
 `canonical(value)` returns that text and `fingerprint(value)` its SHA-256. Both are also in
 `open-race-record/fingerprint`, a file that loads nothing else. The
-[fingerprint vectors](../conformance/README.md#fingerprint-vectors) give values, their canonical text and
-their fingerprints, for an implementation in any language to check itself against.
+[fingerprint vectors](../conformance/README.md#fingerprint-vectors) give values and file texts, their canonical text and
+their fingerprints, and texts that must be refused, for an implementation in any language to check itself against.
 
 ### Fingerprint without names
 
@@ -2641,7 +2664,7 @@ Take the race record and make this copy of it:
    `divisions`, `class_divisions` and `handicap`. These are its ID in this record and what decides where it races. Every other
    member is left out, including any `x-` member and any member a later version adds.
 3. **Put every string and member name in Unicode Normalization Form C (NFC).** If two member names of one object
-   become the same text, refuse the record.
+   become the same text, refuse the record. Refuse it too if any string or member name holds half of a surrogate pair.
 4. **Change nothing else.** Array order is kept, and the order of `participants` counts.
 
 The fingerprint without names is the content fingerprint of that copy.
@@ -2665,6 +2688,10 @@ connects one race to another. So:
 - **Text outside the participant list still counts.** A note, a printed cell in `as_published`, a title or a web address that
   spells a racer's name is covered like any other member. Refer to a participant by ID in such text if the fingerprint
   must survive a change to the name.
+
+The record is taken as it stands and is not upgraded first. Because step 1 leaves `orr` out, an
+[upgrade](migration.md) that changes nothing else keeps this fingerprint, and one that rewrites any other member changes it.
+The rule's name is exported as `WITHOUT_NAMES_RULE`. As with `orr-whole-1`, the rule never changes once released.
 
 `withoutNames(record)` returns the copy and `fingerprintWithoutNames(record)` its fingerprint.
 

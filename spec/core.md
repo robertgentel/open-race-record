@@ -71,12 +71,17 @@ stay valid under every later reader. A stricter rule starts as a warning, and be
 
 ## 7. Fingerprints
 
-1. A content fingerprint is the lowercase hexadecimal SHA-256 of the record serialized by the
-   [JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785) (RFC 8785).
+1. A content fingerprint is the SHA-256 of the record serialized by the
+   [JSON Canonicalization Scheme](https://www.rfc-editor.org/rfc/rfc8785) (RFC 8785), written as 64 lowercase
+   hexadecimal characters. This rule is named `orr-whole-1`.
 2. A file checksum in a collection covers the exact bytes of the file. The two MUST NOT be interchanged.
 3. An implementation that computes content fingerprints MUST reproduce the
    [fingerprint vectors](../conformance/README.md#fingerprint-vectors).
-4. A [fingerprint without names](orr.md#fingerprint-without-names) is optional. It MUST be labelled with its rule,
+4. Before fingerprinting a file, an implementation MUST refuse a repeated member name, an integer beyond
+   9007199254740991 in either direction and a string or member name holding half of a surrogate pair.
+5. A stored fingerprint SHOULD be kept with the name of its rule. A released rule MUST NOT change; a different rule
+   MUST have a different name.
+6. A [fingerprint without names](orr.md#fingerprint-without-names) is optional. It MUST be labelled with its rule,
    `orr-without-names-1`, wherever it is stored, and MUST NOT be presented as the content fingerprint.
 
 ## 8. Changes

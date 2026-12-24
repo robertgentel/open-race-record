@@ -1,5 +1,9 @@
 {
-  "about": "Fingerprint vectors. Every record is fictional. 'canonical' is the exact text that is hashed as UTF-8; 'fingerprint' is its lowercase hexadecimal SHA-256.",
+  "about": "Fingerprint vectors. Every record is fictional. 'canonical' is the exact text that is hashed as UTF-8; 'fingerprint' is its SHA-256 as 64 lowercase hexadecimal characters. 'values' are given as parsed JSON, 'texts' as the exact text of a file.",
+  "rules": {
+    "whole": "orr-whole-1",
+    "without_names": "orr-without-names-1"
+  },
   "values": [
     {
       "name": "empty object",
@@ -54,6 +58,145 @@
       "value": {"event":{"id":"quarry-sprint-2031","date":"2031-05-17"},"laps":[[31.9,31.702],[32.4]],"none":null},
       "canonical": "{\"event\":{\"date\":\"2031-05-17\",\"id\":\"quarry-sprint-2031\"},\"laps\":[[31.9,31.702],[32.4]],\"none\":null}",
       "fingerprint": "09b74c93227b2116b57dd8e6965ec643ee29e87a07deee90c9c3a6b10afce0f2"
+    }
+  ],
+  "texts": [
+    {
+      "name": "spaces, line breaks and member order do not count",
+      "text": "{\n  \"b\" : [ 3, 1, 2 ],\r\n\t\"a\" : { \"d\" : false, \"c\" : true }\n}",
+      "strict": true,
+      "canonical": "{\"a\":{\"c\":true,\"d\":false},\"b\":[3,1,2]}",
+      "fingerprint": "4e4234ebbc7a7c92d58e4b78f7e2642881a09c5abf965170aec0727cbfe51fe6"
+    },
+    {
+      "name": "a decimal with trailing zeros is the same number",
+      "text": "{\"total_time\":95.4120,\"laps\":[31.900,31.702,31.81]}",
+      "strict": true,
+      "canonical": "{\"laps\":[31.9,31.702,31.81],\"total_time\":95.412}",
+      "fingerprint": "a512b687af398ade9a46574dbe3561222f1e66cd2d9cc4376b4d31b61efcf64c"
+    },
+    {
+      "name": "a decimal as written, with no trailing zeros",
+      "text": "{\"total_time\":95.412,\"laps\":[31.9,31.702,31.81]}",
+      "strict": true,
+      "canonical": "{\"laps\":[31.9,31.702,31.81],\"total_time\":95.412}",
+      "fingerprint": "a512b687af398ade9a46574dbe3561222f1e66cd2d9cc4376b4d31b61efcf64c"
+    },
+    {
+      "name": "exponent spellings of one number",
+      "text": "[1E3,1e3,1000,1000.0,10e2,0.1e4]",
+      "strict": true,
+      "canonical": "[1000,1000,1000,1000,1000,1000]",
+      "fingerprint": "aa725f102735bc2a91e06e94a4fd69eb9dc82892bcdc5c9bfe3457ec0a06147c"
+    },
+    {
+      "name": "negative zero is zero",
+      "text": "[-0,-0.0,0,0.0,0e0]",
+      "strict": true,
+      "canonical": "[0,0,0,0,0]",
+      "fingerprint": "fd76db5c8ad0929aeca788d3e83adb863069b1dc11c4c707e9c14286388dc970"
+    },
+    {
+      "name": "small and large numbers",
+      "text": "[0.000001,0.0000001,1e-7,123456789012345680000,1e21,100000000000000000000,5e-324,1.7976931348623157e308]",
+      "strict": false,
+      "canonical": "[0.000001,1e-7,1e-7,123456789012345680000,1e+21,100000000000000000000,5e-324,1.7976931348623157e+308]",
+      "fingerprint": "b1cac8edb12dbfb9c65fdbb63c63f77d5a9007a05d8a459ff16c3a26bdeb1f19"
+    },
+    {
+      "name": "the largest integers that are exact",
+      "text": "[9007199254740991,-9007199254740991]",
+      "strict": true,
+      "canonical": "[9007199254740991,-9007199254740991]",
+      "fingerprint": "84bad60c1793654a7cdca854230af90af531ecc8f7656e2c7b2bd91890017b37"
+    },
+    {
+      "name": "a decimal with more digits than a double holds reads as the nearest double",
+      "text": "[0.1000000000000000055511151231257827,0.1,333333333.33333329]",
+      "strict": true,
+      "canonical": "[0.1,0.1,333333333.3333333]",
+      "fingerprint": "9f28603c5f02c533a84fc87eb1e0abb23162d5bfdbb2f2a10e5c662e8e423abe"
+    },
+    {
+      "name": "an escaped letter and the letter itself are the same text",
+      "text": "[\"\\u00e9\",\"é\",\"\\u0065\\u0301\",\"é\"]",
+      "strict": true,
+      "canonical": "[\"é\",\"é\",\"é\",\"é\"]",
+      "fingerprint": "a24681c02e59ac10dd71ee17d74ec282b4fcd6ee583a559893b1dbaf9096357b"
+    },
+    {
+      "name": "a surrogate pair written as escapes",
+      "text": "[\"\\ud83c\\udfc1\",\"🏁\"]",
+      "strict": true,
+      "canonical": "[\"🏁\",\"🏁\"]",
+      "fingerprint": "1cff46f3037fbddfb7d8c4114ea562ba9064fff5a17d9d810021766a5e50ea4a"
+    },
+    {
+      "name": "escapes are rewritten in one way",
+      "text": "[\"\\u002f\",\"\\/\",\"/\",\"\\u000a\",\"\\n\",\"\\u001F\",\"\\u007f\",\"\\u2028\"]",
+      "strict": true,
+      "canonical": "[\"/\",\"/\",\"/\",\"\\n\",\"\\n\",\"\\u001f\",\"\",\" \"]",
+      "fingerprint": "eb809fe2728aeeca92360ce65fd4d05811bdbad3af078bfa3fcc99f9ce6db43b"
+    },
+    {
+      "name": "the sample from RFC 8785, section 3.2.3",
+      "text": "{\n  \"numbers\": [333333333.33333329, 1E30, 4.50, 2e-3, 0.000000000000000000000000001],\n  \"string\": \"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\n  \"literals\": [null, true, false]\n}",
+      "strict": false,
+      "canonical": "{\"literals\":[null,true,false],\"numbers\":[333333333.3333333,1e+30,4.5,0.002,1e-27],\"string\":\"€$\\u000f\\nA'B\\\"\\\\\\\\\\\"/\"}",
+      "fingerprint": "2d5e01a318d0f0879ab568c4be289c8b1f64ef8921a53c6277d5e069978baacb"
+    },
+    {
+      "name": "member names that differ only in Unicode form stay two members",
+      "text": "{\"é\":1,\"é\":2}",
+      "strict": true,
+      "canonical": "{\"é\":2,\"é\":1}",
+      "fingerprint": "a7962fb10dc1255be368ece9c22b2256605921dc6d0a8c9409d3ee406bcb86e5"
+    }
+  ],
+  "refused": [
+    {
+      "name": "a repeated member name",
+      "text": "{\"position\":1,\"position\":2}"
+    },
+    {
+      "name": "a repeated member name deeper in the value",
+      "text": "{\"entries\":[{\"participant\":\"p1\",\"position\":1,\"participant\":\"p2\"}]}"
+    },
+    {
+      "name": "a member name repeated through an escape",
+      "text": "{\"a\":1,\"\\u0061\":2}"
+    },
+    {
+      "name": "half of a surrogate pair in a string",
+      "text": "[\"\\ud800\"]"
+    },
+    {
+      "name": "half of a surrogate pair in a member name",
+      "text": "{\"\\udfc1\":1}"
+    },
+    {
+      "name": "an integer beyond 9007199254740991",
+      "text": "[9007199254740993]"
+    },
+    {
+      "name": "an integer beyond 9007199254740991 written with an exponent",
+      "text": "[1e21]"
+    },
+    {
+      "name": "a number too large for a double",
+      "text": "[1e400]"
+    },
+    {
+      "name": "not JSON: NaN",
+      "text": "[NaN]"
+    },
+    {
+      "name": "not JSON: a trailing comma",
+      "text": "[1,]"
+    },
+    {
+      "name": "not JSON: a byte order mark",
+      "text": "﻿{}"
     }
   ],
   "files": [
@@ -199,6 +342,20 @@
         "name": "a note outside the participant list changed",
         "record": {"orr":"0.11","kind":"race","event":{"id":"quarry-sprint-2031","name":"Quarry Sprint","date":"2031-05-17"},"classes":[{"id":"open","name":"Open"}],"participants":[{"id":"p1","ref":"quarry:r-104","name":"Renée Okafor","callsign":"Kestrel","country":"CA","number":7,"divisions":["junior"]},{"id":"p2","ref":"quarry:r-219","name":"Tomas Lindqvist","callsign":"Gravel","aliases":[{"callsign":"Gravel T"}],"note":"Entered late."},{"id":"p3","callsign":"Wren"}],"sessions":[{"id":"final","kind":"final","name":"Final","class":"open","heats":[{"id":"a","status":"run","entries":[{"participant":"p1","position":1,"lap_count":3,"total_time":95.412,"laps":[31.9,31.702,31.81]},{"participant":"p2","position":2,"lap_count":3,"total_time":97.03,"laps":[32.4,32.33,32.3]},{"participant":"p3","position":3,"lap_count":2,"status":"dnf"}]}]}],"classifications":[{"id":"overall","kind":"official","published":true,"name":"Overall","class":"open","entries":[{"participant":"p1","position":1},{"participant":"p2","position":2},{"participant":"p3","position":3}]}],"note":"Shortened after rain."},
         "fingerprint": "44bd561bd7b680c8492311b74c4b4e61ea3304a6df28a7b5090cc9cab2613506"
+      }
+    ],
+    "refused": [
+      {
+        "name": "half of a surrogate pair anywhere in the record",
+        "text": "{\"kind\":\"race\",\"event\":{\"id\":\"quarry-sprint-2031\",\"name\":\"Quarry \\ud800\"},\"participants\":[]}"
+      },
+      {
+        "name": "two member names that are the same text in NFC",
+        "text": "{\"kind\":\"race\",\"event\":{\"é\":1,\"é\":2},\"participants\":[]}"
+      },
+      {
+        "name": "a record that is not a race",
+        "text": "{\"orr\":\"0.11\",\"kind\":\"season\",\"rounds\":[]}"
       }
     ]
   }
