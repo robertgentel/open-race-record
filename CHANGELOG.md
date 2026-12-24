@@ -2,7 +2,7 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased
+## 0.12.0
 
 - **Format 0.12.** A race's event can say [what kind of event it was](spec/orr.md#what-kind-of-event-it-was):
   `activity` (race, practice, exhibition, test), `level` (local to world) and `championship` (none, round, final).
