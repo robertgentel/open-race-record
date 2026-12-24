@@ -377,6 +377,11 @@ for a class with no name. Refresh a 0.9 catalogue to include those labels. IDs i
 in `races[].snapshot.ids` so the check works offline. Review the records before
 linking them. Each warning leaves the records intact.
 
+**Race IDs from several publishers.** An `event.id` is unique only within its publisher, so two publishers can both have
+a `spring-open`. When you combine archives, keep the publisher with each ID. A [collection](#collections-many-files-as-one)
+names its publisher in `by` and `url`. The same race can also have a different ID at each publisher. Match those by a
+shared `event.ids` value from the timing system, never by name or date alone.
+
 #### Dates and status
 
 `event.date`, `event.date_end`, session dates and replacement dates are local
