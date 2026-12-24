@@ -16,7 +16,7 @@ test("all examples upgrade and preserve their original data and issued rule edit
     const original = JSON.parse(fs.readFileSync(path.join(directory,file),"utf8"));
     const before = await orr.fingerprint(original);
     const upgraded = orr.upgrade(original);
-    assert.equal(upgraded.orr, original.kind === "rules" ? original.orr : "0.12", file);
+    assert.equal(upgraded.orr, original.kind === "rules" ? original.orr : "0.13", file);
     assert.deepEqual(orr.read(orr.write(upgraded)), upgraded, file);
     assert.deepEqual(orr.upgrade(upgraded), upgraded, file);
     assert.equal(await orr.fingerprint(original), before, file);

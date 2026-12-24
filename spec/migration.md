@@ -7,6 +7,17 @@ records from 0.4 through 0.11 and preserves their version and contents. Keep an 
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
 validated 0.11 copy. Issued rules keep their original version and exact edition.
 
+## From 0.12 to 0.13
+
+ORR 0.13 adds [start and finish times](orr.md#start-and-finish-times): an optional `start_time` on a race's `event` and an
+optional `end_time` on a session or heat. A `start_time` may be the announced start. Nothing else changes, and every 0.12
+record is a valid 0.13 record once its `orr` says so.
+
+- `upgrade()` changes `orr` and nothing else.
+- A record that uses either new member MUST say `"orr": "0.13"`. A 0.12 reader refuses it.
+- Changes and History documents may say 0.11, 0.12 or 0.13. Their format has not changed.
+- Adding a time changes the record's [fingerprints](orr.md#canonical-content-fingerprints).
+
 ## From 0.11 to 0.12
 
 ORR 0.12 adds three optional members to a race's `event`: [`activity`, `level` and `championship`](orr.md#what-kind-of-event-it-was).

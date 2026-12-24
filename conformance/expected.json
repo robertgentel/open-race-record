@@ -10,14 +10,14 @@
   "event-empty": { "valid": true, "errors": [], "warnings": [] },
   "event-backward": { "valid": false, "errors": ["ORR-100"], "warnings": [] },
   "upgrade-02-season": {
-    "orr": "0.12",
+    "orr": "0.13",
     "kind": "season",
     "calendar": { "id": "fictional-cup", "name": "Fictional Cup" },
     "season": { "id": "2021" },
     "rounds": [ { "id": "opener", "event": "fictional-early-race" } ]
   },
   "upgrade-03-race": {
-    "orr": "0.12",
+    "orr": "0.13",
     "kind": "race",
     "event": { "id": "fictional-early-race", "date": "2021-02-07" },
     "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
@@ -27,7 +27,7 @@
     } ]
   },
   "upgrade-07-compact": {
-    "orr": "0.12",
+    "orr": "0.13",
     "kind": "race",
     "event": { "id": "fictional-compact-race" },
     "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
@@ -39,11 +39,11 @@
   "archive-08": { "valid": true, "errors": [], "warnings": [] },
   "public-podiums-07-to-011": [
     {
-      "id": "the-world-games-drone-racing-2022", "orr": "0.12", "coverage": "partial",
+      "id": "the-world-games-drone-racing-2022", "orr": "0.13", "coverage": "partial",
       "results": [[1, "Killian ROUSSEAU"], [2, "Pawel LASZCZAK"], [3, "Alejandro ZAMORA CABANAS"]]
     },
     {
-      "id": "the-world-games-drone-racing-2025", "orr": "0.12", "coverage": "partial",
+      "id": "the-world-games-drone-racing-2025", "orr": "0.13", "coverage": "partial",
       "results": [[1, "HASHIMOTO Yuki"], [2, "KWAN Chun Yan"], [3, "KIM MinJae"]]
     }
   ],
