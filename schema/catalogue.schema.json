@@ -282,8 +282,7 @@
             "url"
           ]
         }
-      ],
-      "description": "location of one linked race file"
+      ]
     },
     "snapshot": {
       "type": "object",
@@ -372,8 +371,7 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false,
-      "description": "summary of one linked record at a point in time"
+      "additionalProperties": false
     },
     "audit": {
       "type": "object",
@@ -440,8 +438,7 @@
         "identity_revision": [
           "identities"
         ]
-      },
-      "description": "result of one audit run over the record"
+      }
     },
     "text": {
       "type": "string",

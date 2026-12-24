@@ -316,33 +316,28 @@
   "$defs": {
     "text": {
       "type": "string",
-      "pattern": "\\S",
-      "description": "a nonblank string"
+      "pattern": "\\S"
     },
     "id": {
       "type": "string",
       "minLength": 1,
       "not": {
         "pattern": "\\s"
-      },
-      "description": "an ID without spaces"
+      }
     },
     "positive": {
       "type": "integer",
       "minimum": 1,
-      "maximum": 9007199254740991,
-      "description": "a whole number of 1 or more"
+      "maximum": 9007199254740991
     },
     "points": {
       "type": "integer",
       "minimum": 0,
-      "maximum": 9007199254740991,
-      "description": "a whole number, zero or more"
+      "maximum": 9007199254740991
     },
     "time": {
       "type": "number",
-      "exclusiveMinimum": 0,
-      "description": "a time in seconds, above zero"
+      "exclusiveMinimum": 0
     },
     "stages": {
       "type": "array",
@@ -376,8 +371,7 @@
           }
         },
         "additionalProperties": false
-      },
-      "description": "named calculation steps, each pinned to a rules edition"
+      }
     },
     "reference": {
       "type": "object",
@@ -403,8 +397,7 @@
           "description": "SHA-256 content fingerprint of the whole rules file"
         }
       },
-      "additionalProperties": false,
-      "description": "pins one exact rules edition"
+      "additionalProperties": false
     },
     "season": {
       "type": "object",
@@ -444,8 +437,7 @@
           "description": "how finishing places become points"
         }
       },
-      "additionalProperties": false,
-      "description": "settings for `season-points-v1`"
+      "additionalProperties": false
     },
     "round": {
       "type": "object",
@@ -529,8 +521,7 @@
           "reason"
         ]
       },
-      "additionalProperties": false,
-      "description": "a ruling on one qualifying attempt"
+      "additionalProperties": false
     },
     "attempt": {
       "type": "object",

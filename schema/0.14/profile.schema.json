@@ -71,19 +71,16 @@
   "$defs": {
     "label": {
       "$ref": "race.schema.json#/$defs/text",
-      "pattern": "\\S",
-      "description": "a nonblank string"
+      "pattern": "\\S"
     },
     "public_id": {
       "$ref": "race.schema.json#/$defs/id",
-      "pattern": "^\\S+$",
-      "description": "an ID without spaces"
+      "pattern": "^\\S+$"
     },
     "web_url": {
       "type": "string",
       "format": "uri",
-      "pattern": "^[hH][tT][tT][pP][sS]?://[^/?#@\\s\\\\]+(?:[/?#]|$)",
-      "description": "an HTTP or HTTPS address"
+      "pattern": "^[hH][tT][tT][pP][sS]?://[^/?#@\\s\\\\]+(?:[/?#]|$)"
     },
     "link": {
       "type": "object",
@@ -143,8 +140,8 @@
       "description": "another spelling of the name or callsign"
     },
     "public_participant": {
+      "$comment": "Display identity only. Team members are listed by their published names.",
       "type": "object",
-      "description": "Display identity only. Team members are listed by their published names.",
       "properties": {
         "id": {
           "$ref": "#/$defs/public_id",
@@ -305,13 +302,11 @@
         {
           "type": "integer"
         }
-      ],
-      "description": "a year or a label such as `Winter 2026`"
+      ]
     },
     "count": {
       "type": "integer",
-      "minimum": 0,
-      "description": "a whole number, zero or more"
+      "minimum": 0
     },
     "stat": {
       "type": "object",
@@ -349,8 +344,7 @@
       },
       "additionalProperties": {
         "$ref": "race.schema.json#/$defs/rating_value"
-      },
-      "description": "rating values keyed by dimension"
+      }
     },
     "rating": {
       "type": "object",

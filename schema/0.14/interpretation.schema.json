@@ -287,8 +287,7 @@
   "$defs": {
     "text": {
       "type": "string",
-      "pattern": "\\S",
-      "description": "a nonblank string"
+      "pattern": "\\S"
     }
   }
 }

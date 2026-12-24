@@ -213,8 +213,7 @@
   "$defs": {
     "label": {
       "type": "string",
-      "pattern": "\\S",
-      "description": "a nonblank string"
+      "pattern": "\\S"
     }
   },
   "allOf": [

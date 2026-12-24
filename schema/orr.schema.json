@@ -587,31 +587,27 @@
         },
         "id": {
           "type": "string",
-          "minLength": 1,
-          "description": "a nonempty ID, local to this file"
+          "minLength": 1
         },
         "identity_ref": {
           "type": "string",
-          "pattern": "^[a-z0-9_-]+:.+",
-          "description": "a prefixed identifier, such as `example:valley:100001`"
+          "pattern": "^[a-z0-9_-]+:.+"
         },
         "text": {
           "type": "string",
-          "minLength": 1,
-          "description": "a nonempty string"
+          "minLength": 1
         },
         "division": {
+          "$comment": "Organizer’s name for a division within a class.",
           "type": "string",
-          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$",
-          "description": "Organizer’s name for a division within a class."
+          "pattern": "^\\S(?:[^\\r\\n]*\\S)?$"
         },
         "divisions": {
           "type": "array",
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/race/$defs/division"
-          },
-          "description": "division names, each once"
+          }
         },
         "note": {
           "oneOf": [
@@ -625,18 +621,15 @@
               },
               "minItems": 1
             }
-          ],
-          "description": "a note, as a string or a list of strings"
+          ]
         },
         "date": {
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
-          "format": "date",
-          "description": "a calendar date, such as `2026-06-13`"
+          "format": "date"
         },
         "partial_date": {
           "type": "string",
-          "description": "a date as exact as the source: a year, a year and month, or a full day",
           "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-[0-9]{2})?)?$",
           "if": {
             "minLength": 10
@@ -647,13 +640,11 @@
         },
         "seconds": {
           "type": "number",
-          "minimum": 0,
-          "description": "a duration in seconds, such as `41.23`"
+          "minimum": 0
         },
         "inferred_reason": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "why the fact was worked out and not stated"
+          "pattern": "\\S"
         },
         "gap": {
           "type": "object",
@@ -683,22 +674,19 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "seconds, laps or both, as the source printed them"
+          "additionalProperties": false
         },
         "position": {
           "type": "integer",
-          "minimum": 1,
-          "description": "a place from 1; ties share a place"
+          "minimum": 1
         },
         "measure": {
           "type": "string",
-          "pattern": "^(best_lap|best_[0-9]+_consecutive(_avg)?|best_[0-9]+_laps(_avg)?|time_[0-9]+_laps|total_time|avg_lap|laps|laps_then_time|first_to_laps|points|published_time|corrected_time|elimination)$",
-          "description": "measure name, such as `best_lap` or `best_3_consecutive`"
+          "pattern": "^(best_lap|best_[0-9]+_consecutive(_avg)?|best_[0-9]+_laps(_avg)?|time_[0-9]+_laps|total_time|avg_lap|laps|laps_then_time|first_to_laps|points|published_time|corrected_time|elimination)$"
         },
         "as_published": {
+          "$comment": "Cells exactly as printed, keyed by the source's column label.",
           "type": "object",
-          "description": "Cells exactly as printed, keyed by the source's column label.",
           "minProperties": 1,
           "additionalProperties": {
             "type": [
@@ -715,12 +703,10 @@
             "dnq",
             "dq",
             "nc"
-          ],
-          "description": "how the racer's run or listing ended"
+          ]
         },
         "source_ref": {
-          "$ref": "#/$defs/race/$defs/text",
-          "description": "where this fact was read from"
+          "$ref": "#/$defs/race/$defs/text"
         },
         "range": {
           "type": "array",
@@ -728,13 +714,11 @@
             "$ref": "#/$defs/race/$defs/position"
           },
           "minItems": 2,
-          "maxItems": 2,
-          "description": "first and last place, such as `[17, 32]`"
+          "maxItems": 2
         },
         "date_time": {
           "type": "string",
-          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})?$",
-          "description": "date and time, such as `2026-06-13T14:05+02:00`"
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}(:[0-9]{2}(\\.[0-9]+)?)?(Z|[+-][0-9]{2}:[0-9]{2})?$"
         },
         "conditions": {
           "type": "object",
@@ -772,8 +756,7 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "weather and track conditions, as printed"
+          "additionalProperties": false
         },
         "videos": {
           "type": "array",
@@ -804,8 +787,7 @@
               "^x-": true
             },
             "additionalProperties": false
-          },
-          "description": "videos of the event, session or heat"
+          }
         },
         "event": {
           "type": "object",
@@ -1189,8 +1171,7 @@
                 ]
               }
             }
-          ],
-          "description": "identity and details of the race"
+          ]
         },
         "source": {
           "type": "object",
@@ -1270,8 +1251,7 @@
             "archived_at": [
               "archive"
             ]
-          },
-          "description": "a citation, with at least a `url` or `file`"
+          }
         },
         "participant": {
           "type": "object",
@@ -1813,23 +1793,20 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "how a session is run and ranked"
+          "additionalProperties": false
         },
         "drawCount": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 9007199254740991,
-          "description": "a whole number of 1 or more"
+          "maximum": 9007199254740991
         },
         "drawSize": {
           "type": "integer",
           "minimum": 2,
-          "maximum": 9007199254740991,
-          "description": "a group size of 2 or more"
+          "maximum": 9007199254740991
         },
         "draw": {
-          "description": "How to form and resolve heats. Each type is a complete, explicit set of settings. Participant IDs belong in session.seeds.",
+          "$comment": "How to form and resolve heats. Each type is a complete, explicit set of settings. Participant IDs belong in session.seeds.",
           "type": "object",
           "properties": {
             "type": {
@@ -2101,8 +2078,8 @@
           }
         },
         "rules": {
+          "$comment": "Plan or record of how something is run. Nested rule objects are open for now (the plan part is young).",
           "type": "object",
-          "description": "Plan or record of how something is run. Nested rule objects are open for now (the plan part is young).",
           "properties": {
             "heat_size": {
               "type": "integer",
@@ -2330,12 +2307,11 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "where seeds came from and how they were set"
+          "additionalProperties": false
         },
         "sideLabels": {
+          "$comment": "Optional display names for bracket sides. An explicit session label takes precedence over a bracket label for that side.",
           "type": "object",
-          "description": "Optional display names for bracket sides. An explicit session label takes precedence over a bracket label for that side.",
           "minProperties": 1,
           "properties": {
             "winners": {
@@ -2958,8 +2934,7 @@
                 "additionalProperties": false
               }
             ]
-          },
-          "description": "values keyed by measure name, such as `best_lap`"
+          }
         },
         "penalty": {
           "type": "object",
@@ -3459,8 +3434,7 @@
             "eliminated",
             "withdrew",
             "time-qualifier"
-          ],
-          "description": "why a racer moved on or out"
+          ]
         },
         "point": {
           "type": "object",
@@ -3492,8 +3466,7 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "a place in a session or heat"
+          "additionalProperties": false
         },
         "progression": {
           "type": "object",
@@ -3900,17 +3873,15 @@
           },
           "additionalProperties": {
             "$ref": "#/$defs/race/$defs/part"
-          },
-          "description": "what was raced, keyed by part such as `frame`"
+          }
         },
         "organization_id": {
           "$ref": "#/$defs/race/$defs/id",
-          "pattern": "^\\S+$",
-          "description": "`id` of an entry in `organizations`, without spaces"
+          "pattern": "^\\S+$"
         },
         "organizers": {
+          "$comment": "Local organization IDs for the organizers of this race or event.",
           "type": "array",
-          "description": "Local organization IDs for the organizers of this race or event.",
           "minItems": 1,
           "uniqueItems": true,
           "items": {
@@ -3957,8 +3928,7 @@
               "^x-": true
             },
             "additionalProperties": false
-          },
-          "description": "titles given to the event, each with its issuer"
+          }
         },
         "organization": {
           "type": "object",
@@ -4294,6 +4264,7 @@
           "description": "a race control moment: a safety car period, a red flag, a restart, a heat run again"
         },
         "entry_info": {
+          "$comment": "how to enter: dates, fees, limits and requirements",
           "type": "object",
           "properties": {
             "opens": {
@@ -4408,8 +4379,7 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "how to enter: dates, fees, limits and requirements"
+          "additionalProperties": false
         },
         "rating_dimension": {
           "type": "object",
@@ -4711,8 +4681,7 @@
               "string",
               "integer"
             ]
-          },
-          "description": "identifiers keyed by system name, such as `valley_league`"
+          }
         },
         "activity_status": {
           "enum": [
@@ -4720,8 +4689,7 @@
             "exhibition",
             "cancelled",
             "postponed"
-          ],
-          "description": "practice, exhibition, cancelled or postponed"
+          ]
         }
       }
     },
@@ -4938,8 +4906,7 @@
       "$defs": {
         "label": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         }
       },
       "allOf": [
@@ -5205,8 +5172,7 @@
       "$defs": {
         "local_id": {
           "$ref": "#/$defs/race/$defs/id",
-          "pattern": "^\\S+$",
-          "description": "an ID local to this file, without spaces"
+          "pattern": "^\\S+$"
         },
         "identified": {
           "properties": {
@@ -5243,8 +5209,8 @@
           "description": "one round of the competition"
         },
         "calculation": {
+          "$comment": "One saved calculation for every table in this file.",
           "type": "object",
-          "description": "One saved calculation for every table in this file.",
           "required": [
             "engine",
             "inputs"
@@ -5417,19 +5383,16 @@
       "$defs": {
         "label": {
           "$ref": "#/$defs/race/$defs/text",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         },
         "public_id": {
           "$ref": "#/$defs/race/$defs/id",
-          "pattern": "^\\S+$",
-          "description": "an ID without spaces"
+          "pattern": "^\\S+$"
         },
         "web_url": {
           "type": "string",
           "format": "uri",
-          "pattern": "^[hH][tT][tT][pP][sS]?://[^/?#@\\s\\\\]+(?:[/?#]|$)",
-          "description": "an HTTP or HTTPS address"
+          "pattern": "^[hH][tT][tT][pP][sS]?://[^/?#@\\s\\\\]+(?:[/?#]|$)"
         },
         "link": {
           "type": "object",
@@ -5489,8 +5452,8 @@
           "description": "another spelling of the name or callsign"
         },
         "public_participant": {
+          "$comment": "Display identity only. Team members are listed by their published names.",
           "type": "object",
-          "description": "Display identity only. Team members are listed by their published names.",
           "properties": {
             "id": {
               "$ref": "#/$defs/profile/$defs/public_id",
@@ -5651,13 +5614,11 @@
             {
               "type": "integer"
             }
-          ],
-          "description": "a year or a label such as `Winter 2026`"
+          ]
         },
         "count": {
           "type": "integer",
-          "minimum": 0,
-          "description": "a whole number, zero or more"
+          "minimum": 0
         },
         "stat": {
           "type": "object",
@@ -5695,8 +5656,7 @@
           },
           "additionalProperties": {
             "$ref": "#/$defs/race/$defs/rating_value"
-          },
-          "description": "rating values keyed by dimension"
+          }
         },
         "rating": {
           "type": "object",
@@ -7051,18 +7011,16 @@
       "$defs": {
         "id": {
           "type": "string",
-          "minLength": 1,
-          "description": "a nonempty ID"
+          "minLength": 1
         },
         "participant_key": {
+          "$comment": "a season participant id, or a ref such as example:r-2041",
           "type": "string",
-          "minLength": 1,
-          "description": "a season participant id, or a ref such as example:r-2041"
+          "minLength": 1
         },
         "text": {
           "type": "string",
-          "minLength": 1,
-          "description": "a nonempty string"
+          "minLength": 1
         },
         "note": {
           "oneOf": [
@@ -7076,14 +7034,12 @@
               },
               "minItems": 1
             }
-          ],
-          "description": "a note, as a string or a list of strings"
+          ]
         },
         "date": {
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
-          "format": "date",
-          "description": "a calendar date, such as `2026-06-13`"
+          "format": "date"
         },
         "rating": {
           "type": "object",
@@ -7345,8 +7301,7 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "a citation for where facts were read"
+          "additionalProperties": false
         }
       }
     },
@@ -7632,8 +7587,7 @@
                 "url"
               ]
             }
-          ],
-          "description": "location of one linked race file"
+          ]
         },
         "snapshot": {
           "type": "object",
@@ -7722,8 +7676,7 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "summary of one linked record at a point in time"
+          "additionalProperties": false
         },
         "audit": {
           "type": "object",
@@ -7790,8 +7743,7 @@
             "identity_revision": [
               "identities"
             ]
-          },
-          "description": "result of one audit run over the record"
+          }
         },
         "text": {
           "type": "string",
@@ -8116,33 +8068,28 @@
       "$defs": {
         "text": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         },
         "id": {
           "type": "string",
           "minLength": 1,
           "not": {
             "pattern": "\\s"
-          },
-          "description": "an ID without spaces"
+          }
         },
         "positive": {
           "type": "integer",
           "minimum": 1,
-          "maximum": 9007199254740991,
-          "description": "a whole number of 1 or more"
+          "maximum": 9007199254740991
         },
         "points": {
           "type": "integer",
           "minimum": 0,
-          "maximum": 9007199254740991,
-          "description": "a whole number, zero or more"
+          "maximum": 9007199254740991
         },
         "time": {
           "type": "number",
-          "exclusiveMinimum": 0,
-          "description": "a time in seconds, above zero"
+          "exclusiveMinimum": 0
         },
         "stages": {
           "type": "array",
@@ -8176,8 +8123,7 @@
               }
             },
             "additionalProperties": false
-          },
-          "description": "named calculation steps, each pinned to a rules edition"
+          }
         },
         "reference": {
           "type": "object",
@@ -8203,8 +8149,7 @@
               "description": "SHA-256 content fingerprint of the whole rules file"
             }
           },
-          "additionalProperties": false,
-          "description": "pins one exact rules edition"
+          "additionalProperties": false
         },
         "season": {
           "type": "object",
@@ -8244,8 +8189,7 @@
               "description": "how finishing places become points"
             }
           },
-          "additionalProperties": false,
-          "description": "settings for `season-points-v1`"
+          "additionalProperties": false
         },
         "round": {
           "type": "object",
@@ -8329,8 +8273,7 @@
               "reason"
             ]
           },
-          "additionalProperties": false,
-          "description": "a ruling on one qualifying attempt"
+          "additionalProperties": false
         },
         "attempt": {
           "type": "object",
@@ -8735,8 +8678,7 @@
       "$defs": {
         "text": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         }
       }
     },
@@ -8847,13 +8789,11 @@
       "$defs": {
         "id": {
           "type": "string",
-          "minLength": 1,
-          "description": "an ID, such as a participant `id`"
+          "minLength": 1
         },
         "text": {
           "type": "string",
-          "minLength": 1,
-          "description": "a nonempty string"
+          "minLength": 1
         },
         "note": {
           "oneOf": [
@@ -8867,8 +8807,7 @@
               },
               "minItems": 1
             }
-          ],
-          "description": "a note, as a string or a list of strings"
+          ]
         },
         "entry": {
           "type": "object",
@@ -9209,13 +9148,11 @@
       "$defs": {
         "text": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         },
         "sha256": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$",
-          "description": "SHA-256 of the file bytes, 64 lowercase hex characters"
+          "pattern": "^[0-9a-f]{64}$"
         },
         "member": {
           "type": "object",
@@ -9556,8 +9493,7 @@
       "$defs": {
         "text": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         },
         "racer": {
           "type": "object",
@@ -10139,13 +10075,11 @@
       "$defs": {
         "id": {
           "type": "string",
-          "pattern": "\\S",
-          "description": "a nonblank string"
+          "pattern": "\\S"
         },
         "racer": {
           "type": "string",
-          "pattern": "^[a-z0-9_-]+:.+",
-          "description": "a racer ID with prefix, such as `example:racer:p-1`"
+          "pattern": "^[a-z0-9_-]+:.+"
         },
         "order": {
           "type": "array",
@@ -10153,8 +10087,7 @@
           "uniqueItems": true,
           "items": {
             "$ref": "#/$defs/changes/$defs/id"
-          },
-          "description": "participant IDs in order"
+          }
         },
         "record": {
           "type": "object",
@@ -10182,8 +10115,7 @@
               "description": "identifier of that record, such as its `event.id`"
             }
           },
-          "additionalProperties": false,
-          "description": "the record an operation targets, by kind and ID"
+          "additionalProperties": false
         },
         "selector": {
           "type": "object",
@@ -10195,8 +10127,7 @@
               "boolean",
               "null"
             ]
-          },
-          "description": "fields that pick exactly one array row, such as `{\"id\": \"a\"}`"
+          }
         },
         "path": {
           "type": "array",
@@ -10209,8 +10140,7 @@
                 "$ref": "#/$defs/changes/$defs/selector"
               }
             ]
-          },
-          "description": "steps to the value: member names and row selectors"
+          }
         },
         "edit": {
           "type": "object",
@@ -10762,8 +10692,7 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false,
-          "description": "assessment of one part of the evidence"
+          "additionalProperties": false
         },
         "text": {
           "type": "string",

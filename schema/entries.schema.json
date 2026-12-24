@@ -107,13 +107,11 @@
   "$defs": {
     "id": {
       "type": "string",
-      "minLength": 1,
-      "description": "an ID, such as a participant `id`"
+      "minLength": 1
     },
     "text": {
       "type": "string",
-      "minLength": 1,
-      "description": "a nonempty string"
+      "minLength": 1
     },
     "note": {
       "oneOf": [
@@ -127,8 +125,7 @@
           },
           "minItems": 1
         }
-      ],
-      "description": "a note, as a string or a list of strings"
+      ]
     },
     "entry": {
       "type": "object",

@@ -90,8 +90,7 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false,
-      "description": "assessment of one part of the evidence"
+      "additionalProperties": false
     },
     "text": {
       "type": "string",
