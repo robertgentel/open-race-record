@@ -8,7 +8,7 @@ Open Race Record versions, newest first.
   `orr`. [Migration](spec/migration.md#from-013-to-014).
   - [Partial dates](spec/orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
   - The status `dnq`, did not qualify.
-  - [`gap`](spec/orr.md#gap-to-the-leader) to the leader, in seconds or laps.
+  - [`gap` and `interval`](spec/orr.md#gap-and-interval): behind the leader and behind the racer ahead, in seconds or laps.
   - [`included`](spec/orr.md#is-the-penalty-in-the-time) says whether a published time includes a penalty.
   - [`inferred`](spec/orr.md#worked-out-not-stated) marks facts that were worked out and not stated.
 - Schemas have [permanent addresses](spec/orr.md#schema-addresses), one set for each format version. Their `$id`
@@ -16,6 +16,7 @@ Open Race Record versions, newest first.
 - New: `dateRange()` gives the first and last day a date could mean.
 - New: a [combined schema](schema/orr.schema.json) for any ORR file, so that editors can
   [suggest fields and underline mistakes](README.md#write-files-by-hand). It is built from the schema for each kind.
+- New warning ORR-123: an order with `published: false` replaces a published one. A consistent record has none.
 - Fixed: compact finish boards saying 0.12 or 0.13 were refused.
 
 ## 0.13.0

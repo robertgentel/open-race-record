@@ -1,11 +1,11 @@
-# Moving to ORR 0.11
+# Moving to ORR 0.14
 
 [Format reference](orr.md) · [League example](seasons.md) · [Changelog](../CHANGELOG.md)
 
-Use **`"orr": "0.11"`** for new files. The ordinary reader accepts sporting
-records from 0.4 through 0.11 and preserves their version and contents. Keep an existing
+Use **`"orr": "0.14"`** for new files. The ordinary reader accepts sporting
+records from 0.4 through 0.14 and preserves their version and contents. Keep an existing
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
-validated 0.11 copy. Issued rules keep their original version and exact edition.
+validated 0.14 copy. Issued rules keep their original version and exact edition.
 
 ## From 0.13 to 0.14
 
@@ -13,7 +13,7 @@ ORR 0.14 adds these, all optional:
 
 - [Partial dates](orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
 - The status `dnq`, did not qualify.
-- [`gap`](orr.md#gap-to-the-leader) to the leader on a result row.
+- [`gap` and `interval`](orr.md#gap-and-interval) on a result row: behind the leader and behind the racer ahead.
 - [`included`](orr.md#is-the-penalty-in-the-time) on a penalty with `time_s`.
 - [`inferred`](orr.md#worked-out-not-stated) for facts the publisher worked out.
 

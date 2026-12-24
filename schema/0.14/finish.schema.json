@@ -85,6 +85,9 @@
           },
           "note": {
             "$ref": "race.schema.json#/$defs/entry_fields/properties/note"
+          },
+          "interval": {
+            "$ref": "race.schema.json#/$defs/entry_fields/properties/interval"
           }
         },
         "allOf": [

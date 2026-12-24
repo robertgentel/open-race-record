@@ -42,7 +42,7 @@ but the timing computer fails. Save this as `dock.orr.json` and open it in the
 
 ```json
 {
-  "orr": "0.11",
+  "orr": "0.14",
   "kind": "race",
   "event": {
     "id": "harbor-jan",

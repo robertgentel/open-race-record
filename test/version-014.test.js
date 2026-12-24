@@ -8,7 +8,7 @@ const test = require("node:test");
 const orr = require("open-race-record/data");
 const viewer = require("open-race-record/viewer");
 const {racePage} = require("../tools/race-demo.js");
-const {latest} = require("../lib/version-numbers.js");
+const {latest, versions} = require("../lib/version-numbers.js");
 const {publishSchemas} = require("../tools/publish-schemas.js");
 
 const race = (event = {}, extra = {}) => ({orr:"0.14", event:{id:"r", ...event},
@@ -97,7 +97,7 @@ test("pages show a partial date as written", () => {
 test("dnq, gap, included and inferred are kept, refused before 0.14 and shown", () => {
   const rows = [{participant:"p1", position:1, total_time:60},
     {participant:"p2", position:2, status:"dnq", gap:{time:3.2, laps:1}, penalties:[{time_s:3, included:true}],
-      inferred:{status:"listed only in qualifying"}}];
+      inferred:{status:"24th in qualifying, top 16 advanced"}}];
   const tables = [
     {sessions:[{id:"s", kind:"main", heats:[{id:"h", entries:rows}]}]},
     {sessions:[{id:"s", kind:"main", standings:rows}]},
@@ -110,7 +110,7 @@ test("dnq, gap, included and inferred are kept, refused before 0.14 and shown", 
     assert.equal("total_time" in orr.read(orr.write(doc)).participants[1], false);
     refused({...doc, orr:"0.13"});
   }
-  for (const member of [{status:"dnq"}, {gap:{laps:1}}, {penalties:[{time_s:3, included:false}]},
+  for (const member of [{status:"dnq"}, {gap:{laps:1}}, {interval:{time:0.4}}, {penalties:[{time_s:3, included:false}]},
     {status:"dnf", inferred:{status:"reason"}}]) {
     const doc = race({}, {classifications:[{id:"finish", kind:"finish", published:true,
       entries:[{participant:"p1", ...member}]}]});
@@ -134,11 +134,12 @@ test("season and profile rows take dnq from ORR 0.14", () => {
 
 test("finish boards take the new members, including those saying 0.12 or 0.13", () => {
   const board = {orr:"0.14", date:"1998", results:[{callsign:"Kite", position:1},
-    {callsign:"Finch", position:2, gap:{time:1.5}}, {callsign:"Wren", status:"dnq"}]};
+    {callsign:"Finch", position:2, gap:{time:1.5}, interval:{time:1.5}}, {callsign:"Wren", status:"dnq"}]};
   assert.deepEqual(orr.validate(board), {valid:true, errors:[]});
   const race = orr.normalize(board);
   assert.equal(race.event.date, "1998");
   assert.deepEqual(race.classifications[0].entries[1].gap, {time:1.5});
+  assert.deepEqual(race.classifications[0].entries[1].interval, {time:1.5});
   refused({...board, orr:"0.13"}, "board");
   // These versions were allowed by the finish board schema but not expanded.
   for (const version of ["0.12", "0.13"])
@@ -176,9 +177,9 @@ test("a released schema never changes", t => {
   run("--release");
   run("--check");
 
-  // Working schemas can move on. The released copy can't.
+  // A changed schema needs a new version. The released copy stays.
   write("race.schema.json", "{}\n");
-  run("--check");
+  assert.throws(() => run("--check"), /Add a new format version/);
   assert.throws(() => run(), /is released/);
   assert.throws(() => run("--release"), /publish-schemas/);
   write("0.14/race.schema.json", "{}\n");
@@ -186,4 +187,19 @@ test("a released schema never changes", t => {
   assert.throws(() => run("--release"), /already released/);
   fs.rmSync(path.join(folder, "0.14/race.schema.json"));
   assert.throws(() => run("--check"), /never changes/);
+});
+
+test("a calculated order that replaces a published one is reported", () => {
+  const order = (id, published, supersedes) => ({id, kind:"finish", published, entries:[{participant:"p1", position:1}],
+    ...(supersedes && {supersedes})});
+  const doc = second => race({}, {classifications:[order("official", true), second]});
+  assert.equal(orr.validate(doc(order("ours", false, "official"))).valid, true);
+  assert.match(orr.validate(doc(order("ours", false, "official")), {level:"consistent"}).errors.join(), /ORR-123/);
+  for (const fine of [order("ours", false), order("corrected", true, "official")])
+    assert.equal(orr.validate(doc(fine), {level:"consistent"}).valid, true);
+});
+
+test("the short form works at every version since 0.6, so also at the newest", () => {
+  for (const version of versions.filter(v => Number(v.slice(2)) >= 6))
+    assert.equal(orr.validate({orr:version, results:[{callsign:"Kite", position:1}]}).valid, true, version);
 });

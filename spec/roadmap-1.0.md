@@ -157,7 +157,7 @@ resolution of one microsecond and compare after rounding to it. Whole millisecon
 strings would change every file.
 
 **More statuses and measures?** Settled in 0.14: [`dnq`](orr.md#entries) is a status, an exclusion after the finish
-stays `dq`, and a [gap to the leader](orr.md#gap-to-the-leader) in time or laps is a member of the result row.
+stays `dq`, and the [gap](orr.md#gap-and-interval) to the leader and the interval to the racer ahead are members of the result row.
 `retired` still has no status. *Recommended:* keep it as `dnf` with the printed word.
 
 **Partial dates?** Settled in 0.14: a [year or a month alone](orr.md#partial-dates) is accepted for the dates of
