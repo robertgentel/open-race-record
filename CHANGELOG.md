@@ -2,6 +2,12 @@
 
 Open Race Record versions, newest first.
 
+## Unreleased
+
+- New: a [combined schema](schema/orr.schema.json) for any ORR file, so that editors can
+  [suggest fields and underline mistakes](README.md#write-files-by-hand). It is built from the schema for each kind.
+  The file format does not change.
+
 ## 0.13.0
 
 - **Format 0.13.** [Start and finish times](spec/orr.md#start-and-finish-times): `end_time` on a session or heat, for

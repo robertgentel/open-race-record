@@ -120,7 +120,7 @@ pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
 - `measure("avg 3 best laps")` returns `"best_3_laps_avg"`. `describeMeasure(name)`
   returns the canonical name, value type and applicable lap count and aggregation.
   Unknown measures raise an error. Suggestions never change a record.
-- The schema files are available under `open-race-record/schema/` as `finish.schema.json` (compact board), `race.schema.json` (full race),
+- The schema files are available under `open-race-record/schema/` as `orr.schema.json` (any file, self-contained), `finish.schema.json` (compact board), `race.schema.json` (full race),
   `leaderboard.schema.json`, `profile.schema.json`, `racers.schema.json`, `catalogue.schema.json`, `evidence.schema.json`, `season.schema.json`, `entries.schema.json`, `interpretation.schema.json`, `rules.schema.json`, `competition.schema.json` and the measure list `measures.json`.
 
 ## Read one racer

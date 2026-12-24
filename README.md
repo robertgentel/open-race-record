@@ -163,6 +163,34 @@ the package installed. In a checkout use `npm run validate -- --warnings my-race
 [Validate a batch](spec/javascript.md#check-files) ·
 [Read and write season ZIPs](spec/javascript.md#season-zips)
 
+## Write files by hand
+
+Editors that support JSON Schema, such as VS Code and the JetBrains IDEs, can suggest field names
+and underline mistakes in `.orr.json` files. The [combined schema](schema/orr.schema.json) covers
+every kind of file and picks the right rules from `kind`.
+
+In VS Code, add this to `settings.json`:
+
+```json
+{
+  "json.schemas": [
+    {
+      "fileMatch": [
+        "*.orr.json"
+      ],
+      "url": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/orr.schema.json"
+    }
+  ]
+}
+```
+
+In a JetBrains IDE, add the same address and file pattern under
+Settings > Languages & Frameworks > Schemas and DTDs > JSON Schema Mappings.
+
+The editor checks the schema only. Run `orr-validate` as well to check
+[references such as participant IDs](spec/orr.md#checks-beyond-the-schema). Set the schema in the editor,
+not in the file: a `$schema` line is not an ORR field, so validation rejects it.
+
 ## Send a correction
 
 A timer finds a typo and a lap transcribed incorrectly. Compare the
@@ -202,6 +230,7 @@ validation messages. Remove private registration details and unpublished history
 - Edit the templates in `tools/` or the component sources in `viewer/`. Run `npm run demo` to refresh the gallery, file viewer and browser assets.
 - After changing [measures](schema/measures.json) or [validation checks](schema/checks.json), run `npm run sync` followed by `npm run demo`.
 - Edit [the profile definitions](https://github.com/robertgentel/open-race-record/blob/main/tools/build-profiles.js) and run `node tools/build-profiles.js` to rebuild the competition schema.
+- After changing any file ending in `.schema.json`, run `node tools/build-schema.js` to rebuild the [combined schema](schema/orr.schema.json).
 - See the [changelog](CHANGELOG.md) for release details and the [release steps](https://github.com/robertgentel/open-race-record/blob/main/docs/releasing.md) to publish one.
 
 ### Road to 1.0
