@@ -4,6 +4,11 @@ Open Race Record versions, newest first.
 
 ## Unreleased
 
+- **Format 0.12.** A race's event can say [what kind of event it was](spec/orr.md#what-kind-of-event-it-was):
+  `activity` (race, practice, exhibition, test), `level` (local to world) and `championship` (none, round, final).
+  All three are optional and are the publisher's own statement. `practice` and `exhibition` in `status` stay valid;
+  ORR-122 warns when `activity` and such a status disagree. Every 0.11 record is a valid 0.12 record, and `upgrade()`
+  changes only `orr`. [Migration](spec/migration.md#from-011-to-012).
 - The [content fingerprint](spec/orr.md#canonical-content-fingerprints) has a full written rule and
   [test vectors](conformance/README.md#fingerprint-vectors). No fingerprint changes. `canonical()` returns the exact
   text that is hashed. `open-race-record/fingerprint` is a new entry point that loads nothing else. The rule is named

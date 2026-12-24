@@ -1,4 +1,4 @@
-export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11";
+export type Version = "0.4" | "0.5" | "0.6" | "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12";
 export type ActivityStatus = "practice" | "exhibition" | "cancelled" | "postponed";
 export type SystemIds = Record<string, string | number>;
 export type Note = string | string[];
@@ -69,6 +69,12 @@ export interface RaceEvent extends SportingContext {
   ids?: SystemIds;
   timezone?: string;
   status?: ActivityStatus;
+  /** What the publisher says the event was. ORR 0.12. */
+  activity?: "race" | "practice" | "exhibition" | "test";
+  /** How wide a field the publisher says the event was for. ORR 0.12. */
+  level?: "local" | "regional" | "national" | "continental" | "world";
+  /** Whether the publisher says the event was part of a championship. ORR 0.12. */
+  championship?: "none" | "round" | "final";
   postponed_to?: string;
   sources?: Source[];
   [member: string]: unknown;
@@ -97,7 +103,7 @@ export interface DocumentRecord {
 }
 
 export interface EventRecord extends DocumentRecord, SportingContext {
-  orr: "0.10" | "0.11";
+  orr: "0.10" | "0.11" | "0.12";
   kind: "event";
   id: string;
   name: string;
@@ -201,7 +207,7 @@ export function normalize(document: unknown): DocumentRecord;
 export function resultRows(document: unknown, classificationId: string): ResultRow[];
 export function read(input: string | Uint8Array): DocumentRecord;
 /** Converts to the newest version, or to an earlier one that readers you support accept. */
-export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11"}): DocumentRecord;
+export function upgrade(document: unknown, options?: {to?: "0.7" | "0.8" | "0.9" | "0.10" | "0.11" | "0.12"}): DocumentRecord;
 export function write(document: unknown): string;
 export { canonical, fingerprint, withoutNames, fingerprintWithoutNames } from "./fingerprint";
 /** A new ID that says nothing about what it names: 20 random characters. Make it once and store it. */

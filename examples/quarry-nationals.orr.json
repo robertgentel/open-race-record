@@ -1,0 +1,49 @@
+{
+  "orr": "0.12",
+  "kind": "race",
+  "event": {
+    "id": "quarry-nationals-2031",
+    "name": "Quarry Nationals",
+    "date": "2031-08-09",
+    "series": "National Drone Series",
+    "activity": "race",
+    "level": "national",
+    "championship": "final"
+  },
+  "classes": [
+    {
+      "id": "open",
+      "name": "Open"
+    }
+  ],
+  "participants": [
+    {
+      "id": "p1",
+      "ref": "example:r-2051",
+      "callsign": "Kestrel"
+    },
+    {
+      "id": "p2",
+      "ref": "example:r-2052",
+      "callsign": "Gravel"
+    }
+  ],
+  "classifications": [
+    {
+      "id": "overall",
+      "kind": "official",
+      "published": true,
+      "class": "open",
+      "entries": [
+        {
+          "participant": "p1",
+          "position": 1
+        },
+        {
+          "participant": "p2",
+          "position": 2
+        }
+      ]
+    }
+  ]
+}

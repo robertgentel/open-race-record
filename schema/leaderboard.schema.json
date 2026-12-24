@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/leaderboard.schema.json",
-  "title": "Open Race Record (ORR) 0.11: leaderboard file",
+  "title": "Open Race Record (ORR) 0.12: leaderboard file",
   "description": "Published standings, ratings or other recorded orders with their local directory and optional round references.",
   "type": "object",
   "required": [
@@ -18,7 +18,8 @@
         "0.8",
         "0.9",
         "0.10",
-        "0.11"
+        "0.11",
+        "0.12"
       ]
     },
     "kind": {
@@ -241,7 +242,8 @@
         "orr": {
           "enum": [
             "0.10",
-            "0.11"
+            "0.11",
+            "0.12"
           ]
         }
       }

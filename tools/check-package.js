@@ -74,13 +74,13 @@ try {
     assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.ok(["0.5","0.6","0.7","0.8","0.9","0.10","0.11"].includes(doc.orr),file);
+      assert.ok(["0.5","0.6","0.7","0.8","0.9","0.10","0.11","0.12"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});
   execFileSync(process.execPath,["--disallow-code-generation-from-strings","--input-type=module","-e",`
     import {validate} from "open-race-record/data/precompiled";
-    if (!validate({orr:"0.11",event:{id:"a"},participants:[]}).valid) throw Error("Expected a valid race");`],{cwd:tmp,stdio:"inherit"});
+    if (!validate({orr:"0.12",event:{id:"a",level:"local"},participants:[]}).valid) throw Error("Expected a valid race");`],{cwd:tmp,stdio:"inherit"});
   // Exercise the published instructions verbatim, including their relative paths.
   for (const path of ["README.md", "spec/javascript.md", "spec/meet.md", "spec/portable-archives.md"]) {
     const doc = fs.readFileSync(join(tmp, "node_modules/open-race-record", path), "utf8");
