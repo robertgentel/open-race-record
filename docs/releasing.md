@@ -45,7 +45,7 @@ Each format version's schemas are served by GitHub Pages at
   `node tools/build-profiles.js`, `node tools/build-schema.js` and `node tools/publish-schemas.js`.
 - While a version is unreleased, run `node tools/publish-schemas.js` after any schema change.
 - `--release` records the version in `schema/published.json`. From then on its copy never changes. `npm test`
-  fails if a recorded file no longer matches.
+  fails if a recorded file no longer matches, or if a schema in `schema/` changes without a new format version.
 - The copies are not part of the npm package.
 
 ## One package or several

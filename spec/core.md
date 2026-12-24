@@ -54,6 +54,7 @@ How a 1.0 reader treats a later version is an open decision.
    or correct it, even when it disagrees with the recorded laps.
 2. An order worked out by anyone else MUST carry `published: false` or be a separate interpretation.
 3. A correction by the organizer SHOULD be a new classification whose `supersedes` names the old one. The old one stays.
+   An order with `published: false` SHOULD NOT name a published one in `supersedes`. List it beside the published order.
 4. A `supersedes` link MUST stay within one contest and MUST NOT form a cycle.
 5. A reader showing one result SHOULD show the one that nothing supersedes.
 

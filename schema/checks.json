@@ -403,5 +403,10 @@
     "kind": "warning",
     "level": "consistent",
     "description": "an event's activity agrees with a practice or exhibition status"
+  },
+  "ORR-123": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a calculated order doesn't replace a published one"
   }
 }

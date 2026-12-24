@@ -2897,7 +2897,7 @@
   /* archive:begin */
   function resultRow(row) {
     return row.position !== undefined || row.status !== undefined || row.points !== undefined ||
-      row.lap_count > 0 || row.total_time !== undefined || row.gap !== undefined || row.holeshot !== undefined ||
+      row.lap_count > 0 || row.total_time !== undefined || row.gap !== undefined || row.interval !== undefined || row.holeshot !== undefined ||
       row.laps?.length > 0 || row.best_laps?.length > 0 || Object.keys(row.marks ?? {}).length > 0 ||
       Object.keys(row.by_heat ?? {}).length > 0 || Object.keys(row.by_session ?? {}).length > 0;
   }
@@ -3136,7 +3136,7 @@
     const participants = [], refs = new Set();
     const entries = doc.results.map((row, index) => {
       const label = "Result " + (index + 1);
-      keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","points","note"], label);
+      keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","interval","points","note"], label);
       const {name, callsign, ref, ...result} = row;
       if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
       if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");
@@ -4891,7 +4891,7 @@ function expandFinish(doc) {
   const participants = [], refs = new Set();
   const entries = doc.results.map((row, index) => {
     const label = "Result " + (index + 1);
-    keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","points","note"], label);
+    keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","interval","points","note"], label);
     const {name, callsign, ref, ...result} = row;
     if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
     if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");

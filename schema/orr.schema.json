@@ -602,7 +602,6 @@
         },
         "gap": {
           "type": "object",
-          "description": "how far behind the first-placed entry of the same list, as the source printed it",
           "properties": {
             "time": {
               "$ref": "#/$defs/race/$defs/seconds"
@@ -627,7 +626,8 @@
           "patternProperties": {
             "^x-": true
           },
-          "additionalProperties": false
+          "additionalProperties": false,
+          "description": "seconds, laps or both, as the source printed them"
         },
         "position": {
           "type": "integer",
@@ -2896,7 +2896,8 @@
               "description": "points race: laps gained (+) or lost (-) on the field"
             },
             "gap": {
-              "$ref": "#/$defs/race/$defs/gap"
+              "$ref": "#/$defs/race/$defs/gap",
+              "description": "how far behind the first-placed entry of the same list, in what that list measures"
             },
             "inferred": {
               "type": "object",
@@ -2911,6 +2912,10 @@
                 "^x-": true
               },
               "additionalProperties": false
+            },
+            "interval": {
+              "$ref": "#/$defs/race/$defs/gap",
+              "description": "how far behind the entry one place ahead in the same list, in what that list measures"
             }
           },
           "allOf": [
@@ -9334,6 +9339,9 @@
               },
               "note": {
                 "$ref": "#/$defs/race/$defs/entry_fields/properties/note"
+              },
+              "interval": {
+                "$ref": "#/$defs/race/$defs/entry_fields/properties/interval"
               }
             },
             "allOf": [

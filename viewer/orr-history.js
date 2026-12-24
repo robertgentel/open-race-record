@@ -1125,7 +1125,7 @@ function expandFinish(doc) {
   const participants = [], refs = new Set();
   const entries = doc.results.map((row, index) => {
     const label = "Result " + (index + 1);
-    keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","points","note"], label);
+    keys(row, ["name","callsign","ref","position","status","lap_count","total_time","gap","interval","points","note"], label);
     const {name, callsign, ref, ...result} = row;
     if (![name,callsign,ref].some(v => typeof v === "string" && v.trim())) throw Error(label + ": missing identity");
     if (ref !== undefined && refs.has(ref)) throw Error(label + ": duplicate ref");

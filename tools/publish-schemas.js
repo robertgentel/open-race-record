@@ -26,7 +26,8 @@ function publishSchemas(mode, folder = path.join(__dirname, "../schema"), latest
       if (!same(files, hashes(path.join(folder, version))))
         throw Error("schema/" + version + "/ was released and has changed. A published schema never changes.");
     }
-    if (!released && !same(working, hashes(copy))) throw Error("Run node tools/publish-schemas.js");
+    if (!same(working, hashes(copy))) throw Error(released ?
+      latest + " is released. Add a new format version to change a schema." : "Run node tools/publish-schemas.js");
     return;
   }
   if (mode === "--release") {

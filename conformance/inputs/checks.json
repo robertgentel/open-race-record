@@ -4532,6 +4532,158 @@
         "ORR-079"
       ],
       "warnings": []
+    },
+    "calculated-order-replaces-published": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "official",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          },
+          {
+            "id": "ours",
+            "kind": "finish",
+            "published": false,
+            "supersedes": "official",
+            "entries": [
+              {
+                "participant": "p2",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": [
+        "ORR-123"
+      ]
+    },
+    "published-correction": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "official",
+            "kind": "finish",
+            "published": true,
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2
+              }
+            ]
+          },
+          {
+            "id": "corrected",
+            "kind": "finish",
+            "published": true,
+            "supersedes": "official",
+            "entries": [
+              {
+                "participant": "p2",
+                "position": 1
+              },
+              {
+                "participant": "p1",
+                "position": 2
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
+    },
+    "gap-and-interval-in-a-speed-order": {
+      "record": {
+        "orr": "0.14",
+        "event": {
+          "id": "r1"
+        },
+        "participants": [
+          {
+            "id": "p1",
+            "callsign": "Kite"
+          },
+          {
+            "id": "p2",
+            "callsign": "Finch"
+          }
+        ],
+        "classifications": [
+          {
+            "id": "speed",
+            "kind": "speed",
+            "published": true,
+            "measure": "best_3_consecutive",
+            "entries": [
+              {
+                "participant": "p1",
+                "position": 1
+              },
+              {
+                "participant": "p2",
+                "position": 2,
+                "gap": {
+                  "laps": 1
+                },
+                "interval": {
+                  "time": 3.2
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "errors": [],
+      "warnings": []
     }
   }
 }
