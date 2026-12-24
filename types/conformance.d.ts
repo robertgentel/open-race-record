@@ -1,6 +1,6 @@
 import type * as tools from "./reference-tools";
 import type { validateRuleInput, validate, createChanges, applyChanges, replayHistory } from "./data";
-import type { canonical, fingerprint, fingerprintWithoutNames } from "./fingerprint";
+import type { canonical, fingerprint, fingerprintWithoutNames, parseStrict } from "./fingerprint";
 
 type Adapter<F> = F extends (...args: infer P) => infer R ? (...args: P) => Awaited<R> | Promise<Awaited<R>> : never;
 type ToolAdapters = { [K in keyof typeof tools]?: Adapter<(typeof tools)[K]> };
@@ -22,6 +22,7 @@ export type ConformanceAdapters = ToolAdapters & {
   canonical?: Adapter<typeof canonical>;
   fingerprint?: Adapter<typeof fingerprint>;
   fingerprintWithoutNames?: Adapter<typeof fingerprintWithoutNames>;
+  parseStrict?: Adapter<typeof parseStrict>;
   calculateStandings?: (profile: "season-points-v1", parameters: {
     points: { from: "finish" | "official"; by_position: number[]; beyond: number };
   }, input: StandingsInput) => StandingsResult | Promise<StandingsResult>;

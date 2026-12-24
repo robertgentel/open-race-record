@@ -6,7 +6,9 @@ Open Race Record versions, newest first.
 
 - The [content fingerprint](spec/orr.md#canonical-content-fingerprints) has a full written rule and
   [test vectors](conformance/README.md#fingerprint-vectors). No fingerprint changes. `canonical()` returns the exact
-  text that is hashed. `open-race-record/fingerprint` is a new entry point that loads nothing else.
+  text that is hashed. `open-race-record/fingerprint` is a new entry point that loads nothing else. The rule is named
+  `orr-whole-1`. `parseStrict()` reads a file and refuses what would let two different files share a fingerprint:
+  a repeated member name, an integer beyond 9007199254740991 and half of a surrogate pair.
 - New and optional: a [fingerprint without names](spec/orr.md#fingerprint-without-names),
   `fingerprintWithoutNames()`. It stays the same when a participant's name is corrected, hidden or added and
   changes when a result does. `withoutNames()` shows what it covers.

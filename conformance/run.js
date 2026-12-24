@@ -214,6 +214,18 @@ const fingerprintCases = [
   ...fingerprintVectors.values.map(({name, value, canonical, fingerprint}) =>
     ["fingerprint-" + name, async api => ({canonical:await api.canonical(value), fingerprint:await api.fingerprint(value)}),
       {canonical, fingerprint}]),
+  ...fingerprintVectors.texts.map(({name, text, strict, canonical, fingerprint}) =>
+    ["fingerprint-text-" + name, async api => {
+      const value = strict ? await api.parseStrict(text) : JSON.parse(text);
+      return {canonical:await api.canonical(value), fingerprint:await api.fingerprint(value)};
+    }, {canonical, fingerprint}]),
+  ...fingerprintVectors.refused.map(({name, text}) =>
+    ["fingerprint-refused-" + name, async api => { try { await api.parseStrict(text); return "read"; } catch { return "refused"; } },
+      "refused"]),
+  ...fingerprintVectors.without_names.refused.map(({name, text}) =>
+    ["fingerprint-without-names-refused-" + name, async api => {
+      try { await api.fingerprintWithoutNames(JSON.parse(text)); return "fingerprinted"; } catch { return "refused"; }
+    }, "refused"]),
   ...[fingerprintVectors.without_names.base, ...fingerprintVectors.without_names.same,
     ...fingerprintVectors.without_names.different].map(({name = "base", record, fingerprint}) =>
     ["fingerprint-without-names-" + name, api => api.fingerprintWithoutNames(structuredClone(record)), fingerprint]),
@@ -222,6 +234,7 @@ const fingerprintCases = [
 async function runConformance(overrides = {}) {
   const api = {...tools, validateRuleInput, calculateStandings, validate, createChanges, applyChanges, replayHistory,
     canonical:hashes.canonical, fingerprint:hashes.fingerprint, fingerprintWithoutNames:hashes.fingerprintWithoutNames,
+    parseStrict:hashes.parseStrict,
     ...overrides};
   if (Object.keys(expected).length !== Object.keys(cases).length ||
       Object.keys(cases).some(name => !Object.hasOwn(expected, name))) throw Error("Conformance cases and expected outputs differ");

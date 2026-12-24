@@ -60,12 +60,21 @@ records and show the contradictions. An application that writes new records shou
 - `values` are plain JSON values with the `canonical` text that is hashed and the resulting `fingerprint`. They cover
   member names that look like numbers, names and text outside ASCII, the two Unicode forms of one letter,
   number forms and escapes.
+- `texts` are the exact text of a file, as a JSON string, with the same two answers. They cover what `values` can't
+  show: spacing, trailing zeros, exponent spellings, negative zero, escapes and the sample from RFC 8785. `strict` says
+  whether a strict reader accepts the text; where it is `false` the text holds an integer beyond 9007199254740991.
+- `refused` are texts a reader MUST refuse before fingerprinting: a repeated member name, half of a surrogate pair,
+  an integer beyond 9007199254740991 and text that is not JSON.
+- `rules` gives the name of each rule.
 - `files` are fingerprints of whole example files in this repository.
 - `without_names` is for the [fingerprint without names](../spec/orr.md#fingerprint-without-names). `base` holds a
   record, the copy the rule `covered`, its canonical text and its fingerprint. Each record under `same` is the base with
   one change that must give the base's fingerprint. Each record under `different` must give another, which is listed.
 
-The runner checks them through `canonical`, `fingerprint` and `fingerprintWithoutNames`, which an application can override.
+  `refused` lists race texts the rule must refuse.
+
+The runner checks them through `canonical`, `fingerprint`, `fingerprintWithoutNames` and `parseStrict`, which an
+application can override.
 
 ## Changes and History vectors
 
