@@ -132,6 +132,15 @@ test("season and profile rows take dnq from ORR 0.14", () => {
   }
 });
 
+test("a season can score dnq from ORR 0.14", () => {
+  const season = points => ({orr:"0.14", kind:"season", calendar:{id:"cup", name:"Cup"}, season:{id:"2026"}, rounds:[], scoring:{points}});
+  for (const points of [{by_position:[10, 8], dnq:0}, {by_position:[10, 8], use_position:["dnq"]}]) {
+    assert.deepEqual(orr.validate(season(points)), {valid:true, errors:[]});
+    refused({...season(points), orr:"0.13"});
+  }
+  assert.equal(orr.validate(season({by_position:[10], use_position:["dnq"], dnq:0})).valid, false);
+});
+
 test("finish boards take the new members, including those saying 0.12 or 0.13", () => {
   const board = {orr:"0.14", date:"1998", results:[{callsign:"Kite", position:1},
     {callsign:"Finch", position:2, gap:{time:1.5}, interval:{time:1.5}}, {callsign:"Wren", status:"dnq"}]};
