@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/entries.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/entries.schema.json",
   "title": "Open Race Record entries file (ORR 0.5)",
   "description": "Who entered a race, and where each entry stands: registered, paid (yes or no), checked in, checks passed. Private: kept by the organizer, never published with the race file.",
   "type": "object",
@@ -21,7 +21,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ]
     },
     "kind": {

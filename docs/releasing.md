@@ -10,7 +10,9 @@ provenance. It uses npm trusted publishing, so no npm token is needed.
    `viewer/orr-view.js`. Run `npm run demo` to refresh the generated files.
 2. Head the [changelog](../CHANGELOG.md) section `## X.Y.Z` with nothing else on the
    line. The workflow stops if that heading is missing.
-3. Merge to `main` and wait for **Check ORR** to pass.
+3. For a new format version, run `node tools/publish-schemas.js --release` and commit
+   `schema/published.json`. This records the checksums of its [schemas](#schema-addresses).
+4. Merge to `main` and wait for **Check ORR** to pass.
 
 ## Publish
 
@@ -33,6 +35,18 @@ gh workflow run publish.yml --repo robertgentel/open-race-record --ref main -f v
 
 A published version can never be replaced. Fix a mistake in the next patch version
 and run `npm deprecate open-race-record@X.Y.Z "Use X.Y.Z+1"` if people should avoid the old one.
+
+## Schema addresses
+
+Each format version's schemas are served by GitHub Pages at
+`https://robertgentel.github.io/open-race-record/schema/VERSION/`, from the copies in `schema/VERSION/`.
+
+- A new format version needs the new number in the `$id` of each hand-written schema in `schema/`. Then run
+  `node tools/build-profiles.js`, `node tools/build-schema.js` and `node tools/publish-schemas.js`.
+- While a version is unreleased, run `node tools/publish-schemas.js` after any schema change.
+- `--release` records the version in `schema/published.json`. From then on its copy never changes. `npm test`
+  fails if a recorded file no longer matches.
+- The copies are not part of the npm package.
 
 ## One package or several
 

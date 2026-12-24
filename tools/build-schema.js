@@ -5,6 +5,7 @@
 // editors may refuse to download the other files or fail to follow links to them.
 const fs = require("node:fs");
 const path = require("node:path");
+const {latest} = require("../lib/version-numbers.js");
 
 const kinds = {
   race: "One competition, from the plan to the results",
@@ -21,7 +22,8 @@ const kinds = {
   changes: "One atomic correction across records",
   history: "Original records and applied changes"
 };
-const base = "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/";
+// The permanent address of this version. tools/publish-schemas.js fills it.
+const base = "https://robertgentel.github.io/open-race-record/schema/" + latest + "/";
 const folder = path.join(__dirname, "../schema");
 const file = path.join(folder, "orr.schema.json");
 const parts = [...Object.keys(kinds), "finish", "evidence", "competition"];

@@ -1,0 +1,399 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/catalogue.schema.json",
+  "title": "Open Race Record race catalogue",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "races"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "catalogue"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\S+$"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ]
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "races": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
+      "propertyNames": {
+        "pattern": "^x-"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "about"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schema": {
+            "type": [
+              "object",
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "orr": {
+        "enum": [
+          "0.9",
+          "0.10",
+          "0.11",
+          "0.12",
+          "0.13",
+          "0.14"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "races": {
+        "items": {
+          "properties": {
+            "snapshot": {
+              "not": {
+                "required": [
+                  "classes"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S+$"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/partial_date"
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ]
+        },
+        "evidence": {
+          "$ref": "evidence.schema.json"
+        },
+        "record": {
+          "$ref": "#/$defs/record"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/snapshot"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "required": [
+            "record"
+          ]
+        }
+      ],
+      "not": {
+        "required": [
+          "date",
+          "when"
+        ]
+      },
+      "dependentRequired": {
+        "snapshot": [
+          "record"
+        ]
+      }
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)[.]{1,2}(?:/|$))[^/:\\\\\\u0000-\\u001f]+(?:/[^/:\\\\\\u0000-\\u001f]+)*$"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://"
+        },
+        "member": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)[.]{1,2}(?:/|$))[^/:\\\\\\u0000-\\u001f]+(?:/[^/:\\\\\\u0000-\\u001f]+)*$"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "event",
+        "fingerprint",
+        "participants",
+        "sessions",
+        "heats",
+        "lap_times",
+        "classifications"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/partial_date"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "participants": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sessions": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "heats": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lap_times": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "classifications": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "evidence": {
+          "$ref": "evidence.schema.json"
+        },
+        "audit": {
+          "$ref": "#/$defs/audit"
+        },
+        "ids": {
+          "$ref": "race.schema.json#/$defs/system_ids"
+        },
+        "classes": {
+          "description": "Declared class names, using the class ID when a name is absent (ORR 0.9).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "run",
+        "policy",
+        "fingerprint",
+        "checked",
+        "unavailable",
+        "findings"
+      ],
+      "properties": {
+        "run": {
+          "type": "string",
+          "pattern": "^\\S+$"
+        },
+        "policy": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "checked": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "unavailable": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "findings": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "identities": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "identity_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "identity_revision": [
+          "identities"
+        ]
+      }
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

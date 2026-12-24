@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/evidence.schema.json",
+  "title": "Evidence available at one scope",
+  "type": "object",
+  "properties": {
+    "participants": {
+      "$ref": "#/$defs/claim"
+    },
+    "qualifying": {
+      "$ref": "#/$defs/claim"
+    },
+    "finish": {
+      "$ref": "#/$defs/claim"
+    },
+    "results": {
+      "$ref": "#/$defs/claim"
+    },
+    "laps": {
+      "$ref": "#/$defs/claim"
+    },
+    "standings": {
+      "$ref": "#/$defs/claim"
+    },
+    "original": {
+      "$ref": "#/$defs/claim"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "minProperties": 1,
+  "$defs": {
+    "claim": {
+      "type": "object",
+      "required": [
+        "coverage"
+      ],
+      "properties": {
+        "coverage": {
+          "enum": [
+            "complete",
+            "partial",
+            "missing",
+            "lost",
+            "unknown",
+            "not-applicable"
+          ]
+        },
+        "origin": {
+          "enum": [
+            "recorded",
+            "transcribed",
+            "corrected",
+            "reconstructed",
+            "mixed"
+          ]
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ]
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  }
+}

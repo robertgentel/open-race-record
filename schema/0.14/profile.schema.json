@@ -1,0 +1,534 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/profile.schema.json",
+  "title": "Open Race Record (ORR) 0.14: profile file",
+  "description": "A public racer or team profile with optional independent contexts for published results, standings and ratings.",
+  "$ref": "#/$defs/sections",
+  "required": [
+    "orr",
+    "kind",
+    "participant"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "profile"
+    },
+    "participant": {
+      "$ref": "#/$defs/public_participant"
+    },
+    "photo": {
+      "$ref": "#/$defs/web_url",
+      "pattern": "^[hH][tT][tT][pP][sS]://"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/link"
+      }
+    },
+    "as_of": {
+      "$ref": "race.schema.json#/$defs/date"
+    },
+    "contexts": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/context"
+      }
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions"
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "unevaluatedProperties": false,
+  "$defs": {
+    "label": {
+      "$ref": "race.schema.json#/$defs/text",
+      "pattern": "\\S"
+    },
+    "public_id": {
+      "$ref": "race.schema.json#/$defs/id",
+      "pattern": "^\\S+$"
+    },
+    "web_url": {
+      "type": "string",
+      "format": "uri",
+      "pattern": "^[hH][tT][tT][pP][sS]?://[^/?#@\\s\\\\]+(?:[/?#]|$)"
+    },
+    "link": {
+      "type": "object",
+      "required": [
+        "label",
+        "url"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "url": {
+          "$ref": "#/$defs/web_url"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "public_alias": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "callsign": {
+          "$ref": "#/$defs/label"
+        },
+        "where": {
+          "$ref": "#/$defs/label"
+        },
+        "url": {
+          "$ref": "#/$defs/web_url"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "required": [
+            "callsign"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "public_participant": {
+      "type": "object",
+      "description": "Display identity only. Team members are listed by their published names.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/public_id"
+        },
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "callsign": {
+          "$ref": "#/$defs/label"
+        },
+        "country": {
+          "$ref": "#/$defs/label"
+        },
+        "team": {
+          "$ref": "#/$defs/label"
+        },
+        "number": {
+          "$ref": "race.schema.json#/$defs/participant/properties/number"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/public_alias"
+          }
+        },
+        "hometown": {
+          "$ref": "#/$defs/label"
+        },
+        "club": {
+          "$ref": "#/$defs/label"
+        },
+        "type": {
+          "$ref": "race.schema.json#/$defs/participant/properties/type"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/label"
+          }
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "required": [
+            "callsign"
+          ]
+        }
+      ],
+      "additionalProperties": false
+    },
+    "sections": {
+      "type": "object",
+      "properties": {
+        "stats": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/stat"
+          }
+        },
+        "ratings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rating"
+          }
+        },
+        "results": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/result"
+          }
+        },
+        "standings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/standing"
+          }
+        },
+        "awards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/award"
+          }
+        },
+        "head_to_head": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/matchup"
+          }
+        }
+      }
+    },
+    "context": {
+      "$ref": "#/$defs/sections",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/public_id"
+        },
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "class": {
+          "$ref": "#/$defs/label"
+        },
+        "division": {
+          "$ref": "race.schema.json#/$defs/division"
+        },
+        "season": {
+          "$ref": "#/$defs/season"
+        },
+        "series": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "unevaluatedProperties": false
+    },
+    "season": {
+      "anyOf": [
+        {
+          "$ref": "#/$defs/label"
+        },
+        {
+          "type": "integer"
+        }
+      ]
+    },
+    "count": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "stat": {
+      "type": "object",
+      "required": [
+        "label",
+        "value"
+      ],
+      "properties": {
+        "label": {
+          "$ref": "#/$defs/label"
+        },
+        "value": {
+          "type": [
+            "number",
+            "string"
+          ]
+        },
+        "unit": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "rating_values": {
+      "type": "object",
+      "propertyNames": {
+        "$ref": "#/$defs/label"
+      },
+      "additionalProperties": {
+        "$ref": "race.schema.json#/$defs/rating_value"
+      }
+    },
+    "rating": {
+      "type": "object",
+      "required": [
+        "system",
+        "primary",
+        "values"
+      ],
+      "properties": {
+        "system": {
+          "$ref": "#/$defs/label"
+        },
+        "primary": {
+          "$ref": "#/$defs/label"
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "$ref": "race.schema.json#/$defs/rating_dimension",
+            "properties": {
+              "key": {
+                "$ref": "#/$defs/label"
+              },
+              "url": {
+                "$ref": "#/$defs/web_url"
+              }
+            }
+          }
+        },
+        "values": {
+          "$ref": "#/$defs/rating_values"
+        },
+        "as_of": {
+          "$ref": "race.schema.json#/$defs/date"
+        },
+        "history": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rating_history"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "rating_history": {
+      "type": "object",
+      "required": [
+        "date",
+        "values"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "race.schema.json#/$defs/date"
+        },
+        "values": {
+          "$ref": "#/$defs/rating_values"
+        },
+        "event": {
+          "$ref": "#/$defs/label"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "result": {
+      "type": "object",
+      "required": [
+        "date",
+        "event"
+      ],
+      "properties": {
+        "date": {
+          "$ref": "race.schema.json#/$defs/date"
+        },
+        "event": {
+          "$ref": "#/$defs/label"
+        },
+        "id": {
+          "$ref": "#/$defs/public_id"
+        },
+        "position": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "of": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "qualifying": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "qualifying_of": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "speed": {
+          "$ref": "race.schema.json#/$defs/seconds"
+        },
+        "speed_position": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "speed_of": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "rank": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "practice": {
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "race.schema.json#/$defs/status"
+        },
+        "points": {
+          "type": "number"
+        },
+        "rating": {
+          "type": "number"
+        },
+        "change": {
+          "type": "number"
+        },
+        "url": {
+          "$ref": "#/$defs/web_url"
+        },
+        "note": {
+          "$ref": "race.schema.json#/$defs/note"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "standing": {
+      "type": "object",
+      "required": [
+        "series"
+      ],
+      "properties": {
+        "series": {
+          "$ref": "#/$defs/label"
+        },
+        "season": {
+          "$ref": "#/$defs/season"
+        },
+        "position": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "of": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "points": {
+          "type": "number"
+        },
+        "url": {
+          "$ref": "#/$defs/web_url"
+        },
+        "rounds": {
+          "$ref": "#/$defs/count"
+        },
+        "wins": {
+          "$ref": "#/$defs/count"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "award": {
+      "type": "object",
+      "required": [
+        "name"
+      ],
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/label"
+        },
+        "year": {
+          "type": "integer"
+        },
+        "event": {
+          "$ref": "#/$defs/label"
+        },
+        "position": {
+          "$ref": "race.schema.json#/$defs/position"
+        },
+        "url": {
+          "$ref": "#/$defs/web_url"
+        },
+        "note": {
+          "$ref": "race.schema.json#/$defs/note"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "matchup": {
+      "type": "object",
+      "required": [
+        "opponent",
+        "wins",
+        "losses"
+      ],
+      "properties": {
+        "opponent": {
+          "$ref": "#/$defs/public_participant"
+        },
+        "wins": {
+          "$ref": "#/$defs/count"
+        },
+        "losses": {
+          "$ref": "#/$defs/count"
+        },
+        "ties": {
+          "$ref": "#/$defs/count"
+        },
+        "url": {
+          "$ref": "#/$defs/web_url"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

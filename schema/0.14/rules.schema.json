@@ -1,0 +1,580 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/rules.schema.json",
+  "title": "Open Race Record 0.5 reusable competition rules",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "id",
+    "version",
+    "name",
+    "source",
+    "profile",
+    "parameters",
+    "tests"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "rules"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "version": {
+      "$ref": "#/$defs/id"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "url": {
+      "$ref": "#/$defs/text"
+    },
+    "source": {
+      "type": "object",
+      "required": [
+        "status",
+        "reference"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "published",
+            "proposal",
+            "interpretation",
+            "reconstruction"
+          ]
+        },
+        "reference": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "additionalProperties": false
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      ]
+    },
+    "profile": {
+      "oneOf": [
+        {
+          "$ref": "competition.schema.json#/properties/profile"
+        },
+        {
+          "enum": [
+            "season-points-v1",
+            "qualifying-attempts-v1"
+          ]
+        },
+        {
+          "type": "string",
+          "pattern": "^x-[a-z0-9]+(-[a-z0-9]+)*-v[1-9][0-9]*$"
+        }
+      ]
+    },
+    "parameters": {
+      "type": "object"
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "input",
+          "expected"
+        ],
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text"
+          },
+          "input": {
+            "type": "object"
+          },
+          "expected": {
+            "type": "object"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "$ref": "competition.schema.json#/properties/profile"
+          }
+        }
+      },
+      "then": {
+        "$ref": "competition.schema.json"
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "season-points-v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "$ref": "#/$defs/season"
+          },
+          "tests": {
+            "items": {
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "rounds"
+                  ],
+                  "properties": {
+                    "rounds": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "$ref": "#/$defs/round"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "expected": {
+                  "type": "object",
+                  "required": [
+                    "standings"
+                  ],
+                  "properties": {
+                    "standings": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "$ref": "#/$defs/row"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "profile": {
+            "const": "qualifying-attempts-v1"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "parameters": {
+            "type": "object",
+            "required": [
+              "limit",
+              "duration",
+              "laps"
+            ],
+            "properties": {
+              "limit": {
+                "$ref": "#/$defs/positive"
+              },
+              "duration": {
+                "$ref": "#/$defs/time"
+              },
+              "laps": {
+                "$ref": "#/$defs/positive"
+              }
+            },
+            "additionalProperties": false
+          },
+          "tests": {
+            "items": {
+              "properties": {
+                "input": {
+                  "type": "object",
+                  "required": [
+                    "attempts"
+                  ],
+                  "properties": {
+                    "attempts": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/attempt"
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                },
+                "expected": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": [
+                        "status"
+                      ],
+                      "properties": {
+                        "status": {
+                          "const": "no-mark"
+                        }
+                      },
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "required": [
+                        "attempt",
+                        "mark"
+                      ],
+                      "properties": {
+                        "attempt": {
+                          "$ref": "#/$defs/id"
+                        },
+                        "mark": {
+                          "$ref": "#/$defs/time"
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "\\s"
+      }
+    },
+    "positive": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "points": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "time": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "stages": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "rule_ref"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "rule_ref": {
+            "$ref": "#/$defs/reference"
+          },
+          "uses": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            }
+          },
+          "note": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "reference": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "content"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "version": {
+          "$ref": "#/$defs/id"
+        },
+        "content": {
+          "type": "string",
+          "minLength": 64,
+          "maxLength": 64,
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "season": {
+      "type": "object",
+      "required": [
+        "points"
+      ],
+      "properties": {
+        "points": {
+          "type": "object",
+          "required": [
+            "from",
+            "by_position",
+            "beyond"
+          ],
+          "properties": {
+            "from": {
+              "enum": [
+                "finish",
+                "official"
+              ]
+            },
+            "by_position": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/points"
+              }
+            },
+            "beyond": {
+              "$ref": "#/$defs/points"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "round": {
+      "type": "object",
+      "required": [
+        "order"
+      ],
+      "properties": {
+        "weight": {
+          "$ref": "#/$defs/points"
+        },
+        "order": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "row": {
+      "type": "object",
+      "required": [
+        "participant",
+        "position",
+        "points"
+      ],
+      "properties": {
+        "participant": {
+          "$ref": "#/$defs/id"
+        },
+        "position": {
+          "$ref": "#/$defs/positive"
+        },
+        "points": {
+          "$ref": "#/$defs/points"
+        }
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "sequence",
+        "status"
+      ],
+      "properties": {
+        "sequence": {
+          "$ref": "#/$defs/positive"
+        },
+        "status": {
+          "$ref": "#/$defs/attempt/properties/status"
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "refunded",
+              "void"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "reason"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "attempt": {
+      "type": "object",
+      "required": [
+        "id",
+        "status"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "status": {
+          "enum": [
+            "flown",
+            "practice",
+            "scheduled",
+            "refunded",
+            "void",
+            "forfeit"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/text"
+        },
+        "entry": {
+          "type": "object",
+          "required": [
+            "holeshot",
+            "laps"
+          ],
+          "properties": {
+            "holeshot": {
+              "type": "number",
+              "minimum": 0
+            },
+            "laps": {
+              "type": "array",
+              "items": {
+                "oneOf": [
+                  {
+                    "$ref": "#/$defs/time"
+                  },
+                  {
+                    "type": "object",
+                    "required": [
+                      "time"
+                    ],
+                    "properties": {
+                      "time": {
+                        "$ref": "#/$defs/time"
+                      },
+                      "valid": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                ]
+              }
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "flown"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "entry"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "entry"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "enum": [
+                  "refunded",
+                  "void"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "reason"
+            ]
+          }
+        }
+      ],
+      "additionalProperties": false
+    }
+  }
+}

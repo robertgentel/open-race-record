@@ -113,8 +113,8 @@ and check which race revisions each ranking used, even offline.
 
 The package supports [compact finish boards](examples/club-sprint.orr.json),
 [modular meet files](spec/meet.md), [leaderboards](spec/leaderboards.md) and
-[racer profiles](spec/profiles.md). Use `"orr": "0.13"` for new records.
-The reader supports sporting records from 0.4 through 0.13. The upgrade helper also
+[racer profiles](spec/profiles.md). Use `"orr": "0.14"` for new records.
+The reader supports sporting records from 0.4 through 0.14. The upgrade helper also
 reads 0.2 and 0.3 race and season records. Issued rule editions retain their
 version markers. [Migration guide](spec/migration.md) · [Reference tools](spec/javascript.md#reference-tools)
 

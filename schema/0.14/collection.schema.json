@@ -1,0 +1,400 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/collection.schema.json",
+  "title": "Open Race Record (ORR) collection manifest",
+  "description": "The collection.orr.json file at the top of a folder or ZIP. It lists every file in the set.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "files"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.4",
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "collection"
+    },
+    "id": {
+      "$ref": "#/$defs/text",
+      "description": "stable collection ID, or the event ID of a meet"
+    },
+    "name": {
+      "type": "string"
+    },
+    "by": {
+      "$ref": "#/$defs/text",
+      "description": "who assembled the collection"
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "licence": {
+      "$ref": "#/$defs/text",
+      "description": "an SPDX ID or the terms in words"
+    },
+    "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "where the official copy of the collection is"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note"
+    },
+    "layout": {
+      "enum": [
+        "meet",
+        "registry"
+      ],
+      "description": "one race or one racer registry split into parts"
+    },
+    "partition": {
+      "enum": [
+        "session",
+        "heat",
+        "racer",
+        "bucket"
+      ],
+      "description": "how a layout divides its parts"
+    },
+    "files": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/member"
+      }
+    },
+    "missing_races": {
+      "description": "races known to be absent from a season collection",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "event",
+          "reason"
+        ],
+        "properties": {
+          "event": {
+            "$ref": "#/$defs/text"
+          },
+          "reason": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "layout"
+        ]
+      },
+      "then": {
+        "properties": {
+          "files": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "const": "part"
+                }
+              }
+            }
+          }
+        }
+      },
+      "else": {
+        "required": [
+          "id"
+        ],
+        "not": {
+          "required": [
+            "partition"
+          ]
+        },
+        "properties": {
+          "files": {
+            "items": {
+              "properties": {
+                "kind": {
+                  "not": {
+                    "const": "part"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "layout"
+        ],
+        "properties": {
+          "layout": {
+            "const": "meet"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "partition": {
+            "enum": [
+              "session",
+              "heat"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "layout"
+        ],
+        "properties": {
+          "layout": {
+            "const": "registry"
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "partition"
+        ],
+        "properties": {
+          "partition": {
+            "enum": [
+              "racer",
+              "bucket"
+            ]
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "member": {
+      "type": "object",
+      "required": [
+        "kind",
+        "sha256"
+      ],
+      "oneOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ],
+      "properties": {
+        "path": {
+          "$ref": "#/$defs/text",
+          "description": "path inside the folder, with forward slashes"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "location of a file kept elsewhere"
+        },
+        "kind": {
+          "enum": [
+            "race",
+            "event",
+            "season",
+            "leaderboard",
+            "profile",
+            "rules",
+            "interpretation",
+            "catalogue",
+            "racers",
+            "collection",
+            "history",
+            "evidence",
+            "part"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/text"
+        },
+        "version": {
+          "$ref": "#/$defs/text",
+          "description": "edition of a rules file"
+        },
+        "sha256": {
+          "$ref": "#/$defs/sha256",
+          "description": "digest of the exact file bytes"
+        },
+        "for": {
+          "$ref": "#/$defs/text",
+          "description": "path of the record a legacy history belongs to"
+        },
+        "head": {
+          "$ref": "#/$defs/sha256",
+          "description": "current revision of a legacy history"
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private"
+          ],
+          "description": "whether an evidence file may be shared"
+        },
+        "section": {
+          "$ref": "#/$defs/text",
+          "description": "which part of a split record the file holds"
+        },
+        "session": {
+          "$ref": "#/$defs/text"
+        },
+        "heat": {
+          "$ref": "#/$defs/text"
+        },
+        "note": {
+          "$ref": "race.schema.json#/$defs/note"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "history"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "for",
+              "head"
+            ]
+          },
+          "else": {
+            "not": {
+              "anyOf": [
+                {
+                  "required": [
+                    "for"
+                  ]
+                },
+                {
+                  "required": [
+                    "head"
+                  ]
+                }
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "evidence"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path",
+              "visibility"
+            ],
+            "properties": {
+              "path": {
+                "pattern": "^evidence/"
+              }
+            }
+          },
+          "else": {
+            "not": {
+              "required": [
+                "visibility"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "part"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "path",
+              "section"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "rules"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "version"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "version"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

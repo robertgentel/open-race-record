@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/racers.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/racers.schema.json",
   "title": "Open Race Record racer identities",
   "type": "object",
   "required": [
@@ -19,7 +19,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ]
     },
     "kind": {
