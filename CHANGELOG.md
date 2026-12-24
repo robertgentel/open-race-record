@@ -17,6 +17,7 @@ Open Race Record versions, newest first.
 - New: a [combined schema](schema/orr.schema.json) for any ORR file, so that editors can
   [suggest fields and underline mistakes](README.md#write-files-by-hand). It is built from the schema for each kind.
 - New warning ORR-123: an order with `published: false` replaces a published one. A consistent record has none.
+- Every member of the hand-written schemas now has a `description`, so editors show help on hover. No rule changed.
 - Fixed: compact finish boards saying 0.12 or 0.13 were refused.
 
 ## 0.13.0

@@ -24,20 +24,24 @@
         "0.12",
         "0.13",
         "0.14"
-      ]
+      ],
+      "description": "ORR format version of this file, such as `0.14`"
     },
     "kind": {
-      "const": "interpretation"
+      "const": "interpretation",
+      "description": "marks the file as someone's reading of the evidence"
     },
     "id": {
       "description": "text, a stable ID that tells several readings of one race apart. Not enforced, because earlier files could hold any value here"
     },
     "by": {
-      "$ref": "#/$defs/text"
+      "$ref": "#/$defs/text",
+      "description": "who made this interpretation"
     },
     "date": {
       "type": "string",
-      "format": "date"
+      "format": "date",
+      "description": "date the interpretation was made, such as `2026-12-13`"
     },
     "about": {
       "type": "object",
@@ -65,18 +69,22 @@
       },
       "properties": {
         "race": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/text",
+          "description": "`event.id` of the race file"
         },
         "revision": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "legacy revision ID of the exact source used"
         },
         "content": {
           "type": "string",
-          "pattern": "^[0-9a-f]{64}$"
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "content fingerprint of the exact source used"
         },
         "name": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/text",
+          "description": "race name, when there is no file"
         },
         "season": {
           "oneOf": [
@@ -91,18 +99,22 @@
               ],
               "properties": {
                 "calendar": {
-                  "$ref": "#/$defs/text"
+                  "$ref": "#/$defs/text",
+                  "description": "`calendar.id` of the season file"
                 },
                 "season": {
-                  "$ref": "#/$defs/text"
+                  "$ref": "#/$defs/text",
+                  "description": "`season.id` of the season file"
                 }
               }
             }
-          ]
+          ],
+          "description": "season interpreted, as an ID or calendar and season IDs"
         },
         "date": {
           "type": "string",
-          "format": "date"
+          "format": "date",
+          "description": "race date, when there is no file"
         },
         "venue": {
           "description": "where the race was held, when there is no race file. Any value is accepted, because earlier versions did not check it."
@@ -119,7 +131,8 @@
           "race",
           "season"
         ]
-      }
+      },
+      "description": "the race or season being interpreted"
     },
     "orders": {
       "type": "array",
@@ -134,7 +147,8 @@
         ],
         "properties": {
           "rule_ref": {
-            "$ref": "rules.schema.json#/$defs/reference"
+            "$ref": "rules.schema.json#/$defs/reference",
+            "description": "exact rules edition used to work out this order"
           },
           "kind": {
             "enum": [
@@ -142,37 +156,48 @@
               "speed",
               "qualifying",
               "standings"
-            ]
+            ],
+            "description": "type of order"
           },
           "method": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/text",
+            "description": "how the order was read or decided, in words"
           },
           "complete": {
-            "type": "boolean"
+            "type": "boolean",
+            "description": "false when only part of the field is known"
           },
           "class": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/text",
+            "description": "class the order covers"
           },
           "division": {
-            "$ref": "race.schema.json#/$defs/division"
+            "$ref": "race.schema.json#/$defs/division",
+            "description": "division the order covers"
           },
           "field": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/text",
+            "description": "label of the contest when a class ran several"
           },
           "course": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/text",
+            "description": "course the order covers"
           },
           "scope": {
-            "$ref": "race.schema.json#/$defs/classification/properties/scope"
+            "$ref": "race.schema.json#/$defs/classification/properties/scope",
+            "description": "what is ranked: racers, teams, makers, nations or clubs"
           },
           "published": {
-            "const": false
+            "const": false,
+            "description": "always false: an interpretation is never an official result"
           },
           "sources": {
-            "$ref": "race.schema.json#/$defs/event/properties/sources"
+            "$ref": "race.schema.json#/$defs/event/properties/sources",
+            "description": "citations behind this order"
           },
           "evidence": {
-            "$ref": "evidence.schema.json"
+            "$ref": "evidence.schema.json",
+            "description": "how much of the evidence survives, by part"
           },
           "entries": {
             "type": "array",
@@ -201,22 +226,28 @@
               "properties": {
                 "position": {
                   "type": "integer",
-                  "minimum": 1
+                  "minimum": 1,
+                  "description": "place in this order, from 1"
                 },
                 "racer": {
-                  "$ref": "#/$defs/text"
+                  "$ref": "#/$defs/text",
+                  "description": "racer `id` from a racers file"
                 },
                 "participant": {
-                  "$ref": "#/$defs/text"
+                  "$ref": "#/$defs/text",
+                  "description": "participant `id` from the race file"
                 },
                 "name": {
-                  "$ref": "#/$defs/text"
+                  "$ref": "#/$defs/text",
+                  "description": "racer's name, for display or when no ID is known"
                 },
                 "mark": {
-                  "type": "number"
+                  "type": "number",
+                  "description": "the value ranked, such as a time in seconds"
                 },
                 "points": {
-                  "type": "number"
+                  "type": "number",
+                  "description": "points scored"
                 },
                 "note": {
                   "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
@@ -228,19 +259,23 @@
                   "participant"
                 ]
               }
-            }
+            },
+            "description": "the rows of the order"
           },
           "note": {
             "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
           }
         }
-      }
+      },
+      "description": "the finish, speed, qualifying or standings orders read"
     },
     "sources": {
-      "$ref": "race.schema.json#/$defs/event/properties/sources"
+      "$ref": "race.schema.json#/$defs/event/properties/sources",
+      "description": "documents behind this interpretation"
     },
     "published": {
-      "const": false
+      "const": false,
+      "description": "always false: an interpretation is never an official result"
     },
     "note": {
       "description": "a string or a list of strings. Any value is accepted, because earlier versions did not check it."
@@ -252,7 +287,8 @@
   "$defs": {
     "text": {
       "type": "string",
-      "pattern": "\\S"
+      "pattern": "\\S",
+      "description": "a nonblank string"
     }
   }
 }

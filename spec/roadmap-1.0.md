@@ -203,7 +203,7 @@ and two conformance files hold public World Games podiums. *Recommended:* replac
 
 ## Nice to have
 
-- A `description` on every schema property. About 800 lack one, though the format reference covers most.
+- [x] A `description` on every property of the hand-written schemas. Done in 0.14.0. The generated competition schema is left out.
 - Warnings for a repeated season standings table, champion, leaderboard snapshot or profile row.
 - An error from `read()` for a repeated JSON key. Today only the file checks report it.
 - A reference database schema for SQLite and PostgreSQL with a tested round trip.

@@ -23,17 +23,20 @@
         "0.12",
         "0.13",
         "0.14"
-      ]
+      ],
+      "description": "ORR format version of this manifest, such as `0.14`"
     },
     "kind": {
-      "const": "collection"
+      "const": "collection",
+      "description": "marks the file as a collection manifest"
     },
     "id": {
       "$ref": "#/$defs/text",
       "description": "stable collection ID, or the event ID of a meet"
     },
     "name": {
-      "type": "string"
+      "type": "string",
+      "description": "name of the collection"
     },
     "by": {
       "$ref": "#/$defs/text",
@@ -41,7 +44,8 @@
     },
     "date": {
       "type": "string",
-      "format": "date"
+      "format": "date",
+      "description": "date of the collection, such as `2026-12-13`"
     },
     "licence": {
       "$ref": "#/$defs/text",
@@ -53,7 +57,8 @@
       "description": "where the official copy of the collection is"
     },
     "note": {
-      "$ref": "race.schema.json#/$defs/note"
+      "$ref": "race.schema.json#/$defs/note",
+      "description": "plain English notes, a string or a list of strings"
     },
     "layout": {
       "enum": [
@@ -75,7 +80,8 @@
       "type": "array",
       "items": {
         "$ref": "#/$defs/member"
-      }
+      },
+      "description": "every file in the set, with its checksum"
     },
     "missing_races": {
       "description": "races known to be absent from a season collection",
@@ -89,10 +95,12 @@
         ],
         "properties": {
           "event": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/text",
+            "description": "`event.id` of the absent race"
           },
           "reason": {
-            "$ref": "#/$defs/text"
+            "$ref": "#/$defs/text",
+            "description": "why the race file is absent"
           }
         },
         "patternProperties": {
@@ -204,11 +212,13 @@
   "$defs": {
     "text": {
       "type": "string",
-      "pattern": "\\S"
+      "pattern": "\\S",
+      "description": "a nonblank string"
     },
     "sha256": {
       "type": "string",
-      "pattern": "^[0-9a-f]{64}$"
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "SHA-256 of the file bytes, 64 lowercase hex characters"
     },
     "member": {
       "type": "object",
@@ -253,10 +263,12 @@
             "history",
             "evidence",
             "part"
-          ]
+          ],
+          "description": "what the listed file is"
         },
         "id": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/text",
+          "description": "ID of the record in the listed file"
         },
         "version": {
           "$ref": "#/$defs/text",
@@ -286,13 +298,16 @@
           "description": "which part of a split record the file holds"
         },
         "session": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/text",
+          "description": "session `id` of a separate heat part"
         },
         "heat": {
-          "$ref": "#/$defs/text"
+          "$ref": "#/$defs/text",
+          "description": "heat `id` of a separate heat part"
         },
         "note": {
-          "$ref": "race.schema.json#/$defs/note"
+          "$ref": "race.schema.json#/$defs/note",
+          "description": "plain English notes about this file"
         }
       },
       "patternProperties": {
@@ -394,7 +409,8 @@
             }
           }
         }
-      ]
+      ],
+      "description": "one file listed in the collection"
     }
   }
 }
