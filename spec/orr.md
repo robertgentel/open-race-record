@@ -379,21 +379,21 @@ linking them. Each warning leaves the records intact.
 
 #### Race IDs
 
-An `event.id` has to be unique within its publisher. It SHOULD never change and SHOULD NOT be used again for another
-race, because seasons, corrections and event programs refer to it.
+An `event.id` has to be unique within whoever issues it: an organizer, a club, a website or anyone else. It SHOULD never
+change and SHOULD NOT be used again for another race, because seasons, corrections and event programs refer to it.
 
 Anything that does this is fine:
 
-- a number from the publisher's own sequence, such as `"1042"`;
-- the race's number in the timing system, when one system numbers all of the publisher's races;
+- a number from the issuer's own sequence, such as `"1042"`;
+- the race's number in the timing system, when one system numbers all of the issuer's races;
 - a readable name, such as `"spring-open-2026"`. Keep it when the race is renamed or moved to another date.
 
-A publisher with no numbering of its own can use `newId()`, which returns 20 random characters and needs no counter.
+An issuer with no numbering of its own can use `newId()`, which returns 20 random characters and needs no counter.
 
-- **Combining publishers.** Two publishers can both have a race `1042`. A reader that combines archives SHOULD keep the
-  publisher with each ID and MUST NOT treat two records as one race only because their IDs match. A
-  [collection](#collections-many-files-as-one) names its publisher in `by` and `url`.
-- **The same race at two publishers** usually has two IDs. A shared number from the same system in
+- **Combining races from several issuers.** Two issuers can both have a race `1042`. The event's `organizer` or `url`, or
+  the `by` and `url` of a [collection](#collections-many-files-as-one), can show whose ID it is. A reader that combines
+  archives SHOULD keep the issuer with each ID and MUST NOT treat two records as one race only because their IDs match.
+- **The same race from two issuers** usually has two IDs. A shared number from the same system in
   [`event.ids`](#external-event-ids) is good evidence that it is one race. A name or a date alone is not.
 - **Replacing an ID anyway** changes the record's fingerprints and every reference to it. Change the references in the
   same step and keep a list from old to new.
