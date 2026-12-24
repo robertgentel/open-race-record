@@ -32,17 +32,17 @@ test("schema issues say where and which rule", () => {
 });
 
 test("upgrade stops at the version asked for", () => {
-  assert.equal(orr.upgrade(race).orr, "0.13");
-  for (const to of ["0.7","0.8","0.9","0.10","0.11","0.12","0.13"]) {
+  assert.equal(orr.upgrade(race).orr, "0.14");
+  for (const to of ["0.7","0.8","0.9","0.10","0.11","0.12","0.13","0.14"]) {
     const next = orr.upgrade(race, {to});
     assert.deepEqual(next, {...race, orr:to});
     assert.equal(orr.validate(next).valid, true);
   }
   const old = orr.upgrade(JSON.parse(fs.readFileSync("test/fixtures/early/skill-tiers-0.3.orr.json", "utf8")), {to:"0.7"});
   assert.equal(old.orr, "0.7");
-  for (const to of ["0.6","0.14","1.0",null]) assert.throws(() => orr.upgrade(race, {to}), RangeError);
+  for (const to of ["0.6","0.15","1.0",null]) assert.throws(() => orr.upgrade(race, {to}), RangeError);
   assert.throws(() => orr.upgrade({...race, orr:"0.10"}, {to:"0.9"}), /back to 0\.9/);
-  assert.deepEqual([race].map(orr.upgrade)[0].orr, "0.13");
+  assert.deepEqual([race].map(orr.upgrade)[0].orr, "0.14");
 });
 
 test("the data entry point needs no Node modules", () => {

@@ -7,6 +7,25 @@ records from 0.4 through 0.11 and preserves their version and contents. Keep an 
 file's marker until you deliberately migrate its syntax. Use `upgrade()` for a
 validated 0.11 copy. Issued rules keep their original version and exact edition.
 
+## From 0.13 to 0.14
+
+ORR 0.14 adds these, all optional:
+
+- [Partial dates](orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
+- The status `dnq`, did not qualify.
+- [`gap`](orr.md#gap-to-the-leader) to the leader on a result row.
+- [`included`](orr.md#is-the-penalty-in-the-time) on a penalty with `time_s`.
+- [`inferred`](orr.md#worked-out-not-stated) for facts the publisher worked out.
+
+Every 0.13 record is a valid 0.14 record once its `orr` says so.
+
+- `upgrade()` changes `orr` and nothing else.
+- A record that uses anything above MUST say `"orr": "0.14"`. A 0.13 reader refuses it.
+- Changes and History documents may say 0.11 through 0.14. Their format has not changed.
+- Adding any of these changes the record's [fingerprints](orr.md#canonical-content-fingerprints).
+- Schemas now have [permanent addresses](orr.md#schema-addresses). Update a tool that names a schema by its `$id`.
+- Compact finish boards saying 0.12 or 0.13 were wrongly refused by the reference reader. It accepts them now.
+
 ## From 0.12 to 0.13
 
 ORR 0.13 adds [start and finish times](orr.md#start-and-finish-times): an optional `start_time` on a race's `event` and an

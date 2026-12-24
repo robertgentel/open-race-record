@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/collection.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/collection.schema.json",
   "title": "Open Race Record (ORR) collection manifest",
   "description": "The collection.orr.json file at the top of a folder or ZIP. It lists every file in the set.",
   "type": "object",
@@ -21,7 +21,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ]
     },
     "kind": {

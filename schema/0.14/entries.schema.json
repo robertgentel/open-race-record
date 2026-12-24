@@ -1,0 +1,228 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/entries.schema.json",
+  "title": "Open Race Record entries file (ORR 0.5)",
+  "description": "Who entered a race, and where each entry stands: registered, paid (yes or no), checked in, checks passed. Private: kept by the organizer, never published with the race file.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "event",
+    "entries"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "entries"
+    },
+    "event": {
+      "type": "string",
+      "description": "the race file's event id"
+    },
+    "updated": {
+      "type": "string",
+      "description": "date or date-time of this copy"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "note": {
+      "$ref": "#/$defs/note"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
+      "propertyNames": {
+        "pattern": "^x-"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "about"
+        ],
+        "properties": {
+          "about": {
+            "type": "string"
+          },
+          "by": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "schema": {
+            "type": [
+              "object",
+              "string",
+              "boolean"
+            ]
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "entry": {
+      "type": "object",
+      "properties": {
+        "participant": {
+          "type": "string",
+          "description": "the participant id in the race file"
+        },
+        "status": {
+          "enum": [
+            "registered",
+            "waitlist",
+            "confirmed",
+            "withdrawn",
+            "cancelled"
+          ]
+        },
+        "registered_at": {
+          "type": "string"
+        },
+        "checked_in": {
+          "type": "boolean"
+        },
+        "checked_in_at": {
+          "type": "string"
+        },
+        "paid": {
+          "type": "boolean"
+        },
+        "checks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "what": {
+                "$ref": "#/$defs/text"
+              },
+              "passed": {
+                "type": "boolean"
+              },
+              "at": {
+                "type": "string"
+              },
+              "by": {
+                "$ref": "#/$defs/text"
+              },
+              "note": {
+                "$ref": "#/$defs/note"
+              },
+              "url": {
+                "type": "string",
+                "description": "where this thing's own official copy is published"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false,
+            "required": [
+              "what"
+            ]
+          }
+        },
+        "class": {
+          "$ref": "#/$defs/id"
+        },
+        "divisions": {
+          "$ref": "race.schema.json#/$defs/divisions"
+        },
+        "note": {
+          "$ref": "#/$defs/note"
+        },
+        "url": {
+          "type": "string",
+          "description": "where this thing's own official copy is published"
+        },
+        "paid_at": {
+          "type": "string"
+        },
+        "contact": {
+          "type": "object",
+          "description": "how to reach the racer: personal data, never published",
+          "properties": {
+            "email": {
+              "type": "string"
+            },
+            "phone": {
+              "type": "string"
+            },
+            "note": {
+              "$ref": "#/$defs/note"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "one racer's entry: status, payment (yes or no), check-in and checks",
+      "required": [
+        "participant"
+      ]
+    }
+  }
+}

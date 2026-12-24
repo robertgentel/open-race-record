@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/season.schema.json",
-  "title": "Open Race Record (ORR) 0.13: season file",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/season.schema.json",
+  "title": "Open Race Record (ORR) 0.14: season file",
   "description": "A series season: calendar, scoring rule, standings and champions. See spec/orr.md, Seasons.",
   "type": "object",
   "properties": {
@@ -168,7 +168,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ]
     },
     "kind": {
@@ -216,10 +217,10 @@
           "$ref": "#/$defs/text"
         },
         "start": {
-          "$ref": "#/$defs/date"
+          "$ref": "race.schema.json#/$defs/partial_date"
         },
         "end": {
-          "$ref": "#/$defs/date"
+          "$ref": "race.schema.json#/$defs/partial_date"
         },
         "note": {
           "$ref": "#/$defs/note"
@@ -267,7 +268,7 @@
             "$ref": "#/$defs/text"
           },
           "date": {
-            "$ref": "#/$defs/date"
+            "$ref": "race.schema.json#/$defs/partial_date"
           },
           "event": {
             "$ref": "#/$defs/id"
@@ -722,6 +723,7 @@
                     "finished",
                     "dnf",
                     "dns",
+                    "dnq",
                     "dq",
                     "nc"
                   ]

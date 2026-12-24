@@ -62,6 +62,7 @@ Follow [Harbor Cup](../examples/harbor-festival/cup.event.orr.json) to
   a display `name`. Both strings must contain a non-whitespace character.
   Omit `members` or use an empty array for an event with no known races.
 - Optional `date` and `date_end` are the first and last local calendar dates.
+  From ORR 0.14 each can be [a year or a month alone](orr.md#partial-dates).
   An end requires a start and must be on or after it. No maximum span or
   continuity requirement applies. A start alone asserts no end. Use an IANA
   `timezone` when known. Child dates stand independently. Never silently

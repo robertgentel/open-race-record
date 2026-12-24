@@ -2,11 +2,21 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased
+## 0.14.0
 
+- **Format 0.14.** All additions are optional. Every 0.13 record is a valid 0.14 record, and `upgrade()` changes only
+  `orr`. [Migration](spec/migration.md#from-013-to-014).
+  - [Partial dates](spec/orr.md#partial-dates): a year or a month alone for the dates of events, sessions and rounds.
+  - The status `dnq`, did not qualify.
+  - [`gap`](spec/orr.md#gap-to-the-leader) to the leader, in seconds or laps.
+  - [`included`](spec/orr.md#is-the-penalty-in-the-time) says whether a published time includes a penalty.
+  - [`inferred`](spec/orr.md#worked-out-not-stated) marks facts that were worked out and not stated.
+- Schemas have [permanent addresses](spec/orr.md#schema-addresses), one set for each format version. Their `$id`
+  changed to match. The old addresses keep working.
+- New: `dateRange()` gives the first and last day a date could mean.
 - New: a [combined schema](schema/orr.schema.json) for any ORR file, so that editors can
   [suggest fields and underline mistakes](README.md#write-files-by-hand). It is built from the schema for each kind.
-  The file format does not change.
+- Fixed: compact finish boards saying 0.12 or 0.13 were refused.
 
 ## 0.13.0
 

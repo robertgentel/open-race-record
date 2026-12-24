@@ -13,7 +13,7 @@ test("explicit early upgrades preserve published results, timing cells, ties and
     assert.throws(() => read(JSON.stringify(original)), /ORR-079/);
     assert.equal(validate(original).valid, false);
     const race = upgrade(original);
-    assert.equal(race.orr, "0.13");
+    assert.equal(race.orr, "0.14");
     assert.deepEqual(read(write(race)), race);
     assert.deepEqual(upgrade(race), race);
     assert.deepEqual(race.classifications, before.classifications);
@@ -55,7 +55,7 @@ test("early seasons migrate their calendar while event series stay intact", () =
   const season = {orr:"0.3",kind:"season",series:{id:"league",name:"League"},
     season:{id:"winter"},rounds:[{id:"one",event:"first"}]};
   const {series,...other} = season;
-  assert.deepEqual(upgrade(season), {...other,orr:"0.13",calendar:series});
+  assert.deepEqual(upgrade(season), {...other,orr:"0.14",calendar:series});
   assert.throws(()=>upgrade({...season,calendar:series}), /series/);
   const race = structuredClone(points);
   race.event.series = "Winter League";

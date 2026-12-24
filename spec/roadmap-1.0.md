@@ -130,9 +130,9 @@ closed lists, such as a status, are read as unknown.
 **Must a conforming reader support 0.4 to 0.11?** *Recommended:* no. Core conformance starts at 1.0. Reading and
 upgrading drafts stays a promise of the reference tools, with its own conformance cases.
 
-**Who runs the format, and where do its schemas live?** Schema IDs point at the `main` branch, which changes.
-*Recommended:* give each release a permanent address on a domain the project controls, and never edit a
-published schema. Keep the lists of measures, statuses and formats as registries in this repository, changed by pull request
+**Who runs the format, and where do its schemas live?** From 0.14 each version's schemas have a
+[permanent address](orr.md#schema-addresses) on GitHub Pages, and a released schema is never edited. Still open:
+*Recommended:* move to a domain the project controls before 1.0. Keep the lists of measures, statuses and formats as registries in this repository, changed by pull request
 with a named editor.
 
 **How are personal details handled by default?** Birth date, age, gender, hometown and licence numbers are allowed in a public race.
@@ -156,13 +156,15 @@ written from the [core requirements](core.md) and vectors alone, would show whet
 resolution of one microsecond and compare after rounding to it. Whole milliseconds would lose detail from some timers, and
 strings would change every file.
 
-**More statuses and measures?** `dnq`, `retired`, an exclusion after the finish and a gap to the leader have no exact place.
-*Recommended:* add `dnq` and `excluded`, keep `retired` as `dnf` with the printed word, and add gap and laps-down measures.
+**More statuses and measures?** Settled in 0.14: [`dnq`](orr.md#entries) is a status, an exclusion after the finish
+stays `dq`, and a [gap to the leader](orr.md#gap-to-the-leader) in time or laps is a member of the result row.
+`retired` still has no status. *Recommended:* keep it as `dnf` with the printed word.
 
-**Partial dates?** A birth date can be a year but an event can't be `1998-07`. *Recommended:* accept a year or a year and month
-for event dates.
+**Partial dates?** Settled in 0.14: a [year or a month alone](orr.md#partial-dates) is accepted for the dates of
+events, sessions and rounds.
 
-**Time penalties after the finish?** Nothing links a penalty to the classification it changed, or keeps the time before it.
+**Time penalties after the finish?** 0.14 can say whether a published time [includes a penalty](orr.md#is-the-penalty-in-the-time).
+Nothing links a penalty to the classification it changed.
 *Recommended:* add the time as crossed beside the final time, and let a ruling name the classification it produced.
 
 **Names in several scripts?** *Recommended:* allow alternate names with a language tag, and compare names after Unicode

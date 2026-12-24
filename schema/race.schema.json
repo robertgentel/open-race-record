@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/race.schema.json",
-  "title": "Open Race Record (ORR) 0.13: race file",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/race.schema.json",
+  "title": "Open Race Record (ORR) 0.14: race file",
   "description": "One event: plan and results. See spec/orr.md. Keys starting with x- are extensions and allowed on every object.",
   "type": "object",
   "properties": {
@@ -25,7 +25,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ]
     },
     "kind": {
@@ -330,9 +331,53 @@
       "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
       "format": "date"
     },
+    "partial_date": {
+      "type": "string",
+      "description": "a date as exact as the source: a year, a year and month, or a full day",
+      "pattern": "^[0-9]{4}(-(0[1-9]|1[0-2])(-[0-9]{2})?)?$",
+      "if": {
+        "minLength": 10
+      },
+      "then": {
+        "format": "date"
+      }
+    },
     "seconds": {
       "type": "number",
       "minimum": 0
+    },
+    "inferred_reason": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "gap": {
+      "type": "object",
+      "description": "how far behind the first-placed entry of the same list, as the source printed it",
+      "properties": {
+        "time": {
+          "$ref": "#/$defs/seconds"
+        },
+        "laps": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "time"
+          ]
+        },
+        {
+          "required": [
+            "laps"
+          ]
+        }
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
     },
     "position": {
       "type": "integer",
@@ -358,6 +403,7 @@
         "finished",
         "dnf",
         "dns",
+        "dnq",
         "dq",
         "nc"
       ]
@@ -446,10 +492,10 @@
           "$ref": "#/$defs/text"
         },
         "date": {
-          "$ref": "#/$defs/date"
+          "$ref": "#/$defs/partial_date"
         },
         "date_end": {
-          "$ref": "#/$defs/date"
+          "$ref": "#/$defs/partial_date"
         },
         "start_time": {
           "$ref": "#/$defs/date_time",
@@ -603,6 +649,38 @@
             "final"
           ],
           "description": "whether the publisher says the event was part of a championship: one round of it, or the event that decided it"
+        },
+        "inferred": {
+          "type": "object",
+          "description": "facts worked out rather than stated by the source: field name to the reason",
+          "properties": {
+            "date": {
+              "$ref": "#/$defs/inferred_reason"
+            },
+            "date_end": {
+              "$ref": "#/$defs/inferred_reason"
+            },
+            "start_time": {
+              "$ref": "#/$defs/inferred_reason"
+            },
+            "timezone": {
+              "$ref": "#/$defs/inferred_reason"
+            },
+            "venue": {
+              "$ref": "#/$defs/inferred_reason"
+            },
+            "city": {
+              "$ref": "#/$defs/inferred_reason"
+            },
+            "country": {
+              "$ref": "#/$defs/inferred_reason"
+            }
+          },
+          "minProperties": 1,
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
         }
       },
       "required": [
@@ -611,7 +689,142 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "date"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "date"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "date_end"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "date_end"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "start_time"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "start_time"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "timezone"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "timezone"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "venue"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "venue"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "city"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "city"
+            ]
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "country"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "country"
+            ]
+          }
+        }
+      ]
     },
     "source": {
       "type": "object",
@@ -1762,7 +1975,7 @@
           "$ref": "#/$defs/id"
         },
         "date": {
-          "$ref": "#/$defs/date"
+          "$ref": "#/$defs/partial_date"
         },
         "bracket": {
           "$ref": "#/$defs/id"
@@ -2174,6 +2387,10 @@
         "time_s": {
           "type": "number"
         },
+        "included": {
+          "type": "boolean",
+          "description": "whether the published time already includes time_s"
+        },
         "rule": {
           "$ref": "#/$defs/text"
         },
@@ -2191,7 +2408,12 @@
       "patternProperties": {
         "^x-": true
       },
-      "additionalProperties": false
+      "additionalProperties": false,
+      "dependentRequired": {
+        "included": [
+          "time_s"
+        ]
+      }
     },
     "entry_fields": {
       "description": "Fields shared by heat entries, standings and classification entries.",
@@ -2422,8 +2644,46 @@
         "laps_gained": {
           "type": "integer",
           "description": "points race: laps gained (+) or lost (-) on the field"
+        },
+        "gap": {
+          "$ref": "#/$defs/gap"
+        },
+        "inferred": {
+          "type": "object",
+          "description": "facts worked out rather than stated by the source: field name to the reason",
+          "properties": {
+            "status": {
+              "$ref": "#/$defs/inferred_reason"
+            }
+          },
+          "minProperties": 1,
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false
         }
-      }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "inferred"
+            ],
+            "properties": {
+              "inferred": {
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "status"
+            ]
+          }
+        }
+      ]
     },
     "heat_entry": {
       "type": "object",

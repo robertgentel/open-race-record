@@ -1,0 +1,356 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/changes.schema.json",
+  "title": "Open Race Record (ORR) 0.14: changes file",
+  "type": "object",
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "changes"
+    },
+    "id": {
+      "$ref": "#/$defs/id"
+    },
+    "reason": {
+      "$ref": "#/$defs/id"
+    },
+    "by": {
+      "$ref": "#/$defs/id"
+    },
+    "at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/source"
+      }
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "$ref": "#/$defs/edit"
+          },
+          {
+            "$ref": "#/$defs/reorder"
+          },
+          {
+            "$ref": "#/$defs/merge"
+          },
+          {
+            "$ref": "#/$defs/split"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "orr",
+    "kind",
+    "reason",
+    "operations"
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "racer": {
+      "type": "string",
+      "pattern": "^[a-z0-9_-]+:.+"
+    },
+    "order": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/id"
+      }
+    },
+    "record": {
+      "type": "object",
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "race",
+            "racers",
+            "event",
+            "season",
+            "profile",
+            "leaderboard",
+            "interpretation",
+            "catalogue",
+            "entries"
+          ]
+        },
+        "id": {
+          "$ref": "#/$defs/id"
+        }
+      },
+      "additionalProperties": false
+    },
+    "selector": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": [
+          "string",
+          "number",
+          "boolean",
+          "null"
+        ]
+      }
+    },
+    "path": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "$ref": "#/$defs/selector"
+          }
+        ]
+      }
+    },
+    "edit": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "enum": [
+            "add",
+            "remove",
+            "replace",
+            "test"
+          ]
+        },
+        "race": {
+          "$ref": "#/$defs/id"
+        },
+        "racers": {
+          "$ref": "#/$defs/id"
+        },
+        "record": {
+          "$ref": "#/$defs/record"
+        },
+        "path": {
+          "$ref": "#/$defs/path"
+        },
+        "before": {},
+        "value": {},
+        "insert_before": {
+          "$ref": "#/$defs/selector"
+        }
+      },
+      "required": [
+        "op"
+      ],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "race"
+          ]
+        },
+        {
+          "required": [
+            "racers"
+          ]
+        },
+        {
+          "required": [
+            "record"
+          ]
+        }
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "const": "add"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "before"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "before"
+            ],
+            "not": {
+              "required": [
+                "insert_before"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "op": {
+                "enum": [
+                  "add",
+                  "replace"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "value"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "value"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "required": [
+              "insert_before"
+            ]
+          },
+          "then": {
+            "required": [
+              "path"
+            ],
+            "properties": {
+              "path": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "reorder": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "reorder"
+        },
+        "race": {
+          "$ref": "#/$defs/id"
+        },
+        "classification": {
+          "$ref": "#/$defs/id"
+        },
+        "before": {
+          "$ref": "#/$defs/order"
+        },
+        "value": {
+          "$ref": "#/$defs/order"
+        }
+      },
+      "required": [
+        "op",
+        "race",
+        "classification",
+        "before",
+        "value"
+      ],
+      "additionalProperties": false
+    },
+    "merge": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "merge"
+        },
+        "racers": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/racer"
+        },
+        "into": {
+          "$ref": "#/$defs/racer"
+        }
+      },
+      "required": [
+        "op",
+        "racers",
+        "from",
+        "into"
+      ],
+      "additionalProperties": false
+    },
+    "split": {
+      "type": "object",
+      "properties": {
+        "op": {
+          "const": "split"
+        },
+        "racers": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/racer"
+        },
+        "into": {
+          "$ref": "#/$defs/racer"
+        },
+        "entries": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "properties": {
+              "race": {
+                "$ref": "#/$defs/id"
+              },
+              "participant": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "required": [
+              "race",
+              "participant"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "op",
+        "racers",
+        "from",
+        "into",
+        "entries"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

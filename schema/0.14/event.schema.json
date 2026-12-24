@@ -1,0 +1,298 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/event.schema.json",
+  "title": "Open Race Record 0.11: event",
+  "description": "An occasion grouping independent races or events in program order.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "id",
+    "name"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "event"
+    },
+    "id": {
+      "$ref": "#/$defs/label"
+    },
+    "name": {
+      "$ref": "#/$defs/label"
+    },
+    "description": {
+      "$ref": "#/$defs/label"
+    },
+    "date": {
+      "$ref": "race.schema.json#/$defs/partial_date"
+    },
+    "date_end": {
+      "$ref": "race.schema.json#/$defs/partial_date"
+    },
+    "timezone": {
+      "$ref": "#/$defs/label"
+    },
+    "sport": {
+      "$ref": "race.schema.json#/$defs/event/properties/sport"
+    },
+    "organizer": {
+      "$ref": "#/$defs/label"
+    },
+    "organizers": {
+      "$ref": "race.schema.json#/$defs/organizers"
+    },
+    "organizations": {
+      "$ref": "race.schema.json#/properties/organizations"
+    },
+    "designations": {
+      "$ref": "race.schema.json#/$defs/designations"
+    },
+    "venue": {
+      "$ref": "#/$defs/label"
+    },
+    "venue_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/venue_ref"
+    },
+    "track_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/track_ref"
+    },
+    "layout_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/layout_ref"
+    },
+    "city": {
+      "$ref": "#/$defs/label"
+    },
+    "country": {
+      "$ref": "race.schema.json#/$defs/event/properties/country"
+    },
+    "url": {
+      "$ref": "#/$defs/label"
+    },
+    "sources": {
+      "$ref": "race.schema.json#/$defs/event/properties/sources"
+    },
+    "videos": {
+      "$ref": "race.schema.json#/$defs/videos"
+    },
+    "entry": {
+      "$ref": "race.schema.json#/$defs/entry_info"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions"
+    },
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/ruling",
+        "properties": {
+          "scope": {
+            "required": [
+              "whole"
+            ]
+          }
+        }
+      }
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "race",
+              "event"
+            ]
+          },
+          "id": {
+            "$ref": "#/$defs/label"
+          },
+          "name": {
+            "$ref": "#/$defs/label"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "inferred": {
+      "type": "object",
+      "description": "facts worked out rather than stated by the source: field name to the reason",
+      "properties": {
+        "date": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "date_end": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "timezone": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "venue": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "city": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "country": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        }
+      },
+      "minProperties": 1,
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  },
+  "dependentRequired": {
+    "date_end": [
+      "date"
+    ]
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "date"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "date"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "date_end"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "date_end"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "timezone"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "timezone"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "venue"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "venue"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "city"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "country"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "country"
+        ]
+      }
+    }
+  ]
+}

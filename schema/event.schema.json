@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://raw.githubusercontent.com/robertgentel/open-race-record/main/schema/event.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/event.schema.json",
   "title": "Open Race Record 0.11: event",
   "description": "An occasion grouping independent races or events in program order.",
   "type": "object",
@@ -16,7 +16,8 @@
         "0.10",
         "0.11",
         "0.12",
-        "0.13"
+        "0.13",
+        "0.14"
       ]
     },
     "kind": {
@@ -32,10 +33,10 @@
       "$ref": "#/$defs/label"
     },
     "date": {
-      "$ref": "race.schema.json#/$defs/date"
+      "$ref": "race.schema.json#/$defs/partial_date"
     },
     "date_end": {
-      "$ref": "race.schema.json#/$defs/date"
+      "$ref": "race.schema.json#/$defs/partial_date"
     },
     "timezone": {
       "$ref": "#/$defs/label"
@@ -132,6 +133,35 @@
         },
         "additionalProperties": false
       }
+    },
+    "inferred": {
+      "type": "object",
+      "description": "facts worked out rather than stated by the source: field name to the reason",
+      "properties": {
+        "date": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "date_end": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "timezone": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "venue": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "city": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        },
+        "country": {
+          "$ref": "race.schema.json#/$defs/inferred_reason"
+        }
+      },
+      "minProperties": 1,
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
     }
   },
   "dependentRequired": {
@@ -148,5 +178,121 @@
       "type": "string",
       "pattern": "\\S"
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "date"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "date"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "date_end"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "date_end"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "timezone"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "timezone"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "venue"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "venue"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "city"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "country"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "country"
+        ]
+      }
+    }
+  ]
 }

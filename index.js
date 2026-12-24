@@ -47,6 +47,7 @@ exports.resultRows = require("./lib/result-rows.js").resultRows;
 exports.validate = records.validate;
 exports.inspect = records.inspect;
 exports.diagnose = records.diagnose;
+exports.dateRange = require("./lib/dates.js").dateRange;
 const measures = require("./lib/measures.js");
 exports.measure = measures.measure;
 exports.describeMeasure = measures.describeMeasure;

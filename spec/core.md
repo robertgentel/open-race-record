@@ -42,7 +42,9 @@ How a 1.0 reader treats a later version is an open decision.
 ## 4. Values
 
 1. Durations are seconds, written as JSON numbers.
-2. A calendar date MUST be `YYYY-MM-DD`, MUST exist, and is local to the event.
+2. A calendar date MUST be `YYYY-MM-DD`, MUST exist, and is local to the event. From ORR 0.14 the dates of events,
+   sessions and rounds can be `YYYY` or `YYYY-MM` ([partial dates](orr.md#partial-dates)). A writer MUST NOT add a
+   day or month the source doesn't give.
 3. A timestamp SHOULD carry `Z` or a UTC offset. A reader MUST NOT assume an offset that is missing.
 4. A position is an integer from 1. Entries that tie share it, and the next position is not renumbered.
 

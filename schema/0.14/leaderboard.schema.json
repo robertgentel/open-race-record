@@ -1,0 +1,256 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/leaderboard.schema.json",
+  "title": "Open Race Record (ORR) 0.14: leaderboard file",
+  "description": "Published standings, ratings or other recorded orders with their local directory and optional round references.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "name",
+    "participants"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14"
+      ]
+    },
+    "kind": {
+      "const": "leaderboard"
+    },
+    "id": {
+      "$ref": "#/$defs/local_id"
+    },
+    "name": {
+      "$ref": "race.schema.json#/$defs/text",
+      "pattern": "\\S"
+    },
+    "participants": {
+      "$ref": "race.schema.json#/properties/participants",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "organizations": {
+      "$ref": "race.schema.json#/properties/organizations",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "classes": {
+      "$ref": "race.schema.json#/properties/classes",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/round"
+      }
+    },
+    "standings": {
+      "$ref": "season.schema.json#/properties/standings"
+    },
+    "ratings": {
+      "$ref": "season.schema.json#/properties/ratings",
+      "items": {
+        "$ref": "#/$defs/identified",
+        "properties": {
+          "class": {
+            "$ref": "#/$defs/local_id"
+          },
+          "after_round": {
+            "$ref": "#/$defs/local_id"
+          }
+        }
+      }
+    },
+    "classifications": {
+      "$ref": "race.schema.json#/properties/classifications",
+      "items": {
+        "$ref": "#/$defs/identified"
+      }
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions"
+    },
+    "calculation": {
+      "$ref": "#/$defs/calculation"
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "standings"
+      ],
+      "properties": {
+        "standings": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "ratings"
+      ],
+      "properties": {
+        "ratings": {
+          "minItems": 1
+        }
+      }
+    },
+    {
+      "required": [
+        "classifications"
+      ],
+      "properties": {
+        "classifications": {
+          "minItems": 1
+        }
+      }
+    }
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "local_id": {
+      "$ref": "race.schema.json#/$defs/id",
+      "pattern": "^\\S+$"
+    },
+    "identified": {
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id"
+        }
+      }
+    },
+    "round": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/local_id"
+        },
+        "name": {
+          "$ref": "race.schema.json#/$defs/text"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/partial_date"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "calculation": {
+      "type": "object",
+      "description": "One saved calculation for every table in this file.",
+      "required": [
+        "engine",
+        "inputs"
+      ],
+      "properties": {
+        "engine": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "calculated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "scope": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "configuration": {
+          "type": "object",
+          "description": "Portable JSON settings. Never execute this data."
+        },
+        "rules": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "$ref": "rules.schema.json#/$defs/reference"
+          }
+        },
+        "inputs": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "kind",
+              "id",
+              "fingerprint"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "race",
+                  "event",
+                  "season",
+                  "racers",
+                  "interpretation",
+                  "leaderboard"
+                ]
+              },
+              "id": {
+                "type": "string",
+                "pattern": "\\S"
+              },
+              "fingerprint": {
+                "$ref": "rules.schema.json#/$defs/reference/properties/content"
+              },
+              "revision": {
+                "$ref": "rules.schema.json#/$defs/reference/properties/content"
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "dependentSchemas": {
+    "calculation": {
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "orr": {
+          "enum": [
+            "0.10",
+            "0.11",
+            "0.12",
+            "0.13",
+            "0.14"
+          ]
+        }
+      }
+    }
+  }
+}
