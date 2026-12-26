@@ -135,9 +135,8 @@ upgrading drafts stays a promise of the reference tools, with its own conformanc
 *Recommended:* move to a domain the project controls before 1.0. Keep the lists of measures, statuses and formats as registries in this repository, changed by pull request
 with a named editor.
 
-**How are personal details handled by default?** Birth date, age, gender, hometown and licence numbers are allowed in a public race.
-*Recommended:* public copies leave them out unless asked, and always for a racer marked as a minor. Add a record-level
-data licence.
+**How are personal details handled by default?** Decided. Publishers choose what they publish.
+Redaction follows explicit privacy marks. See [personal details](core.md#10-personal-details).
 
 **How can a history forget a name?** A history keeps every removed value, which conflicts with a request to be forgotten.
 *Recommended:* a redaction that rewrites the trail. It replaces the value everywhere in the originals and

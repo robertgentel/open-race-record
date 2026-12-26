@@ -6,6 +6,8 @@ A club has a photo of a finish board. A timekeeper has every lap. A league has a
 that covers six weekends. Each can make a useful Open Race Record (ORR) file with the evidence
 they have. Start with the smallest record that answers your question.
 
+[Which field should I use?](which-field.md) gives eight short examples, from a printed result to a correction.
+
 For independent competitions on the same program, [group races into an event](events.md).
 
 Start with the [Pacific FPV Cup](https://robertgentel.github.io/open-race-record/demo/).

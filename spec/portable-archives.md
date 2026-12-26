@@ -189,7 +189,7 @@ fact is present or that an engine reproduced the correct result.
 3. Recheck the package and saved input pins. Recalculate separately when
    appropriate. Saving another system's output must leave the sources intact.
 4. Build public exports in a fresh directory from an explicit allowlist.
-   Keep registrations separate. Apply `publicCopy` with the relevant registry
+   Keep registrations separate. If there are private marks, apply `redactedCopy` with the relevant registry
    to individual records and review extensions, settings, free text, filenames
    and every attachment. Omit private sources, histories and private identity
    links. Redaction changes fingerprints. Never claim a private calculation
@@ -198,7 +198,7 @@ fact is present or that an engine reproduced the correct result.
 
 Keep [ORR Changes and History](changes.md) as standalone documents. They can
 contain private prior values and evidence. The reference collection and
-public-copy tools require ordinary sporting records for those exports.
+redacted-copy tools require ordinary sporting records for those exports.
 
 A private archive can hold private evidence. Neither a verified package nor a
 visibility label grants permission to publish it. Archive access, hosting,

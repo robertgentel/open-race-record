@@ -21,7 +21,7 @@ The [quick start](../README.md#javascript-quick-start) reads a qualifying attemp
 | Load one heat or session, or share a meet | [splitMeet, openMeet, writeMeet](meet.md#a-meet-directory-or-zip) |
 | Look up a racer by ID or share a registry | [splitRegistry, openRegistry, writeRegistry](#read-one-racer) |
 | Check a batch or save a record | [inspect, checkFiles, writeFile](#check-files) |
-| Prepare an archive or public copy | [Reference tools](#reference-tools) |
+| Prepare an archive or redacted copy | [Reference tools](#reference-tools) |
 | Start a session from a standard or custom format | [formatPresets, sessionFromFormat](#session-formats) |
 | Find qualifying positions and Top Qualifier (TQ) | [officialQualifying](#official-qualifying) |
 | Verify which rules apply | [ruleReference, resolveRules, validateRuleInput](#reusable-competition-rules) |
@@ -314,8 +314,8 @@ npx orr collection pack race-files archive.orr.zip --id league-finals
 npx orr collection verify archive.orr.zip
 npx orr racers merge racers.orr.json redirect.json merged.orr.json
 npx orr racers split racers.orr.json split.json corrected.orr.json
-npx orr public-copy corrected.orr.json public.racers.orr.json
-npx orr public-copy race.orr.json public.orr.json --racers corrected.orr.json
+npx orr redacted-copy corrected.orr.json public.racers.orr.json
+npx orr redacted-copy race.orr.json public.orr.json --racers corrected.orr.json
 ```
 
 The Node.js library is available without the viewer through `open-race-record/tools`.
@@ -329,7 +329,7 @@ The Node.js library is available without the viewer through `open-race-record/to
 | `verifyCollection(input)` | The same inputs as `packCollection`. It verifies local paths, hashes, member identities and any linked histories, and returns `{manifest, records, warnings}`. `records` is a `Map` keyed by member path. A partitioned meet or registry is assembled under `collection.orr.json`. |
 | `mergeRacers(registry, decision)`, `splitRacers(registry, decision)` | A racers record and an explicit identity [decision](orr.md#merging-accounts-and-splitting-results). A merge requires `from`, `into` and `reason`. A split also needs `entries`. Both return a checked copy with the new decision appended. |
 | `eventRaces(id, documents)` | Resolve an [event program](events.md) to normalized races in order. Pass the complete iterable of records, including the event itself, such as `records.values()` from `verifyCollection`. |
-| `publicCopy(record, {registry})` | An ORR document and an optional racers registry. It returns a checked copy after dropping private sources, their direct citations and private racer records. A supplied registry can withhold participants through exact racer references and entry links. |
+| `redactedCopy(record, {registry})` | An ORR document and an optional racers registry. It returns a checked copy after dropping private sources, their direct citations and private racer records. A supplied registry can withhold participants through exact racer references and entry links. |
 
 Collection verification is local and self-contained. Verify a directory or ZIP directly.
 Packing a bare directory accepts ORR JSON members. For a partitioned meet, partitioned
@@ -338,11 +338,15 @@ collection reader caps the member count at 4,096 and the input and expanded size
 64 MiB. Include nested collections as directories with their own `collection.orr.json`.
 External or unlisted files fail verification.
 
-Racer decisions use exact IDs and supplied entry links. `publicCopy` drops affected
-registry decisions and result rows, preserving the original positions of remaining
-participants. It rejects private registration records and private racer profiles.
-Review free text, extensions and any attached files for identifying information before
-sharing a public copy.
+Normally you publish the ordinary race file. Whoever publishes it is responsible for what they share.
+ORR lets you mark a racer with `private: true` or a source with `visibility: "private"`.
+In the rare case that a file includes private material, make a redacted copy. Unmarked personal details stay in the file.
+
+Pass the original racers registry when making a redacted race copy. Private wins if references,
+entry links or source citations disagree. The tool removes marked material, exact links to it and
+dependent rows that cannot stand alone. Remaining finishers keep their places. It never guesses
+from names or scans prose for personal details. Check notes, extensions and attachments yourself.
+Keep registration files and correction trails separate. Repack collections from the checked files.
 
 Use [`runConformance`](../conformance/README.md) from `open-race-record/conformance`
 to check an application's ORR imports and standings against the packaged fixtures.

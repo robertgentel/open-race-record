@@ -32,7 +32,7 @@ test("an announcement needs no races, date or guessed results", () => {
   }
   const ruling = {id:"delay",scope:{whole:true},by:"Director",decision:"Delay",reason:"Weather"};
   const issued = {...doc, timezone:"America/Costa_Rica",rulings:[ruling],sources:[{file:"notes",visibility:"private"}]};
-  assert.deepEqual(tools.publicCopy(issued).sources,[]);
+  assert.deepEqual(tools.redactedCopy(issued).sources,[]);
   assert.equal(validate({...doc,rulings:[{...ruling,scope:{session:"qualifying"}}]}).valid,false);
 });
 

@@ -62,7 +62,7 @@ test("keep current correction trails out of collections and public projections",
   for (const doc of [changes, history]) {
     const path = doc.kind + ".orr.json";
     const bytes = encoded(doc);
-    assert.throws(() => tools.publicCopy(doc), /private prior values/);
+    assert.throws(() => tools.redactedCopy(doc), /private prior values/);
     await assert.rejects(tools.packCollection(new Map([[path, bytes]]), {id:"test"}), /private prior values/);
     const manifest = {orr:"0.11", kind:"collection", id:"test", files:[
       {path, kind:doc.kind, id:doc.id, sha256:createHash("sha256").update(bytes).digest("hex")}
@@ -113,7 +113,7 @@ test("use only explicit merge and split decisions", () => {
 
 test("make a public registry and redact linked race rows without reranking", () => {
   const merged = tools.mergeRacers(registry, {from:"fiction:alias", into:"fiction:withheld", reason:"Fictional decision"});
-  const publicRegistry = tools.publicCopy(merged);
+  const publicRegistry = tools.redactedCopy(merged);
   assert.deepEqual(publicRegistry.racers.map(r => r.id), ["fiction:public"]);
   assert.deepEqual(publicRegistry.merges, []);
   const input = {...race, event:{...race.event, sources:[
@@ -123,7 +123,7 @@ test("make a public registry and redact linked race rows without reranking", () 
     id:"finish", kind:"official", published:true, source:"https://example.org/archive",
     entries:[{participant:"p2", position:1}, {participant:"p1", position:2}]
   }]};
-  const copy = tools.publicCopy(input, {registry:merged});
+  const copy = tools.redactedCopy(input, {registry:merged});
   assert.deepEqual(copy.event.sources, [input.event.sources[1]]);
   assert.equal(copy.classifications[0].source, undefined);
   assert.deepEqual(copy.participants, [{id:"p1"}]);
@@ -158,6 +158,81 @@ test("orr CLI upgrades, validates and protects an existing output", async t => {
   const checked = run("validate", output);
   assert.equal(checked.status, 0, checked.stderr);
   assert.match(checked.stdout, /1 of 1 files pass/);
-  assert.equal(run("public-copy", input, output).status, 1);
+  assert.equal(run("redacted-copy", input, output).status, 1);
   assert.equal(JSON.parse(await readFile(output)).orr, "0.14");
+});
+
+test("a private racer reference wins over a public entry link without guessing from names", () => {
+  const input = {...race,orr:"0.14",participants:[
+    {id:"p1",ref:"fiction:withheld",name:"Finch"},
+    {id:"p2",ref:"fiction:public",name:"Finch"},
+    {id:"fiction:withheld",name:"Finch",birth_date:"2009-01-01",hometown:"Valley"}
+  ], classifications:[{id:"final",kind:"finish",published:true,entries:[
+    {participant:"p1",position:1},{participant:"p2",position:2},{participant:"fiction:withheld",position:3}
+  ]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.deepEqual(copy.participants,[input.participants[2]]);
+  assert.deepEqual(copy.classifications[0].entries,[input.classifications[0].entries[2]]);
+  assert.deepEqual(tools.redactedCopy(input),input);
+});
+
+test("nested private marks win over repeated public citations in either order", () => {
+  const url = "https://example.org/results";
+  const other = {url:url + "-2"};
+  for (const sources of [[{url,visibility:"public"},other],[other,{url}]]) {
+    const input = {...race,event:{...race.event,sources},
+      "x-extra":{rows:[{source:{url,visibility:"private"}},{private:true,name:"Hidden"}],
+        grids:[[{visibility:"private"},1]],details:{private:true},note:url,keep:{private:false}}};
+    const copy = tools.redactedCopy(input);
+    assert.deepEqual(copy.event.sources,[other]);
+    assert.deepEqual(copy["x-extra"],{rows:[{}],grids:[[1]],note:url,keep:{private:false}});
+    assert.equal(input.event.sources.length,2);
+  }
+});
+
+function redactHeat(fields) {
+  const input = {...race,orr:"0.14",participants:[{id:"p1"},{id:"p2"},{id:"p3"}],
+    sessions:[{id:"s",kind:"final",heats:[{id:"h",entries:[],...fields}]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.doesNotMatch(JSON.stringify(copy),/"p2"/);
+  return copy.sessions[0].heats[0];
+}
+
+test("redacting a sprint keeps points paired with their original finishers", () => {
+  const order = ["p1","p2","p3"];
+  const heat = redactHeat({sprints:[{order,points:[5,3,1]},{order},{order,points:[5,3]}]});
+  assert.deepEqual(heat.sprints,[
+    {order:["p1","p3"],points:[5,1]}, {order:["p1","p3"]}, {order:["p1","p3"],points:[5]}
+  ]);
+  assert.deepEqual(order,["p1","p2","p3"]);
+});
+
+test("race control keeps the incident and only the remaining people", () => {
+  const heat = redactHeat({race_control:[{kind:"red-flag",participants:["p1","p2"]},{kind:"restart"}]});
+  assert.deepEqual(heat.race_control,[{kind:"red-flag",participants:["p1"]},{kind:"restart"}]);
+});
+
+test("a season without local participants uses registry IDs for champions and standings members", () => {
+  const input = {orr:"0.14",kind:"season",calendar:{id:"club",name:"Club"},season:{id:"spring"},rounds:[],
+    organizations:[{id:"team",kind:"team",name:"North"}],
+    champions:[{participant:"fiction:withheld"},{participant:"fiction:public"}],
+    standings:[{published:true,scope:"team",entries:[{org:"team",position:1,members:["fiction:withheld","fiction:public"]}]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.deepEqual(copy.champions,[{participant:"fiction:public"}]);
+  assert.deepEqual(copy.standings[0].entries,[{org:"team",position:1,members:["fiction:public"]}]);
+  assert.doesNotMatch(JSON.stringify(copy),/fiction:withheld/);
+});
+
+test("a session loses its optional seeds list when the only seed is private", () => {
+  const input = {...race,orr:"0.14",participants:[{id:"p2"}],sessions:[{id:"s",kind:"final",seeds:["p2"]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.deepEqual(copy.sessions,[{id:"s",kind:"final"}]);
+  assert.deepEqual(copy.participants,[]);
+});
+
+test("a race loses its optional rulings list when the only ruling is private", () => {
+  const input = {...race,orr:"0.14",participants:[{id:"p2"}],rulings:[
+    {id:"r",scope:{participant:"p2"},by:"Director",decision:"Rerun",reason:"Timing fault"}
+  ]};
+  assert.deepEqual(tools.redactedCopy(input,{registry}),{...race,orr:"0.14"});
 });

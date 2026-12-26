@@ -174,15 +174,15 @@ const cases = {
     const {event:{date, timezone}} = await api.upgrade(structuredClone(archive));
     return {date, timezone};
   },
-  "public-copy-race": async api => {
-    const race = await api.publicCopy(structuredClone(archive), {registry:structuredClone(registry)});
+  "redacted-copy-race": async api => {
+    const race = await api.redactedCopy(structuredClone(archive), {registry:structuredClone(registry)});
     return {people:race.participants.map(racer => racer.id),
       positions:race.classifications[0].entries.map(row => row.position),
       sources:race.event.sources.map(source => source.url), publicLicence:race.event.sources[0].licence,
       archive:race.event.sources[0].archive, archivedAt:race.event.sources[0].archived_at,
       hasWithheldCitation:JSON.stringify(race).includes("fictional-withheld-source.html")};
   },
-  "public-copy-racers": async api => (await api.publicCopy(structuredClone(registry))).racers.map(
+  "redacted-copy-racers": async api => (await api.redactedCopy(structuredClone(registry))).racers.map(
     ({id, name, callsign, countries, title_form}) => ({id, name, callsign, countries, title_form})),
   "racers-merge-and-split": async api => {
     const merged = await api.mergeRacers(structuredClone(registry), {

@@ -76,12 +76,12 @@
   "empty-race-and-session": { "valid": true, "errors": [], "warnings": ["ORR-090", "ORR-090"] },
   "timezone-iana-name": { "valid": false, "errors": ["ORR-095"], "warnings": [] },
   "timezone-preserves-local-date": { "date": "2026-03-08", "timezone": "America/Los_Angeles" },
-  "public-copy-race": {
+  "redacted-copy-race": {
     "people": ["p1"], "positions": [1], "sources": ["https://example.org/sprint/results"],
     "archive": "https://example.org/archive/sprint", "archivedAt": "2026-03-09T00:30:00Z",
     "publicLicence": "CC-BY-4.0", "hasWithheldCitation": false
   },
-  "public-copy-racers": [ {
+  "redacted-copy-racers": [ {
     "id": "fictional:one", "name": "Fictional Pilot One", "callsign": "Kite", "title_form": "feminine",
     "countries": [
       { "country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register" },

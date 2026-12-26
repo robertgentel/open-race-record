@@ -8,6 +8,8 @@ turns that same file into a page you can explore, embed or save offline.
 
 ## [Open the race demo](https://robertgentel.github.io/open-race-record/demo/?src=../examples/pacific-cup.orr.json) · [Explore the viewer gallery](https://robertgentel.github.io/open-race-record/viewer/components.html) · [Read the documentation](https://robertgentel.github.io/open-race-record/spec/guide.html)
 
+[Which field should I use?](spec/which-field.md)
+
 Who won, who qualified first and who flew the fastest three laps? At the fictional
 **Pacific FPV Cup**, three different pilots did. Choose Open, sort by speed or
 follow a finish back to the heat and its lap times. Switch to Spec to see two

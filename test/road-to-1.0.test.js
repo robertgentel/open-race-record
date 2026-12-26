@@ -45,7 +45,7 @@ test("manifests written by every tool validate", async () => {
   ].map(manifestOf);
   for (const manifest of manifests) assert.deepEqual(orr.inspect(manifest), {valid:true,errors:[],warnings:[]});
   assert.throws(() => orr.upgrade(manifests[0]), /Rebuild/);
-  assert.throws(() => tools.publicCopy(manifests[0]), /public copies/);
+  assert.throws(() => tools.redactedCopy(manifests[0]), /redacted copies/);
 });
 
 test("collection manifests report unsafe, repeated and inconsistent members", () => {
