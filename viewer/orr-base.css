@@ -14,7 +14,9 @@
   .orr :is(button, select, summary) { cursor: pointer; }
   .orr [data-orr-target] { scroll-margin-top: 1em; }
   .orr-note { display: block; }
-  .orr-t .orr-evidence { min-width: min(12em, 42vw); white-space: normal; }
+  .orr-t .orr-evidence-row td { text-align: start; white-space: normal; }
+  .orr-evidence-line { width: 0; min-width: 100%; overflow-wrap: anywhere; }
+  .orr-head .orr-evidence { display: inline; margin-inline-start: .5em; }
   .orr-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
   @container orr-view (max-width: 48rem) {
     .orr-two { grid-template-columns: minmax(0,1fr); }

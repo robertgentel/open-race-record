@@ -15,7 +15,9 @@
   .orr :is(button, select, summary) { cursor: pointer; }
   .orr [data-orr-target] { scroll-margin-top: 1em; }
   .orr-note { display: block; }
-  .orr-t .orr-evidence { min-width: min(12em, 42vw); white-space: normal; }
+  .orr-t .orr-evidence-row td { text-align: start; white-space: normal; }
+  .orr-evidence-line { width: 0; min-width: 100%; overflow-wrap: anywhere; }
+  .orr-head .orr-evidence { display: inline; margin-inline-start: .5em; }
   .orr-two { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; }
   @container orr-view (max-width: 48rem) {
     .orr-two { grid-template-columns: minmax(0,1fr); }
@@ -235,6 +237,11 @@
   .orr-t { font-size: .94em; }
   .orr-t :is(th,td) { padding: var(--_orr-pad); border-bottom: 1px solid var(--_orr-border); }
   .orr-t th { background: var(--_orr-panel); font-weight: var(--_orr-heading); font-size: .86em; color: var(--_orr-soft); }
+  @media (max-width: 540px) {
+    .orr-t[data-orr-interval] :is(th,td) { padding-inline: .24rem; }
+    .orr-t[data-orr-interval] [data-orr-column="racer"] { min-width: 4em; }
+    .orr-t[data-orr-interval] thead th { white-space: normal; }
+  }
   .orr-t tbody th { background: none; font-weight: inherit; font-size: inherit; color: inherit; }
   .orr-t :is(tr:last-child td, tbody tr:last-child th) { border-bottom: 0; }
   .orr-t tbody tr:hover { background: var(--_orr-panel); }

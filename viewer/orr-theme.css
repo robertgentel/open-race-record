@@ -71,6 +71,11 @@
   .orr-t { font-size: .94em; }
   .orr-t :is(th,td) { padding: var(--_orr-pad); border-bottom: 1px solid var(--_orr-border); }
   .orr-t th { background: var(--_orr-panel); font-weight: var(--_orr-heading); font-size: .86em; color: var(--_orr-soft); }
+  @media (max-width: 540px) {
+    .orr-t[data-orr-interval] :is(th,td) { padding-inline: .24rem; }
+    .orr-t[data-orr-interval] [data-orr-column="racer"] { min-width: 4em; }
+    .orr-t[data-orr-interval] thead th { white-space: normal; }
+  }
   .orr-t tbody th { background: none; font-weight: inherit; font-size: inherit; color: inherit; }
   .orr-t :is(tr:last-child td, tbody tr:last-child th) { border-bottom: 0; }
   .orr-t tbody tr:hover { background: var(--_orr-panel); }

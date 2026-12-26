@@ -18,11 +18,22 @@ test("penalties show only recorded inclusion and escape free text",()=>{
   assert.match(note(true),/\+2 s · Included in time/);
   assert.match(note(false),/Not included in time/);
   assert.doesNotMatch(note(),/in time|<img>/);
-  assert.match(note(),/Inferred — &lt;img&gt;/);
+  assert.match(note(),/\(inferred\): &lt;img&gt;/);
 });
 test("all supported languages have evidence labels",()=>{
   for(const lang of ["de","es","pt","it","nl","fr","ja","zh","zh-Hant","pl","ru","ko"]){
     const html=resultNotes({penalties:[{time_s:2,included:true}],inferred:{status:"ok"}},{evidenceLanguage:lang});
     assert.doesNotMatch(html,/Included in time|Inferred|undefined/,lang);
   }
+});
+
+test("a ruling is a full-width row, with one amount and the actual outcome",()=>{
+  const html=table({status:"finished",inferred:{status:"The sheet lists a place."},
+    penalties:[{time_s:2,effect:"+2 s",included:true,what:"Missed gate"},{effect:"warning"}]});
+  assert.match(html,/<\/tr><tr class="orr-evidence-row"><td colspan="3">/);
+  assert.equal(html.split("+2 s").length,2);
+  assert.match(html,/Penalty · Warning/);
+  assert.match(html,/Finished \(inferred\): The sheet lists a place/);
+  assert.match(resultNotes({status:"dns",inferred:{status:"Absent"}}),/DNS \(inferred\): Absent/);
+  assert.match(resultNotes({penalties:[{time_s:2,effect:"+2.00s: warning"}]}),/\+2 s · Warning/);
 });

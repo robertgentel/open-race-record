@@ -72,31 +72,45 @@
   }
   // Only printed gaps are facts here. Never apply a penalty or derive a finish time.
   const evidenceKeys = "gap interval penalty included excluded inferred status date date_end start_time timezone venue city country lap laps few".split(" ");
-  const evidenceWords = {"en": ["To leader", "To racer ahead", "Penalty", "Included in time", "Not included in time", "Inferred", "Status", "Date", "End date", "Start time", "Time zone", "Venue", "City", "Country", "lap", "laps"],
-    "es": ["Al líder", "Al anterior", "Penalización", "Incluida en el tiempo", "No incluida en el tiempo", "Por deducción", "Estado", "Fecha", "Fecha de fin", "Hora de inicio", "Zona horaria", "Lugar", "Ciudad", "País", "vuelta", "vueltas"],
-    "pt": ["Para o líder", "Para o anterior", "Penalização", "Incluída no tempo", "Não incluída no tempo", "Por dedução", "Estado", "Data", "Data de término", "Hora de início", "Fuso horário", "Local", "Cidade", "País", "volta", "voltas"],
-    "fr": ["Au leader", "Au précédent", "Pénalité", "Incluse dans le temps", "Non incluse dans le temps", "Par déduction", "Statut", "Date", "Date de fin", "Heure de départ", "Fuseau horaire", "Lieu", "Ville", "Pays", "tour", "tours"],
-    "de": ["Zur Spitze", "Zum Vordermann", "Strafe", "In der Zeit enthalten", "Nicht in der Zeit enthalten", "Abgeleitet", "Status", "Datum", "Enddatum", "Startzeit", "Zeitzone", "Austragungsort", "Stadt", "Land", "Runde", "Runden"],
-    "it": ["Dal primo", "Dal precedente", "Penalità", "Inclusa nel tempo", "Non inclusa nel tempo", "Per deduzione", "Stato", "Data", "Data di fine", "Ora di partenza", "Fuso orario", "Sede", "Città", "Paese", "giro", "giri"],
-    "nl": ["Tot koploper", "Tot voorganger", "Straf", "In tijd verwerkt", "Niet in tijd verwerkt", "Afgeleid", "Status", "Datum", "Einddatum", "Starttijd", "Tijdzone", "Locatie", "Plaats", "Land", "ronde", "ronden"],
-    "pl": ["Do lidera", "Do poprzednika", "Kara", "Wliczona do czasu", "Niewliczona do czasu", "Na podstawie danych", "Status", "Data", "Data zakończenia", "Godzina startu", "Strefa czasowa", "Miejsce", "Miasto", "Kraj", "okrążenie", "okrążeń", "okrążenia"],
+  const evidenceWords = {"en": ["To leader", "To racer ahead", "Penalty", "Included in time", "Not included in time", "inferred", "Status", "Date", "End date", "Start time", "Time zone", "Venue", "City", "Country", "lap", "laps"],
+    "es": ["Al líder", "Al anterior", "Penalización", "Incluida en el tiempo", "No incluida en el tiempo", "por deducción", "Estado", "Fecha", "Fecha de fin", "Hora de inicio", "Zona horaria", "Lugar", "Ciudad", "País", "vuelta", "vueltas"],
+    "pt": ["Para o líder", "Para o anterior", "Penalização", "Incluída no tempo", "Não incluída no tempo", "por dedução", "Estado", "Data", "Data de término", "Hora de início", "Fuso horário", "Local", "Cidade", "País", "volta", "voltas"],
+    "fr": ["Au leader", "Au précédent", "Pénalité", "Incluse dans le temps", "Non incluse dans le temps", "par déduction", "Statut", "Date", "Date de fin", "Heure de départ", "Fuseau horaire", "Lieu", "Ville", "Pays", "tour", "tours"],
+    "de": ["Zur Spitze", "Zum Vordermann", "Strafe", "In der Zeit enthalten", "Nicht in der Zeit enthalten", "abgeleitet", "Status", "Datum", "Enddatum", "Startzeit", "Zeitzone", "Austragungsort", "Stadt", "Land", "Runde", "Runden"],
+    "it": ["Dal primo", "Dal precedente", "Penalità", "Inclusa nel tempo", "Non inclusa nel tempo", "per deduzione", "Stato", "Data", "Data di fine", "Ora di partenza", "Fuso orario", "Sede", "Città", "Paese", "giro", "giri"],
+    "nl": ["Tot koploper", "Tot voorganger", "Straf", "In tijd verwerkt", "Niet in tijd verwerkt", "afgeleid", "Status", "Datum", "Einddatum", "Starttijd", "Tijdzone", "Locatie", "Plaats", "Land", "ronde", "ronden"],
+    "pl": ["Do lidera", "Do poprzednika", "Kara", "Wliczona do czasu", "Niewliczona do czasu", "na podstawie danych", "Status", "Data", "Data zakończenia", "Godzina startu", "Strefa czasowa", "Miejsce", "Miasto", "Kraj", "okrążenie", "okrążeń", "okrążenia"],
     "ja": ["首位との差", "直前との差", "ペナルティ", "タイムに反映済み", "タイムに未反映", "推定", "ステータス", "日付", "終了日", "開始時刻", "タイムゾーン", "会場", "都市", "国", "周", "周"],
     "zh": ["距第一名", "距前一名", "处罚", "已计入用时", "未计入用时", "推断", "状态", "日期", "结束日期", "开始时间", "时区", "场地", "城市", "国家", "圈", "圈"],
     "zh-Hant": ["距第一名", "距前一名", "處罰", "已計入用時", "未計入用時", "推斷", "狀態", "日期", "結束日期", "開始時間", "時區", "場地", "城市", "國家", "圈", "圈"],
     "ko": ["선두와 차이", "앞 순위와 차이", "페널티", "기록에 포함됨", "기록에 미포함", "추정", "상태", "날짜", "종료일", "시작 시간", "시간대", "장소", "도시", "국가", "바퀴", "바퀴"],
-    "ru": ["До лидера", "До предыдущего", "Штраф", "Учтён во времени", "Не учтён во времени", "По косвенным данным", "Статус", "Дата", "Дата окончания", "Время старта", "Часовой пояс", "Место", "Город", "Страна", "круг", "кругов", "круга"]};
+    "ru": ["До лидера", "До предыдущего", "Штраф", "Учтён во времени", "Не учтён во времени", "по косвенным данным", "Статус", "Дата", "Дата окончания", "Время старта", "Часовой пояс", "Место", "Город", "Страна", "круг", "кругов", "круга"]};
   function evidenceLanguage(o) {
     const lang = o.evidenceLanguage || "en";
     return Object.hasOwn(evidenceWords, lang) ? lang : "en";
   }
+  const finished = {"en": "Finished", "es": "Finalizó", "pt": "Concluiu", "fr": "Classé", "de": "Im Ziel", "it": "Arrivato", "nl": "Gefinisht", "pl": "Ukończył", "ja": "完走", "zh": "完赛", "zh-Hant": "完賽", "ko": "완주", "ru": "Финишировал"};
   function word(o, key) {
-    const fallback = evidenceWords[evidenceLanguage(o)][evidenceKeys.indexOf(key)];
+    const fallback = key === "finished" ? finished[evidenceLanguage(o)] : evidenceWords[evidenceLanguage(o)][evidenceKeys.indexOf(key)];
     return esc(o.evidenceLabel ? o.evidenceLabel(key, fallback) : fallback);
   }
-  function inferenceNotes(inferred, o = {}) {
+  function inferenceNotes(inferred, o = {}, status) {
     if (!inferred) return "";
     return evidenceKeys.slice(6,14).filter(key => typeof inferred[key] === "string" && inferred[key].trim())
-      .map(key => '<span class="orr-note orr-evidence">' + word(o,key) + ' · ' + word(o,"inferred") + ' — ' + esc(inferred[key]) + '</span>').join("");
+      .map(key => {
+        const label = key !== "status" ? word(o,key) : status === "finished" ? word(o,"finished") :
+          Object.hasOwn(STATUS,status) ? STATUS[status] : word(o,"status");
+        const source = word(o,"inferred");
+        return '<span class="orr-note orr-evidence">' + label + ' (' + source + '): ' + esc(inferred[key]) + '</span>';
+      }).join("");
+  }
+  function penaltyEffect(effect, seconds) {
+    if (typeof effect !== "string") return "";
+    let text = effect.trim();
+    // A printed time is often also encoded in time_s. Retain other rulings.
+    if (seconds != null) text = text.replace(/^([+-]?\s*\d+(?:[.,]\d+)?)\s*(?:seconds?|secs?|s)\b\s*[,;:·-]?\s*/i,
+      (all,n) => Number(n.replace(/\s/g,"").replace(",",".")) === seconds ? "" : all);
+    return text.replace(/^\p{Ll}/u, c => c.toUpperCase());
   }
   function resultNotes(e, o = {}) {
     const notes = Array.isArray(e.penalties) ? e.penalties.map(p => {
@@ -104,11 +118,11 @@
       const seconds = num(p.time_s);
       const value = seconds == null ? "" : (seconds > 0 ? "+" : "") + seconds + " s";
       const included = typeof p.included === "boolean" ? word(o,p.included ? "included" : "excluded") : "";
-      const reason = [p.effect,p.what].filter(Boolean).map(esc).join(" · ");
+      const reason = [penaltyEffect(p.effect,seconds),p.what].filter(Boolean).map(esc).join(" · ");
       const count = Number.isSafeInteger(p.count) && p.count > 1 ? " ×" + p.count : "";
       return '<span class="orr-note orr-evidence">' + [word(o,"penalty")+count,value,included,reason].filter(Boolean).join(" · ") + "</span>";
     }).join("") : "";
-    return notes + inferenceNotes(e.inferred,o);
+    return notes + inferenceNotes(e.inferred,o,e.status);
   }
   function gapValue(g, o) {
     const laps = num(g?.laps), time = num(g?.time);
@@ -284,7 +298,7 @@
     const css = styles.table ?? (kind === "heat" ? "orr-t orr-heat" : "orr-t");
     const aria = o.ariaLabel ? ' aria-label="' + esc(o.ariaLabel) + '"' : "";
     const empty = esc(o.empty);
-    return '<div class="' + esc(styles.wrapper ?? "orr-tw") + '"><table class="' + esc(css) + '"' + aria + '><thead><tr>' +
+    return '<div class="' + esc(styles.wrapper ?? "orr-tw") + '"><table class="' + esc(css) + '"' + aria + (cells.some(c=>c.key === "interval") ? " data-orr-interval" : "") + '><thead><tr>' +
       cells.map(cell => '<th scope="col"' + cell.attr + classAttr(cell.cls) +
         (cell.order ? ' data-orr-order="' + cell.order + '"' : "") + '>' + esc(cell.title) + '</th>').join("") +
       '</tr></thead><tbody>' + rows.map((row,i) => {
@@ -298,6 +312,7 @@
             attrs += ' data-status="' + esc(row.status) + '"';
           if (qualifiers.some(cell => cell.meta.tq(row,i))) attrs += ' data-tq="true"';
         }
+        const notes = !layout && (row.penalties || row.inferred) ? resultNotes(row,o) : "";
         return '<tr' + attrs + '>' + cells.map(cell => {
           const value = cell.render(row,i);
           const delta = cell.meta.delta && num(value) != null;
@@ -317,7 +332,8 @@
           // Host styles may select td, so a row header is the host's choice.
           return o.rowHeaders && cell.key === "racer" ? '<th scope="row"' + attr + '>' + body + '</th>' :
             '<td' + attr + '>' + body + '</td>';
-        }).join("") + '</tr>';
+        }).join("") + '</tr>' + (notes ? '<tr class="orr-evidence-row"><td colspan="' + cells.length +
+          '"><div class="orr-evidence-line">' + notes + '</div></td></tr>' : "");
       }).join("") + '</tbody></table></div>';
   }
 
@@ -349,7 +365,7 @@
     const members = e.members || who.members(e.participant);
     if (members?.length) name += ' <span class="' + esc(o.styles?.members ?? "orr-sub") + '">' +
       (e.members ? members.map(who).join("<br> ") : members.map(who.short).join(", ")) + "</span>";
-    return name + resultNotes(e,o) + detail(e.note);
+    return name + detail(e.note);
   }
 
   function classTable(c, who, timeLabel, extras = [], comparisons) {
@@ -2047,7 +2063,7 @@
       (row.date ? row.date + " to " : "Ended ") + row.date_end : row.date;
     const date = period(doc);
     const location = [doc.venue, doc.city, doc.country].filter(Boolean).map(esc).join(", ");
-    const metadata = [date && esc(date), location, doc.organizer && "Organized by " + esc(doc.organizer)]
+    const metadata = [date && esc(date) + inferenceNotes(doc.inferred,options), location, doc.organizer && "Organized by " + esc(doc.organizer)]
       .filter(Boolean).join(" · ");
     const records = new Map();
     const key = (kind, id) => JSON.stringify([kind, id]);
@@ -2067,7 +2083,7 @@
         (match?.date ? " · " + esc(match.date) : "") + '</span></li>';
     }).join("");
     return '<div class="orr" data-orr-version="' + VERSION + '"><article data-orr-event><header class="orr-head"><h2>' +
-      esc(doc.name || doc.id) + '</h2>' + (metadata ? '<p class="orr-m">' + metadata + '</p>' : "") + inferenceNotes(doc.inferred,options) + '</header>' +
+      esc(doc.name || doc.id) + '</h2>' + (metadata ? '<p class="orr-m">' + metadata + '</p>' : "") + '</header>' +
       (doc.description ? '<p>' + esc(doc.description) + '</p>' : "") +
       (members ? '<section><h3>Program</h3><ol>' + members + '</ol></section>' :
         '<p class="orr-m">No races listed yet.</p>') + '</article></div>';
@@ -2136,10 +2152,11 @@
       if (o.classId == null && (ev.name || ev.id || ev.date || ev.date_end || doc.field_size != null)) {
         const display = [ev.date_end && ev.date_end !== ev.date ? (ev.date ? ev.date + " to " : "Ended ") + ev.date_end : ev.date,
           ev.venue && (ev.venue.name || ev.venue), ev.country].filter(Boolean).map(esc);
+        if (display.length) display[0] += inferenceNotes(ev.inferred,o);
         if (!multi && classes[0].name && classes[0].name !== ev.name) display.push(className(classes[0]));
         h += '<header class="orr-head"><h2>' + nameText(ev.name || ev.id || "") + "</h2>" +
           (display.length ? '<p class="orr-m">' + display.join(" · ") + "</p>" : "") +
-          inferenceNotes(ev.inferred,o) + fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
+          (!display.length ? inferenceNotes(ev.inferred,o) : "") + fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
       }
     }
     h += '<div id="' + link("results") + '" data-orr-results data-orr-target tabindex="-1">';
