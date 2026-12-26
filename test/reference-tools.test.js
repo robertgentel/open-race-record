@@ -189,3 +189,50 @@ test("nested private marks win over repeated public citations in either order", 
     assert.equal(input.event.sources.length,2);
   }
 });
+
+function redactHeat(fields) {
+  const input = {...race,orr:"0.14",participants:[{id:"p1"},{id:"p2"},{id:"p3"}],
+    sessions:[{id:"s",kind:"final",heats:[{id:"h",entries:[],...fields}]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.doesNotMatch(JSON.stringify(copy),/"p2"/);
+  return copy.sessions[0].heats[0];
+}
+
+test("redacting a sprint keeps points paired with their original finishers", () => {
+  const order = ["p1","p2","p3"];
+  const heat = redactHeat({sprints:[{order,points:[5,3,1]},{order},{order,points:[5,3]}]});
+  assert.deepEqual(heat.sprints,[
+    {order:["p1","p3"],points:[5,1]}, {order:["p1","p3"]}, {order:["p1","p3"],points:[5]}
+  ]);
+  assert.deepEqual(order,["p1","p2","p3"]);
+});
+
+test("race control keeps the incident and only the remaining people", () => {
+  const heat = redactHeat({race_control:[{kind:"red-flag",participants:["p1","p2"]},{kind:"restart"}]});
+  assert.deepEqual(heat.race_control,[{kind:"red-flag",participants:["p1"]},{kind:"restart"}]);
+});
+
+test("a season without local participants uses registry IDs for champions and standings members", () => {
+  const input = {orr:"0.14",kind:"season",calendar:{id:"club",name:"Club"},season:{id:"spring"},rounds:[],
+    organizations:[{id:"team",kind:"team",name:"North"}],
+    champions:[{participant:"fiction:withheld"},{participant:"fiction:public"}],
+    standings:[{published:true,scope:"team",entries:[{org:"team",position:1,members:["fiction:withheld","fiction:public"]}]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.deepEqual(copy.champions,[{participant:"fiction:public"}]);
+  assert.deepEqual(copy.standings[0].entries,[{org:"team",position:1,members:["fiction:public"]}]);
+  assert.doesNotMatch(JSON.stringify(copy),/fiction:withheld/);
+});
+
+test("a session loses its optional seeds list when the only seed is private", () => {
+  const input = {...race,orr:"0.14",participants:[{id:"p2"}],sessions:[{id:"s",kind:"final",seeds:["p2"]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.deepEqual(copy.sessions,[{id:"s",kind:"final"}]);
+  assert.deepEqual(copy.participants,[]);
+});
+
+test("a race loses its optional rulings list when the only ruling is private", () => {
+  const input = {...race,orr:"0.14",participants:[{id:"p2"}],rulings:[
+    {id:"r",scope:{participant:"p2"},by:"Director",decision:"Rerun",reason:"Timing fault"}
+  ]};
+  assert.deepEqual(tools.redactedCopy(input,{registry}),{...race,orr:"0.14"});
+});
