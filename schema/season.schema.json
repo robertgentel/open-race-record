@@ -943,13 +943,15 @@
               "type": "object",
               "properties": {
                 "label": {
-                  "type": "string"
+                  "type": "string",
+                  "description": "the printed heading, which may be blank or repeated"
                 },
                 "role": {
                   "enum": [
                     "participant",
                     "points"
-                  ]
+                  ],
+                  "description": "the optional meaning of this column"
                 }
               },
               "required": [

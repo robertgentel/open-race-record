@@ -92,7 +92,7 @@ test("0.9 collection manifests accept nested 0.9 records and enforce version bou
   assert.equal(manifest.orr, "0.9");
   assert.deepEqual(records.get("inner/race.orr.json"), record);
   const original = JSON.parse(Buffer.from(contents["collection.orr.json"]));
-  for (const [orr, reason] of [["0.8", /predates/], ["0.15", /Invalid collection manifest/]]) {
+  for (const [orr, reason] of [["0.8", /predates/], ["0.16", /Invalid collection manifest/]]) {
     contents["collection.orr.json"] = encoded({...original, orr});
     await assert.rejects(tools.verifyCollection(zipSync(contents)), reason);
   }

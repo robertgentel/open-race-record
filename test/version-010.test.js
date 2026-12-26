@@ -22,7 +22,7 @@ test("ORR 0.10 retains the 0.8 and 0.9 race semantics", () => {
   assert.ok(orr.validate(invalid).errors.some(message => message.startsWith("ORR-097 ")));
   assert.equal(orr.validate({...doc, orr:"0.8"}).valid, false);
   assert.equal(orr.validate({...doc, orr:"0.010"}).valid, false);
-  assert.equal(orr.validate({...doc, orr:"0.15"}).valid, false);
+  assert.equal(orr.validate({...doc, orr:"0.16"}).valid, false);
 });
 
 test("ORR 0.11 upgrades events and calculated leaderboards while preserving their data", () => {
@@ -31,7 +31,7 @@ test("ORR 0.11 upgrades events and calculated leaderboards while preserving thei
     require("../examples/harbor-archive/ratings.leaderboard.orr.json")
   ];
   for (const original of records) {
-    const upgraded = {...original, orr:"0.14"};
+    const upgraded = {...original, orr:"0.15"};
     assert.deepEqual(orr.upgrade(original), upgraded);
     assert.deepEqual(orr.read(orr.write(upgraded)), upgraded);
     assert.deepEqual(orr.read(orr.write(original)), original);
