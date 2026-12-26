@@ -85,6 +85,7 @@
     "examples/harbor-archive/evidence/finish.txt",
     "spec/catalogue.md",
     "spec/guide.md",
+    "spec/which-field.md",
     "spec/formats.md",
     "spec/javascript.md",
     "spec/migration.md",

@@ -6,7 +6,7 @@ const {join} = require("node:path");
 const {readFileSync} = require("node:fs");
 const {zipSync,unzipSync} = require("fflate");
 const orr = require("open-race-record/data");
-const {packCollection,verifyCollection,auditCollection,publicCopy} = require("open-race-record/tools");
+const {packCollection,verifyCollection,auditCollection,redactedCopy} = require("open-race-record/tools");
 const folder = join(__dirname,"../examples/harbor-archive");
 const race = require("../examples/harbor-archive/open.orr.json");
 const board = require("../examples/harbor-archive/ratings.leaderboard.orr.json");
@@ -48,7 +48,7 @@ test("evidence is explicit, inert, private by default, and bound to exact bytes"
   await assert.rejects(packCollection(folder,{id:"harbor"}));
   await assert.rejects(packCollection(new Map([["random.bin",Buffer.from("unknown")]]),
     {id:"test",evidence:["random.bin"]}),/Invalid evidence/);
-  assert.ok(!JSON.stringify(publicCopy(race)).includes(evidence[0]));
+  assert.ok(!JSON.stringify(redactedCopy(race)).includes(evidence[0]));
   assert.equal(race.event.sources[0].file,evidence[0]);
   assert.match((await auditCollection(await pack([race]))).issues.join(),/missing local evidence/);
 });

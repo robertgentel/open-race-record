@@ -25,7 +25,7 @@ const usage = `Usage:
   orr changes apply BASE PATCH [OUTPUT]
   orr changes reverse BASE PATCH [OUTPUT]
   orr history replay HISTORY [OUTPUT]
-  orr public-copy INPUT [OUTPUT] [--racers REGISTRY]
+  orr redacted-copy INPUT [OUTPUT] [--racers REGISTRY]
 
 JSON output goes to stdout when OUTPUT is omitted. An existing output is never overwritten.
 Use orr validate --help for validation options.`;
@@ -70,10 +70,10 @@ async function main([group, ...argv]) {
     const {positionals:[input, classification]} = args(argv, 2, 2);
     return output(JSON.stringify(resultRows(await json(input), classification), null, 2) + "\n");
   }
-  if (group === "public-copy") {
+  if (group === "redacted-copy") {
     const {positionals:[input, out], values} = args(argv, 1, 2, {racers:{type:"string"}});
     const registry = values.racers === undefined ? undefined : await json(values.racers);
-    return output(write(tools.publicCopy(await json(input), {registry})), out);
+    return output(write(tools.redactedCopy(await json(input), {registry})), out);
   }
   const [command, ...rest] = argv;
   if (group === "changes" && command === "create") {

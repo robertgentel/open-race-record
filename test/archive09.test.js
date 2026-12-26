@@ -98,7 +98,7 @@ test("invalid field size evidence and ratings for unnamed participants are rejec
   assert.ok(codes(orr.inspect(doc),"errors").includes("ORR-098"));
 });
 
-test("0.8 rejects the 0.9 fields, and public copies drop private field size evidence", () => {
+test("0.8 rejects the 0.9 fields, and redacted copies drop private field size evidence", () => {
   const old = {...race,orr:"0.8",field_size:24,
     field_size_evidence:{basis:"entrants",source,value:24},
     participants:[...race.participants,{id:"u2",unnamed:true}],
@@ -107,12 +107,12 @@ test("0.8 rejects the 0.9 fields, and public copies drop private field size evid
 
   const privateEvidence = {...race,field_size:24,
     field_size_evidence:{basis:"entrants",source:{...source,visibility:"private"},value:24}};
-  const copy = tools.publicCopy(privateEvidence);
+  const copy = tools.redactedCopy(privateEvidence);
   assert.equal(copy.field_size_evidence,undefined);
   assert.equal(copy.field_size,undefined);
 
   const assessed = {...privateEvidence,evidence:{participants:{coverage:"partial",source:"entry list"}}};
-  const assessedCopy = tools.publicCopy(assessed);
+  const assessedCopy = tools.redactedCopy(assessed);
   assert.equal(assessedCopy.field_size_evidence,undefined);
   assert.equal(assessedCopy.field_size,24);
   assert.deepEqual(assessedCopy.evidence,assessed.evidence);
@@ -139,7 +139,7 @@ test("withholding a private starter citation cannot turn DNS into a starter", ()
     classifications:[{...race.classifications[0],entries:[{participant:"p1",position:1},{participant:"b",status:"dns"}]}],
     evidence:{participants:{coverage:"partial"}},field_size:1,
     field_size_evidence:{basis:"starters",source:{file:"start.txt",visibility:"private"},value:1}};
-  const copy = tools.publicCopy(doc);
+  const copy = tools.redactedCopy(doc);
   assert.equal(copy.field_size,1);
   assert.equal(copy.field_size_evidence,undefined);
 });

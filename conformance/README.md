@@ -5,7 +5,7 @@ Run `npm run conformance` from the ORR checkout or run
 `inputs/` contains fictional archives and normalized calculation inputs, plus two public
 World Games podiums from the FPVRank archive. The podium files retain only public names,
 places, event details and the organizer’s source URLs. `expected.json`
-records complete upgrades, error and warning codes, preserved values, public copies,
+records complete upgrades, error and warning codes, preserved values, redacted copies,
 collection checks, and recalculated standings. A structural schema error is `schema`.
 Repeated check codes are preserved when one record has multiple issues of that kind.
 

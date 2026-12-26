@@ -128,4 +128,6 @@ A way to redact a history is an open decision.
    and the race needs them.
 3. A publisher SHOULD take particular care with records of minors, and SHOULD prefer an age group to an age or birth date.
 
-Default handling of these fields in public copies is an open decision.
+Normally you publish the ordinary race file. Whoever publishes it is responsible for what they share.
+ORR lets you mark a racer with `private: true` or a source with `visibility: "private"`.
+In the rare case that a file includes private material, make a redacted copy. Unmarked personal details stay in the file.

@@ -2,6 +2,10 @@
 
 Open Race Record versions, newest first.
 
+## Unreleased
+
+- Use `redactedCopy()` or `orr redacted-copy` for files with private marks. The previous names have been removed. Private marks take precedence over conflicting links and citations. The record format is unchanged.
+
 ## 0.14.0
 
 - **Format 0.14.** All additions are optional. Every 0.13 record is a valid 0.14 record, and `upgrade()` changes only
@@ -159,7 +163,7 @@ Never published to npm.
   private sources from public views.
 - Use [the reference command and library](spec/javascript.md) to upgrade,
   validate, refresh catalogues, verify collections, edit racer links and
-  prepare public copies.
+  prepare redacted copies.
 - Run the [conformance fixtures](conformance/) to check portable behavior and
   expected standings.
 - Set out [the ORR 1.0 roadmap](spec/roadmap-1.0.md) for a frozen core,

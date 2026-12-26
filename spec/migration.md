@@ -155,7 +155,7 @@ as the sources provide the facts:
   dated countries, `private` and a racer's own stated `title_form`.
 - Add the [source citation](orr.md#source-citations) fields `archive` and
   `archived_at` when known. Record `visibility` and `licence` where the source
-  establishes them. Use the public-copy workflow when preparing a shareable file.
+  establishes them. Use `redacted-copy` only if you need to remove marked material.
 - Add [the activity's status and timezone](orr.md#dates-and-status) when they
   are known. Keep local dates and supply an explicit offset on timestamps. A
   postponement can carry `postponed_to` when the replacement date is known.

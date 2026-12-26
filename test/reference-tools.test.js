@@ -62,7 +62,7 @@ test("keep current correction trails out of collections and public projections",
   for (const doc of [changes, history]) {
     const path = doc.kind + ".orr.json";
     const bytes = encoded(doc);
-    assert.throws(() => tools.publicCopy(doc), /private prior values/);
+    assert.throws(() => tools.redactedCopy(doc), /private prior values/);
     await assert.rejects(tools.packCollection(new Map([[path, bytes]]), {id:"test"}), /private prior values/);
     const manifest = {orr:"0.11", kind:"collection", id:"test", files:[
       {path, kind:doc.kind, id:doc.id, sha256:createHash("sha256").update(bytes).digest("hex")}
@@ -113,7 +113,7 @@ test("use only explicit merge and split decisions", () => {
 
 test("make a public registry and redact linked race rows without reranking", () => {
   const merged = tools.mergeRacers(registry, {from:"fiction:alias", into:"fiction:withheld", reason:"Fictional decision"});
-  const publicRegistry = tools.publicCopy(merged);
+  const publicRegistry = tools.redactedCopy(merged);
   assert.deepEqual(publicRegistry.racers.map(r => r.id), ["fiction:public"]);
   assert.deepEqual(publicRegistry.merges, []);
   const input = {...race, event:{...race.event, sources:[
@@ -123,7 +123,7 @@ test("make a public registry and redact linked race rows without reranking", () 
     id:"finish", kind:"official", published:true, source:"https://example.org/archive",
     entries:[{participant:"p2", position:1}, {participant:"p1", position:2}]
   }]};
-  const copy = tools.publicCopy(input, {registry:merged});
+  const copy = tools.redactedCopy(input, {registry:merged});
   assert.deepEqual(copy.event.sources, [input.event.sources[1]]);
   assert.equal(copy.classifications[0].source, undefined);
   assert.deepEqual(copy.participants, [{id:"p1"}]);
@@ -158,6 +158,34 @@ test("orr CLI upgrades, validates and protects an existing output", async t => {
   const checked = run("validate", output);
   assert.equal(checked.status, 0, checked.stderr);
   assert.match(checked.stdout, /1 of 1 files pass/);
-  assert.equal(run("public-copy", input, output).status, 1);
+  assert.equal(run("redacted-copy", input, output).status, 1);
   assert.equal(JSON.parse(await readFile(output)).orr, "0.14");
+});
+
+test("a private racer reference wins over a public entry link without guessing from names", () => {
+  const input = {...race,orr:"0.14",participants:[
+    {id:"p1",ref:"fiction:withheld",name:"Finch"},
+    {id:"p2",ref:"fiction:public",name:"Finch"},
+    {id:"fiction:withheld",name:"Finch",birth_date:"2009-01-01",hometown:"Valley"}
+  ], classifications:[{id:"final",kind:"finish",published:true,entries:[
+    {participant:"p1",position:1},{participant:"p2",position:2},{participant:"fiction:withheld",position:3}
+  ]}]};
+  const copy = tools.redactedCopy(input,{registry});
+  assert.deepEqual(copy.participants,[input.participants[2]]);
+  assert.deepEqual(copy.classifications[0].entries,[input.classifications[0].entries[2]]);
+  assert.deepEqual(tools.redactedCopy(input),input);
+});
+
+test("nested private marks win over repeated public citations in either order", () => {
+  const url = "https://example.org/results";
+  const other = {url:url + "-2"};
+  for (const sources of [[{url,visibility:"public"},other],[other,{url}]]) {
+    const input = {...race,event:{...race.event,sources},
+      "x-extra":{rows:[{source:{url,visibility:"private"}},{private:true,name:"Hidden"}],
+        grids:[[{visibility:"private"},1]],details:{private:true},note:url,keep:{private:false}}};
+    const copy = tools.redactedCopy(input);
+    assert.deepEqual(copy.event.sources,[other]);
+    assert.deepEqual(copy["x-extra"],{rows:[{}],grids:[[1]],note:url,keep:{private:false}});
+    assert.equal(input.event.sources.length,2);
+  }
 });
