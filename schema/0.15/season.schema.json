@@ -1,0 +1,1477 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.15/season.schema.json",
+  "title": "Open Race Record (ORR) 0.15: season file",
+  "description": "A series season: calendar, scoring rule, standings and champions. See spec/orr.md, Seasons.",
+  "type": "object",
+  "properties": {
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/ruling"
+      },
+      "description": "decisions by an authority affecting this season"
+    },
+    "league": {
+      "description": "The ongoing competition. Operators refer to organizations in this file.",
+      "type": "object",
+      "required": [
+        "id",
+        "name"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "stable ID of the league, reused across seasons"
+        },
+        "name": {
+          "$ref": "#/$defs/text",
+          "description": "name of the league"
+        },
+        "url": {
+          "$ref": "#/$defs/text",
+          "description": "where the league's own official page is published"
+        },
+        "note": {
+          "$ref": "#/$defs/note",
+          "description": "plain English note about the league"
+        },
+        "operators": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "type": "object",
+            "required": [
+              "org"
+            ],
+            "properties": {
+              "org": {
+                "$ref": "#/$defs/id",
+                "description": "`id` of an entry in `organizations`"
+              },
+              "from": {
+                "$ref": "#/$defs/date",
+                "description": "first day this operator ran the league"
+              },
+              "until": {
+                "$ref": "#/$defs/date",
+                "description": "last day this operator ran the league"
+              },
+              "note": {
+                "$ref": "#/$defs/note",
+                "description": "plain English note about this operator"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "organizations that ran the league, successive or joint"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "series": {
+      "description": "Named series within this season. Each selects rounds from the shared calendar.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "rounds"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id",
+            "description": "unique ID of the series within this file"
+          },
+          "name": {
+            "$ref": "#/$defs/text",
+            "description": "name of the series, such as `Pier Cup`"
+          },
+          "note": {
+            "$ref": "#/$defs/note",
+            "description": "plain English note about the series"
+          },
+          "url": {
+            "$ref": "#/$defs/text",
+            "description": "where the series' own official page is published"
+          },
+          "classes": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "description": "IDs from `classes` that the series covers"
+          },
+          "uses": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "description": "IDs of earlier series whose results are inputs"
+          },
+          "rounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "round"
+              ],
+              "properties": {
+                "round": {
+                  "$ref": "#/$defs/id",
+                  "description": "`id` of a round in `rounds`"
+                },
+                "weight": {
+                  "$ref": "#/properties/rounds/items/properties/weight",
+                  "description": "points multiplier for this round in this series"
+                },
+                "must_count": {
+                  "$ref": "#/properties/rounds/items/properties/must_count",
+                  "description": "whether this round can never be dropped here"
+                }
+              },
+              "patternProperties": {
+                "^x-": true
+              },
+              "additionalProperties": false
+            },
+            "description": "the season rounds in this series, in series order"
+          },
+          "rule_ref": {
+            "$ref": "rules.schema.json#/$defs/reference",
+            "description": "exact rules edition for this series"
+          },
+          "scoring": {
+            "$ref": "#/properties/scoring",
+            "description": "how this series is scored; nothing is inherited"
+          },
+          "standings": {
+            "$ref": "#/properties/standings",
+            "description": "points tables of this series"
+          },
+          "ratings": {
+            "$ref": "#/properties/ratings",
+            "description": "rating tables of this series"
+          },
+          "champions": {
+            "$ref": "#/properties/champions",
+            "description": "title winners of this series"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "stages": {
+      "$ref": "rules.schema.json#/$defs/stages",
+      "description": "named calculation steps, each pinned to a rules edition"
+    },
+    "rule_ref": {
+      "$ref": "rules.schema.json#/$defs/reference",
+      "description": "exact rules edition used to score each class"
+    },
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14",
+        "0.15"
+      ],
+      "description": "ORR format version of this file, such as `0.15`"
+    },
+    "kind": {
+      "const": "season",
+      "description": "marks the file as a season"
+    },
+    "calendar": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "stable ID of the calendar, such as `valley`"
+        },
+        "name": {
+          "$ref": "#/$defs/text",
+          "description": "name of the calendar"
+        },
+        "organizer": {
+          "$ref": "#/$defs/text",
+          "description": "organizer as printed"
+        },
+        "country": {
+          "type": "string",
+          "pattern": "^[A-Z]{2}$",
+          "description": "two-letter country code, such as `ES`"
+        },
+        "url": {
+          "$ref": "#/$defs/text",
+          "description": "where the calendar's own official page is published"
+        },
+        "note": {
+          "$ref": "#/$defs/note",
+          "description": "plain English note about the calendar"
+        }
+      },
+      "required": [
+        "id",
+        "name"
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "the recurring calendar that this season is an edition of"
+    },
+    "season": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id",
+          "description": "ID of the edition, such as `2021`"
+        },
+        "name": {
+          "$ref": "#/$defs/text",
+          "description": "display name of the season"
+        },
+        "start": {
+          "$ref": "race.schema.json#/$defs/partial_date",
+          "description": "first day, month or year of the season"
+        },
+        "end": {
+          "$ref": "race.schema.json#/$defs/partial_date",
+          "description": "last day, month or year of the season"
+        },
+        "note": {
+          "$ref": "#/$defs/note",
+          "description": "plain English note about the season"
+        },
+        "url": {
+          "type": "string",
+          "description": "where this thing's own official copy is published"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "this edition of the calendar"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "$ref": "race.schema.json#/$defs/source"
+      },
+      "description": "citations, such as the organizer's standings page"
+    },
+    "classes": {
+      "type": "array",
+      "items": {
+        "$ref": "race.schema.json#/$defs/class"
+      },
+      "description": "competition classes used in this season"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "$ref": "race.schema.json#/$defs/participant"
+      },
+      "description": "the racers and teams that standings refer to"
+    },
+    "rounds": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id",
+            "description": "unique ID of the round, such as `r1`"
+          },
+          "name": {
+            "$ref": "#/$defs/text",
+            "description": "name of the round"
+          },
+          "date": {
+            "$ref": "race.schema.json#/$defs/partial_date",
+            "description": "round date: day, month or year"
+          },
+          "event": {
+            "$ref": "#/$defs/id",
+            "description": "`event.id` of the race file for this round"
+          },
+          "classes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "description": "IDs from `classes` that race in this round"
+          },
+          "status": {
+            "enum": [
+              "run",
+              "planned",
+              "cancelled",
+              "moved"
+            ],
+            "description": "whether the round was run, planned, cancelled or moved"
+          },
+          "weight": {
+            "type": "number",
+            "minimum": 0,
+            "description": "multiplier for points; 0 means it does not count"
+          },
+          "results": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "class"
+              ],
+              "properties": {
+                "class": {
+                  "$ref": "#/$defs/id",
+                  "description": "season class that receives the result"
+                },
+                "division": {
+                  "$ref": "race.schema.json#/$defs/division",
+                  "description": "division that receives the result"
+                },
+                "source_class": {
+                  "$ref": "#/$defs/id",
+                  "description": "class `id` in the race, when it differs"
+                },
+                "session": {
+                  "$ref": "#/$defs/id",
+                  "description": "session `id` in the race whose standings are used"
+                },
+                "classification": {
+                  "$ref": "#/$defs/id",
+                  "description": "classification `id` in the race that is used"
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "session"
+                  ]
+                },
+                {
+                  "required": [
+                    "classification"
+                  ]
+                }
+              ],
+              "additionalProperties": false
+            },
+            "description": "which order in the race scores each class"
+          },
+          "must_count": {
+            "type": "boolean",
+            "description": "whether this round can never be dropped"
+          },
+          "note": {
+            "$ref": "#/$defs/note",
+            "description": "plain English note about the round"
+          },
+          "url": {
+            "type": "string",
+            "description": "where this thing's own official copy is published"
+          }
+        },
+        "required": [
+          "id"
+        ],
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      },
+      "description": "the calendar's events, in order"
+    },
+    "scoring": {
+      "type": "object",
+      "properties": {
+        "points": {
+          "type": "object",
+          "properties": {
+            "field_points": {
+              "type": "object",
+              "required": [
+                "participation",
+                "per_beaten",
+                "podium"
+              ],
+              "properties": {
+                "participation": {
+                  "type": "number",
+                  "description": "points for taking part"
+                },
+                "per_beaten": {
+                  "type": "number",
+                  "description": "points for each racer placed strictly lower"
+                },
+                "podium": {
+                  "type": "array",
+                  "items": {
+                    "type": "number"
+                  },
+                  "description": "bonus for 1st place, 2nd place and so on"
+                }
+              },
+              "additionalProperties": false,
+              "description": "points for each racer beaten, instead of a table"
+            },
+            "use_position": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "enum": [
+                  "dns",
+                  "dnf",
+                  "dq",
+                  "dnq"
+                ]
+              },
+              "description": "statuses that score by their listed position"
+            },
+            "by_position": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "points for 1st place, 2nd place and so on"
+            },
+            "beyond": {
+              "type": "number",
+              "description": "points for every place past the list"
+            },
+            "dnf": {
+              "type": "number",
+              "description": "points for did not finish"
+            },
+            "dns": {
+              "type": "number",
+              "description": "points for did not start"
+            },
+            "dnq": {
+              "type": "number",
+              "description": "points for did not qualify"
+            },
+            "dq": {
+              "type": "number",
+              "description": "points for a disqualification"
+            },
+            "from": {
+              "type": "string",
+              "pattern": "^(finish|official|each-heat|session:[^\\s]+)$",
+              "description": "order scored: `finish`, `official`, `each-heat` or `session:ID`"
+            },
+            "note": {
+              "$ref": "#/$defs/note",
+              "description": "plain English note about the points"
+            },
+            "url": {
+              "type": "string",
+              "description": "where this thing's own official copy is published"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "field_points",
+                  "by_position"
+                ]
+              },
+              {
+                "required": [
+                  "field_points",
+                  "beyond"
+                ]
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dns"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dns"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dnf"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dnf"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dq"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dq"
+                    }
+                  }
+                }
+              },
+              {
+                "required": [
+                  "use_position",
+                  "dnq"
+                ],
+                "properties": {
+                  "use_position": {
+                    "contains": {
+                      "const": "dnq"
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "points awarded for each result"
+        },
+        "bonus": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "for": {
+                "$ref": "#/$defs/text",
+                "description": "what earns the bonus, such as `fastest lap`"
+              },
+              "points": {
+                "type": "number",
+                "description": "points added"
+              },
+              "note": {
+                "$ref": "#/$defs/note",
+                "description": "plain English note about the bonus"
+              },
+              "url": {
+                "type": "string",
+                "description": "where this thing's own official copy is published"
+              }
+            },
+            "required": [
+              "for",
+              "points"
+            ],
+            "additionalProperties": false
+          },
+          "description": "extra points, such as for fastest lap"
+        },
+        "counting": {
+          "type": "object",
+          "properties": {
+            "best": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "number of best rounds that count"
+            },
+            "of": {
+              "$ref": "#/$defs/text",
+              "description": "what the best are counted out of, such as `rounds run`"
+            },
+            "drop_fraction": {
+              "type": "object",
+              "required": [
+                "numerator",
+                "denominator",
+                "rounding"
+              ],
+              "properties": {
+                "numerator": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "description": "top of the fraction, such as 1 in one third"
+                },
+                "denominator": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "bottom of the fraction, such as 3 in one third"
+                },
+                "rounding": {
+                  "enum": [
+                    "floor",
+                    "round",
+                    "ceil"
+                  ],
+                  "description": "how to round the number of drops"
+                }
+              },
+              "additionalProperties": false,
+              "description": "drops this fraction of the rounds run"
+            },
+            "drop_worst": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "number of worst rounds dropped"
+            },
+            "drops_after": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "rounds that must be run before drops apply"
+            },
+            "note": {
+              "$ref": "#/$defs/note",
+              "description": "plain English note about which rounds count"
+            },
+            "url": {
+              "type": "string",
+              "description": "where this thing's own official copy is published"
+            }
+          },
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "drop_fraction",
+                  "best"
+                ]
+              },
+              {
+                "required": [
+                  "drop_fraction",
+                  "drop_worst"
+                ]
+              }
+            ]
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "which rounds count towards the total"
+        },
+        "tie_break": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "description": "tie-break rules in order, in words"
+        },
+        "eligibility": {
+          "type": "object",
+          "properties": {
+            "min_rounds": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "rounds a racer must start to count"
+            },
+            "members_only": {
+              "type": "boolean",
+              "description": "whether only members count"
+            },
+            "residents_only": {
+              "type": "boolean",
+              "description": "whether only residents count; give the region in `note`"
+            },
+            "licence": {
+              "$ref": "#/$defs/text",
+              "description": "licence a racer needs to count"
+            },
+            "note": {
+              "$ref": "#/$defs/note",
+              "description": "plain English note about eligibility"
+            },
+            "url": {
+              "type": "string",
+              "description": "where this thing's own official copy is published"
+            }
+          },
+          "patternProperties": {
+            "^x-": true
+          },
+          "additionalProperties": false,
+          "description": "who the published rules let count"
+        },
+        "published_rule": {
+          "$ref": "#/$defs/text",
+          "description": "where the organizer publishes the scoring rule"
+        },
+        "note": {
+          "$ref": "#/$defs/note",
+          "description": "plain English note about scoring"
+        },
+        "url": {
+          "type": "string",
+          "description": "where this thing's own official copy is published"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "description": "how results become season points"
+    },
+    "standings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "$ref": "#/$defs/text",
+            "description": "name of the table"
+          },
+          "evidence": {
+            "$ref": "evidence.schema.json",
+            "description": "how much of this table survives"
+          },
+          "class": {
+            "$ref": "#/$defs/id",
+            "description": "class `id` the table covers"
+          },
+          "division": {
+            "$ref": "race.schema.json#/$defs/division",
+            "description": "division the table covers"
+          },
+          "after_round": {
+            "$ref": "#/$defs/id",
+            "description": "round `id` the table is current after"
+          },
+          "published": {
+            "type": "boolean",
+            "description": "true for the organizer's table, false if worked out"
+          },
+          "method": {
+            "$ref": "#/$defs/text",
+            "description": "how the table was worked out, in words"
+          },
+          "source": {
+            "$ref": "#/$defs/text",
+            "description": "where the table was read from"
+          },
+          "entries": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "participant": {
+                  "$ref": "#/$defs/participant_key",
+                  "description": "participant `id`, or a ref when there is no list"
+                },
+                "position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "place in the table, from 1; ties share"
+                },
+                "previous_position": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "description": "place in the previous snapshot"
+                },
+                "points": {
+                  "type": "number",
+                  "description": "total points at this snapshot"
+                },
+                "adjustments": {
+                  "type": "array",
+                  "description": "Signed point adjustments already reflected in points.",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "points",
+                      "reason"
+                    ],
+                    "properties": {
+                      "points": {
+                        "type": "number",
+                        "description": "signed points added or taken away"
+                      },
+                      "reason": {
+                        "$ref": "#/$defs/text",
+                        "pattern": "\\S",
+                        "description": "why the total was adjusted"
+                      },
+                      "round": {
+                        "$ref": "#/$defs/id",
+                        "description": "round `id` the adjustment relates to"
+                      }
+                    },
+                    "patternProperties": {
+                      "^x-": true
+                    },
+                    "additionalProperties": false
+                  }
+                },
+                "by_round": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "number"
+                  },
+                  "description": "score per round `id`, weighting already applied"
+                },
+                "dropped": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "description": "round IDs left out of the total"
+                },
+                "status": {
+                  "enum": [
+                    "finished",
+                    "dnf",
+                    "dns",
+                    "dnq",
+                    "dq",
+                    "nc"
+                  ],
+                  "description": "status of this entrant as published"
+                },
+                "as_published": {
+                  "$ref": "race.schema.json#/$defs/as_published",
+                  "description": "printed text, keyed by the source's column label"
+                },
+                "note": {
+                  "$ref": "#/$defs/note",
+                  "description": "plain English note about this row"
+                },
+                "org": {
+                  "$ref": "#/$defs/id",
+                  "description": "`id` of the organization, for team or maker tables"
+                },
+                "members": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/participant_key"
+                  },
+                  "description": "participants whose results made the score"
+                },
+                "url": {
+                  "type": "string",
+                  "description": "where this thing's own official copy is published"
+                },
+                "cells": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "Published cell text in column order."
+                }
+              },
+              "patternProperties": {
+                "^x-": true
+              },
+              "additionalProperties": false,
+              "anyOf": [
+                {
+                  "required": [
+                    "participant"
+                  ]
+                },
+                {
+                  "required": [
+                    "org"
+                  ]
+                },
+                {
+                  "required": [
+                    "cells"
+                  ]
+                }
+              ]
+            },
+            "description": "the rows of the table"
+          },
+          "note": {
+            "$ref": "#/$defs/note",
+            "description": "plain English note about the table"
+          },
+          "scope": {
+            "enum": [
+              "participant",
+              "team",
+              "manufacturer",
+              "nation",
+              "club"
+            ],
+            "description": "what is ranked, default `participant`"
+          },
+          "url": {
+            "type": "string",
+            "description": "where this thing's own official copy is published"
+          },
+          "columns": {
+            "type": "array",
+            "description": "Column labels, in published order.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "role": {
+                  "enum": [
+                    "participant",
+                    "points"
+                  ]
+                }
+              },
+              "required": [
+                "label"
+              ],
+              "additionalProperties": false
+            },
+            "allOf": [
+              {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "role": {
+                        "const": "participant"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "minContains": 2
+                }
+              },
+              {
+                "not": {
+                  "contains": {
+                    "properties": {
+                      "role": {
+                        "const": "points"
+                      }
+                    },
+                    "required": [
+                      "role"
+                    ]
+                  },
+                  "minContains": 2
+                }
+              }
+            ]
+          }
+        },
+        "required": [
+          "published",
+          "entries"
+        ],
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false,
+        "if": {
+          "required": [
+            "columns"
+          ]
+        },
+        "then": {
+          "properties": {
+            "entries": {
+              "items": {
+                "required": [
+                  "cells"
+                ]
+              }
+            }
+          }
+        },
+        "else": {
+          "properties": {
+            "entries": {
+              "items": {
+                "not": {
+                  "required": [
+                    "cells"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "points tables, published or worked out"
+    },
+    "ratings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/rating"
+      },
+      "description": "rating tables over the season, each at a date or after a round"
+    },
+    "champions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "class": {
+            "$ref": "#/$defs/id",
+            "description": "class `id` of the title"
+          },
+          "division": {
+            "$ref": "race.schema.json#/$defs/division",
+            "description": "division of the title"
+          },
+          "participant": {
+            "$ref": "#/$defs/participant_key",
+            "description": "the champion's participant `id` or ref"
+          },
+          "source": {
+            "$ref": "#/$defs/text",
+            "description": "where the title was announced"
+          },
+          "note": {
+            "$ref": "#/$defs/note",
+            "description": "plain English note about the title"
+          },
+          "org": {
+            "$ref": "#/$defs/id",
+            "description": "`id` of the champion organization, such as a constructor"
+          },
+          "scope": {
+            "enum": [
+              "participant",
+              "team",
+              "manufacturer",
+              "nation",
+              "club"
+            ],
+            "description": "what the title is for: racer, team, maker, nation or club"
+          },
+          "url": {
+            "type": "string",
+            "description": "where this thing's own official copy is published"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false,
+        "anyOf": [
+          {
+            "required": [
+              "participant"
+            ]
+          },
+          {
+            "required": [
+              "org"
+            ]
+          }
+        ]
+      },
+      "description": "title winners"
+    },
+    "note": {
+      "$ref": "#/$defs/note",
+      "description": "plain English notes about the season"
+    },
+    "organizations": {
+      "type": "array",
+      "items": {
+        "$ref": "race.schema.json#/$defs/organization"
+      },
+      "description": "clubs, teams, makers and other entities referred to by ID"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
+      "propertyNames": {
+        "pattern": "^x-"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "about"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "what the extension holds"
+          },
+          "by": {
+            "type": "string",
+            "description": "who declares the extension, such as `acme-timing`"
+          },
+          "version": {
+            "type": "string",
+            "description": "version of the extension, such as `4.1`"
+          },
+          "url": {
+            "type": "string",
+            "description": "web address about the extension"
+          },
+          "on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "objects it may appear on, such as `event` or `heat`"
+          },
+          "schema": {
+            "type": [
+              "object",
+              "string",
+              "boolean"
+            ],
+            "description": "JSON Schema for the value, inline or by URL"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    },
+    "url": {
+      "type": "string",
+      "description": "where this thing's own official copy is published"
+    }
+  },
+  "required": [
+    "orr",
+    "kind",
+    "calendar",
+    "season",
+    "rounds"
+  ],
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "participant_key": {
+      "$comment": "a season participant id, or a ref such as example:r-2041",
+      "type": "string",
+      "minLength": 1
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      ]
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "format": "date"
+    },
+    "rating": {
+      "type": "object",
+      "description": "What a named rating system said about the racers, at a date (ORR 0.5). ORR never computes ratings.",
+      "required": [
+        "system",
+        "entries"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "ID of this rating table, such as `pre`"
+        },
+        "system": {
+          "type": "string",
+          "description": "name of the rating system"
+        },
+        "version": {
+          "type": "string",
+          "description": "version of the rating system"
+        },
+        "as_of": {
+          "type": "string",
+          "description": "date or date-time the ratings stood at"
+        },
+        "when": {
+          "enum": [
+            "before",
+            "after",
+            "other"
+          ],
+          "description": "as they stood before this race, or after it was counted"
+        },
+        "class": {
+          "type": "string",
+          "description": "class these ratings cover"
+        },
+        "division": {
+          "$ref": "race.schema.json#/$defs/division",
+          "description": "division these ratings cover"
+        },
+        "scope": {
+          "type": "object",
+          "description": "the pool the ratings are drawn from (region, discipline, class ...)",
+          "additionalProperties": {
+            "type": [
+              "string",
+              "number",
+              "boolean"
+            ]
+          }
+        },
+        "dimensions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/rating_dimension"
+          },
+          "description": "what the system measures, one entry per dimension"
+        },
+        "primary": {
+          "type": "string",
+          "description": "the dimension key that orders racers"
+        },
+        "field": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "value"
+            ],
+            "properties": {
+              "dimension": {
+                "type": "string",
+                "description": "`key` of the dimension this figure belongs to"
+              },
+              "value": {
+                "type": [
+                  "number",
+                  "string"
+                ],
+                "description": "the figure for the whole field, such as strength of field"
+              },
+              "method": {
+                "type": "string",
+                "description": "how the figure was worked out, such as `mean of the top 4`"
+              },
+              "note": {
+                "type": "string",
+                "description": "plain English note about this figure"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "the system's own figures for the whole field"
+        },
+        "entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "participant",
+              "values"
+            ],
+            "properties": {
+              "participant": {
+                "type": "string",
+                "description": "participant `id` in this file (racer `id` in a racers file)"
+              },
+              "values": {
+                "type": "object",
+                "additionalProperties": {
+                  "$ref": "#/$defs/rating_value"
+                },
+                "description": "the racer's ratings, keyed by dimension `key`"
+              },
+              "note": {
+                "type": "string",
+                "description": "plain English note about this racer's ratings"
+              },
+              "url": {
+                "type": "string",
+                "description": "where this thing's own official copy is published"
+              }
+            },
+            "patternProperties": {
+              "^x-": true
+            },
+            "additionalProperties": false
+          },
+          "description": "ratings of each racer, one row per racer"
+        },
+        "method": {
+          "type": "string",
+          "description": "how the system works these ratings out"
+        },
+        "url": {
+          "type": "string",
+          "description": "where this rating table's own official copy is published"
+        },
+        "source": {
+          "$ref": "#/$defs/source",
+          "description": "where these ratings were read from"
+        },
+        "note": {
+          "type": "string",
+          "description": "plain English note about this rating table"
+        },
+        "after_round": {
+          "type": "string",
+          "description": "in a season: the round after which the ratings stood"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "rating_dimension": {
+      "type": "object",
+      "description": "One thing a rating system measures (ORR 0.5).",
+      "required": [
+        "key"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "short name used as the key in `values`, such as `speed`"
+        },
+        "name": {
+          "type": "string",
+          "description": "display name of the dimension, such as `Speed`"
+        },
+        "unit": {
+          "type": "string",
+          "description": "unit of the values, such as `points`"
+        },
+        "higher_is_better": {
+          "type": "boolean",
+          "description": "whether a larger value is a better rating"
+        },
+        "min": {
+          "type": "number",
+          "description": "lowest value of the scale"
+        },
+        "max": {
+          "type": "number",
+          "description": "highest value of the scale"
+        },
+        "parent": {
+          "type": "string",
+          "description": "key of the dimension this one is part of"
+        },
+        "about": {
+          "type": "string",
+          "description": "what this dimension measures"
+        },
+        "note": {
+          "type": "string",
+          "description": "plain English note about this dimension"
+        },
+        "url": {
+          "type": "string",
+          "description": "web address about this dimension"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "rating_value": {
+      "$ref": "race.schema.json#/$defs/rating_value",
+      "description": "a number, or the value with its detail"
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/text",
+          "description": "web address of the source"
+        },
+        "file": {
+          "$ref": "#/$defs/text",
+          "description": "path of the source file"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the source file"
+        },
+        "retrieved": {
+          "$ref": "#/$defs/date",
+          "description": "date the source was read"
+        },
+        "title": {
+          "$ref": "#/$defs/text",
+          "description": "title of the source"
+        },
+        "note": {
+          "$ref": "#/$defs/note",
+          "description": "plain English note about the source"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "url"
+          ]
+        },
+        {
+          "required": [
+            "file"
+          ]
+        }
+      ],
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  }
+}

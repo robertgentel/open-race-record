@@ -1,6 +1,6 @@
 {
   "name": "open-race-record",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "description": "Open Race Record (ORR): an open JSON format for whole races, with its schemas, measure list and a viewer that draws any race file as a page.",
   "main": "index.js",
   "exports": {
@@ -113,6 +113,7 @@
     "precompile": "node tools/build-validators.js",
     "pretest": "npm run --silent precompile",
     "prepack": "node tools/build-validators.js",
+    "prepare": "node tools/build-validators.js",
     "demo": "node tools/build-demo.js",
     "test": "node tools/sync.js --check && node tools/build-profiles.js --check && node tools/build-schema.js --check && node tools/publish-schemas.js --check && node viewer/test/render.test.js && node tools/build-demo.js --check && node --test test/*.test.js && node conformance/run.js",
     "check:components": "node --test viewer/test/components.test.js viewer/test/access.test.js",

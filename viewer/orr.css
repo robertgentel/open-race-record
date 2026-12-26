@@ -161,6 +161,8 @@
   }
 }
 
+.orr .orr-printed-cell { white-space: pre-wrap; }
+
 /* ORR's optional default theme. Public --orr-* tokens always inherit from the host.
    The internal --_orr-* values resolve at the edge of each view. */
 @layer orr.base, orr.theme;

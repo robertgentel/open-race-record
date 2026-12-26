@@ -26,7 +26,7 @@ award one. Add a champion only when the title is established. A **class** descri
 who competes together. Two series can use the same Open class and score it differently.
 
 To share just the standings, use a [standalone leaderboard](leaderboards.md).
-The same entries preserve dropped scores, point adjustments and ties.
+The same entries preserve dropped scores, point adjustments and ties. To preserve every printed cell, use the [published standings columns](orr.md#published-standings-columns).
 
 ## Follow one finish
 

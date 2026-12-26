@@ -68,7 +68,25 @@ async function programOrder(api, change = () => {}) {
 
 const recorded = require("../examples/harbor-archive/open.orr.json");
 const calculated = require("../examples/harbor-archive/ratings.leaderboard.orr.json");
+const printed = require("../examples/published-points.season.orr.json");
+async function printedRow(api, edit) {
+  const result = await inspect(api, printed, doc => edit(doc.standings[0], doc));
+  return {...result, errors:[...new Set(result.errors)]};
+}
+
 const cases = {
+  "printed-standings": api => printedRow(api, () => {}),
+  "printed-cells-without-columns": api => printedRow(api, table => { delete table.columns; }),
+  "printed-row-missing-cells": api => printedRow(api, table => { delete table.entries[0].cells; }),
+  "printed-width-mismatch": api => printedRow(api, table => { table.entries[0].cells.pop(); }),
+  "printed-duplicate-role": api => printedRow(api, table => { table.columns[1].role = "participant"; }),
+  "printed-unknown-role": api => printedRow(api, table => { table.columns[1].role = "round"; }),
+  "printed-column-label-type": api => printedRow(api, table => { table.columns[1].label = 1; }),
+  "printed-cell-type": api => printedRow(api, table => { table.entries[0].cells[1] = 9; }),
+  "printed-total-mismatch": api => printedRow(api, table => { table.entries[0].points = 26; }),
+  "printed-ambiguous-total": api => printedRow(api, table => { table.entries[0].cells[4] = "1,234"; }),
+  "printed-fields-require-015": api => printedRow(api, (table, doc) => { doc.orr = "0.14"; }),
+
   "organizer-and-editor": api => inspect(api, recorded),
   "incorrect-issuer": api => inspect(api, recorded, doc => { doc.event.designations[1].authority = "organizer"; }),
   "saved-calculation": api => inspect(api, calculated),

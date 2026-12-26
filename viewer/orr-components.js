@@ -550,7 +550,7 @@
 (function (root) {
   "use strict";
   const profiles = typeof module === "object" && module.exports ? require("./orr-profile.js") : root.ORRProfile;
-  var VERSION = "0.14.0";
+  var VERSION = "0.15.0";
   var ORDER = {"race": 0, "final": 0, "main": 1, "bracket-round": 2, "heat-round": 3, "stage": 3, "qualifying": 5, "practice": 6};
   var KIND_LABEL = {"race": "Race", "final": "Final", "main": "Mains", "bracket-round": "Bracket", "heat-round": "Heat rounds",
     "stage": "Stage", "qualifying": "Qualifying", "practice": "Practice"};
@@ -1605,6 +1605,11 @@
   }
 
   function leaderboardTable(board, who, o) {
+    if (Array.isArray(board.columns)) {
+      const columns = board.columns.map(column => [column.label, column.role === "points"]);
+      const entries = board.entries.filter(row => o.participantId == null || row.participant === o.participantId);
+      return table(columns, entries.map(row => row.cells.map(cell => '<span class="orr-printed-cell">' + esc(cell) + '</span>')));
+    }
     const rows = leaderboardRows(board,o);
     const rating = board.system != null, dims = rating ? dimensionsOf(board) : [];
     const primary = board.primary ?? dims[0]?.key;

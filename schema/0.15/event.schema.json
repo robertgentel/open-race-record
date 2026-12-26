@@ -1,0 +1,336 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.15/event.schema.json",
+  "title": "Open Race Record 0.11: event",
+  "description": "An occasion grouping independent races or events in program order.",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "id",
+    "name"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14",
+        "0.15"
+      ],
+      "description": "ORR format version of this file, such as `0.15`"
+    },
+    "kind": {
+      "const": "event",
+      "description": "marks the file as an event grouping races"
+    },
+    "id": {
+      "$ref": "#/$defs/label",
+      "description": "stable ID of this event"
+    },
+    "name": {
+      "$ref": "#/$defs/label",
+      "description": "display name of the event"
+    },
+    "description": {
+      "$ref": "#/$defs/label",
+      "description": "what the occasion is"
+    },
+    "date": {
+      "$ref": "race.schema.json#/$defs/partial_date",
+      "description": "first local date: day, month or year"
+    },
+    "date_end": {
+      "$ref": "race.schema.json#/$defs/partial_date",
+      "description": "last local date of the event"
+    },
+    "timezone": {
+      "$ref": "#/$defs/label",
+      "description": "IANA time zone name, such as `Europe/Madrid`"
+    },
+    "sport": {
+      "$ref": "race.schema.json#/$defs/event/properties/sport",
+      "description": "sport code, such as `fpv-drone` or `karting`"
+    },
+    "organizer": {
+      "$ref": "#/$defs/label",
+      "description": "organizer name as published"
+    },
+    "organizers": {
+      "$ref": "race.schema.json#/$defs/organizers",
+      "description": "IDs of the organizing entries in `organizations`"
+    },
+    "organizations": {
+      "$ref": "race.schema.json#/properties/organizations",
+      "description": "clubs, federations and other entities referred to by ID"
+    },
+    "designations": {
+      "$ref": "race.schema.json#/$defs/designations",
+      "description": "titles such as `National championship`, each with its issuer"
+    },
+    "venue": {
+      "$ref": "#/$defs/label",
+      "description": "venue name as printed"
+    },
+    "venue_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/venue_ref",
+      "description": "identifier of the physical venue, such as `example-circuits:headland`"
+    },
+    "track_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/track_ref",
+      "description": "identifier of the circuit, physical or virtual"
+    },
+    "layout_ref": {
+      "$ref": "race.schema.json#/$defs/event/properties/layout_ref",
+      "description": "identifier of the circuit configuration"
+    },
+    "city": {
+      "$ref": "#/$defs/label",
+      "description": "city where the event is held"
+    },
+    "country": {
+      "$ref": "race.schema.json#/$defs/event/properties/country",
+      "description": "two-letter country code where the event takes place"
+    },
+    "url": {
+      "$ref": "#/$defs/label",
+      "description": "where the event's own official page is published"
+    },
+    "sources": {
+      "$ref": "race.schema.json#/$defs/event/properties/sources",
+      "description": "citations for the facts in this record"
+    },
+    "videos": {
+      "$ref": "race.schema.json#/$defs/videos",
+      "description": "videos of the event"
+    },
+    "entry": {
+      "$ref": "race.schema.json#/$defs/entry_info",
+      "description": "public entry terms, such as dates and fees"
+    },
+    "note": {
+      "$ref": "race.schema.json#/$defs/note",
+      "description": "plain English notes, a string or a list of strings"
+    },
+    "extensions": {
+      "$ref": "race.schema.json#/properties/extensions",
+      "description": "declarations of the `x-` keys used in this file"
+    },
+    "rulings": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "race.schema.json#/$defs/ruling",
+        "properties": {
+          "scope": {
+            "required": [
+              "whole"
+            ],
+            "description": "what the ruling covers; here it must be the whole event"
+          }
+        }
+      },
+      "description": "decisions by an authority that cover the whole event"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "id"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "race",
+              "event"
+            ],
+            "description": "whether the member is a race or an event"
+          },
+          "id": {
+            "$ref": "#/$defs/label",
+            "description": "a race's `event.id` or another event file's `id`"
+          },
+          "name": {
+            "$ref": "#/$defs/label",
+            "description": "program label for this member"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      },
+      "description": "races and events in program order"
+    },
+    "inferred": {
+      "type": "object",
+      "description": "facts worked out rather than stated by the source: field name to the reason",
+      "properties": {
+        "date": {
+          "$ref": "race.schema.json#/$defs/inferred_reason",
+          "description": "why `date` was worked out and not stated"
+        },
+        "date_end": {
+          "$ref": "race.schema.json#/$defs/inferred_reason",
+          "description": "why `date_end` was worked out and not stated"
+        },
+        "timezone": {
+          "$ref": "race.schema.json#/$defs/inferred_reason",
+          "description": "why `timezone` was worked out and not stated"
+        },
+        "venue": {
+          "$ref": "race.schema.json#/$defs/inferred_reason",
+          "description": "why `venue` was worked out and not stated"
+        },
+        "city": {
+          "$ref": "race.schema.json#/$defs/inferred_reason",
+          "description": "why `city` was worked out and not stated"
+        },
+        "country": {
+          "$ref": "race.schema.json#/$defs/inferred_reason",
+          "description": "why `country` was worked out and not stated"
+        }
+      },
+      "minProperties": 1,
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    }
+  },
+  "dependentRequired": {
+    "date_end": [
+      "date"
+    ]
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "label": {
+      "type": "string",
+      "pattern": "\\S"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "date"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "date"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "date_end"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "date_end"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "timezone"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "timezone"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "venue"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "venue"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "city"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "city"
+        ]
+      }
+    },
+    {
+      "if": {
+        "required": [
+          "inferred"
+        ],
+        "properties": {
+          "inferred": {
+            "required": [
+              "country"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "country"
+        ]
+      }
+    }
+  ]
+}

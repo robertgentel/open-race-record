@@ -1,4 +1,15 @@
 {
+  "printed-cells-without-columns": {"valid": false, "errors": ["schema"], "warnings": []},
+  "printed-row-missing-cells": {"valid": false, "errors": ["schema"], "warnings": []},
+  "printed-duplicate-role": {"valid": false, "errors": ["schema"], "warnings": []},
+  "printed-unknown-role": {"valid": false, "errors": ["schema"], "warnings": []},
+  "printed-column-label-type": {"valid": false, "errors": ["schema"], "warnings": []},
+  "printed-cell-type": {"valid": false, "errors": ["schema"], "warnings": []},
+  "printed-standings": {"valid": true, "errors": [], "warnings": []},
+  "printed-ambiguous-total": {"valid": true, "errors": [], "warnings": []},
+  "printed-width-mismatch": {"valid": false, "errors": ["ORR-124"], "warnings": []},
+  "printed-fields-require-015": {"valid": false, "errors": ["ORR-079"], "warnings": []},
+  "printed-total-mismatch": {"valid": true, "errors": [], "warnings": ["ORR-125"]},
   "organizer-and-editor": { "valid": true, "errors": [], "warnings": [] },
   "incorrect-issuer": { "valid": false, "errors": ["ORR-104"], "warnings": [] },
   "saved-calculation": { "valid": true, "errors": [], "warnings": [] },
@@ -10,14 +21,14 @@
   "event-empty": { "valid": true, "errors": [], "warnings": [] },
   "event-backward": { "valid": false, "errors": ["ORR-100"], "warnings": [] },
   "upgrade-02-season": {
-    "orr": "0.14",
+    "orr": "0.15",
     "kind": "season",
     "calendar": { "id": "fictional-cup", "name": "Fictional Cup" },
     "season": { "id": "2021" },
     "rounds": [ { "id": "opener", "event": "fictional-early-race" } ]
   },
   "upgrade-03-race": {
-    "orr": "0.14",
+    "orr": "0.15",
     "kind": "race",
     "event": { "id": "fictional-early-race", "date": "2021-02-07" },
     "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
@@ -27,7 +38,7 @@
     } ]
   },
   "upgrade-07-compact": {
-    "orr": "0.14",
+    "orr": "0.15",
     "kind": "race",
     "event": { "id": "fictional-compact-race" },
     "participants": [ { "id": "p1", "callsign": "Kite" }, { "id": "p2", "callsign": "Finch" } ],
@@ -39,11 +50,11 @@
   "archive-08": { "valid": true, "errors": [], "warnings": [] },
   "public-podiums-07-to-011": [
     {
-      "id": "the-world-games-drone-racing-2022", "orr": "0.14", "coverage": "partial",
+      "id": "the-world-games-drone-racing-2022", "orr": "0.15", "coverage": "partial",
       "results": [[1, "Killian ROUSSEAU"], [2, "Pawel LASZCZAK"], [3, "Alejandro ZAMORA CABANAS"]]
     },
     {
-      "id": "the-world-games-drone-racing-2025", "orr": "0.14", "coverage": "partial",
+      "id": "the-world-games-drone-racing-2025", "orr": "0.15", "coverage": "partial",
       "results": [[1, "HASHIMOTO Yuki"], [2, "KWAN Chun Yan"], [3, "KIM MinJae"]]
     }
   ],

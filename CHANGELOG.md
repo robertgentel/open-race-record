@@ -6,6 +6,8 @@ Open Race Record versions, newest first.
 
 - Use `redactedCopy()` or `orr redacted-copy` for files with private marks. The previous names have been removed. Private marks take precedence over conflicting links and citations. The record format is unchanged.
 
+- **Format 0.15.** Published standings can preserve ordered columns and cells, including empty and repeated labels. Existing structured points and positions still travel with the table.
+
 ## 0.14.0
 
 - **Format 0.14.** All additions are optional. Every 0.13 record is a valid 0.14 record, and `upgrade()` changes only

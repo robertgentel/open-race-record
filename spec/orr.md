@@ -1,6 +1,6 @@
 # Open Race Record · format reference
 
-ORR 0.14 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
+ORR 0.15 · [Compact races and meet files](meet.md) · [Changelog](../CHANGELOG.md)
 
 For your first file, [record a finish order](guide.md#record-a-result) and [open it in the viewer](../viewer/README.md).
 For an importer, start with the [JavaScript guide](javascript.md).
@@ -51,7 +51,7 @@ Keep private registration information in a separate entries file.
 
 ## Versions, required keys and extensions
 
-Use `"orr": "0.14"` and one of the following values for `kind` in new records.
+Use `"orr": "0.15"` and one of the following values for `kind` in new records.
 The [core requirements](core.md) say what software has to do.
 See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
@@ -2280,6 +2280,25 @@ omit both fields.
 ### Scoring options
 
 These optional fields describe scoring within a season or series.
+### Published standings columns
+
+ORR 0.15 standings can use `columns` on the table and `cells` on each entry.
+This applies to season and series standings and standalone leaderboards.
+[Published points example](../examples/published-points.season.orr.json).
+
+- A column has a string `label` and may have a `role` of `participant` or `points`. Each role can occur at most once.
+- Every entry has exactly one string cell per column. Cells require columns. Empty strings and duplicate headings are valid.
+- The column and entry arrays give the published order. Display every label and cell verbatim. `position` does not reorder the display.
+- Record `participant`, `position` and numeric `points` wherever known. A published row can have only cells if no racer is known.
+- The printed total and the numeric total are independent. Warn when a plain decimal printed total disagrees with `points`.
+  Keep ambiguous values such as `27*` and `1,234` verbatim and omit `points` unless the numeric total is known independently.
+- `as_published` remains valid on earlier and new records. Writers should use one representation. When both are present, display `cells`.
+- `redactedCopy()` replaces a hidden racer's designated participant cell with an anonymous label and clears the link.
+  It drops explicitly removed racers' rows. Without a participant column, if any associated racer is hidden or
+  removed, it omits the table's columns and cells, and keeps the remaining structured rows.
+  Names in other cells or in rows without participant links cannot be found reliably. Review that text before publishing.
+
+
 A reader can always display the published table. A calculator that cannot apply a scoring option
 should report that limitation before presenting a recalculation as equivalent.
 
@@ -3161,6 +3180,8 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-121 | warning |  | an inline extension schema was applied, which needs generated code |
 | ORR-122 | warning | consistent | an event's activity agrees with a practice or exhibition status |
 | ORR-123 | warning | consistent | a calculated order doesn't replace a published one |
+| ORR-124 | error | valid | a published standings row has one cell per column |
+| ORR-125 | warning | consistent | a numeric printed total agrees with structured standings points |
 <!-- checks:end -->
 
 ## Coverage: racing formats and whether ORR holds them

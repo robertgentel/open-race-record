@@ -108,5 +108,5 @@ test("start and finish times need ORR 0.13, and upgrading adds nothing", () => {
   assert.equal(orr.validate({...timed, orr:"0.12"}).valid, false);
   const {start_time, ...event} = timed.event;
   const older = {...timed, orr:"0.12", event, sessions:[{id:"s", kind:"main", start_time:at, heats:[]}]};
-  assert.deepEqual(orr.upgrade(older), {...older, orr:"0.14"});
+  assert.deepEqual(orr.upgrade(older,{to:"0.14"}), {...older, orr:"0.14"});
 });
