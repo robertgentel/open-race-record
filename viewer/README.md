@@ -609,3 +609,18 @@ season ZIP in [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/).
 Created by [Robert Gentel](https://madlab.com/is/robertgentel) with support from [MadLab](https://madlab.com).
 
 **Related projects** · [CSV to ORR](https://robertgentel.github.io/csv-to-orr/) · [RaceRank Lab](https://madlab.github.io/RaceRank-Lab/) · [RaceRank](https://github.com/MadLab/RaceRank)
+
+### Published rankings
+
+`renderRankingTable(columns, rows, key, ascending, options, compact)` returns
+the header and body for a host's table. Supply the published order, places,
+ratings and public labels. No ratings or ranks are calculated here. Use
+`leaderboardRows` first when adapting an ORR rating board.
+
+Each column uses a trusted key `k`, a label, and optional `html(row)` and
+`sort(row)` callbacks. Default text cells are escaped. The host must escape
+any untrusted data in custom HTML. Only include public values in sort keys.
+A column's `flag(row)` callback runs only with `siteKind: "archive"`.
+For local sorting set the table's `data-initial` to the initial key and call
+`wireRankingTable(table)` once. A host with existing sorting can use its
+own controls instead. Sorting never renumbers a row.

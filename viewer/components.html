@@ -1878,6 +1878,66 @@ function showRace(root, doc, viewer, hash, navigate) {
   // A column's key, not its heading, identifies it to styles and renderers.
   // Only selected columns contribute attributes, including the row's place
   // and TQ. Sorting cannot change these facts about the recorded result.
+  // Public rankings use the same row and sort values in static exports and
+  // live pages. Only host-defined column callbacks may return trusted HTML.
+  function rankingLayout(cols, opt, PHONE, esc) {
+    // phones: secondary columns ("opt") become a small line under the main cell, so the table reads as a list
+    const isSub = c => PHONE && /\bopt\b/.test(c.cls || "") && !c.nosub;
+    const shown = PHONE ? cols.filter(c => !/\bopt\b/.test(c.cls || "")) : cols;
+    const subs = cols.filter(isSub);
+    // Only archive hosts may add a flag. Ordinary sites never request one.
+    const flag = opt.siteKind === "archive" ? cols.find(c=>c.flag) : null;
+    const mainK = (cols.find(c => c.main) || cols.find(c => /^(Pilot|Race|Champion|Leader|Championship|Class)$/.test(c.label)) || shown[1] || shown[0] || {}).k;
+    const cell = (c, r) => c.html ? c.html(r) : esc(r[c.k]);
+    const plain = h => String(h).replace(/<[^>]+>/g, "").trim();
+    const subline = r => { const parts = subs.map(c => { const v = cell(c, r); if (v == null || plain(v) === "") return "";
+      const lab = c.sub ?? plain(c.label); return lab ? `${esc(lab)}&nbsp;${v}` : v; }).filter(Boolean);
+      return parts.length ? `<div class="subl">${parts.map(x => `<span class="nw">${x}</span>`).join(" · ")}</div>` : ""; };  // each piece whole, never split mid-date
+    const sv = r => esc(JSON.stringify(Object.fromEntries(shown.map(c => [c.k, c.sort ? c.sort(r) : r[c.k]]).filter(([, v]) => v != null && typeof v !== "object"))));
+    return {shown, row: (r, ri) => `<tr data-i="${ri}" data-s="${sv(r)}"${opt.rowCls ? ` class="${opt.rowCls(r)}"` : ""}>${shown.map(c => `<td class="${c.num ? "n" : ""}${c.wrap ? " w" : ""}${c.label === "Pilot" ? " nm" : ""} ${c.cls || ""}${c.seq ? " seqc" : ""}${PHONE && c.k === mainK && subs.length ? " hassub" : ""}"${c.seq ? ` data-seq="${esc(r[c.k] ?? "")}"` : ""}>${flag===c?c.flag(r):""}${cell(c, r)}${PHONE && c.k === mainK ? subline(r) : ""}</td>`).join("")}</tr>`};
+  }
+
+  function renderRankingTable(cols, sorted, key, asc = true, opt = {}, PHONE = false, escaper = esc) {
+    const {shown,row} = rankingLayout(cols,opt,PHONE,escaper);
+    return `<thead><tr>${shown.map(c => `<th scope="col" data-k="${c.k}" class="${c.num ? "n" : ""} ${c.cls || ""}${c.nosort ? " nosort" : ""} ${c.k === key ? "sorted" + (asc ? " asc" : "") : ""}"${c.k === key ? ` aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${/<a\b/.test(c.label) || c.nosort ? c.label : `<button type="button" class="thb">${c.label}</button>`}</th>`).join("")}</tr></thead>
+      <tbody>${opt.before ? (g => g ? `<tr class="gaprow"><td colspan="${shown.length}">${g}</td></tr>` : "")(opt.before(sorted)) : ""}${sorted.map((r, ri) => row(r, ri)
+        // a quiet full-width row after a row (time away between races), only in the table's own order (owner, late Nov 2026)
+        + (opt.after ? ((g => g ? `<tr class="gaprow"><td colspan="${shown.length}">${g}</td></tr>` : "")(opt.after(r, sorted[ri + 1]))) : "")).join("")}</tbody>`;
+  }
+
+  // Local to a single document. Keep equal values in their published order.
+  function wireRankingTable(table) {
+    const body = table.tBodies[0];
+    const rows = Array.from(body.rows).filter(r => r.hasAttribute("data-s")).map(row =>
+      ({row,values:JSON.parse(row.dataset.s)}));
+    const bands = Array.from(body.querySelectorAll(".gaprow"));
+    const order = [...body.rows];
+    table.tHead.addEventListener("click", event => {
+      const header = event.target.closest("button")?.closest("th[data-k]");
+      if (!header) return;
+      const key = header.dataset.k;
+      const ascending = header.getAttribute("aria-sort") !== "ascending";
+      for (const h of table.tHead.querySelectorAll("th")) {
+        h.removeAttribute("aria-sort");
+        h.classList.remove("sorted","asc");
+      }
+      header.setAttribute("aria-sort",ascending ? "ascending" : "descending");
+      header.classList.add("sorted");
+      header.classList.toggle("asc",ascending);
+      const original = key === table.dataset.initial && ascending;
+      for (const band of bands) band.hidden = !original;
+      if (original) { body.append(...order); return; }
+      const collator = new Intl.Collator(table.closest("[lang]")?.lang || undefined,{numeric:true});
+      const sorted = rows.slice().sort((a,b) => {
+        const x = a.values[key], y = b.values[key];
+        if (x == null || y == null) return (x == null) - (y == null);
+        const delta = typeof x === "number" ? x-y : collator.compare(x,y);
+        return ascending ? delta : -delta;
+      });
+      body.append(...sorted.map(r => r.row));
+    });
+  }
+
   function raceTable(rows, available, o, kind, layout) {
     const styles = o.styles || {}, labels = o.labels || {};
     const hooks = o.hooks !== false;
@@ -3901,6 +3961,9 @@ function showRace(root, doc, viewer, hash, navigate) {
     module.exports.resultNotes = resultNotes;
     module.exports.inferenceNotes = inferenceNotes;
     module.exports.renderHTML = renderHTML;
+    module.exports.rankingLayout = rankingLayout;
+    module.exports.renderRankingTable = renderRankingTable;
+    module.exports.wireRankingTable = wireRankingTable;
     module.exports.renderTable = renderTable;
     module.exports.leaderboardRows = leaderboardRows;
     module.exports.renderRacerSummary = renderRacerSummary;
@@ -3914,7 +3977,7 @@ function showRace(root, doc, viewer, hash, navigate) {
     module.exports.measureText = measureText;
     module.exports.version = VERSION;
     module.exports._secs = secs;
-  } else root.ORRView = {...profiles, resultNotes, inferenceNotes, renderHTML, renderTable, renderLeaderboard, leaderboardRows, renderRacerSummary, renderRatingHistory, enhance, measureText, version:VERSION, _secs:secs};
+  } else root.ORRView = {...profiles, renderRankingTable, rankingLayout, wireRankingTable, resultNotes, inferenceNotes, renderHTML, renderTable, renderLeaderboard, leaderboardRows, renderRacerSummary, renderRatingHistory, enhance, measureText, version:VERSION, _secs:secs};
 })(typeof globalThis !== "undefined" ? globalThis : this);
 
 /* Optional light DOM hosts for the same HTML that the viewer renders in Node.

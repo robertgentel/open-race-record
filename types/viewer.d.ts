@@ -148,3 +148,29 @@ export function measureText(name: unknown): string;
 export function _secs(value: unknown): string;
 
 export type { DocumentRecord };
+
+/** Column definitions belong to the host. Only the row values may be untrusted. */
+export interface RankingColumn<T> {
+  k: string;
+  label: TrustedHTML;
+  cls?: string;
+  num?: boolean | number;
+  nosort?: boolean;
+  nosub?: boolean;
+  sub?: string;
+  main?: boolean;
+  html?: (row: T) => TrustedHTML;
+  flag?: (row: T) => TrustedHTML;
+  sort?: (row: T) => number | string | null;
+}
+export interface RankingOptions<T> {
+  siteKind?: "club" | "archive";
+  rowCls?: (row: T) => string;
+  before?: (rows: readonly T[]) => TrustedHTML;
+  after?: (row: T, next?: T) => TrustedHTML;
+}
+export function renderRankingTable<T>(columns: RankingColumn<T>[], rows: readonly T[], key: string,
+  ascending?: boolean, options?: RankingOptions<T>, compact?: boolean, escape?: (value: unknown) => string): string;
+export function rankingLayout<T>(columns: RankingColumn<T>[], options: RankingOptions<T>, compact: boolean,
+  escape: (value: unknown) => string): {shown: RankingColumn<T>[]; row: (data:T, index:number) => string};
+export function wireRankingTable(table: HTMLTableElement): void;
