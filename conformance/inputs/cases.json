@@ -2302,5 +2302,772 @@
       "results": [{"name": "Kite", "position": 2, "note": "Row"}]
     },
     "parameters": {}
+  },
+  "printed-standings": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-cells-without-columns": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-row-missing-cells": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-width-mismatch": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                ""
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-duplicate-role": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-unknown-role": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1",
+              "role": "round"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-column-label-type": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": 1
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-cell-type": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                9,
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-total-mismatch": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 26,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-ambiguous-total": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.15",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "1,234"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "printed-fields-require-015": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.14",
+      "kind": "season",
+      "calendar": {
+        "id": "orchard",
+        "name": "Orchard League"
+      },
+      "season": {
+        "id": "summer-2026",
+        "name": "Orchard Summer Cup"
+      },
+      "rounds": [],
+      "participants": [
+        {
+          "id": "ana",
+          "name": "Ana"
+        }
+      ],
+      "standings": [
+        {
+          "name": "Organizer's points table",
+          "published": true,
+          "columns": [
+            {
+              "label": "Pilot",
+              "role": "participant"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": "R1"
+            },
+            {
+              "label": ""
+            },
+            {
+              "label": "Total",
+              "role": "points"
+            }
+          ],
+          "entries": [
+            {
+              "participant": "ana",
+              "position": 2,
+              "points": 27,
+              "cells": [
+                "Ana",
+                "009",
+                "18",
+                "",
+                "27"
+              ]
+            },
+            {
+              "position": 1,
+              "cells": [
+                "Fen",
+                "",
+                "14",
+                "",
+                "27*"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "parameters": {}
   }
 }

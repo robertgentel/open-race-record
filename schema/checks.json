@@ -408,5 +408,14 @@
     "kind": "warning",
     "level": "consistent",
     "description": "a calculated order doesn't replace a published one"
+  },
+  "ORR-124": {
+    "kind": "error",
+    "description": "a published standings row has one cell per column"
+  },
+  "ORR-125": {
+    "kind": "warning",
+    "level": "consistent",
+    "description": "a numeric printed total agrees with structured standings points"
   }
 }

@@ -75,7 +75,7 @@ try {
     assert.deepEqual(await (await data.openMeet(await data.writeMeet(sample))).assemble(),sample);
     for (const file of ${JSON.stringify(paths.filter(p=>p.startsWith("examples/") && p.endsWith(".json")))}) {
       const doc=api.read(require("node:fs").readFileSync("node_modules/open-race-record/"+file));
-      assert.ok(["0.5","0.6","0.7","0.8","0.9","0.10","0.11","0.12","0.13","0.14"].includes(doc.orr),file);
+      assert.ok(["0.5","0.6","0.7","0.8","0.9","0.10","0.11","0.12","0.13","0.14","0.15"].includes(doc.orr),file);
     }
   `;
   execFileSync(process.execPath,["--input-type=module","-e",check],{cwd:tmp,stdio:"inherit"});

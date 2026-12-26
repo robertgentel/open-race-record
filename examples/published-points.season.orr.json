@@ -1,0 +1,68 @@
+{
+  "orr": "0.15",
+  "kind": "season",
+  "calendar": {
+    "id": "orchard",
+    "name": "Orchard League"
+  },
+  "season": {
+    "id": "summer-2026",
+    "name": "Orchard Summer Cup"
+  },
+  "rounds": [],
+  "participants": [
+    {
+      "id": "ana",
+      "name": "Ana"
+    }
+  ],
+  "standings": [
+    {
+      "name": "Organizer's points table",
+      "published": true,
+      "columns": [
+        {
+          "label": "Pilot",
+          "role": "participant"
+        },
+        {
+          "label": "R1"
+        },
+        {
+          "label": "R1"
+        },
+        {
+          "label": ""
+        },
+        {
+          "label": "Total",
+          "role": "points"
+        }
+      ],
+      "entries": [
+        {
+          "participant": "ana",
+          "position": 2,
+          "points": 27,
+          "cells": [
+            "Ana",
+            "009",
+            "18",
+            "",
+            "27"
+          ]
+        },
+        {
+          "position": 1,
+          "cells": [
+            "Fen",
+            "",
+            "14",
+            "",
+            "27*"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,451 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.15/catalogue.schema.json",
+  "title": "Open Race Record race catalogue",
+  "type": "object",
+  "required": [
+    "orr",
+    "kind",
+    "races"
+  ],
+  "properties": {
+    "orr": {
+      "enum": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.8",
+        "0.9",
+        "0.10",
+        "0.11",
+        "0.12",
+        "0.13",
+        "0.14",
+        "0.15"
+      ],
+      "description": "ORR format version of this file, such as `0.15`"
+    },
+    "kind": {
+      "const": "catalogue",
+      "description": "marks the file as a race catalogue"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^\\S+$",
+      "description": "stable ID of this catalogue, without spaces"
+    },
+    "name": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "name of the catalogue"
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "what set of races the list sets out to cover"
+    },
+    "coverage": {
+      "enum": [
+        "complete",
+        "partial",
+        "unknown"
+      ],
+      "description": "how complete the list is within its `scope`"
+    },
+    "note": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/text"
+        },
+        {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      ],
+      "description": "plain English notes, a string or a list of strings"
+    },
+    "races": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      },
+      "description": "the known races, including those without files"
+    },
+    "extensions": {
+      "type": "object",
+      "description": "Declares the x- extensions this file uses (ORR 0.5).",
+      "propertyNames": {
+        "pattern": "^x-"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "about"
+        ],
+        "properties": {
+          "about": {
+            "type": "string",
+            "description": "what the extension holds"
+          },
+          "by": {
+            "type": "string",
+            "description": "who declares the extension, such as `acme-timing`"
+          },
+          "version": {
+            "type": "string",
+            "description": "version of the extension, such as `4.1`"
+          },
+          "url": {
+            "type": "string",
+            "description": "web address about the extension"
+          },
+          "on": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "objects it may appear on, such as `event` or `heat`"
+          },
+          "schema": {
+            "type": [
+              "object",
+              "string",
+              "boolean"
+            ],
+            "description": "JSON Schema for the value, inline or by URL"
+          }
+        },
+        "patternProperties": {
+          "^x-": true
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "patternProperties": {
+    "^x-": true
+  },
+  "additionalProperties": false,
+  "if": {
+    "properties": {
+      "orr": {
+        "enum": [
+          "0.9",
+          "0.10",
+          "0.11",
+          "0.12",
+          "0.13",
+          "0.14",
+          "0.15"
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "races": {
+        "items": {
+          "properties": {
+            "snapshot": {
+              "not": {
+                "required": [
+                  "classes"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "required": [
+        "id"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^\\S+$",
+          "description": "unique key of this row within the catalogue, without spaces"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "name of the race"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/partial_date",
+          "description": "day, month or year of the race, such as `2026-05`"
+        },
+        "when": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "description of an inexact time, such as `before May`"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "citation for where this race is known from"
+        },
+        "note": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/text"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          ],
+          "description": "plain English notes, a string or a list of strings"
+        },
+        "evidence": {
+          "$ref": "evidence.schema.json",
+          "description": "what survives of this race's evidence, by part"
+        },
+        "record": {
+          "$ref": "#/$defs/record",
+          "description": "where the race file is; never followed by the viewer"
+        },
+        "snapshot": {
+          "$ref": "#/$defs/snapshot",
+          "description": "summary of the linked record, readable offline"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "name"
+          ]
+        },
+        {
+          "required": [
+            "record"
+          ]
+        }
+      ],
+      "not": {
+        "required": [
+          "date",
+          "when"
+        ]
+      },
+      "dependentRequired": {
+        "snapshot": [
+          "record"
+        ]
+      },
+      "description": "one known race, with or without a record file"
+    },
+    "record": {
+      "type": "object",
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)[.]{1,2}(?:/|$))[^/:\\\\\\u0000-\\u001f]+(?:/[^/:\\\\\\u0000-\\u001f]+)*$",
+          "description": "path relative to the catalogue, with forward slashes"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https?://",
+          "description": "HTTP or HTTPS address of the file or ZIP"
+        },
+        "member": {
+          "type": "string",
+          "pattern": "^(?!.*(?:^|/)[.]{1,2}(?:/|$))[^/:\\\\\\u0000-\\u001f]+(?:/[^/:\\\\\\u0000-\\u001f]+)*$",
+          "description": "path of the file inside the ZIP at `path` or `url`"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "path"
+          ]
+        },
+        {
+          "required": [
+            "url"
+          ]
+        }
+      ]
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "event",
+        "fingerprint",
+        "participants",
+        "sessions",
+        "heats",
+        "lap_times",
+        "classifications"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "`event.id` of the summarized race"
+        },
+        "name": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "race name copied from the record"
+        },
+        "date": {
+          "$ref": "race.schema.json#/$defs/partial_date",
+          "description": "race date copied from the record"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "canonical content fingerprint of the record, 64 hex characters"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "verified legacy history head of the record"
+        },
+        "participants": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of participant records stored in the race"
+        },
+        "sessions": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of sessions in the record"
+        },
+        "heats": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of heats in the record"
+        },
+        "lap_times": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of timed lap entries, including invalid laps"
+        },
+        "classifications": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of classifications in the record"
+        },
+        "evidence": {
+          "$ref": "evidence.schema.json",
+          "description": "race-level evidence copied from the record"
+        },
+        "audit": {
+          "$ref": "#/$defs/audit",
+          "description": "summary of a separate audit of this snapshot"
+        },
+        "ids": {
+          "$ref": "race.schema.json#/$defs/system_ids",
+          "description": "the race's `event.ids` in other systems"
+        },
+        "classes": {
+          "description": "Declared class names, using the class ID when a name is absent (ORR 0.9).",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false
+    },
+    "audit": {
+      "type": "object",
+      "required": [
+        "run",
+        "policy",
+        "fingerprint",
+        "checked",
+        "unavailable",
+        "findings"
+      ],
+      "properties": {
+        "run": {
+          "type": "string",
+          "pattern": "^\\S+$",
+          "description": "ID of the audit run, without spaces"
+        },
+        "policy": {
+          "type": "string",
+          "pattern": "\\S",
+          "description": "identifier or version of the audit policy"
+        },
+        "fingerprint": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "snapshot `fingerprint` that was audited"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "snapshot `revision` that was audited"
+        },
+        "checked": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of checks that ran"
+        },
+        "unavailable": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of checks that could not run"
+        },
+        "findings": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "number of findings from the checks that ran"
+        },
+        "identities": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "fingerprint of the racer registry used for identity checks"
+        },
+        "identity_revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "head of the racer registry history used"
+        }
+      },
+      "patternProperties": {
+        "^x-": true
+      },
+      "additionalProperties": false,
+      "dependentRequired": {
+        "identity_revision": [
+          "identities"
+        ]
+      }
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S",
+      "description": "a nonblank string"
+    }
+  }
+}

@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/event.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.15/event.schema.json",
   "title": "Open Race Record 0.11: event",
   "description": "An occasion grouping independent races or events in program order.",
   "type": "object",
@@ -17,9 +17,10 @@
         "0.11",
         "0.12",
         "0.13",
-        "0.14"
+        "0.14",
+        "0.15"
       ],
-      "description": "ORR format version of this file, such as `0.14`"
+      "description": "ORR format version of this file, such as `0.15`"
     },
     "kind": {
       "const": "event",

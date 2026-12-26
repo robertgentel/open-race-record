@@ -56,4 +56,4 @@ export function mergeRacers(registry: Racers, decision: RacerDecision): Racers;
 export function splitRacers(registry: Racers, decision: RacerDecision & {
   entries: Array<{race: string; participant: string; source?: string; basis?: string; note?: Note}>;
 }): Racers;
-export function redactedCopy(record: unknown, options?: {registry?: Racers}): DocumentRecord;
+export function redactedCopy(record: unknown, options?: {registry?: Racers; removedParticipants?: string[]}): DocumentRecord;

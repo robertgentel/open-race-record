@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://robertgentel.github.io/open-race-record/schema/0.14/evidence.schema.json",
+  "$id": "https://robertgentel.github.io/open-race-record/schema/0.15/evidence.schema.json",
   "title": "Evidence available at one scope",
   "type": "object",
   "properties": {

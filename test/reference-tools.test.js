@@ -92,7 +92,7 @@ test("0.9 collection manifests accept nested 0.9 records and enforce version bou
   assert.equal(manifest.orr, "0.9");
   assert.deepEqual(records.get("inner/race.orr.json"), record);
   const original = JSON.parse(Buffer.from(contents["collection.orr.json"]));
-  for (const [orr, reason] of [["0.8", /predates/], ["0.15", /Invalid collection manifest/]]) {
+  for (const [orr, reason] of [["0.8", /predates/], ["0.16", /Invalid collection manifest/]]) {
     contents["collection.orr.json"] = encoded({...original, orr});
     await assert.rejects(tools.verifyCollection(zipSync(contents)), reason);
   }
@@ -154,12 +154,12 @@ test("orr CLI upgrades, validates and protects an existing output", async t => {
   const run = (...args) => spawnSync(process.execPath, [join(__dirname, "../tools/orr.js"), ...args], {encoding:"utf8"});
   const upgraded = run("upgrade", input, output);
   assert.equal(upgraded.status, 0, upgraded.stderr);
-  assert.equal(JSON.parse(await readFile(output)).orr, "0.14");
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.15");
   const checked = run("validate", output);
   assert.equal(checked.status, 0, checked.stderr);
   assert.match(checked.stdout, /1 of 1 files pass/);
   assert.equal(run("redacted-copy", input, output).status, 1);
-  assert.equal(JSON.parse(await readFile(output)).orr, "0.14");
+  assert.equal(JSON.parse(await readFile(output)).orr, "0.15");
 });
 
 test("a private racer reference wins over a public entry link without guessing from names", () => {

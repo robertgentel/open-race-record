@@ -157,7 +157,7 @@ test("finish boards take the new members, including those saying 0.12 or 0.13", 
 
 test("upgrade from 0.13 changes only orr", () => {
   const older = {...race({date:"1998-07-14"}), orr:"0.13"};
-  assert.deepEqual(orr.upgrade(older), {...older, orr:"0.14"});
+  assert.deepEqual(orr.upgrade(older,{to:"0.14"}), {...older, orr:"0.14"});
 });
 
 test("schema ids are the permanent address of the latest version", () => {
