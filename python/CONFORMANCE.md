@@ -12,9 +12,9 @@ Run against ORR 0.14 at 7d79472f8860e8c4b6064f85022b1108b89b06a5. Python 3.11.18
 | expected.json with reconstructed inputs or steps | 34 | 38 | named outputs, using explicit probes in conformance.py |
 | **All comparisons** | **273** | **278** | independent counting convention |
 
-Every key in expected.json ran. Each comparison includes all associated assertions. A text vector checks the canonical string, digest and strict outcome together. Raw IEEE number examples can require a canonical answer even when the strict file boundary must reject the text. The rules object is one comparison and the repeated rule in without_names another. This inventory is defined by the JSON data. Changing the grouping changes the denominator. See [every outcome](results.txt) and [the runner](conformance.py). The public-copy probes compare only the specified projections. They do not establish that a file is safe to publish.
+Every key in expected.json ran through the independent adapter. A text vector checks the canonical string, digest and strict outcome together. Raw IEEE number examples can require a canonical answer even when the strict file boundary must reject the text. The rules object is one comparison and the repeated rule in without_names another. This inventory is defined by the JSON data. Changing the grouping changes the denominator. See [every outcome](results.txt) and [the runner](conformance.py). The public-copy probes compare only the specified projections. They do not establish that a file is safe to publish.
 
-## All discrepancies
+## All discrepancies in the independent run
 
 | Case | Expected | Obtained | Reason |
 |---|---|---|---|
@@ -25,6 +25,18 @@ Every key in expected.json ran. Each comparison includes all associated assertio
 | racers-merge-and-split † | redirect and reassigned p1 | identity conflict | Moving p1 to the only other supplied racer would give that racer p1 and p2. The expected projection omits the destination. A separate fresh-destination probe succeeds. |
 
 † Reconstructed. These four are observations about the probes, with less evidential weight than the fully specified gap case. The independent count retains the original choices. No comparison was dropped.
+
+## What the final JavaScript comparison changed
+
+The reader, runner, decision log and results were committed first as `57b5ea7`. This section answers question 10 using the case construction in `conformance/run.js` and the untouched Python reader. No Python code or recorded result changed.
+
+**The reference runner defines 271 cases.** It counts the 50 named outcomes, 132 checks, 26 Changes cases and 63 fingerprint vectors. My inventory adds five example file hashes and two rule-name checks, all passing. Restricting my original run to the same case names gives **266/271**. That is a count of independent probes, including 38 reconstructed inputs or steps. It is not a run of the JavaScript harness. The runner also validates normalized standings input, applies the generated patch, uses a 0.11 replay envelope and checks the original patch for mutation. The independent runner uses its own adapters, including a 0.14 replay envelope.
+
+**One original pass concealed an acceptance error.** For `postponed-session-with-results` I added standings to a postponed session. The reference case instead sets `classifications[0].session` to `"postponed"` in `archive.orr.json`. The frozen reader accepts this exact input, missing ORR-092. The reference traces results through both session and sessions. See question 6. This is the most consequential case difference.
+
+I checked the disputed inputs again against the frozen implementation. Two original differences disappear. The actual `empty-unassigned-session-09` is an empty practice with no roster and returns only 096. The actual `invalid-archive-url` is an HTTPS URL with a username and returns 094. The single mixed-case provider key still produces one schema message instead of two. The gap still produces four instead of three. For `racers-merge-and-split` the actual helper records the same destination I chose, but only lists the directives. My probe additionally resolves them and detects two places for one racer. The reference Changes path also has stronger checks than the standalone registry helper. See questions 33–36.
+
+The original tallies are kept separate from these observations. Counting a different probe as a pass after seeing the implementation would hide where the specification left a choice.
 
 ## Which rules lack a case?
 
