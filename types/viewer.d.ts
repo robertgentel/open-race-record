@@ -156,6 +156,7 @@ export interface RankingColumn<T> {
   cls?: string;
   num?: boolean | number;
   nosort?: boolean;
+  descending?: boolean;
   nosub?: boolean;
   sub?: string;
   main?: boolean;

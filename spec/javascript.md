@@ -348,6 +348,14 @@ dependent rows that cannot stand alone. Remaining finishers keep their places. I
 from names or scans prose for personal details. Check notes, extensions and attachments yourself.
 Keep registration files and correction trails separate. Repack collections from the checked files.
 
+In standings, a printed cell matching a withheld racer's name, callsign, local ID or
+registry ID is redacted. The comparison ignores case, accents, surrounding whitespace
+and equivalent Unicode spellings. A name within longer text stays as written.
+A public team can share a name with a private racer. Its own name stays in the team
+directory and in the designated team name column (the column with role `participant`).
+Set `"x-private": true` on the team organization or team participant to hide the team's
+own name and aliases, including in printed cells. The local team ID keeps references intact.
+
 Use [`runConformance`](../conformance/README.md) from `open-race-record/conformance`
 to check an application's ORR imports and standings against the packaged fixtures.
 

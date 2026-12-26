@@ -65,3 +65,58 @@ test("a team's own name survives, and exact private names disappear throughout t
   assert.deepEqual(rows[0].members, []);
   assert.equal(doc.standings[0].entries[0].cells[1], "Ana");
 });
+
+test("standings remove whole-cell private identifiers in both printed forms", () => {
+  const doc = structuredClone(example);
+  Object.assign(doc.participants[0], {name:"Ána", callsign:"Fénix", ref:"demo:ana"});
+  doc.organizations = [{id:"team", kind:"team", name:"North"}];
+  const registry = {orr:"0.15", kind:"racers", id:"demo",
+    racers:[{id:"demo:ana", name:"Ana García", callsign:"Gavilán", private:true}]};
+  const table = doc.standings[0];
+  table.scope = "team";
+  const row = {org:"team", members:["ana"], cells:["North"," FENIX ","ＡＮＡ","DEMO:ANA","Ana took the lead"],
+    as_published:{Team:"North", Name:" ANA GARCIA ", Callsign:"Fe\u0301nix", Local:" ANA ", Registry:"DEMO:ANA",
+      Other:"GAVILAN", Comment:"Ana took the lead", Points:27}};
+  table.entries = [row, {cells:["GAVILAN","Ana Garci\u0301a","","",""]}];
+  const {cells, ...legacy} = row;
+  doc.series = [{id:"cup", name:"Cup", rounds:[], standings:[{scope:"team", published:true, entries:[legacy,
+    {org:"team", as_published:{Name:"Ána"}}]}]}];
+  const copy = redactedCopy(doc, {registry});
+  assert.deepEqual(copy.standings[0].entries.map(entry => entry.cells), [
+    ["North","Hidden racer","Hidden racer","Hidden racer","Ana took the lead"],
+    ["Hidden racer","Hidden racer","","",""]
+  ]);
+  const printed = {Team:"North", Comment:"Ana took the lead", Points:27};
+  assert.deepEqual(copy.standings[0].entries[0].as_published, printed);
+  assert.deepEqual(copy.series[0].standings[0].entries.map(entry => entry.as_published), [printed, undefined]);
+});
+
+function teamNamedAfterRacer() {
+  const doc = structuredClone(example);
+  doc.participants[0].ref = "demo:ana";
+  doc.organizations = [{id:"team", kind:"team", name:"Ana", aliases:["Ana Racing"]}];
+  const registry = {orr:"0.15", kind:"racers", id:"demo", racers:[{id:"demo:ana", name:"Ana", private:true}]};
+  const table = doc.standings[0];
+  table.scope = "team";
+  table.columns[0].label = "Team";
+  table.entries = [{org:"team", members:["ana"], cells:[" ANA ","Ana","","","27"],
+    as_published:{Team:"Ana", Racer:"Ana", Points:27}}, {cells:["Ana Racing","Ana","","",""]}];
+  return {doc, registry};
+}
+
+test("a public team keeps its own name even when the namesake is private", () => {
+  const {doc, registry} = teamNamedAfterRacer();
+  const open = redactedCopy(doc, {registry});
+  assert.equal(open.organizations[0].name, "Ana");
+  assert.equal(open.standings[0].entries[0].cells[0], " ANA ");
+  assert.deepEqual(open.standings[0].entries[0].as_published, {Team:"Ana", Points:27});
+
+});
+
+test("a private team loses its names in structured and printed standings", () => {
+  const {doc, registry} = teamNamedAfterRacer();
+  doc.organizations[0]["x-private"] = true;
+  const closed = redactedCopy(doc, {registry});
+  assert.doesNotMatch(JSON.stringify(closed), /ana/i);
+  assert.doesNotMatch(renderLeaderboard(closed), /ana/i);
+});

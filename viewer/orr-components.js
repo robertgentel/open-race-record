@@ -636,13 +636,18 @@
         return '<span class="orr-note orr-evidence">' + label + ' (' + source + '): ' + esc(inferred[key]) + '</span>';
       }).join("");
   }
-  function penaltyEffect(effect, seconds) {
-    if (typeof effect !== "string") return "";
-    let text = effect.trim();
-    // A printed time is often also encoded in time_s. Retain other rulings.
-    if (seconds != null) text = text.replace(/^(?:penalty\s*(?:[:·–—]\s*)?)?([+-]?\s*\d+(?:[.,]\d+)?)\s*(?:seconds?|secs?|s)\b\s*[,;:·-]?\s*/i,
-      (all,n) => Number(n.replace(/\s/g,"").replace(",",".")) === seconds ? "" : all);
-    return text.replace(/^\p{Ll}/u, c => c.toUpperCase());
+  function penaltyText(value, seconds) {
+    if (typeof value !== "string") return "";
+    const text = value.trim();
+    if (seconds == null) return text;
+
+    // Printed effects and reasons can repeat the structured time in either order.
+    const matches = n => Number(n.replace(/\s/g, "").replace(",", ".")) === seconds;
+    const leading = /^(?:penalty\s*(?:[:·–—]\s*)?)?([+-]?\s*\d+(?:[.,]\d+)?)\s*(?:seconds?|secs?|s)\b\s*[,;:·-]?\s*/i;
+    const amount = /(?<![\p{L}\p{N}.,+-])([+-]?\s*\d+(?:[.,]\d+)?)\s*(?:seconds?|secs?|s)\b/giu;
+    const rest = text.replace(leading, (all, n) => matches(n) ? "" : all);
+    const cleaned = rest.replace(amount, (all, n) => matches(n) ? "" : all);
+    return cleaned === rest ? rest : cleaned.replace(/\(\s*\)/g, "").trim().replace(/\s*[,;:·–—-]\s*$/, "").trim();
   }
   function resultNotes(e, o = {}) {
     const notes = Array.isArray(e.penalties) ? e.penalties.map(p => {
@@ -650,7 +655,8 @@
       const seconds = num(p.time_s);
       const value = seconds == null ? "" : (seconds > 0 ? "+" : "") + seconds + " s";
       const included = typeof p.included === "boolean" ? word(o,p.included ? "included" : "excluded") : "";
-      const reason = [penaltyEffect(p.effect,seconds),p.what].filter(Boolean).map(esc).join(" · ");
+      const effect = penaltyText(p.effect, seconds).replace(/^\p{Ll}/u, c => c.toUpperCase());
+      const reason = [effect, penaltyText(p.what, seconds)].filter(Boolean).map(esc).join(" · ");
       const count = Number.isSafeInteger(p.count) && p.count > 1 ? " ×" + p.count : "";
       return '<span class="orr-note orr-evidence">' + [word(o,"penalty")+count,value,included,reason].filter(Boolean).join(" · ") + "</span>";
     }).join("") : "";
@@ -811,6 +817,8 @@
     const subs = cols.filter(isSub);
     // Only archive hosts may add a flag. Ordinary sites never request one.
     const flag = opt.siteKind === "archive" ? cols.find(c=>c.flag) : null;
+    // The compact host can lay out rows independently. Keep their table roles explicit.
+    const club = opt.siteKind === "club";
     const mainK = (cols.find(c => c.main) || cols.find(c => /^(Pilot|Race|Champion|Leader|Championship|Class)$/.test(c.label)) || shown[1] || shown[0] || {}).k;
     const cell = (c, r) => c.html ? c.html(r) : esc(r[c.k]);
     const plain = h => String(h).replace(/<[^>]+>/g, "").trim();
@@ -818,29 +826,61 @@
       const lab = c.sub ?? plain(c.label); return lab ? `${esc(lab)}&nbsp;${v}` : v; }).filter(Boolean);
       return parts.length ? `<div class="subl">${parts.map(x => `<span class="nw">${x}</span>`).join(" · ")}</div>` : ""; };  // each piece whole, never split mid-date
     const sv = r => esc(JSON.stringify(Object.fromEntries(shown.map(c => [c.k, c.sort ? c.sort(r) : r[c.k]]).filter(([, v]) => v != null && typeof v !== "object"))));
-    return {shown, row: (r, ri) => `<tr data-i="${ri}" data-s="${sv(r)}"${opt.rowCls ? ` class="${opt.rowCls(r)}"` : ""}>${shown.map(c => `<td class="${c.num ? "n" : ""}${c.wrap ? " w" : ""}${c.label === "Pilot" ? " nm" : ""} ${c.cls || ""}${c.seq ? " seqc" : ""}${PHONE && c.k === mainK && subs.length ? " hassub" : ""}"${c.seq ? ` data-seq="${esc(r[c.k] ?? "")}"` : ""}>${flag===c?c.flag(r):""}${cell(c, r)}${PHONE && c.k === mainK ? subline(r) : ""}</td>`).join("")}</tr>`};
+    return {shown, row: (r, ri) => `<tr data-i="${ri}" data-s="${sv(r)}"${club ? ' role="row"' : ""}${opt.rowCls ? ` class="${opt.rowCls(r)}"` : ""}>${shown.map(c => `<td class="${c.num ? "n" : ""}${c.wrap ? " w" : ""}${c.label === "Pilot" ? " nm" : ""} ${c.cls || ""}${c.seq ? " seqc" : ""}${PHONE && c.k === mainK && subs.length ? " hassub" : ""}"${club ? ' role="cell"' : ""}${c.seq ? ` data-seq="${esc(r[c.k] ?? "")}"` : ""}>${flag===c?c.flag(r):""}${cell(c, r)}${PHONE && c.k === mainK ? subline(r) : ""}</td>`).join("")}</tr>`};
   }
 
   function renderRankingTable(cols, sorted, key, asc = true, opt = {}, PHONE = false, escaper = esc) {
     const {shown,row} = rankingLayout(cols,opt,PHONE,escaper);
-    return `<thead><tr>${shown.map(c => `<th scope="col" data-k="${c.k}" class="${c.num ? "n" : ""} ${c.cls || ""}${c.nosort ? " nosort" : ""} ${c.k === key ? "sorted" + (asc ? " asc" : "") : ""}"${c.k === key ? ` aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${/<a\b/.test(c.label) || c.nosort ? c.label : `<button type="button" class="thb">${c.label}</button>`}</th>`).join("")}</tr></thead>
-      <tbody>${opt.before ? (g => g ? `<tr class="gaprow"><td colspan="${shown.length}">${g}</td></tr>` : "")(opt.before(sorted)) : ""}${sorted.map((r, ri) => row(r, ri)
-        // a quiet full-width row after a row (time away between races), only in the table's own order (owner, late Nov 2026)
-        + (opt.after ? ((g => g ? `<tr class="gaprow"><td colspan="${shown.length}">${g}</td></tr>` : "")(opt.after(r, sorted[ri + 1]))) : "")).join("")}</tbody>`;
+    const club = opt.siteKind === "club";
+    const group = club ? ' role="rowgroup"' : "";
+    const rowRole = club ? ' role="row"' : "";
+    const band = g => g ? `<tr class="gaprow"${rowRole}><td colspan="${shown.length}"${club ? ' role="cell"' : ""}>${g}</td></tr>` : "";
+    const first = opt.before ? band(opt.before(sorted)) : "";
+    const rendered = sorted.flatMap((r, ri) => {
+      const html = row(r, ri);
+      const gap = opt.after ? band(opt.after(r, sorted[ri + 1])) : "";
+      return gap ? [html, gap] : [html];
+    });
+    if (first) rendered.unshift(first);
+    const bodies = [];
+    // Compact hosts can defer layout for groups of offscreen rows.
+    const size = club ? 25 : Math.max(rendered.length, 1);
+    for (let i = 0; i < rendered.length || i === 0; i += size) {
+      bodies.push(`<tbody${group}>${rendered.slice(i, i + size).join("")}</tbody>`);
+    }
+    return `<thead${group}><tr${rowRole}>${shown.map(c => `<th scope="col" data-k="${c.k}"${c.descending ? " data-descending" : ""} class="${c.num ? "n" : ""} ${c.cls || ""}${c.nosort ? " nosort" : ""} ${c.k === key ? "sorted" + (asc ? " asc" : "") : ""}"${club ? ' role="columnheader"' : ""}${c.k === key ? ` aria-sort="${asc ? "ascending" : "descending"}"` : ""}>${/<a\b/.test(c.label) || c.nosort ? c.label : `<button type="button" class="thb">${c.label}</button>`}</th>`).join("")}</tr></thead>
+      ${bodies.join("")}`;
   }
 
   // Local to a single document. Keep equal values in their published order.
   function wireRankingTable(table) {
-    const body = table.tBodies[0];
-    const rows = Array.from(body.rows).filter(r => r.hasAttribute("data-s")).map(row =>
+    const bodies = [...table.tBodies].map(body => ({body, length:body.rows.length}));
+    const order = bodies.flatMap(({body}) => [...body.rows]);
+    const rows = order.filter(r => r.hasAttribute("data-s")).map(row =>
       ({row,values:JSON.parse(row.dataset.s)}));
-    const bands = Array.from(body.querySelectorAll(".gaprow"));
-    const order = [...body.rows];
+    const bands = order.filter(row => row.classList.contains("gaprow"));
+    const collator = new Intl.Collator(table.closest("[lang]")?.lang || undefined,{numeric:true});
+    function arrange(nodes) {
+      let start = 0;
+      for (const {body, length} of bodies) {
+        const group = nodes.slice(start, start + length);
+        start += length;
+        if (!body.moveBefore) { body.append(...group); continue; }
+        // Reorder in place to keep the browser's row state and deferred layouts.
+        let next = null;
+        for (let i = group.length - 1; i >= 0; i--) {
+          const row = group[i];
+          if (row.parentNode !== body || row.nextSibling !== next) body.moveBefore(row, next);
+          next = row;
+        }
+      }
+    }
     table.tHead.addEventListener("click", event => {
       const header = event.target.closest("button")?.closest("th[data-k]");
       if (!header) return;
       const key = header.dataset.k;
-      const ascending = header.getAttribute("aria-sort") !== "ascending";
+      const current = header.getAttribute("aria-sort");
+      const ascending = current ? current === "descending" : !header.hasAttribute("data-descending");
       for (const h of table.tHead.querySelectorAll("th")) {
         h.removeAttribute("aria-sort");
         h.classList.remove("sorted","asc");
@@ -850,15 +890,14 @@
       header.classList.toggle("asc",ascending);
       const original = key === table.dataset.initial && ascending;
       for (const band of bands) band.hidden = !original;
-      if (original) { body.append(...order); return; }
-      const collator = new Intl.Collator(table.closest("[lang]")?.lang || undefined,{numeric:true});
+      if (original) { arrange(order); return; }
       const sorted = rows.slice().sort((a,b) => {
         const x = a.values[key], y = b.values[key];
         if (x == null || y == null) return (x == null) - (y == null);
         const delta = typeof x === "number" ? x-y : collator.compare(x,y);
         return ascending ? delta : -delta;
       });
-      body.append(...sorted.map(r => r.row));
+      arrange([...sorted.map(r => r.row), ...bands]);
     });
   }
 

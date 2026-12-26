@@ -44,3 +44,12 @@ test("a penalty effect with its own label does not repeat the recorded amount", 
   assert.match(render("Penalty: +2 s; missed gate"), /Penalty · \+2 s · Missed gate/);
   assert.match(render("Penalty +3 s"), /Penalty · \+2 s · Penalty \+3 s/);
 });
+
+test("a matching time after the reason appears once, in either published text field", () => {
+  for (const key of ["effect", "what"]) {
+    const render = text => resultNotes({penalties:[{time_s:2,[key]:text}]});
+    assert.match(render("Missed gate: +2 s"), /Penalty · \+2 s · Missed gate<\/span>/);
+    assert.match(render("Missed gate (+2.00 seconds)"), /Penalty · \+2 s · Missed gate<\/span>/);
+    assert.match(render("Missed gate: +12 s"), /Penalty · \+2 s · Missed gate: \+12 s<\/span>/);
+  }
+});

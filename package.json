@@ -82,7 +82,6 @@
     "spec/sporting-context.md",
     "spec/portable-archives.md",
     "examples/harbor-archive/*.json",
-    "examples/harbor-archive/evidence/finish.txt",
     "spec/catalogue.md",
     "spec/guide.md",
     "spec/which-field.md",
