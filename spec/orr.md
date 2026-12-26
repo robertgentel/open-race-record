@@ -53,7 +53,7 @@ Keep private registration information in a separate entries file.
 
 Use `"orr": "0.14"` and one of the following values for `kind` in new records.
 The [core requirements](core.md) say what software has to do.
-See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
+See the [field versions](migration.md#when-each-field-first-appeared) for earlier records and the [1.0 roadmap](roadmap-1.0.md) for compatibility plans.
 
 | Kind | Record |
 |---|---|
@@ -73,7 +73,10 @@ See [migration](migration.md) for earlier records and the [1.0 roadmap](roadmap-
 
 The `orr` marker uses the major and minor numbers of the format. Patch releases keep
 the same marker. The default `kind` is `race`. A [compact race](meet.md) expands into a
-full race before reference checks. Use the full form for extensions, multiple classes or timing.
+full race before reference checks. The board's `note` goes to `event.note` and each row's
+`note` stays on its finish entry. Move `evidence.results` to the finish classification's
+`evidence.results`. Keep the other evidence on the race and omit empty evidence objects.
+Use the full form for extensions, multiple classes or timing.
 
 **Required keys in the full race form**
 
@@ -398,8 +401,8 @@ statuses. Omit a status when none was supplied.
 |---|---|
 | `practice` | Preserve recorded runs for reference. Exclude the activity from ratings and standings. |
 | `exhibition` | Preserve display results or runs. Exclude the activity from ratings and standings. |
-| `cancelled` | Keep the calendar entry. It has no results. |
-| `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no results. |
+| `cancelled` | Keep the calendar entry. It has no [results](#what-counts-as-a-result). |
+| `postponed` | Keep the original calendar date and add `postponed_to` when the new date is known. The postponed activity has no [results](#what-counts-as-a-result). |
 
 #### Partial dates
 
@@ -573,9 +576,9 @@ coverage of the available participant records. ORR 0.8 uses
 `evidence.participants` to document a stated field size.
 
 ORR-097 checks that the 0.9 total covers all distinct participants with
-recorded results, including unnamed places. A participant appearing in several
-results counts once. Count current classification results and session and heat results. Exclude grids
-and replaced tables. A `dns` alone counts only for a known entrants total.
+[recorded results](#what-counts-as-a-result), including unnamed places. A single `mark` also
+qualifies for this count. Count each participant once across current classifications,
+session standings and heats. Exclude grids and replaced tables. A `dns` alone counts only for a known entrants total.
 A field total alone supplies no finishing places. Keep only participant records
 supported by the evidence.
 
@@ -3062,6 +3065,17 @@ and scope. ORR-090 flags an event or session with listed participants and no
 recorded results. Planned, cancelled and postponed activities are excluded from
 the no-results warning. See the [race archive review examples](../examples/mistwood.catalogue.orr.json).
 
+### What counts as a result
+
+A heat entry, session standing or classification row has a result if it has
+`position`, `status`, `points`, `total_time`, `gap`, `interval` or `holeshot` (even zero),
+a positive `lap_count`, or nonempty `laps`, `best_laps`, `marks`, `by_heat` or `by_session`.
+Being on the entry list or a starting grid is never a result. A finish table or other
+non-grid classification with a result counts for the race and **every** session
+it names in `session` or `sessions`. Refuse it if any of those sessions is cancelled or postponed.
+
+### Check numbers
+
 <!-- checks:begin (made by tools/sync.js from schema/checks.json) -->
 | Code | Kind | Level | Check |
 |---|---|---|---|
@@ -3127,14 +3141,14 @@ the no-results warning. See the [race archive review examples](../examples/mistw
 | ORR-086 | error | valid | standalone leaderboard entries are unique in each table and match its participant or organization scope |
 | ORR-087 | error | valid | profile links are usable absolute web URLs without credentials, and profile photos use HTTPS |
 | ORR-088 | warning |  | canonical race fingerprints repeat, or a provider event ID repeats with overlapping or unspecified classes |
-| ORR-089 | warning |  | a classification's result rows are identical to a classification in a different class |
-| ORR-090 | warning |  | a race or session lists participants but no recorded results |
+| ORR-089 | warning |  | a classification's result rows are identical to a classification in a different class ([results](#what-counts-as-a-result)) |
+| ORR-090 | warning |  | a race or session lists participants but no recorded results ([results](#what-counts-as-a-result)) |
 | ORR-091 | error | valid | a stated field size has participant evidence or a field size citation |
-| ORR-092 | error | valid | a replacement date belongs to a postponement, and a cancelled or postponed activity has no results |
+| ORR-092 | error | valid | a replacement date belongs to a postponement, and a cancelled or postponed activity has no results ([results](#what-counts-as-a-result)) |
 | ORR-094 | error | valid | an archived source URL uses HTTP or HTTPS without credentials |
 | ORR-095 | error | valid | an event timezone is an IANA name |
 | ORR-096 | warning |  | an empty session has no assigned class in a race with several classes |
-| ORR-097 | error | valid | a reported field covers all known result holders and has consistent evidence |
+| ORR-097 | error | valid | a reported field covers all known result holders and has consistent evidence ([results](#what-counts-as-a-result)) |
 | ORR-098 | error | valid | each unnamed place has a distinct local participant without a racer identity |
 | ORR-099 | warning |  | a replacement classification and its predecessor specify different courses |
 | ORR-100 | error | valid | an event ends on or after its first day |

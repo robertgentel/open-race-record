@@ -1,0 +1,2306 @@
+{
+  "organizer-and-editor": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.10",
+      "event": {
+        "id": "harbor-open",
+        "name": "Harbor Open",
+        "date": "2026-06-06",
+        "organizer": "Harbor Club",
+        "organizers": ["club"],
+        "designations": [
+          {"label": "Invitational", "by": "club", "authority": "organizer"},
+          {"label": "Major", "by": "journal", "authority": "third-party"}
+        ],
+        "venue_ref": "example:harbor",
+        "country": "PT",
+        "sources": [{"file": "evidence/finish.txt", "visibility": "private"}]
+      },
+      "organizations": [
+        {"id": "club", "name": "Harbor Club", "ref": "example:club", "country": "ES"},
+        {"id": "journal", "name": "Race Journal"}
+      ],
+      "participants": [
+        {"id": "a", "ref": "example:wren", "callsign": "Wren", "representing_country": "PT"},
+        {"id": "b", "ref": "example:robin", "callsign": "Robin"}
+      ],
+      "classifications": [
+        {
+          "id": "final",
+          "kind": "finish",
+          "published": true,
+          "source": "evidence/finish.txt",
+          "entries": [{"participant": "a", "position": 1}, {"participant": "b", "position": 2}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "incorrect-issuer": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.10",
+      "event": {
+        "id": "harbor-open",
+        "name": "Harbor Open",
+        "date": "2026-06-06",
+        "organizer": "Harbor Club",
+        "organizers": ["club"],
+        "designations": [
+          {"label": "Invitational", "by": "club", "authority": "organizer"},
+          {"label": "Major", "by": "journal", "authority": "organizer"}
+        ],
+        "venue_ref": "example:harbor",
+        "country": "PT",
+        "sources": [{"file": "evidence/finish.txt", "visibility": "private"}]
+      },
+      "organizations": [
+        {"id": "club", "name": "Harbor Club", "ref": "example:club", "country": "ES"},
+        {"id": "journal", "name": "Race Journal"}
+      ],
+      "participants": [
+        {"id": "a", "ref": "example:wren", "callsign": "Wren", "representing_country": "PT"},
+        {"id": "b", "ref": "example:robin", "callsign": "Robin"}
+      ],
+      "classifications": [
+        {
+          "id": "final",
+          "kind": "finish",
+          "published": true,
+          "source": "evidence/finish.txt",
+          "entries": [{"participant": "a", "position": 1}, {"participant": "b", "position": 2}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "saved-calculation": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.10",
+      "kind": "leaderboard",
+      "id": "harbor-june-6-run-1",
+      "name": "Harbor ratings after the Open",
+      "calculation": {
+        "engine": "Example rating engine",
+        "version": "2.1",
+        "calculated_at": "2026-06-06T19:00:00Z",
+        "scope": "Harbor Open, published final",
+        "configuration": {"initial": 1500, "step": 20},
+        "inputs": [
+          {
+            "kind": "race",
+            "id": "harbor-open",
+            "fingerprint": "684ddc1fa77e720f51b49dbed388af4a42c1413053c1297de45d0a9ea5693e48"
+          }
+        ]
+      },
+      "participants": [
+        {"id": "w", "ref": "example:wren", "callsign": "Wren"},
+        {"id": "r", "ref": "example:robin", "callsign": "Robin"}
+      ],
+      "ratings": [
+        {
+          "id": "after-open",
+          "system": "Harbor Rating",
+          "as_of": "2026-06-06",
+          "entries": [
+            {"participant": "w", "values": {"rating": {"value": 1510, "rank": 1}}},
+            {"participant": "r", "values": {"rating": {"value": 1490, "rank": 2}}}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "repeated-input": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.10",
+      "kind": "leaderboard",
+      "id": "harbor-june-6-run-1",
+      "name": "Harbor ratings after the Open",
+      "calculation": {
+        "engine": "Example rating engine",
+        "version": "2.1",
+        "calculated_at": "2026-06-06T19:00:00Z",
+        "scope": "Harbor Open, published final",
+        "configuration": {"initial": 1500, "step": 20},
+        "inputs": [
+          {
+            "kind": "race",
+            "id": "harbor-open",
+            "fingerprint": "684ddc1fa77e720f51b49dbed388af4a42c1413053c1297de45d0a9ea5693e48"
+          },
+          {
+            "kind": "race",
+            "id": "harbor-open",
+            "fingerprint": "684ddc1fa77e720f51b49dbed388af4a42c1413053c1297de45d0a9ea5693e48"
+          }
+        ]
+      },
+      "participants": [
+        {"id": "w", "ref": "example:wren", "callsign": "Wren"},
+        {"id": "r", "ref": "example:robin", "callsign": "Robin"}
+      ],
+      "ratings": [
+        {
+          "id": "after-open",
+          "system": "Harbor Rating",
+          "as_of": "2026-06-06",
+          "entries": [
+            {"participant": "w", "values": {"rating": {"value": 1510, "rank": 1}}},
+            {"participant": "r", "values": {"rating": {"value": 1490, "rank": 2}}}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "event-weekends": {
+    "operation": "eventRaces",
+    "input": [
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "festival",
+        "name": "Harbor Festival",
+        "date": "2026-06-06",
+        "date_end": "2026-06-20",
+        "members": [
+          {"kind": "event", "id": "cup", "name": "Harbor Cup"},
+          {"kind": "race", "id": "relay", "name": "Team Relay"}
+        ]
+      },
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "cup",
+        "name": "Harbor Cup",
+        "date": "2026-06-06",
+        "date_end": "2026-06-13",
+        "members": [{"kind": "race", "id": "sprint"}, {"kind": "race", "id": "final"}]
+      },
+      {
+        "orr": "0.7",
+        "kind": "race",
+        "event": {"id": "sprint", "name": "Open Sprint", "date": "2026-06-06"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "relay", "name": "Team Relay", "date": "2026-06-20"},
+        "participants": [
+          {"id": "p1", "name": "Team Pier", "type": "team"},
+          {"id": "p2", "name": "Team Harbor", "type": "team"}
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "final", "name": "Open Final", "date": "2026-06-13"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p2", "position": 1}, {"participant": "p1", "position": 2}]
+          }
+        ]
+      },
+      {"orr": "0.9", "event": {"id": "unrelated", "date": "2026-06-06"}, "participants": []}
+    ],
+    "parameters": {"event": "festival"}
+  },
+  "event-cycle": {
+    "operation": "eventRaces",
+    "input": [
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "festival",
+        "name": "Harbor Festival",
+        "date": "2026-06-06",
+        "date_end": "2026-06-20",
+        "members": [
+          {"kind": "event", "id": "cup", "name": "Harbor Cup"},
+          {"kind": "race", "id": "relay", "name": "Team Relay"}
+        ]
+      },
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "cup",
+        "name": "Harbor Cup",
+        "date": "2026-06-06",
+        "date_end": "2026-06-13",
+        "members": [
+          {"kind": "race", "id": "sprint"},
+          {"kind": "race", "id": "final"},
+          {"kind": "event", "id": "festival"}
+        ]
+      },
+      {
+        "orr": "0.7",
+        "kind": "race",
+        "event": {"id": "sprint", "name": "Open Sprint", "date": "2026-06-06"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "relay", "name": "Team Relay", "date": "2026-06-20"},
+        "participants": [
+          {"id": "p1", "name": "Team Pier", "type": "team"},
+          {"id": "p2", "name": "Team Harbor", "type": "team"}
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "final", "name": "Open Final", "date": "2026-06-13"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p2", "position": 1}, {"participant": "p1", "position": 2}]
+          }
+        ]
+      },
+      {"orr": "0.9", "event": {"id": "unrelated", "date": "2026-06-06"}, "participants": []}
+    ],
+    "parameters": {"event": "festival"}
+  },
+  "event-repeat": {
+    "operation": "eventRaces",
+    "input": [
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "festival",
+        "name": "Harbor Festival",
+        "date": "2026-06-06",
+        "date_end": "2026-06-20",
+        "members": [
+          {"kind": "event", "id": "cup", "name": "Harbor Cup"},
+          {"kind": "race", "id": "relay", "name": "Team Relay"},
+          {"kind": "race", "id": "sprint"}
+        ]
+      },
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "cup",
+        "name": "Harbor Cup",
+        "date": "2026-06-06",
+        "date_end": "2026-06-13",
+        "members": [{"kind": "race", "id": "sprint"}, {"kind": "race", "id": "final"}]
+      },
+      {
+        "orr": "0.7",
+        "kind": "race",
+        "event": {"id": "sprint", "name": "Open Sprint", "date": "2026-06-06"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "relay", "name": "Team Relay", "date": "2026-06-20"},
+        "participants": [
+          {"id": "p1", "name": "Team Pier", "type": "team"},
+          {"id": "p2", "name": "Team Harbor", "type": "team"}
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "final", "name": "Open Final", "date": "2026-06-13"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p2", "position": 1}, {"participant": "p1", "position": 2}]
+          }
+        ]
+      },
+      {"orr": "0.9", "event": {"id": "unrelated", "date": "2026-06-06"}, "participants": []}
+    ],
+    "parameters": {"event": "festival"}
+  },
+  "event-missing": {
+    "operation": "eventRaces",
+    "input": [
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "festival",
+        "name": "Harbor Festival",
+        "date": "2026-06-06",
+        "date_end": "2026-06-20",
+        "members": [
+          {"kind": "event", "id": "cup", "name": "Harbor Cup"},
+          {"kind": "race", "id": "relay", "name": "Team Relay"}
+        ]
+      },
+      {
+        "orr": "0.10",
+        "kind": "event",
+        "id": "cup",
+        "name": "Harbor Cup",
+        "date": "2026-06-06",
+        "date_end": "2026-06-13",
+        "members": [{"kind": "race", "id": "sprint"}, {"kind": "race", "id": "final"}]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "relay", "name": "Team Relay", "date": "2026-06-20"},
+        "participants": [
+          {"id": "p1", "name": "Team Pier", "type": "team"},
+          {"id": "p2", "name": "Team Harbor", "type": "team"}
+        ],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 2}]
+          }
+        ]
+      },
+      {
+        "orr": "0.9",
+        "kind": "race",
+        "event": {"id": "final", "name": "Open Final", "date": "2026-06-13"},
+        "participants": [{"id": "p1", "name": "Finch"}, {"id": "p2", "name": "Kite"}],
+        "classifications": [
+          {
+            "id": "finish",
+            "kind": "finish",
+            "published": true,
+            "entries": [{"participant": "p2", "position": 1}, {"participant": "p1", "position": 2}]
+          }
+        ]
+      },
+      {"orr": "0.9", "event": {"id": "unrelated", "date": "2026-06-06"}, "participants": []}
+    ],
+    "parameters": {"event": "festival"}
+  },
+  "event-empty": {
+    "operation": "inspect",
+    "input": {"orr": "0.10", "kind": "event", "id": "new", "name": "New Cup"},
+    "parameters": {}
+  },
+  "event-backward": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.10",
+      "kind": "event",
+      "id": "festival",
+      "name": "Harbor Festival",
+      "date": "2026-06-06",
+      "date_end": "2026-06-01",
+      "members": [
+        {"kind": "event", "id": "cup", "name": "Harbor Cup"},
+        {"kind": "race", "id": "relay", "name": "Team Relay"}
+      ]
+    },
+    "parameters": {}
+  },
+  "upgrade-02-season": {
+    "operation": "upgrade",
+    "input": {
+      "orr": "0.2",
+      "kind": "season",
+      "series": {"id": "fictional-cup", "name": "Fictional Cup"},
+      "season": {"id": "2021"},
+      "rounds": [{"id": "opener", "event": "fictional-early-race"}]
+    },
+    "parameters": {}
+  },
+  "upgrade-03-race": {
+    "operation": "upgrade",
+    "input": {
+      "orr": "0.3",
+      "kind": "race",
+      "event": {"id": "fictional-early-race", "date": "2021-02-07"},
+      "participants": [{"id": "p1", "callsign": "Kite"}, {"id": "p2", "callsign": "Finch"}],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 1}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "upgrade-07-compact": {
+    "operation": "upgrade",
+    "input": {
+      "orr": "0.7",
+      "id": "fictional-compact-race",
+      "published": true,
+      "results": [{"callsign": "Kite", "position": 1}, {"callsign": "Finch", "position": 3}]
+    },
+    "parameters": {}
+  },
+  "archive-08": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "public-podiums-07-to-011": {
+    "operation": "upgradePodiums",
+    "input": [
+      {
+        "orr": "0.7",
+        "kind": "race",
+        "event": {
+          "id": "the-world-games-drone-racing-2022",
+          "name": "The World Games – Drone Racing",
+          "date": "2022-07-10",
+          "sources": [
+            {
+              "url": "https://www-2025.fai.org/sites/default/files/twg_2022_drone_racing_classification_results.pdf"
+            }
+          ]
+        },
+        "participants": [
+          {"id": "p1", "name": "Killian ROUSSEAU"},
+          {"id": "p2", "name": "Pawel LASZCZAK"},
+          {"id": "p3", "name": "Alejandro ZAMORA CABANAS"}
+        ],
+        "classifications": [
+          {
+            "id": "podium",
+            "kind": "official",
+            "published": true,
+            "evidence": {"results": {"coverage": "partial", "note": "The fixture includes only the public podium."}},
+            "entries": [
+              {"participant": "p1", "position": 1},
+              {"participant": "p2", "position": 2},
+              {"participant": "p3", "position": 3}
+            ]
+          }
+        ]
+      },
+      {
+        "orr": "0.7",
+        "kind": "race",
+        "event": {
+          "id": "the-world-games-drone-racing-2025",
+          "name": "The World Games – Drone Racing",
+          "date": "2025-08-13",
+          "sources": [
+            {
+              "url": "https://www-2025.fai.org/sites/default/files/ciam/wcup_drones/twg2025-classification_detailed_results_.xlsx"
+            }
+          ]
+        },
+        "participants": [
+          {"id": "p1", "name": "HASHIMOTO Yuki"},
+          {"id": "p2", "name": "KWAN Chun Yan"},
+          {"id": "p3", "name": "KIM MinJae"}
+        ],
+        "classifications": [
+          {
+            "id": "podium",
+            "kind": "official",
+            "published": true,
+            "evidence": {"results": {"coverage": "partial", "note": "The fixture includes only the public podium."}},
+            "entries": [
+              {"participant": "p1", "position": 1},
+              {"participant": "p2", "position": 2},
+              {"participant": "p3", "position": 3}
+            ]
+          }
+        ]
+      }
+    ],
+    "parameters": {}
+  },
+  "system-id-key": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"LiveFPV": "fictional-31"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "system-id-repeat": {
+    "operation": "inspectRaces",
+    "input": [
+      [
+        "original",
+        {
+          "orr": "0.8",
+          "event": {
+            "id": "fictional-hill-sprint",
+            "name": "Fictional Hill Sprint",
+            "date": "2026-03-08",
+            "timezone": "America/Los_Angeles",
+            "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+            "sources": [
+              {
+                "url": "https://example.org/sprint/results",
+                "archive": "https://example.org/archive/sprint",
+                "archived_at": "2026-03-09T00:30:00Z",
+                "visibility": "public",
+                "licence": "CC-BY-4.0"
+              },
+              {"file": "fictional-withheld-source.html", "visibility": "private"}
+            ]
+          },
+          "field_size": 12,
+          "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+          "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+          "sessions": [
+            {"id": "practice", "kind": "practice", "status": "practice"},
+            {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+          ],
+          "classifications": [
+            {
+              "id": "finish",
+              "kind": "official",
+              "published": true,
+              "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+            },
+            {
+              "id": "speed",
+              "kind": "speed",
+              "measure": "best_lap",
+              "published": true,
+              "comparable": false,
+              "reason": "A timing gate was moved during the sprint.",
+              "by": "Fictional timing crew",
+              "date": "2026-03-08",
+              "source": "fictional-withheld-source.html",
+              "entries": [
+                {"participant": "p1", "position": 1, "mark": 17.25},
+                {"participant": "p2", "position": 2, "mark": 18.31}
+              ]
+            }
+          ]
+        }
+      ],
+      [
+        "alternate",
+        {
+          "orr": "0.8",
+          "event": {
+            "id": "fictional-alternate-id",
+            "name": "Fictional Hill Sprint",
+            "date": "2026-03-08",
+            "timezone": "America/Los_Angeles",
+            "ids": {"livefpv": "fictional-31"},
+            "sources": [
+              {
+                "url": "https://example.org/sprint/results",
+                "archive": "https://example.org/archive/sprint",
+                "archived_at": "2026-03-09T00:30:00Z",
+                "visibility": "public",
+                "licence": "CC-BY-4.0"
+              },
+              {"file": "fictional-withheld-source.html", "visibility": "private"}
+            ]
+          },
+          "field_size": 12,
+          "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+          "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+          "sessions": [
+            {"id": "practice", "kind": "practice", "status": "practice"},
+            {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+          ],
+          "classifications": [
+            {
+              "id": "finish",
+              "kind": "official",
+              "published": true,
+              "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+            },
+            {
+              "id": "speed",
+              "kind": "speed",
+              "measure": "best_lap",
+              "published": true,
+              "comparable": false,
+              "reason": "A timing gate was moved during the sprint.",
+              "by": "Fictional timing crew",
+              "date": "2026-03-08",
+              "source": "fictional-withheld-source.html",
+              "entries": [
+                {"participant": "p1", "position": 1, "mark": 17.25},
+                {"participant": "p2", "position": 2, "mark": 18.31}
+              ]
+            }
+          ]
+        }
+      ]
+    ],
+    "parameters": {}
+  },
+  "race-fingerprint-repeat": {
+    "operation": "inspectRaces",
+    "input": [
+      [
+        "first",
+        {
+          "orr": "0.8",
+          "event": {
+            "id": "fictional-hill-sprint",
+            "name": "Fictional Hill Sprint",
+            "date": "2026-03-08",
+            "timezone": "America/Los_Angeles",
+            "sources": [
+              {
+                "url": "https://example.org/sprint/results",
+                "archive": "https://example.org/archive/sprint",
+                "archived_at": "2026-03-09T00:30:00Z",
+                "visibility": "public",
+                "licence": "CC-BY-4.0"
+              },
+              {"file": "fictional-withheld-source.html", "visibility": "private"}
+            ]
+          },
+          "field_size": 12,
+          "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+          "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+          "sessions": [
+            {"id": "practice", "kind": "practice", "status": "practice"},
+            {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+          ],
+          "classifications": [
+            {
+              "id": "finish",
+              "kind": "official",
+              "published": true,
+              "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+            },
+            {
+              "id": "speed",
+              "kind": "speed",
+              "measure": "best_lap",
+              "published": true,
+              "comparable": false,
+              "reason": "A timing gate was moved during the sprint.",
+              "by": "Fictional timing crew",
+              "date": "2026-03-08",
+              "source": "fictional-withheld-source.html",
+              "entries": [
+                {"participant": "p1", "position": 1, "mark": 17.25},
+                {"participant": "p2", "position": 2, "mark": 18.31}
+              ]
+            }
+          ]
+        }
+      ],
+      [
+        "second",
+        {
+          "orr": "0.8",
+          "event": {
+            "id": "fictional-hill-sprint",
+            "name": "Fictional Hill Sprint",
+            "date": "2026-03-08",
+            "timezone": "America/Los_Angeles",
+            "sources": [
+              {
+                "url": "https://example.org/sprint/results",
+                "archive": "https://example.org/archive/sprint",
+                "archived_at": "2026-03-09T00:30:00Z",
+                "visibility": "public",
+                "licence": "CC-BY-4.0"
+              },
+              {"file": "fictional-withheld-source.html", "visibility": "private"}
+            ]
+          },
+          "field_size": 12,
+          "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+          "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+          "sessions": [
+            {"id": "practice", "kind": "practice", "status": "practice"},
+            {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+          ],
+          "classifications": [
+            {
+              "id": "finish",
+              "kind": "official",
+              "published": true,
+              "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+            },
+            {
+              "id": "speed",
+              "kind": "speed",
+              "measure": "best_lap",
+              "published": true,
+              "comparable": false,
+              "reason": "A timing gate was moved during the sprint.",
+              "by": "Fictional timing crew",
+              "date": "2026-03-08",
+              "source": "fictional-withheld-source.html",
+              "entries": [
+                {"participant": "p1", "position": 1, "mark": 17.25},
+                {"participant": "p2", "position": 2, "mark": 18.31}
+              ]
+            }
+          ]
+        }
+      ]
+    ],
+    "parameters": {}
+  },
+  "catalogue-system-id-repeat": {
+    "operation": "refreshCatalogue",
+    "input": {
+      "orr": "0.8",
+      "kind": "catalogue",
+      "races": [
+        {"id": "first", "record": {"path": "first.orr.json"}},
+        {"id": "second", "record": {"path": "second.orr.json"}}
+      ]
+    },
+    "parameters": {
+      "records": [
+        [
+          "first",
+          {
+            "orr": "0.8",
+            "event": {
+              "id": "fictional-hill-sprint",
+              "name": "Fictional Hill Sprint",
+              "date": "2026-03-08",
+              "timezone": "America/Los_Angeles",
+              "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+              "sources": [
+                {
+                  "url": "https://example.org/sprint/results",
+                  "archive": "https://example.org/archive/sprint",
+                  "archived_at": "2026-03-09T00:30:00Z",
+                  "visibility": "public",
+                  "licence": "CC-BY-4.0"
+                },
+                {"file": "fictional-withheld-source.html", "visibility": "private"}
+              ]
+            },
+            "field_size": 12,
+            "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+            "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+            "sessions": [
+              {"id": "practice", "kind": "practice", "status": "practice"},
+              {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+            ],
+            "classifications": [
+              {
+                "id": "finish",
+                "kind": "official",
+                "published": true,
+                "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+              },
+              {
+                "id": "speed",
+                "kind": "speed",
+                "measure": "best_lap",
+                "published": true,
+                "comparable": false,
+                "reason": "A timing gate was moved during the sprint.",
+                "by": "Fictional timing crew",
+                "date": "2026-03-08",
+                "source": "fictional-withheld-source.html",
+                "entries": [
+                  {"participant": "p1", "position": 1, "mark": 17.25},
+                  {"participant": "p2", "position": 2, "mark": 18.31}
+                ]
+              }
+            ]
+          }
+        ],
+        [
+          "second",
+          {
+            "orr": "0.8",
+            "event": {
+              "id": "fictional-alternate-id",
+              "name": "Fictional Hill Sprint",
+              "date": "2026-03-08",
+              "timezone": "America/Los_Angeles",
+              "ids": {"livefpv": "fictional-31"},
+              "sources": [
+                {
+                  "url": "https://example.org/sprint/results",
+                  "archive": "https://example.org/archive/sprint",
+                  "archived_at": "2026-03-09T00:30:00Z",
+                  "visibility": "public",
+                  "licence": "CC-BY-4.0"
+                },
+                {"file": "fictional-withheld-source.html", "visibility": "private"}
+              ]
+            },
+            "field_size": 12,
+            "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+            "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+            "sessions": [
+              {"id": "practice", "kind": "practice", "status": "practice"},
+              {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+            ],
+            "classifications": [
+              {
+                "id": "finish",
+                "kind": "official",
+                "published": true,
+                "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+              },
+              {
+                "id": "speed",
+                "kind": "speed",
+                "measure": "best_lap",
+                "published": true,
+                "comparable": false,
+                "reason": "A timing gate was moved during the sprint.",
+                "by": "Fictional timing crew",
+                "date": "2026-03-08",
+                "source": "fictional-withheld-source.html",
+                "entries": [
+                  {"participant": "p1", "position": 1, "mark": 17.25},
+                  {"participant": "p2", "position": 2, "mark": 18.31}
+                ]
+              }
+            ]
+          }
+        ]
+      ],
+      "direct": false
+    }
+  },
+  "field-size-without-evidence": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "held-speed-without-reason": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "held-speed-keeps-entries": {
+    "operation": "upgradeMarks",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {"classification": "speed"}
+  },
+  "partial-field-09": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.9",
+      "event": {
+        "id": "fictional-ridge-sprint",
+        "name": "Fictional Ridge Sprint",
+        "date": "2026-04-11",
+        "ids": {"timing": "ridge-042"}
+      },
+      "field_size": 24,
+      "field_size_evidence": {"basis": "starters", "source": {"url": "https://example.org/results"}, "value": "24 started"},
+      "participants": [{"id": "a", "name": "Ana"}, {"id": "unknown2", "unnamed": true}, {"id": "c", "name": "Cy"}],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "evidence": {"results": {"coverage": "partial"}},
+          "entries": [
+            {"participant": "a", "position": 1},
+            {"participant": "unknown2", "position": 2},
+            {"participant": "c", "position": 3}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "provider-id-overlapping-classes-09": {
+    "operation": "refreshCatalogue",
+    "input": {
+      "orr": "0.9",
+      "kind": "catalogue",
+      "races": [
+        {"id": "first", "record": {"path": "first.orr.json"}},
+        {"id": "second", "record": {"path": "second.orr.json"}}
+      ]
+    },
+    "parameters": {
+      "records": [
+        [
+          "first",
+          {
+            "orr": "0.9",
+            "event": {"id": "first", "ids": {"timing": "ridge-042"}},
+            "participants": [],
+            "classes": [{"id": "first", "name": "Open"}]
+          }
+        ],
+        [
+          "second",
+          {
+            "orr": "0.9",
+            "event": {"id": "second", "ids": {"timing": "ridge-042"}},
+            "participants": [],
+            "classes": [{"id": "second", "name": "Open"}]
+          }
+        ]
+      ],
+      "direct": true
+    }
+  },
+  "provider-id-disjoint-classes-09": {
+    "operation": "refreshCatalogue",
+    "input": {
+      "orr": "0.9",
+      "kind": "catalogue",
+      "races": [
+        {"id": "first", "record": {"path": "first.orr.json"}},
+        {"id": "second", "record": {"path": "second.orr.json"}}
+      ]
+    },
+    "parameters": {
+      "records": [
+        [
+          "first",
+          {
+            "orr": "0.9",
+            "event": {"id": "first", "ids": {"timing": "ridge-042"}},
+            "participants": [],
+            "classes": [{"id": "first", "name": "Open"}]
+          }
+        ],
+        [
+          "second",
+          {
+            "orr": "0.9",
+            "event": {"id": "second", "ids": {"timing": "ridge-042"}},
+            "participants": [],
+            "classes": [{"id": "second", "name": "Spec"}]
+          }
+        ]
+      ],
+      "direct": true
+    }
+  },
+  "provider-id-absent-class-09": {
+    "operation": "refreshCatalogue",
+    "input": {
+      "orr": "0.9",
+      "kind": "catalogue",
+      "races": [
+        {"id": "first", "record": {"path": "first.orr.json"}},
+        {"id": "second", "record": {"path": "second.orr.json"}}
+      ]
+    },
+    "parameters": {
+      "records": [
+        [
+          "first",
+          {
+            "orr": "0.9",
+            "event": {"id": "first", "ids": {"timing": "ridge-042"}},
+            "participants": [],
+            "classes": [{"id": "first", "name": "Open"}]
+          }
+        ],
+        [
+          "second",
+          {"orr": "0.9", "event": {"id": "second", "ids": {"timing": "ridge-042"}}, "participants": []}
+        ]
+      ],
+      "direct": true
+    }
+  },
+  "empty-unassigned-session-09": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.9",
+      "event": {"id": "fictional-unassigned-session"},
+      "participants": [],
+      "classes": [{"id": "open", "name": "Open"}, {"id": "spec", "name": "Spec"}],
+      "sessions": [{"id": "unassigned", "kind": "practice"}]
+    },
+    "parameters": {}
+  },
+  "field-size-smaller-than-placed-09": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.9",
+      "event": {
+        "id": "fictional-ridge-sprint",
+        "name": "Fictional Ridge Sprint",
+        "date": "2026-04-11",
+        "ids": {"timing": "ridge-042"}
+      },
+      "field_size": 2,
+      "field_size_evidence": {"basis": "starters", "source": {"url": "https://example.org/results"}, "value": "2 started"},
+      "participants": [{"id": "a", "name": "Ana"}, {"id": "unknown2", "unnamed": true}, {"id": "c", "name": "Cy"}],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "evidence": {"results": {"coverage": "partial"}},
+          "entries": [
+            {"participant": "a", "position": 1},
+            {"participant": "unknown2", "position": 2},
+            {"participant": "c", "position": 3}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "unnamed-participant-with-name-09": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.9",
+      "event": {
+        "id": "fictional-ridge-sprint",
+        "name": "Fictional Ridge Sprint",
+        "date": "2026-04-11",
+        "ids": {"timing": "ridge-042"}
+      },
+      "field_size": 24,
+      "field_size_evidence": {"basis": "starters", "source": {"url": "https://example.org/results"}, "value": "24 started"},
+      "participants": [
+        {"id": "a", "name": "Ana"},
+        {"id": "unknown2", "unnamed": true, "name": "Fictional name"},
+        {"id": "c", "name": "Cy"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "evidence": {"results": {"coverage": "partial"}},
+          "entries": [
+            {"participant": "a", "position": 1},
+            {"participant": "unknown2", "position": 2},
+            {"participant": "c", "position": 3}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "supersedes-different-course-09": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.9",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}],
+          "course": "ridge"
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        },
+        {
+          "id": "finish-correction",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}],
+          "course": "valley",
+          "supersedes": "finish"
+        }
+      ],
+      "courses": [{"id": "ridge"}, {"id": "valley"}]
+    },
+    "parameters": {}
+  },
+  "registry-08": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "kind": "racers",
+      "id": "fictional-roster",
+      "racers": [
+        {
+          "id": "fictional:one",
+          "name": "Fictional Pilot One",
+          "callsign": "Kite",
+          "callsigns": [{"callsign": "KITE", "to": "2025-12-31"}, {"callsign": "Kite", "from": "2026-01-01"}],
+          "countries": [
+            {"country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register"},
+            {"country": "CA", "from": "2026-01-01", "source": "Fictional register"}
+          ],
+          "title_form": "feminine",
+          "title_form_source": "Requested directly by this fictional racer.",
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+        },
+        {
+          "id": "fictional:two",
+          "private": true,
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p2"}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "registry-reversed-country": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "kind": "racers",
+      "id": "fictional-roster",
+      "racers": [
+        {
+          "id": "fictional:one",
+          "name": "Fictional Pilot One",
+          "callsign": "Kite",
+          "callsigns": [{"callsign": "KITE", "to": "2025-12-31"}, {"callsign": "Kite", "from": "2026-01-01"}],
+          "countries": [
+            {"country": "NZ", "from": "2024-01-01", "to": "2023-12-31", "source": "Fictional register"},
+            {"country": "CA", "from": "2026-01-01", "source": "Fictional register"}
+          ],
+          "title_form": "feminine",
+          "title_form_source": "Requested directly by this fictional racer.",
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+        },
+        {
+          "id": "fictional:two",
+          "private": true,
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p2"}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "registry-unknown-title-form": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "kind": "racers",
+      "id": "fictional-roster",
+      "racers": [
+        {
+          "id": "fictional:one",
+          "name": "Fictional Pilot One",
+          "callsign": "Kite",
+          "callsigns": [{"callsign": "KITE", "to": "2025-12-31"}, {"callsign": "Kite", "from": "2026-01-01"}],
+          "countries": [
+            {"country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register"},
+            {"country": "CA", "from": "2026-01-01", "source": "Fictional register"}
+          ],
+          "title_form": "unknown",
+          "title_form_source": "Requested directly by this fictional racer.",
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+        },
+        {
+          "id": "fictional:two",
+          "private": true,
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p2"}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "invalid-archive-url": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://reader@example.org/invalid",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "archived-at-needs-url": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "unknown-source-visibility": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "internal",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "cancelled-with-results": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ],
+        "status": "cancelled"
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "postponed-with-date": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ],
+        "status": "postponed",
+        "postponed_to": "2026-03-10"
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": []
+    },
+    "parameters": {}
+  },
+  "postponed-session-with-results": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}],
+          "session": "postponed"
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "exhibition-with-evidence": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ],
+        "status": "exhibition"
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "copied-classification": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice", "class": "open"},
+        {
+          "id": "postponed",
+          "kind": "final",
+          "status": "postponed",
+          "postponed_to": "2026-03-10",
+          "class": "open"
+        }
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}],
+          "class": "open"
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ],
+          "class": "open"
+        },
+        {
+          "id": "spec-finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}],
+          "class": "spec"
+        }
+      ],
+      "classes": [{"id": "open", "name": "Open"}, {"id": "spec", "name": "Spec"}]
+    },
+    "parameters": {}
+  },
+  "empty-race-and-session": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [{"id": "empty", "kind": "final", "standings": [{"participant": "p1"}]}],
+      "classifications": []
+    },
+    "parameters": {}
+  },
+  "timezone-iana-name": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "Mars/Base",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "timezone-preserves-local-date": {
+    "operation": "upgradeDate",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "redacted-copy-race": {
+    "operation": "redactedCopy",
+    "input": {
+      "orr": "0.8",
+      "event": {
+        "id": "fictional-hill-sprint",
+        "name": "Fictional Hill Sprint",
+        "date": "2026-03-08",
+        "timezone": "America/Los_Angeles",
+        "ids": {"livefpv": "fictional-31", "fpvscores": "fictional-Hill"},
+        "sources": [
+          {
+            "url": "https://example.org/sprint/results",
+            "archive": "https://example.org/archive/sprint",
+            "archived_at": "2026-03-09T00:30:00Z",
+            "visibility": "public",
+            "licence": "CC-BY-4.0"
+          },
+          {"file": "fictional-withheld-source.html", "visibility": "private"}
+        ]
+      },
+      "field_size": 12,
+      "evidence": {"participants": {"coverage": "partial", "source": "Fictional organizer reported 12 starters"}},
+      "participants": [{"id": "p1", "ref": "fictional:one", "callsign": "Kite"}, {"id": "p2", "ref": "fictional:two"}],
+      "sessions": [
+        {"id": "practice", "kind": "practice", "status": "practice"},
+        {"id": "postponed", "kind": "final", "status": "postponed", "postponed_to": "2026-03-10"}
+      ],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "official",
+          "published": true,
+          "entries": [{"participant": "p1", "position": 1}, {"participant": "p2", "position": 3}]
+        },
+        {
+          "id": "speed",
+          "kind": "speed",
+          "measure": "best_lap",
+          "published": true,
+          "comparable": false,
+          "reason": "A timing gate was moved during the sprint.",
+          "by": "Fictional timing crew",
+          "date": "2026-03-08",
+          "source": "fictional-withheld-source.html",
+          "entries": [
+            {"participant": "p1", "position": 1, "mark": 17.25},
+            {"participant": "p2", "position": 2, "mark": 18.31}
+          ]
+        }
+      ]
+    },
+    "parameters": {
+      "registry": {
+        "orr": "0.8",
+        "kind": "racers",
+        "id": "fictional-roster",
+        "racers": [
+          {
+            "id": "fictional:one",
+            "name": "Fictional Pilot One",
+            "callsign": "Kite",
+            "callsigns": [{"callsign": "KITE", "to": "2025-12-31"}, {"callsign": "Kite", "from": "2026-01-01"}],
+            "countries": [
+              {"country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register"},
+              {"country": "CA", "from": "2026-01-01", "source": "Fictional register"}
+            ],
+            "title_form": "feminine",
+            "title_form_source": "Requested directly by this fictional racer.",
+            "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+          },
+          {
+            "id": "fictional:two",
+            "private": true,
+            "entries": [{"race": "fictional-hill-sprint", "participant": "p2"}]
+          }
+        ]
+      },
+      "withheld": "fictional-withheld-source.html"
+    }
+  },
+  "redacted-copy-racers": {
+    "operation": "redactedCopy",
+    "input": {
+      "orr": "0.8",
+      "kind": "racers",
+      "id": "fictional-roster",
+      "racers": [
+        {
+          "id": "fictional:one",
+          "name": "Fictional Pilot One",
+          "callsign": "Kite",
+          "callsigns": [{"callsign": "KITE", "to": "2025-12-31"}, {"callsign": "Kite", "from": "2026-01-01"}],
+          "countries": [
+            {"country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register"},
+            {"country": "CA", "from": "2026-01-01", "source": "Fictional register"}
+          ],
+          "title_form": "feminine",
+          "title_form_source": "Requested directly by this fictional racer.",
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+        },
+        {
+          "id": "fictional:two",
+          "private": true,
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p2"}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "racers-merge-and-split": {
+    "operation": "mergeAndSplit",
+    "input": {
+      "orr": "0.8",
+      "kind": "racers",
+      "id": "fictional-roster",
+      "racers": [
+        {
+          "id": "fictional:one",
+          "name": "Fictional Pilot One",
+          "callsign": "Kite",
+          "callsigns": [{"callsign": "KITE", "to": "2025-12-31"}, {"callsign": "Kite", "from": "2026-01-01"}],
+          "countries": [
+            {"country": "NZ", "from": "2024-01-01", "to": "2025-12-31", "source": "Fictional register"},
+            {"country": "CA", "from": "2026-01-01", "source": "Fictional register"}
+          ],
+          "title_form": "feminine",
+          "title_form_source": "Requested directly by this fictional racer.",
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+        },
+        {
+          "id": "fictional:two",
+          "private": true,
+          "entries": [{"race": "fictional-hill-sprint", "participant": "p2"}]
+        }
+      ]
+    },
+    "parameters": {
+      "merge": {"from": "fictional:old", "into": "fictional:one", "reason": "Same fictional account"},
+      "split": {
+        "from": "fictional:one",
+        "into": "fictional:two",
+        "reason": "Corrected fictional identity",
+        "entries": [{"race": "fictional-hill-sprint", "participant": "p1"}]
+      }
+    }
+  },
+  "collection-pack-verify": {
+    "operation": "packAndVerify",
+    "input": [
+      ["race.orr.json", "{\"orr\":\"0.8\",\"event\":{\"id\":\"fictional-hill-sprint\",\"name\":\"Fictional Hill Sprint\",\"date\":\"2026-03-08\",\"timezone\":\"America/Los_Angeles\",\"ids\":{\"livefpv\":\"fictional-31\",\"fpvscores\":\"fictional-Hill\"},\"sources\":[{\"url\":\"https://example.org/sprint/results\",\"archive\":\"https://example.org/archive/sprint\",\"archived_at\":\"2026-03-09T00:30:00Z\",\"visibility\":\"public\",\"licence\":\"CC-BY-4.0\"},{\"file\":\"fictional-withheld-source.html\",\"visibility\":\"private\"}]},\"field_size\":12,\"evidence\":{\"participants\":{\"coverage\":\"partial\",\"source\":\"Fictional organizer reported 12 starters\"}},\"participants\":[{\"id\":\"p1\",\"ref\":\"fictional:one\",\"callsign\":\"Kite\"},{\"id\":\"p2\",\"ref\":\"fictional:two\"}],\"sessions\":[{\"id\":\"practice\",\"kind\":\"practice\",\"status\":\"practice\"},{\"id\":\"postponed\",\"kind\":\"final\",\"status\":\"postponed\",\"postponed_to\":\"2026-03-10\"}],\"classifications\":[{\"id\":\"finish\",\"kind\":\"official\",\"published\":true,\"entries\":[{\"participant\":\"p1\",\"position\":1},{\"participant\":\"p2\",\"position\":3}]},{\"id\":\"speed\",\"kind\":\"speed\",\"measure\":\"best_lap\",\"published\":true,\"comparable\":false,\"reason\":\"A timing gate was moved during the sprint.\",\"by\":\"Fictional timing crew\",\"date\":\"2026-03-08\",\"source\":\"fictional-withheld-source.html\",\"entries\":[{\"participant\":\"p1\",\"position\":1,\"mark\":17.25},{\"participant\":\"p2\",\"position\":2,\"mark\":18.31}]}]}"],
+      ["registry.orr.json", "{\"orr\":\"0.8\",\"kind\":\"racers\",\"id\":\"fictional-roster\",\"racers\":[{\"id\":\"fictional:one\",\"name\":\"Fictional Pilot One\",\"callsign\":\"Kite\",\"callsigns\":[{\"callsign\":\"KITE\",\"to\":\"2025-12-31\"},{\"callsign\":\"Kite\",\"from\":\"2026-01-01\"}],\"countries\":[{\"country\":\"NZ\",\"from\":\"2024-01-01\",\"to\":\"2025-12-31\",\"source\":\"Fictional register\"},{\"country\":\"CA\",\"from\":\"2026-01-01\",\"source\":\"Fictional register\"}],\"title_form\":\"feminine\",\"title_form_source\":\"Requested directly by this fictional racer.\",\"entries\":[{\"race\":\"fictional-hill-sprint\",\"participant\":\"p1\"}]},{\"id\":\"fictional:two\",\"private\":true,\"entries\":[{\"race\":\"fictional-hill-sprint\",\"participant\":\"p2\"}]}]}"]
+    ],
+    "parameters": {"id": "fictional-collection"}
+  },
+  "standings-weighted": {
+    "operation": "calculateStandings",
+    "input": {
+      "rounds": [{"order": ["kite", "finch", "swift", "loon"]}, {"weight": 2, "order": ["finch", "swift", "kite"]}]
+    },
+    "parameters": {
+      "profile": "season-points-v1",
+      "parameters": {"points": {"from": "official", "by_position": [10, 6, 4], "beyond": 1}}
+    }
+  },
+  "standings-shared-with-zero-weight": {
+    "operation": "calculateStandings",
+    "input": {
+      "rounds": [{"order": ["kite", "finch"]}, {"order": ["finch", "kite"]}, {"weight": 0, "order": ["swift", "kite"]}]
+    },
+    "parameters": {
+      "profile": "season-points-v1",
+      "parameters": {"points": {"from": "official", "by_position": [10, 6, 4], "beyond": 1}}
+    }
+  },
+  "postponed-session-in-finish-table": {
+    "operation": "inspect",
+    "input": {
+      "orr": "0.14",
+      "event": {"id": "cup"},
+      "participants": [{"id": "p1", "name": "Kite"}],
+      "sessions": [{"id": "first", "kind": "final"}, {"id": "later", "kind": "final", "status": "postponed"}],
+      "classifications": [
+        {
+          "id": "finish",
+          "kind": "finish",
+          "published": true,
+          "sessions": ["first", "later"],
+          "entries": [{"participant": "p1", "position": 1}]
+        }
+      ]
+    },
+    "parameters": {}
+  },
+  "compact-note-and-evidence": {
+    "operation": "upgrade",
+    "input": {
+      "orr": "0.14",
+      "note": "Board",
+      "evidence": {"participants": {"coverage": "complete"}, "results": {"coverage": "partial"}},
+      "results": [{"name": "Kite", "position": 2, "note": "Row"}]
+    },
+    "parameters": {}
+  }
+}

@@ -26,6 +26,7 @@ try {
     "schema/checks.json","schema/legacy-fields.json","examples/harbor.season.orr.json"]) assert(paths.includes(p),p);
   fs.writeFileSync(join(tmp,"package.json"),JSON.stringify({private:true}));
   npm(["install","--ignore-scripts","--no-audit","--no-fund",join(tmp,pkg.filename)],tmp);
+  execFileSync(process.execPath, ["node_modules/open-race-record/conformance/run.js"], {cwd:tmp, stdio:"inherit"});
   const cli = join(tmp, "node_modules/.bin/orr-validate");
   const output = execFileSync(cli, ["--warnings","node_modules/open-race-record/examples/valley-open.orr.json"],
     {cwd:tmp, encoding:"utf8"});

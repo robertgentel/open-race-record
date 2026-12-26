@@ -34,3 +34,5 @@ sync("viewer/orr-view.js", "/* measures:begin (made by tools/sync.js from schema
   "  /* measures:end */", "  var MEASURES = [\n" + labels.join(",\n") + "];");
 sync("spec/orr.md", "<!-- checks:begin (made by tools/sync.js from schema/checks.json) -->",
   "<!-- checks:end -->", checksMarkdown());
+sync("spec/migration.md", "<!-- versions:begin -->", "<!-- versions:end -->",
+  require("./version-table.js").versionTable());

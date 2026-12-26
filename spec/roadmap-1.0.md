@@ -67,7 +67,7 @@ Two numbers move separately.
 | Format version | `"orr"` in each file | Names the vocabulary the file uses. It never changes because a tool changed. Compare its parts as numbers, because 0.10 follows 0.9. |
 | Package version | `package.json` | Semantic versioning for the JavaScript library, schemas and viewer. Before 1.0 a minor release may break an API and the changelog says so. A patch never does. |
 
-- A reader accepts every earlier format version and keeps the version it read.
+- The ordinary reader accepts 0.4 through 0.14 and keeps the version it read.
   Only `upgrade()` changes the marker.
 - A record that is valid today stays valid. A stricter check starts as a warning that an
   application can choose to refuse. It becomes an error only in a new format version.
@@ -78,11 +78,11 @@ What changed in each version and how to convert:
 
 | From | To | Notes |
 |---|---|---|
-| 0.2, 0.3 | 0.11 | [Early archives](migration.md#import-a-02-or-03-archive), through `upgrade()` only |
-| 0.4 | 0.5 | [Field map](migration.md#keep-existing-records-readable) for calendar, series and rules |
-| 0.5 | 0.6 | [Divisions, contests and compact results](migration.md#historical-from-05-to-06) |
+| 0.2, 0.3 | 0.14 | [Early archives](migration.md#import-a-02-or-03-archive), through `upgrade()` only |
+| 0.4 | 0.5 | [Field map](migration.md#when-each-field-first-appeared) for calendar, series and rules |
+| 0.5 | 0.6 | [Contests and compact results](migration.md#historical-from-05-to-06) |
 | 0.6 | 0.7 | [Bracket and division terms](migration.md#from-06-to-07) |
-| 0.7 to 0.10 | 0.11 | [Additions only](migration.md#from-supported-records-to-011), no renamed fields |
+| 0.7 to 0.13 | 0.14 | [Additions only](migration.md#from-supported-records-to-014), no renamed fields |
 | Revision bundles | Changes and History | [Correction trails](migration.md#moving-correction-trails-to-011) |
 
 ## Needed for 1.0
@@ -127,7 +127,7 @@ readers refuse unknown versions and keys. The reference also says a popular `x-`
 refuses an unknown key when the file's version is one it knows, so typing mistakes are caught. New values in
 closed lists, such as a status, are read as unknown.
 
-**Must a conforming reader support 0.4 to 0.11?** *Recommended:* no. Core conformance starts at 1.0. Reading and
+**Must a conforming reader support 0.4 to 0.14?** *Recommended:* no. Core conformance starts at 1.0. Reading and
 upgrading drafts stays a promise of the reference tools, with its own conformance cases.
 
 **Who runs the format, and where do its schemas live?** From 0.14 each version's schemas have a
