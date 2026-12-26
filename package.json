@@ -104,6 +104,7 @@
     "examples/*.json",
     "examples/harbor-festival/*.json",
     "!examples/*.entries.orr.json",
+    "tools/build-validators.js",
     "tools/validate.js",
     "tools/orr.js",
     "conformance/",

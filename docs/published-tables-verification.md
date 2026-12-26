@@ -8,4 +8,4 @@ The conformance cases exercise both standings structures, version checks, invali
 
 The published 0.14 reader refuses a 0.15 document before checking its contents. Relabeling that same document as 0.14 also fails because 0.14 does not allow `columns` or `cells`. An original 0.14 standings document passed both readers. The frozen 0.14 schemas and their checksums are byte-for-byte unchanged.
 
-The 0.15 library was packed locally with precompiled validators. Git installs build those validators in the checkout before packing. There was no npm publication.
+The 0.15 library was packed locally with precompiled validators. Git installs can build those validators in the checkout before packing. The package also includes the validator builder for consumers that install with lifecycle scripts disabled. There was no npm publication.
