@@ -366,6 +366,12 @@ as described below.
 | `results[].status` = `dnq` on a board | 0.14 | — | Unchanged |
 | `results[].gap` on a board | 0.14 | — | Unchanged |
 | `results[].interval` on a board | 0.14 | — | Unchanged |
+| `season.standings[].columns` | 0.15 | — | Unchanged |
+| `season.standings[].entries[].cells` | 0.15 | — | Unchanged |
+| `season.series[].standings[].columns` | 0.15 | — | Unchanged |
+| `season.series[].standings[].entries[].cells` | 0.15 | — | Unchanged |
+| `leaderboard.standings[].columns` | 0.15 | — | Unchanged |
+| `leaderboard.standings[].entries[].cells` | 0.15 | — | Unchanged |
 <!-- versions:end -->
 
 Rename the calendar object before moving the series list. Use only one spelling at each

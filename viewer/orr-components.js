@@ -640,7 +640,7 @@
     if (typeof effect !== "string") return "";
     let text = effect.trim();
     // A printed time is often also encoded in time_s. Retain other rulings.
-    if (seconds != null) text = text.replace(/^([+-]?\s*\d+(?:[.,]\d+)?)\s*(?:seconds?|secs?|s)\b\s*[,;:·-]?\s*/i,
+    if (seconds != null) text = text.replace(/^(?:penalty\s*(?:[:·–—]\s*)?)?([+-]?\s*\d+(?:[.,]\d+)?)\s*(?:seconds?|secs?|s)\b\s*[,;:·-]?\s*/i,
       (all,n) => Number(n.replace(/\s/g,"").replace(",",".")) === seconds ? "" : all);
     return text.replace(/^\p{Ll}/u, c => c.toUpperCase());
   }
@@ -2474,7 +2474,14 @@
       return {participant, ...result};
     });
     const event = {id};
-    for (const [key,value] of Object.entries({name,date,sport,sources,note})) if (value !== undefined) event[key] = value;
+    for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
+    const early = Number(doc.orr.slice(2)) < 15;
+    if (early) {
+      return {orr:doc.orr,kind:"race",event,participants,
+        classifications:[{id:"finish",kind:"finish",published,...(evidence !== undefined && {evidence}),entries}],
+        ...(note !== undefined && {note})};
+    }
+    if (note !== undefined) event.note = note;
     const {results, ...raceEvidence} = evidence ?? {};
     const finish = {id:"finish",kind:"finish",published,entries};
     if (results !== undefined) finish.evidence = {results};

@@ -73,9 +73,14 @@ See the [field versions](migration.md#when-each-field-first-appeared) for earlie
 
 The `orr` marker uses the major and minor numbers of the format. Patch releases keep
 the same marker. The default `kind` is `race`. A [compact race](meet.md) expands into a
-full race before reference checks. The board's `note` goes to `event.note` and each row's
-`note` stays on its finish entry. Move `evidence.results` to the finish classification's
-`evidence.results`. Keep the other evidence on the race and omit empty evidence objects.
+full race before reference checks. For boards through 0.14, keep the board's `note` on
+the race and put the entire `evidence` object on the finish classification. This
+preserves the expanded records and their fingerprints.
+
+From 0.15, the board's `note` goes to `event.note`. Move `evidence.results` to the
+finish classification's `evidence.results`. Keep other evidence on the race and
+omit empty evidence objects. In both versions each row's `note` stays on its finish
+entry.
 Use the full form for extensions, multiple classes or timing.
 
 **Required keys in the full race form**
@@ -2299,7 +2304,9 @@ This applies to season and series standings and standalone leaderboards.
 - `redactedCopy()` replaces a hidden racer's designated participant cell with an anonymous label and clears the link.
   It drops explicitly removed racers' rows. Without a participant column, if any associated racer is hidden or
   removed, it omits the table's columns and cells, and keeps the remaining structured rows.
-  Names in other cells or in rows without participant links cannot be found reliably. Review that text before publishing.
+  For a team with a private member, keep the participant cell only if it exactly equals the team's own
+  recorded name. Replace other cells that exactly match a recorded private name. Names in longer text
+  or without a recorded identity cannot be found reliably. Review that text before publishing.
 
 
 A reader can always display the published table. A calculator that cannot apply a scoring option

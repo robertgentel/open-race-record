@@ -41,3 +41,27 @@ test("redaction hides the printed participant or removes the row when requested"
   assert.equal(withoutColumn.standings[0].columns, undefined);
   assert.deepEqual(withoutColumn.standings[0].entries, []);
 });
+
+test("a team's own name survives, and exact private names disappear throughout the table", () => {
+  const doc = structuredClone(example);
+  doc.participants[0].ref = "demo:ana";
+  doc.organizations = [{id:"team", kind:"team", name:"North"}];
+  const standings = doc.standings[0];
+  standings.scope = "team";
+  standings.entries = [
+    {org:"team", members:["ana"], cells:["North","Ana","009","","27"]},
+    {org:"team", members:["ana"], cells:["Published as Ana","Ana","Ana won","","27"]},
+    {org:"team", cells:["Public Team","Ana","","",""]},
+    {org:"team", members:["ana"], cells:["Unrelated label","","","",""]}
+  ];
+  const registry = {orr:"0.15",kind:"racers",id:"demo",racers:[{id:"demo:ana",name:"Ana",private:true}]};
+  const rows = redactedCopy(doc, {registry}).standings[0].entries;
+  assert.deepEqual(rows.map(row => row.cells), [
+    ["North","Hidden racer","009","","27"],
+    ["Hidden racer","Hidden racer","Ana won","","27"],
+    ["Public Team","Hidden racer","","",""],
+    ["Hidden racer","","","",""]
+  ]);
+  assert.deepEqual(rows[0].members, []);
+  assert.equal(doc.standings[0].entries[0].cells[1], "Ana");
+});

@@ -117,7 +117,7 @@
   ] },
   "postponed-session-in-finish-table": { "valid": false, "errors": ["ORR-092"], "warnings": [] },
   "compact-note-and-evidence": {
-    "orr": "0.14", "kind": "race", "event": { "id": "local", "note": "Board" },
+    "orr": "0.15", "kind": "race", "event": { "id": "local", "note": "Board" },
     "evidence": { "participants": { "coverage": "complete" } },
     "participants": [ { "id": "p1", "name": "Kite" } ],
     "classifications": [ {

@@ -44,3 +44,23 @@ test("conformance compares acceptance and numbered checks independently", async 
   assert.ok(!failures.includes("empty-race-and-session"));
   assert.ok(!failures.includes("check-gap-unknown-member"));
 });
+
+test("0.7 and 0.14 compact boards retain the released expansion and fingerprint", async () => {
+  const {fingerprint} = require("../lib/fingerprint.js");
+  const {input} = vectors["compact-note-and-evidence"];
+  const newer = normalize(input);
+  for (const orr of ["0.7", "0.14"]) {
+    const record = {...input, orr};
+    const historical = {
+      orr, kind:"race", event:{id:"local"},
+      participants:[{id:"p1", name:"Kite"}],
+      classifications:[{id:"finish",kind:"finish",published:false,evidence:input.evidence,
+        entries:[{participant:"p1",position:2,note:"Row"}]}],
+      note:"Board"
+    };
+    const expanded = normalize(record);
+    assert.deepEqual(expanded, historical);
+    assert.equal(await fingerprint(expanded), await fingerprint(historical));
+    assert.notEqual(await fingerprint(expanded), await fingerprint({...newer, orr}));
+  }
+});

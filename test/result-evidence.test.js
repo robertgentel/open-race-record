@@ -37,3 +37,10 @@ test("a ruling is a full-width row, with one amount and the actual outcome",()=>
   assert.match(resultNotes({status:"dns",inferred:{status:"Absent"}}),/DNS \(inferred\): Absent/);
   assert.match(resultNotes({penalties:[{time_s:2,effect:"+2.00s: warning"}]}),/\+2 s · Warning/);
 });
+
+test("a penalty effect with its own label does not repeat the recorded amount", () => {
+  const render = effect => resultNotes({penalties:[{time_s:2,effect}]});
+  assert.match(render("Penalty +2 s"), /Penalty · \+2 s<\/span>/);
+  assert.match(render("Penalty: +2 s; missed gate"), /Penalty · \+2 s · Missed gate/);
+  assert.match(render("Penalty +3 s"), /Penalty · \+2 s · Penalty \+3 s/);
+});

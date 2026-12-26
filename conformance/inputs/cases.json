@@ -2296,7 +2296,7 @@
   "compact-note-and-evidence": {
     "operation": "upgrade",
     "input": {
-      "orr": "0.14",
+      "orr": "0.15",
       "note": "Board",
       "evidence": {"participants": {"coverage": "complete"}, "results": {"coverage": "partial"}},
       "results": [{"name": "Kite", "position": 2, "note": "Row"}]

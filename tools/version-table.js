@@ -126,6 +126,11 @@ function versionTable() {
   fields("race", "event", ["inferred"]);
   fields("event", "", ["inferred"]);
 
+  for (const [kind, path] of [["season", "standings/*"], ["season", "series/*/standings/*"], ["leaderboard", "standings/*"]]) {
+    fields(kind, path, ["columns"], []);
+    fields(kind, path + "/entries/*", ["cells"], []);
+  }
+
   // A compact board goes through expansion before the full-race gates.
   const board = (row, header = {}) => first(orr => validate({orr, ...header, results:[{name:"A", position:2, ...row}]}).valid);
   add("Compact race " + code("date") + " (year or month)", board({}, {date:"2026"}));

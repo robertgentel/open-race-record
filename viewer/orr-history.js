@@ -1138,7 +1138,14 @@ function expandFinish(doc) {
     return {participant, ...result};
   });
   const event = {id};
-  for (const [key,value] of Object.entries({name,date,sport,sources,note})) if (value !== undefined) event[key] = value;
+  for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
+  const early = Number(doc.orr.slice(2)) < 15;
+  if (early) {
+    return {orr:doc.orr,kind:"race",event,participants,
+      classifications:[{id:"finish",kind:"finish",published,...(evidence !== undefined && {evidence}),entries}],
+      ...(note !== undefined && {note})};
+  }
+  if (note !== undefined) event.note = note;
   const {results, ...raceEvidence} = evidence ?? {};
   const finish = {id:"finish",kind:"finish",published,entries};
   if (results !== undefined) finish.evidence = {results};
