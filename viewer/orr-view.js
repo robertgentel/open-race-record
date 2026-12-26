@@ -70,11 +70,63 @@
     var hr = Math.floor(s / 3600), m = Math.floor((s - hr * 3600) / 60), r = s - hr * 3600 - m * 60;
     return (hr ? hr + ":" + (m < 10 ? "0" : "") : "") + m + ":" + (r < 10 ? "0" : "") + r.toFixed(3);
   }
-  // A printed gap to the leader stands where the time would, when there is no time.
-  function timeText(e) {
-    const laps = num(e.gap?.laps), behind = num(e.gap?.time);
-    return secs(e.total_time) || [laps != null && "+" + laps + (laps === 1 ? " lap" : " laps"),
-      behind != null && "+" + secs(behind)].filter(Boolean).join(" ");
+  // Only printed gaps are facts here. Never apply a penalty or derive a finish time.
+  const evidenceKeys = "gap interval penalty included excluded inferred status date date_end start_time timezone venue city country lap laps few".split(" ");
+  const evidenceWords = {"en": ["To leader", "To racer ahead", "Penalty", "Included in time", "Not included in time", "Inferred", "Status", "Date", "End date", "Start time", "Time zone", "Venue", "City", "Country", "lap", "laps"],
+    "es": ["Al líder", "Al anterior", "Penalización", "Incluida en el tiempo", "No incluida en el tiempo", "Por deducción", "Estado", "Fecha", "Fecha de fin", "Hora de inicio", "Zona horaria", "Lugar", "Ciudad", "País", "vuelta", "vueltas"],
+    "pt": ["Para o líder", "Para o anterior", "Penalização", "Incluída no tempo", "Não incluída no tempo", "Por dedução", "Estado", "Data", "Data de término", "Hora de início", "Fuso horário", "Local", "Cidade", "País", "volta", "voltas"],
+    "fr": ["Au leader", "Au précédent", "Pénalité", "Incluse dans le temps", "Non incluse dans le temps", "Par déduction", "Statut", "Date", "Date de fin", "Heure de départ", "Fuseau horaire", "Lieu", "Ville", "Pays", "tour", "tours"],
+    "de": ["Zur Spitze", "Zum Vordermann", "Strafe", "In der Zeit enthalten", "Nicht in der Zeit enthalten", "Abgeleitet", "Status", "Datum", "Enddatum", "Startzeit", "Zeitzone", "Austragungsort", "Stadt", "Land", "Runde", "Runden"],
+    "it": ["Dal primo", "Dal precedente", "Penalità", "Inclusa nel tempo", "Non inclusa nel tempo", "Per deduzione", "Stato", "Data", "Data di fine", "Ora di partenza", "Fuso orario", "Sede", "Città", "Paese", "giro", "giri"],
+    "nl": ["Tot koploper", "Tot voorganger", "Straf", "In tijd verwerkt", "Niet in tijd verwerkt", "Afgeleid", "Status", "Datum", "Einddatum", "Starttijd", "Tijdzone", "Locatie", "Plaats", "Land", "ronde", "ronden"],
+    "pl": ["Do lidera", "Do poprzednika", "Kara", "Wliczona do czasu", "Niewliczona do czasu", "Na podstawie danych", "Status", "Data", "Data zakończenia", "Godzina startu", "Strefa czasowa", "Miejsce", "Miasto", "Kraj", "okrążenie", "okrążeń", "okrążenia"],
+    "ja": ["首位との差", "直前との差", "ペナルティ", "タイムに反映済み", "タイムに未反映", "推定", "ステータス", "日付", "終了日", "開始時刻", "タイムゾーン", "会場", "都市", "国", "周", "周"],
+    "zh": ["距第一名", "距前一名", "处罚", "已计入用时", "未计入用时", "推断", "状态", "日期", "结束日期", "开始时间", "时区", "场地", "城市", "国家", "圈", "圈"],
+    "zh-Hant": ["距第一名", "距前一名", "處罰", "已計入用時", "未計入用時", "推斷", "狀態", "日期", "結束日期", "開始時間", "時區", "場地", "城市", "國家", "圈", "圈"],
+    "ko": ["선두와 차이", "앞 순위와 차이", "페널티", "기록에 포함됨", "기록에 미포함", "추정", "상태", "날짜", "종료일", "시작 시간", "시간대", "장소", "도시", "국가", "바퀴", "바퀴"],
+    "ru": ["До лидера", "До предыдущего", "Штраф", "Учтён во времени", "Не учтён во времени", "По косвенным данным", "Статус", "Дата", "Дата окончания", "Время старта", "Часовой пояс", "Место", "Город", "Страна", "круг", "кругов", "круга"]};
+  function evidenceLanguage(o) {
+    const lang = o.evidenceLanguage || "en";
+    return Object.hasOwn(evidenceWords, lang) ? lang : "en";
+  }
+  function word(o, key) {
+    const fallback = evidenceWords[evidenceLanguage(o)][evidenceKeys.indexOf(key)];
+    return esc(o.evidenceLabel ? o.evidenceLabel(key, fallback) : fallback);
+  }
+  function inferenceNotes(inferred, o = {}) {
+    if (!inferred) return "";
+    return evidenceKeys.slice(6,14).filter(key => typeof inferred[key] === "string" && inferred[key].trim())
+      .map(key => '<span class="orr-note orr-evidence">' + word(o,key) + ' · ' + word(o,"inferred") + ' — ' + esc(inferred[key]) + '</span>').join("");
+  }
+  function resultNotes(e, o = {}) {
+    const notes = Array.isArray(e.penalties) ? e.penalties.map(p => {
+      if (!p) return "";
+      const seconds = num(p.time_s);
+      const value = seconds == null ? "" : (seconds > 0 ? "+" : "") + seconds + " s";
+      const included = typeof p.included === "boolean" ? word(o,p.included ? "included" : "excluded") : "";
+      const reason = [p.effect,p.what].filter(Boolean).map(esc).join(" · ");
+      const count = Number.isSafeInteger(p.count) && p.count > 1 ? " ×" + p.count : "";
+      return '<span class="orr-note orr-evidence">' + [word(o,"penalty")+count,value,included,reason].filter(Boolean).join(" · ") + "</span>";
+    }).join("") : "";
+    return notes + inferenceNotes(e.inferred,o);
+  }
+  function gapValue(g, o) {
+    const laps = num(g?.laps), time = num(g?.time);
+    const parts = [];
+    if (laps != null) {
+      const form = new Intl.PluralRules(evidenceLanguage(o)).select(laps);
+      const unit = form === "one" ? "lap" : form === "few" && evidenceWords[evidenceLanguage(o)][16] ? "few" : "laps";
+      parts.push("+" + laps + " " + word(o,unit));
+    }
+    if (time != null) parts.push("+" + secs(time) + " s");
+    return parts.join(" ");
+  }
+  function timingColumns(E, cols, o) {
+    if (E.some(e => num(e.total_time) != null)) cols.push(["time","Time",1,e => secs(e.total_time)]);
+    for (const key of ["gap","interval"]) {
+      if (E.some(e => num(e[key]?.time) != null || num(e[key]?.laps) != null))
+        cols.push([key, word(o,key),1,e => gapValue(e[key],o)]);
+    }
   }
   function fragmentPart(s) {
     return Array.from(String(s), function (c) {
@@ -297,7 +349,7 @@
     const members = e.members || who.members(e.participant);
     if (members?.length) name += ' <span class="' + esc(o.styles?.members ?? "orr-sub") + '">' +
       (e.members ? members.map(who).join("<br> ") : members.map(who.short).join(", ")) + "</span>";
-    return name + penaltyNote(e) + detail(e.note);
+    return name + resultNotes(e,o) + detail(e.note);
   }
 
   function classTable(c, who, timeLabel, extras = [], comparisons) {
@@ -312,7 +364,7 @@
     if (divisions.some(Boolean)) cols.push(["division","Division",0,(_,i) => divisions[i]]);
     if (E.some(e => e.lap_count != null)) cols.push(["count","Laps",1,e => esc(e.lap_count)]);
     if (hasMark) cols.push(["mark",timeLabel || cap(measureLabel(c)) || "Time",1,e => markOf(e,c)]);
-    if (E.some(e => timeText(e) !== "")) cols.push(["time","Time",1,timeText]);
+    timingColumns(E,cols,o);
     if (E.some(e => num(e.points) != null)) cols.push(["points","Points",1,e => esc(num(e.points))]);
     if (!c.measure) {
       const other = new Set();
@@ -349,12 +401,6 @@
       }
     }
     return classTable(board, who, null, extra, comparison);
-  }
-
-  function penaltyNote(e) {
-    return (e.penalties || []).length ? '<span class="orr-note">' + e.penalties.map(function (p) {
-      return esc([p.effect, p.what && "(" + p.what + ")"].filter(Boolean).join(" "));
-    }).join("; ") + "</span>" : "";
   }
 
   function positionOf(n) { return Number.isSafeInteger(n) && n > 0 ? n : null; }
@@ -481,7 +527,7 @@
       return a ? esc(a.sequence) + " · " + esc(a.status) + detail(a.reason) : "";
     }]);
     if (E.some(e => e.lap_count != null)) cols.push(["count","Laps",1,e => esc(e.lap_count)]);
-    if (E.some(e => timeText(e) !== "")) cols.push(["time","Time",1,timeText]);
+    timingColumns(E,cols,o);
     if (best.some(x => x != null)) cols.push(["best","Best recorded lap",1,(_,i) => secs(best[i])]);
     if (E.some(e => e.points != null)) cols.push(["points","Pts",1,e => esc(e.points)]);
     const stops = e => Array.isArray(e.pit_stops) && e.pit_stops.length || "";
@@ -2021,7 +2067,7 @@
         (match?.date ? " · " + esc(match.date) : "") + '</span></li>';
     }).join("");
     return '<div class="orr" data-orr-version="' + VERSION + '"><article data-orr-event><header class="orr-head"><h2>' +
-      esc(doc.name || doc.id) + '</h2>' + (metadata ? '<p class="orr-m">' + metadata + '</p>' : "") + '</header>' +
+      esc(doc.name || doc.id) + '</h2>' + (metadata ? '<p class="orr-m">' + metadata + '</p>' : "") + inferenceNotes(doc.inferred,options) + '</header>' +
       (doc.description ? '<p>' + esc(doc.description) + '</p>' : "") +
       (members ? '<section><h3>Program</h3><ol>' + members + '</ol></section>' :
         '<p class="orr-m">No races listed yet.</p>') + '</article></div>';
@@ -2093,7 +2139,7 @@
         if (!multi && classes[0].name && classes[0].name !== ev.name) display.push(className(classes[0]));
         h += '<header class="orr-head"><h2>' + nameText(ev.name || ev.id || "") + "</h2>" +
           (display.length ? '<p class="orr-m">' + display.join(" · ") + "</p>" : "") +
-          fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
+          inferenceNotes(ev.inferred,o) + fieldLine(doc) + raceWarnings(doc,link,o) + "</header>";
       }
     }
     h += '<div id="' + link("results") + '" data-orr-results data-orr-target tabindex="-1">';
@@ -2212,6 +2258,8 @@
 
   // Explicit assignments also expose named imports from the viewer subpath.
   if (typeof module === "object" && module.exports) {
+    module.exports.resultNotes = resultNotes;
+    module.exports.inferenceNotes = inferenceNotes;
     module.exports.renderHTML = renderHTML;
     module.exports.renderTable = renderTable;
     module.exports.leaderboardRows = leaderboardRows;
@@ -2226,5 +2274,5 @@
     module.exports.measureText = measureText;
     module.exports.version = VERSION;
     module.exports._secs = secs;
-  } else root.ORRView = {...profiles, renderHTML, renderTable, renderLeaderboard, leaderboardRows, renderRacerSummary, renderRatingHistory, enhance, measureText, version:VERSION, _secs:secs};
+  } else root.ORRView = {...profiles, resultNotes, inferenceNotes, renderHTML, renderTable, renderLeaderboard, leaderboardRows, renderRacerSummary, renderRatingHistory, enhance, measureText, version:VERSION, _secs:secs};
 })(typeof globalThis !== "undefined" ? globalThis : this);

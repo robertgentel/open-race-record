@@ -16,7 +16,11 @@ export interface LinkTarget {
   path?: string;
 }
 
+export function resultNotes(entry: unknown, options?: TableOptions): string;
+export function inferenceNotes(inferred: unknown, options?: TableOptions): string;
 export interface TableOptions {
+  evidenceLanguage?: string;
+  evidenceLabel?: (key: string, fallback: string) => string;
   /** Visible column keys, in order. Keys without data are skipped. */
   columns?: readonly string[];
   labels?: Record<string, string>;

@@ -150,6 +150,9 @@ const ORRFile = (() => {
   // The history reader renders each revision with this same standalone preview.
   const preview = {
     renderHTML(doc, options) {
+      const locale = globalThis.navigator?.language || "en";
+      const language = /^zh-(Hant|TW|HK|MO)/i.test(locale) ? "zh-Hant" : locale.split("-")[0];
+      options = {evidenceLanguage:language, ...options};
       if (doc.kind === "event") return ORRView.renderHTML(doc,options);
       // A log of 70 laps would push the next racer off a phone screen.
       const config = {compactLaps:true, rowHeaders:true, ...options, link:target => "#" + target.id};
