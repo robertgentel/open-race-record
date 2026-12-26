@@ -587,6 +587,7 @@ function showHistory(out,bundle,viewer) {
 "use strict";
 
 const {supports} = require("./version-numbers.js");
+const layoutSince = 6;
 
 const {unpack, manifestPath, encode, digest, limit, maxFiles} = require("./zip.js");
 const {parse} = require("./records.js");
@@ -632,7 +633,7 @@ async function openParts(input, layout, indexParts, checkPart) {
     return copy;
   }
   const manifest = parse(await bytes(manifestPath));
-  need(supports(manifest?.orr, 6) && manifest.kind === "collection" && manifest.layout === layout &&
+  need(supports(manifest?.orr, layoutSince) && manifest.kind === "collection" && manifest.layout === layout &&
     Array.isArray(manifest.files) && manifest.files.length < maxFiles, "Invalid " + layout + " manifest");
   const entries = new Map();
   for (const item of manifest.files) {
@@ -670,7 +671,7 @@ async function openParts(input, layout, indexParts, checkPart) {
   return {manifest, entries, index, part};
 }
 
-module.exports = {partWriter, openParts, need};
+module.exports = {partWriter, openParts, need, layoutSince};
 
 return module.exports;})();
   const {openRegistry}=(function(){const module={exports:{}},exports=module.exports;
@@ -680,7 +681,7 @@ const {latest, supports} = require("./version-numbers.js");
 
 const {pack, encode, digest, maxFiles} = require("./zip.js");
 const {read, write} = require("./records.js");
-const {partWriter, openParts, need} = require("./parts.js");
+const {partWriter, openParts, need, layoutSince} = require("./parts.js");
 
 const headerPath = "registry.orr.json";
 const optional = ["merges", "splits", "ratings"];
@@ -707,7 +708,7 @@ async function visitPaths(rows, partition, visit) {
 
 async function splitRegistry(input, {partition} = {}) {
   const record = read(write(input));
-  need(supports(record.orr, 6) && record.kind === "racers", "Expected a 0.6 through " + latest + " racer registry");
+  need(supports(record.orr, layoutSince) && record.kind === "racers", "Expected a 0.6 through " + latest + " racer registry");
   const {racers, ...header} = record;
   if (partition === undefined) partition = racers.length > 256 ? "bucket" : "racer";
   need(partition === "racer" || partition === "bucket", "Unknown registry partition");
@@ -870,7 +871,7 @@ const {latest, supports} = require("./version-numbers.js");
 
 const {pack} = require("./zip.js");
 const {read, write} = require("./records.js");
-const {partWriter, openParts, need} = require("./parts.js");
+const {partWriter, openParts, need, layoutSince} = require("./parts.js");
 const sections = ["participants","classes","courses","sessions","progressions","brackets",
   "classifications","protests","rulings","ratings","organizations"];
 
@@ -890,7 +891,7 @@ async function splitMeet(input, {chunkSize = 1, partition = "session"} = {}) {
   need(Number.isSafeInteger(chunkSize) && chunkSize > 0, "Expected a positive chunk size");
   need(partition === "session" || partition === "heat", "Unknown meet partition");
   const race = read(write(input));
-  need(supports(race.orr, 6) && (race.kind ?? "race") === "race", "Expected a 0.6 through " + latest + " race");
+  need(supports(race.orr, layoutSince) && (race.kind ?? "race") === "race", "Expected a 0.6 through " + latest + " race");
   const manifest = {orr:race.orr, kind:"collection", layout:"meet", id:race.event.id, files:[]};
   if (partition === "heat") manifest.partition = "heat";
   const {add, finish} = partWriter(manifest);
@@ -1137,9 +1138,12 @@ function expandFinish(doc) {
     return {participant, ...result};
   });
   const event = {id};
-  for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
-  return {orr:doc.orr,kind:"race",event,participants,
-    classifications:[{id:"finish",kind:"finish",published,...(evidence !== undefined && {evidence}),entries}], ...(note !== undefined && {note})};
+  for (const [key,value] of Object.entries({name,date,sport,sources,note})) if (value !== undefined) event[key] = value;
+  const {results, ...raceEvidence} = evidence ?? {};
+  const finish = {id:"finish",kind:"finish",published,entries};
+  if (results !== undefined) finish.evidence = {results};
+  return {orr:doc.orr,kind:"race",event,participants,classifications:[finish],
+    ...(Object.keys(raceEvidence).length && {evidence:raceEvidence})};
 }
 
 module.exports = {expandFinish};

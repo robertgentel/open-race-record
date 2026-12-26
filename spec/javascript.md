@@ -3,7 +3,7 @@
 See [portable archives](portable-archives.md) for `packCollection` with evidence,
 `verifyCollection` and `auditCollection` from the Node-only tools entry point.
 
-[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to ORR 0.11](migration.md)
+[First race](guide.md) · [Format reference](orr.md) · [Viewer](../viewer/README.md) · [Moving to ORR 0.14](migration.md)
 
 Use Node.js 22.12 or newer. The examples use ES modules. CommonJS users can load the
 same functions with `require("open-race-record")`. Each example runs in its own `.mjs` file.
@@ -121,7 +121,7 @@ pass `{partition: "heat"}` to `splitMeet` or `writeMeet`, then use
 - `read(textOrBytes)` returns a checked document. `write(doc)` returns formatted JSON text.
   Both throw on invalid records. Pass JSON values only.
 - `upgrade(doc)` converts [0.2 and 0.3 races and seasons](migration.md#import-a-02-or-03-archive)
-  directly to 0.11. Pass the parsed JSON object. It also converts supported records to 0.11,
+  directly to 0.14. Pass the parsed JSON object. It also converts supported records to 0.14,
   applying the historical field and vocabulary changes. Issued rules keep their edition and wire version.
   Keep 0.4 rule editions in their original files.
 - `declareExtension(doc, "x-club", {about: "Club data"})` returns a copy with that declaration.

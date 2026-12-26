@@ -4,10 +4,30 @@ Run `npm run conformance` from the ORR checkout or run
 `node node_modules/open-race-record/conformance/run.js` from a project with ORR installed.
 `inputs/` contains fictional archives and normalized calculation inputs, plus two public
 World Games podiums from the FPVRank archive. The podium files retain only public names,
-places, event details and the organizer’s source URLs. `expected.json`
-records complete upgrades, error and warning codes, preserved values, redacted copies,
-collection checks, and recalculated standings. A structural schema error is `schema`.
-Repeated check codes are preserved when one record has multiple issues of that kind.
+places, event details and the organizer’s source URLs.
+
+[inputs/cases.json](inputs/cases.json) gives the operation, complete input and parameters
+for each name in [expected.json](expected.json). Match the two files by name. Use the
+input as written. No edits or other files are needed.
+
+Compare a validation verdict by acceptance (`valid`) and the set of ORR check numbers
+in each of `errors` and `warnings`. A `schema` label has no check number. Compare other
+answers as JSON values, preserving array order. Use the following operations.
+
+| Operation | Answer |
+|---|---|
+| `inspect` | Validate the input and report the verdict. |
+| `inspectRaces` | Check the list of [label, race] pairs together. Return the sorted warning codes. |
+| `refreshCatalogue` | Refresh the input catalogue from the [ID, race] pairs in `records`. Return its sorted warning codes. If `direct` is true, return those as `catalogue`, its verdict as `catalogueValid` and the `inspectRaces` answer for the pairs as `direct`. |
+| `eventRaces` | Start at `event` in the input program. Return race IDs in program order or the error code in a list. |
+| `upgrade` | Return the full [0.14 conversion](../spec/migration.md), including board expansion. |
+| `upgradeDate` | Upgrade and return the event's `date` and `timezone`. |
+| `upgradeMarks` | Upgrade and select the table by `classification` ID. Return its `published`, `comparable` and entry marks in order, the participant count and the race's `field_size` as `fieldSize`. |
+| `upgradePodiums` | Upgrade each race. Return its event ID, version, first table's results coverage and [place, participant name] pairs in entry order. |
+| `redactedCopy` | [Redact](../spec/javascript.md) with the supplied `registry` if present. For racers keep only `id`, `name`, `callsign`, `countries` and `title_form`. For a race return participant IDs, first table positions, event source URLs, first source licence, archive and archive time, and whether `withheld` occurs anywhere in the copy. |
+| `mergeAndSplit` | Apply `merge` then `split` to the registry. Return the resulting merges as `redirects` and first split's entries as `reassigned`. |
+| `packAndVerify` | Take the [path, text] pairs in order. Encode each text as UTF-8. Pack a collection with the given `id` and verify it. Return the manifest ID, record paths in manifest order and sorted warning codes. |
+| `calculateStandings` | Validate the input for `profile` and score it with `parameters`. Check position order and sort ties by participant ID for comparison. |
 
 The event fixture places a two-weekend cup and a relay under one parent.
 A separate race on the same day stays outside the program. The `eventRaces`
@@ -37,7 +57,8 @@ its own calculation to check its standings against the same expected outputs.
 ## Validation vectors
 
 `inputs/checks.json` holds one small record for each check a single document can
-trigger, with the sorted `errors` and `warnings` codes to expect. A few valid records
+trigger, with `errors` and `warnings`. An empty `errors` list means acceptance. Compare
+verdicts as above. A few valid records
 sit alongside them. Three checks need files on disk. ORR-037 and ORR-120 depend on
 the text itself and ORR-061 compares a registration file with its race.
 ORR-121 needs

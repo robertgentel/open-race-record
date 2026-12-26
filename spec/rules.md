@@ -1,6 +1,6 @@
 # Reusable competition rules
 
-Open Race Record 0.11 · [Main specification](orr.md) · [Schema](../schema/rules.schema.json)
+Open Race Record 0.14 · [Main specification](orr.md) · [Schema](../schema/rules.schema.json)
 
 A club can publish one points table for a whole series. Each season supplies its own calendar and round weights.
 A qualifying rule can be shared by several sessions. The sessions supply the attempts and timing evidence.
@@ -82,7 +82,7 @@ All fields above are required. The three versions have independent meanings.
 
 | Field | Meaning |
 |---|---|
-| `orr` | File format version. New files use `"0.11"`. The worked edition above retains its original `"0.5"` marker. |
+| `orr` | File format version. New files use `"0.14"`. The worked edition above retains its original `"0.5"` marker. |
 | `id` and `version` | A stable family ID and an exact edition chosen by its author. Both are case-sensitive strings without whitespace. Compare by equality only. |
 | `profile` | The calculation and its input and output contracts, including the version of those contracts. |
 | `name` | Human-readable title. |

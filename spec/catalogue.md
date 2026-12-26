@@ -14,7 +14,7 @@ lists the files inside one package and their checksums. Each works independently
 
 ```json
 {
-  "orr": "0.11",
+  "orr": "0.14",
   "kind": "catalogue",
   "races": [
     {
@@ -32,7 +32,7 @@ lists the files inside one package and their checksums. Each works independently
 }
 ```
 
-Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.11"` for new catalogues.
+Save the file as `valley.catalogue.orr.json`. Use `"orr": "0.14"` for new catalogues.
 Readers released before catalogue support can still read the individual races.
 
 - Give each row a unique, stable `id` within this list and at least one of `name` or

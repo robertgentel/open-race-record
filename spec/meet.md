@@ -34,13 +34,15 @@ If the only photo shows places three to five, retain those places and add
 This [coverage](catalogue.md#when-only-part-of-a-table-survives) travels with the finish classification.
 
 Each row needs a name, callsign or stable `ref`, and a `position` or `status`. It may also
-include `lap_count`, `total_time` in seconds, `points` and `note`. Equal places are ties.
+include `lap_count`, `total_time` in seconds, `points` and `note`. From 0.14 a row can
+also include `gap` and `interval`. Equal places are ties.
 A missing position stays missing. The full record defines the same values and statuses.
 
 ## The full race
 
 `read` and `normalize` expand each row to one participant and one entry in the
-`finish` classification. Participant IDs are `p1`, `p2` and so on in file order.
+`finish` classification. See [where notes and evidence go](orr.md#versions-required-keys-and-extensions).
+Participant IDs are `p1`, `p2` and so on in file order.
 Equal names stay separate. A repeated racer reference is an error. An omitted event ID
 becomes `local` for this file. Assign an explicit event ID before combining races.
 `write` preserves the form passed to it. Use the expanded form when adding
@@ -62,7 +64,7 @@ sessions/2.orr.json
 classifications/1.orr.json
 ```
 
-The manifest uses the race’s `orr` version (0.6 through 0.11), `kind` collection, `layout` meet and the event ID
+The manifest uses the race’s `orr` version (0.6 through 0.14), `kind` collection, `layout` meet and the event ID
 as `id`. Each member of `files` gives a `path`, `kind` part, `section` and lowercase
 `sha256` of the exact bytes. The two required sections are the event header
 and participants. The header contains the full race's remaining properties including

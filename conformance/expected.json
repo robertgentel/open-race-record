@@ -103,5 +103,16 @@
     { "participant": "finch", "position": 1, "points": 16 },
     { "participant": "kite", "position": 1, "points": 16 },
     { "participant": "swift", "position": 3, "points": 0 }
-  ] }
+  ] },
+  "postponed-session-in-finish-table": { "valid": false, "errors": ["ORR-092"], "warnings": [] },
+  "compact-note-and-evidence": {
+    "orr": "0.14", "kind": "race", "event": { "id": "local", "note": "Board" },
+    "evidence": { "participants": { "coverage": "complete" } },
+    "participants": [ { "id": "p1", "name": "Kite" } ],
+    "classifications": [ {
+      "id": "finish", "kind": "finish", "published": false,
+      "evidence": { "results": { "coverage": "partial" } },
+      "entries": [ { "participant": "p1", "position": 2, "note": "Row" } ]
+    } ]
+  }
 }

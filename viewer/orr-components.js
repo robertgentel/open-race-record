@@ -2407,9 +2407,12 @@
       return {participant, ...result};
     });
     const event = {id};
-    for (const [key,value] of Object.entries({name,date,sport,sources})) if (value !== undefined) event[key] = value;
-    return {orr:doc.orr,kind:"race",event,participants,
-      classifications:[{id:"finish",kind:"finish",published,...(evidence !== undefined && {evidence}),entries}], ...(note !== undefined && {note})};
+    for (const [key,value] of Object.entries({name,date,sport,sources,note})) if (value !== undefined) event[key] = value;
+    const {results, ...raceEvidence} = evidence ?? {};
+    const finish = {id:"finish",kind:"finish",published,entries};
+    if (results !== undefined) finish.evidence = {results};
+    return {orr:doc.orr,kind:"race",event,participants,classifications:[finish],
+      ...(Object.keys(raceEvidence).length && {evidence:raceEvidence})};
   }
   /* finish:end */
   function raceInputs(doc, classes, guide, o) {
@@ -2657,7 +2660,7 @@
     const racers = full && !o.omit.includes("racers") ?
       racersHTML(racerRows(doc,views,who,link,o,guide),who,link,notes,o) : "";
     if (full) {
-      const extras = (o.classId == null && o.division == null ? detail(doc.note) + evidenceHTML(doc.evidence) +
+      const extras = (o.classId == null && o.division == null ? detail(doc.event?.note) + detail(doc.note) + evidenceHTML(doc.evidence) +
         stagesHTML(doc) + (o.omit.includes("ratings") ? "" : ratingsSection(doc,who,o)) : "") + notes();
       if (extras) h += '<div data-orr-race-extra>' + extras + "</div>";
     }
