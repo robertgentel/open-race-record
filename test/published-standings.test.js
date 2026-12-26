@@ -115,6 +115,7 @@ test("a public team keeps its own name even when the namesake is private", () =>
 
 test("a private team loses its names in structured and printed standings", () => {
   const {doc, registry} = teamNamedAfterRacer();
+  doc.participants.push({id:"fen", name:"Fen", team:"ANA RACING"});
   doc.organizations[0]["x-private"] = true;
   const closed = redactedCopy(doc, {registry});
   assert.doesNotMatch(JSON.stringify(closed), /ana/i);

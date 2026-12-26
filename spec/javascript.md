@@ -354,7 +354,8 @@ and equivalent Unicode spellings. A name within longer text stays as written.
 A public team can share a name with a private racer. Its own name stays in the team
 directory and in the designated team name column (the column with role `participant`).
 Set `"x-private": true` on the team organization or team participant to hide the team's
-own name and aliases, including in printed cells. The local team ID keeps references intact.
+own name and aliases, including in affiliation labels and printed cells. The local team ID
+keeps references intact.
 
 Use [`runConformance`](../conformance/README.md) from `open-race-record/conformance`
 to check an application's ORR imports and standings against the packaged fixtures.
