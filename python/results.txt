@@ -1,0 +1,290 @@
+PASS checks duplicate-participant-id
+PASS checks id-with-space
+PASS checks unknown-participant
+PASS checks unknown-class
+PASS checks session-missing-class
+PASS checks unknown-session
+PASS checks unknown-heat
+PASS checks unknown-course
+PASS checks unknown-bracket
+PASS checks unknown-organization
+PASS checks supersedes-missing
+PASS checks protest-heat-without-session
+PASS checks participant-without-identity
+PASS checks supersedes-itself
+PASS checks two-replacements
+PASS checks interpretation-repeated-participant
+PASS checks team-without-members
+PASS checks stint-by-non-member
+PASS checks stint-ends-before-start
+PASS checks stints-overlap
+PASS checks stints-leave-gap
+PASS checks stint-past-last-lap
+PASS checks stint-time-mismatch
+PASS checks pit-stop-past-last-lap
+PASS checks lap-count-mismatch
+PASS checks consecutive-mark-mismatch
+PASS checks heat-points-mismatch
+PASS checks racer-twice-in-heat
+PASS checks racer-twice-in-standings
+PASS checks racer-twice-in-classification
+PASS checks positions-go-backwards
+PASS checks laps-contradict-coverage
+PASS checks rating-after-unknown-round
+PASS checks rating-unknown-class
+PASS checks dimension-unknown-parent
+PASS checks unknown-primary-dimension
+PASS checks field-strength-unknown-dimension
+PASS checks value-undeclared-dimension
+PASS checks rank-exceeds-pool
+PASS checks racer-twice-in-rating
+PASS checks standings-unknown-round
+PASS checks standings-points-mismatch
+PASS checks drop-fraction-not-below-one
+PASS checks repeated-round-result-class
+PASS checks season-ends-before-start
+PASS checks repeated-registration
+PASS checks paid-at-on-unpaid
+PASS checks undeclared-extension
+PASS checks extension-fails-schema
+PASS checks ruling-unknown-participant
+PASS checks field-newer-than-version
+PASS checks repeated-stage-id
+PASS checks repeated-rule-test-name
+PASS checks rules-heats-below-wins
+PASS checks catalogue-repeated-key
+PASS checks registry-repeated-racer
+PASS checks unknown-division
+PASS checks leaderboard-repeated-entrant
+PASS checks profile-unusable-url
+PASS checks valid-race
+PASS checks valid-team-stints
+PASS checks valid-season
+PASS checks valid-leaderboard
+PASS checks valid-entries
+PASS checks valid-interpretation
+PASS checks collection-repeated-path
+PASS checks valid-collection
+PASS checks impossible-start-time
+PASS checks start-time-without-offset
+PASS checks two-participants-one-ref
+PASS checks team-repeats-a-member
+PASS checks age-does-not-fit-birth-date
+PASS checks non-starter-placed-first
+PASS checks best-lap-slower-than-recorded-lap
+PASS checks total-time-shorter-than-laps
+PASS checks second-place-has-shorter-time
+PASS checks session-far-from-event
+PASS checks progression-to-itself
+PASS checks penalty-explains-order
+PASS checks total-time-includes-start
+PASS checks a-main-non-starter-ahead-of-b-main
+PASS checks interpretation-unknown-key
+PASS checks registry-rating-unknown-primary
+PASS checks shorter-time-without-lap-counts
+PASS checks event-activity-level-championship
+PASS checks event-cancelled-practice
+PASS checks event-activity-and-status-agree
+PASS checks event-activity-and-status-disagree
+PASS checks event-activity-unknown-value
+PASS checks event-level-before-0.12
+PASS checks start-and-finish-times
+PASS checks finish-time-without-offset
+PASS checks event-start-no-such-time
+PASS checks finish-time-not-a-time
+PASS checks finish-time-before-0.13
+PASS checks event-start-before-0.13
+PASS checks partial-dates
+PASS checks partial-date-no-such-month
+PASS checks partial-date-one-digit-month
+PASS checks full-date-no-such-day
+PASS checks partial-date-before-0.14
+PASS checks partial-session-date-before-0.14
+PASS checks overlapping-partial-dates
+PASS checks session-month-far-from-event
+PASS checks session-month-near-event
+PASS checks event-partial-end-may-follow-start
+PASS checks event-partial-end-before-start
+PASS checks did-not-qualify-and-gap
+PASS checks did-not-qualify-before-0.14
+PASS checks gap-before-0.14
+PASS checks gap-empty
+PASS checks gap-negative-time
+PASS checks gap-no-laps
+FAIL checks gap-unknown-member
+PASS checks penalty-included
+PASS checks penalty-included-without-seconds
+PASS checks penalty-included-before-0.14
+PASS checks inferred-event-facts
+PASS checks inferred-fact-absent
+PASS checks inferred-unknown-field
+PASS checks inferred-empty
+PASS checks inferred-blank-reason
+PASS checks inferred-before-0.14
+PASS checks inferred-status
+PASS checks inferred-status-absent
+PASS checks event-file-inferred-fact-absent
+PASS checks finish-board-partial-date-gap-dnq
+PASS checks finish-board-gap-before-0.14
+PASS checks finish-board-partial-date-before-0.14
+PASS checks calculated-order-replaces-published
+PASS checks published-correction
+PASS checks gap-and-interval-in-a-speed-order
+PASS changes rounded-guard-is-refused
+PASS changes long-number-as-text
+PASS changes validate
+PASS changes require-before
+PASS changes reject-index
+PASS changes generate
+PASS changes apply-preserves-evidence-and-extensions
+PASS changes reverse
+PASS changes stale
+PASS changes already-applied
+PASS changes ambiguous-selector
+PASS changes reordered-rows
+PASS changes independent-edit
+PASS changes merge
+PASS changes split
+PASS changes unconfirmed-split
+PASS changes identity-conflict
+PASS changes add-race
+PASS changes reverse-add-race
+PASS changes atomic-success
+PASS changes atomic-stale
+PASS changes replay-history
+PASS changes insert-lap
+PASS changes remove-lap
+PASS changes reorder-classification
+PASS changes lap-and-finishing-positions
+PASS fingerprints rules
+PASS fingerprints without/rule
+PASS fingerprints values/empty object
+PASS fingerprints values/empty array
+PASS fingerprints values/null
+PASS fingerprints values/member names sorted, array order kept
+PASS fingerprints values/integer-like member names sort as text
+PASS fingerprints values/member names sort by UTF-16 code unit
+PASS fingerprints values/numbers in ECMAScript form
+PASS fingerprints values/strings escaped as JSON.stringify does
+PASS fingerprints values/nested values
+PASS fingerprints texts/spaces, line breaks and member order do not count
+PASS fingerprints texts/a decimal with trailing zeros is the same number
+PASS fingerprints texts/a decimal as written, with no trailing zeros
+PASS fingerprints texts/exponent spellings of one number
+PASS fingerprints texts/negative zero is zero
+PASS fingerprints texts/small and large numbers
+PASS fingerprints texts/the largest integers that are exact
+PASS fingerprints texts/a decimal with more digits than a double holds reads as the nearest double
+PASS fingerprints texts/an escaped letter and the letter itself are the same text
+PASS fingerprints texts/a surrogate pair written as escapes
+PASS fingerprints texts/escapes are rewritten in one way
+PASS fingerprints texts/the sample from RFC 8785, section 3.2.3
+PASS fingerprints texts/member names that differ only in Unicode form stay two members
+PASS fingerprints refused/a repeated member name
+PASS fingerprints refused/a repeated member name deeper in the value
+PASS fingerprints refused/a member name repeated through an escape
+PASS fingerprints refused/half of a surrogate pair in a string
+PASS fingerprints refused/half of a surrogate pair in a member name
+PASS fingerprints refused/an integer beyond 9007199254740991
+PASS fingerprints refused/an integer beyond 9007199254740991 written with an exponent
+PASS fingerprints refused/a number too large for a double
+PASS fingerprints refused/not JSON: NaN
+PASS fingerprints refused/not JSON: a trailing comma
+PASS fingerprints refused/not JSON: a byte order mark
+PASS fingerprints files/examples/valley-open.orr.json
+PASS fingerprints files/examples/fpv-team-relay.orr.json
+PASS fingerprints files/examples/harbor.season.orr.json
+PASS fingerprints files/examples/mistwood.racers.orr.json
+PASS fingerprints files/conformance/inputs/archive.orr.json
+PASS fingerprints without/base/base
+PASS fingerprints without/same/a name corrected
+PASS fingerprints without/same/one participant's name, callsign and aliases removed
+PASS fingerprints without/same/every name and callsign removed
+PASS fingerprints without/same/a callsign changed
+PASS fingerprints without/same/an alias added
+PASS fingerprints without/same/a country, team, number and note changed
+PASS fingerprints without/same/a participant's identity reference changed, removed or added
+PASS fingerprints without/same/an extension member added to the record and to a participant
+PASS fingerprints without/same/the format version number alone changed
+PASS fingerprints without/same/the same text in decomposed Unicode form
+PASS fingerprints without/same/members written in another order
+PASS fingerprints without/different/two positions swapped
+PASS fingerprints without/different/a time changed by a thousandth of a second
+PASS fingerprints without/different/a lap count changed
+PASS fingerprints without/different/a status changed
+PASS fingerprints without/different/the date changed
+PASS fingerprints without/different/a class changed
+PASS fingerprints without/different/a division changed
+PASS fingerprints without/different/a result moved to another participant
+PASS fingerprints without/different/a participant's ID changed
+PASS fingerprints without/different/the participant list in another order
+PASS fingerprints without/different/a note outside the participant list changed
+PASS fingerprints without/different/the event's activity stated
+PASS fingerprints without/different/the event's level stated
+PASS fingerprints without/different/the event's championship stated
+PASS fingerprints without/different/the event's activity, level and championship stated
+PASS fingerprints without/refused/half of a surrogate pair anywhere in the record
+PASS fingerprints without/refused/two member names that are the same text in NFC
+PASS fingerprints without/refused/a record that is not a race
+PASS reconstructed organizer-and-editor
+PASS reconstructed incorrect-issuer
+PASS reconstructed saved-calculation
+PASS reconstructed repeated-input
+PASS direct event-weekends
+PASS reconstructed event-cycle
+PASS reconstructed event-repeat
+PASS reconstructed event-missing
+PASS reconstructed event-empty
+PASS reconstructed event-backward
+PASS direct upgrade-02-season
+PASS direct upgrade-03-race
+PASS direct upgrade-07-compact
+PASS direct archive-08
+PASS direct public-podiums-07-to-011
+FAIL reconstructed system-id-key
+PASS reconstructed system-id-repeat
+PASS reconstructed race-fingerprint-repeat
+PASS reconstructed catalogue-system-id-repeat
+PASS reconstructed field-size-without-evidence
+PASS reconstructed held-speed-without-reason
+PASS direct held-speed-keeps-entries
+PASS direct partial-field-09
+PASS reconstructed provider-id-overlapping-classes-09
+PASS reconstructed provider-id-disjoint-classes-09
+PASS reconstructed provider-id-absent-class-09
+FAIL reconstructed empty-unassigned-session-09
+PASS reconstructed field-size-smaller-than-placed-09
+PASS reconstructed unnamed-participant-with-name-09
+PASS reconstructed supersedes-different-course-09
+PASS direct registry-08
+PASS reconstructed registry-reversed-country
+PASS reconstructed registry-unknown-title-form
+FAIL reconstructed invalid-archive-url
+PASS reconstructed archived-at-needs-url
+PASS reconstructed unknown-source-visibility
+PASS reconstructed cancelled-with-results
+PASS reconstructed postponed-with-date
+PASS reconstructed postponed-session-with-results
+PASS reconstructed exhibition-with-evidence
+PASS reconstructed copied-classification
+PASS reconstructed empty-race-and-session
+PASS reconstructed timezone-iana-name
+PASS direct timezone-preserves-local-date
+PASS reconstructed public-copy-race
+PASS reconstructed public-copy-racers
+FAIL reconstructed racers-merge-and-split
+PASS reconstructed collection-pack-verify
+PASS direct standings-weighted
+PASS direct standings-shared-with-zero-weight
+changes 26 / 26
+checks 131 / 132
+direct 12 / 12
+fingerprints 70 / 70
+reconstructed 34 / 38
+Total 273/278
+No expected code: ORR-037 ORR-061 ORR-120 ORR-121
+checks gap-unknown-member expected {'errors': ['schema', 'schema', 'schema'], 'warnings': []}, got {'errors': ['schema', 'schema', 'schema', 'schema'], 'warnings': []}
+reconstructed system-id-key expected {'valid': False, 'errors': ['schema', 'schema'], 'warnings': []}, got {'errors': ['schema'], 'warnings': [], 'valid': False}
+reconstructed empty-unassigned-session-09 expected {'valid': True, 'errors': [], 'warnings': ['ORR-096']}, got {'errors': [], 'warnings': ['ORR-090', 'ORR-096'], 'valid': True}
+reconstructed invalid-archive-url expected {'valid': False, 'errors': ['ORR-094'], 'warnings': []}, got {'errors': ['schema'], 'warnings': [], 'valid': False}
+reconstructed racers-merge-and-split ValueError identity conflict ('collision', 'fictional-hill-sprint', 'fictional:two', 'p1', 'p2')
