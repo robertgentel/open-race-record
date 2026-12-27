@@ -2,7 +2,7 @@
 
 Open Race Record versions, newest first.
 
-## Unreleased
+## 0.15.0
 
 - Use `redactedCopy()` or `orr redacted-copy` for files with private marks. The previous names have been removed. Private marks take precedence over conflicting links and citations. The record format is unchanged.
 
