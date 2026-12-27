@@ -122,11 +122,12 @@ test("a private team loses its names in structured and printed standings", () =>
   assert.doesNotMatch(renderLeaderboard(closed), /ana/i);
 });
 
-function namesakes(entries) {
+function namesakes(entries, untyped = false) {
   const doc = structuredClone(example);
   doc.participants = [{id:"7", ref:"demo:private", name:"Mía Azul", callsign:"DNS"},
     {id:"public", name:"Mia Azul"}];
   doc.standings[0].entries = entries;
+  if (untyped) delete doc.standings[0].columns[0].role;
   const registry = {orr:"0.15", kind:"racers", id:"demo",
     racers:[{id:"demo:private", name:"Mía Azul", private:true}]};
   return redactedCopy(doc, {registry}).standings[0].entries;
@@ -156,4 +157,15 @@ test("numeric IDs never match by text and result fields bypass identity matching
   assert.deepEqual(namesakes([row]), [row]);
   const unlinked = {cells:["7","","","","DNS"], as_published:{Result:"DNS"}};
   assert.deepEqual(namesakes([unlinked]), [unlinked]);
+});
+
+test("compound identity and timing headings follow the linked row", () => {
+  const [row] = namesakes([{participant:"7", cells:["Different","","","","7"],
+    as_published:{"Racer callsign":"Different", participant_ref:"unexpected", time_s:"DNS", total_time_s:"DNS"}}]);
+  assert.deepEqual(row.as_published, {time_s:"DNS", total_time_s:"DNS"});
+});
+
+test("a missing participant role cannot erase another linked racer's published results", () => {
+  const row = {participant:"public", cells:["Mia Azul","7","","","7"], as_published:{Name:"Mia Azul"}};
+  assert.deepEqual(namesakes([{participant:"7", cells:["Different","","","","7"]}, row], true), [row]);
 });

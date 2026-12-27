@@ -2303,7 +2303,7 @@ This applies to season and series standings and standalone leaderboards.
 - `as_published` remains valid on earlier and new records. Writers should use one representation. When both are present, display `cells`.
 - `redactedCopy()` replaces a hidden racer's designated participant cell with an anonymous label and clears the link.
   It drops explicitly removed racers' rows. Without a participant column, if any associated racer is hidden or
-  removed, it omits the table's columns and cells, and keeps the remaining structured rows.
+  removed, it drops affected and unlinked rows. Linked public rows keep their printed cells.
   For a team with a private member, keep the participant cell only if it exactly equals the team's own
   recorded name. Preserve linked public identities and result columns. See the
   [printed standings privacy rules](javascript.md) for whole-cell matching, unlinked namesakes and longer text.
