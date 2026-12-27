@@ -348,9 +348,21 @@ dependent rows that cannot stand alone. Remaining finishers keep their places. I
 from names or scans prose for personal details. Check notes, extensions and attachments yourself.
 Keep registration files and correction trails separate. Repack collections from the checked files.
 
-In standings, a printed cell matching a withheld racer's name, callsign, local ID or
-registry ID is redacted. The comparison ignores case, accents, surrounding whitespace
-and equivalent Unicode spellings. A name within longer text stays as written.
+In printed standings (`cells` and `as_published`), the participant link and column
+role take priority. A hidden racer's name, callsign and ID fields are hidden regardless
+of spelling. A linked public racer keeps their own name, callsign, IDs and results,
+even when they match a hidden racer. Points, places, totals, times and other recognized
+result fields are never compared with identities. Use explicit roles where possible.
+For legacy keys and untyped columns the tool recognizes common headings such as
+`Name`, `Callsign`, `Local ID`, `Registry ID`, `Place`, `Time` and `Total`.
+
+Remaining cells, including unlinked names and unknown columns, are checked for a
+whole-cell match to a withheld name, callsign or nonnumeric ID. Comparison ignores
+case, accents and equivalent Unicode spellings, trims whitespace and treats runs of
+whitespace as one space. A numeric ID alone never triggers a text match. Names
+inside longer text stay visible. Without a link a public namesake can be hidden too.
+Review these cases and unfamiliar column headings before publishing.
+
 A public team can share a name with a private racer. Its own name stays in the team
 directory and in the designated team name column (the column with role `participant`).
 Set `"x-private": true` on the team organization or team participant to hide the team's

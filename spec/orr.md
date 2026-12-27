@@ -2305,8 +2305,8 @@ This applies to season and series standings and standalone leaderboards.
   It drops explicitly removed racers' rows. Without a participant column, if any associated racer is hidden or
   removed, it omits the table's columns and cells, and keeps the remaining structured rows.
   For a team with a private member, keep the participant cell only if it exactly equals the team's own
-  recorded name. Replace other cells that exactly match a recorded private name. Names in longer text
-  or without a recorded identity cannot be found reliably. Review that text before publishing.
+  recorded name. Preserve linked public identities and result columns. See the
+  [printed standings privacy rules](javascript.md) for whole-cell matching, unlinked namesakes and longer text.
 
 
 A reader can always display the published table. A calculator that cannot apply a scoring option

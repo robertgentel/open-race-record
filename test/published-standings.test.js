@@ -121,3 +121,39 @@ test("a private team loses its names in structured and printed standings", () =>
   assert.doesNotMatch(JSON.stringify(closed), /ana/i);
   assert.doesNotMatch(renderLeaderboard(closed), /ana/i);
 });
+
+function namesakes(entries) {
+  const doc = structuredClone(example);
+  doc.participants = [{id:"7", ref:"demo:private", name:"Mía Azul", callsign:"DNS"},
+    {id:"public", name:"Mia Azul"}];
+  doc.standings[0].entries = entries;
+  const registry = {orr:"0.15", kind:"racers", id:"demo",
+    racers:[{id:"demo:private", name:"Mía Azul", private:true}]};
+  return redactedCopy(doc, {registry}).standings[0].entries;
+}
+
+test("private identity columns hide any spelling and unmatched columns fold whitespace", () => {
+  const rows = namesakes([
+    {participant:"7", cells:["Different","","","","7"],
+      as_published:{Name:"Different", Callsign:"Other", ID:"007", Total:"7"}},
+    {cells:["Mía  Azul","ＭＩＡ   AZUL","","",""], as_published:{Other:"Mía  Azul", Note:"Mía Azul won"}}
+  ]);
+  assert.deepEqual(rows[1].cells.slice(0,2), ["Hidden racer","Hidden racer"]);
+  assert.deepEqual(rows[1].as_published, {Note:"Mía Azul won"});
+  assert.deepEqual(rows[0].as_published, {Total:"7"});
+  assert.equal(rows[0].cells[0], "Hidden racer");
+});
+
+test("a linked public namesake keeps their own printed identity", () => {
+  const row = {participant:"public", cells:["Mia Azul","","","","12"],
+    as_published:{Name:"Mia Azul", ID:"public", Other:"Mia Azul"}};
+  assert.deepEqual(namesakes([row]), [row]);
+});
+
+test("numeric IDs never match by text and result fields bypass identity matching", () => {
+  const row = {participant:"public", points:7, cells:["Public","7","","","7"],
+    as_published:{Points:"7", Place:"7", Total:"DNS", Time:"DNS", Other:"7"}};
+  assert.deepEqual(namesakes([row]), [row]);
+  const unlinked = {cells:["7","","","","DNS"], as_published:{Result:"DNS"}};
+  assert.deepEqual(namesakes([unlinked]), [unlinked]);
+});
